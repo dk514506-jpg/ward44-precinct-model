@@ -71,3 +71,13 @@
   five 2026 measures + BCH, verbatim, with nickname→official-text confirmation
   (charter rule 4). Amended into manifests/stage-2d-manifest.md (absorption section).
 - Charter numbering note: stage sequence now runs 0,1,1b,2,2b,2c,2d,4,5,6,7.
+
+## Stage 2d — BCH precinct POST + question texts
+- Manifest: manifests/stage-2d-manifest.md (amended in-flight with absorbed Stage 3 obligation)
+- Seat: flash tier, exit 8 (turn budget) AFTER data work completed -> orchestrator verified
+  tables/bch_2024_w44_post.csv directly (21/21 rows, bounds hold, turnout cross-agrees with
+  2b PDF); micro-continuation completed census + QUESTION TEXT section. Exit 8 = rescue close.
+- Headline: W44 BCH Yes = 51.3% (5484/10691) vs 2026 surcharge advisory 77.6% — mechanism split
+  (property-transfer vs income) is the model's strongest placement signal so far.
+- Question texts: five 2026 + BCH transcribed verbatim; BCH text flagged secondary-source
+  (bringchicagohome.org reproduction of official ballot language) — acceptable, labeled.
