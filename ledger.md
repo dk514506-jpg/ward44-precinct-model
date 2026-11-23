@@ -81,3 +81,13 @@
   (property-transfer vs income) is the model's strongest placement signal so far.
 - Question texts: five 2026 + BCH transcribed verbatim; BCH text flagged secondary-source
   (bringchicagohome.org reproduction of official ballot language) — acceptable, labeled.
+
+## Stage 4 scout — ACS (gate PASS, 2026-11-23)
+- Orchestrator re-probes: 2024 vintage 200 / 2025 404 / keyless data 302 missing_key / M5 tract derivation verified.
+- Key findings: (1) Census API key REQUIRED — principal ruled: register free key.
+  (2) M5 ward column is STALE (61/367 blocks tagged 44 lie outside M4) — ward membership
+  must come from M4 geometry, never the tag. (3) Ward 44 = 23 geometry-correct tracts,
+  51 touching block groups. (4) BG->precinct join: area-overlap weights (Stage 1b method),
+  50/51 BGs multi-precinct (max 7); 9 BGs straddle the ward line; 2020 geography vintage
+  aligns exactly with ACS 2020-2024 — no crosswalk needed.
+- Decision input recorded: principal chose free Census API key registration.

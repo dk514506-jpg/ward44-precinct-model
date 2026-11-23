@@ -1,0 +1,9 @@
+Scout complete — wrote `deliverables/S4-scout.md` (248 lines, closes with `S4-SCOUT-OK`). No data downloaded; only keyless Census metadata probes and read-only geometry inspection of pinned files.
+
+Headline findings:
+
+1. **ACS 5-year latest = 2024 (2020–2024)**; 2025 returns 404. Block-group URL syntax confirmed from the official `examples.json` (level 150; `in=state:17 county:031 tract:<6-digit>`). All eight requested tables resolve at BG level.
+2. **API key is REQUIRED** — every data query (even state-level) 302-redirects to `missing_key.html`; metadata endpoints are keyless. That's the one GAP: values can't be fetched without `&key=`.
+3. **The brief's tract method is defective twice**: `tract_fips` is actually county FIPS `17031` on every row (real tract = `block_full[:11]`), and the M5 `ward` column is a pre-2023 vintage — only 306/367 blocks tagged 44 are inside M4, and 22 blocks tagged 43 are inside M4. Geometry-correct Ward 44 set is **23 tracts** (30 by the stale tag; 7 have zero overlap and should be excluded). Full GEOID lists are in the report.
+4. **Join is feasible** via area-overlap like Stage 1b, but block groups are far coarser than precincts: 50/51 touch >1 precinct (up to 7), and 9/51 BGs plus 8/23 tracts straddle the ward line, so block-weighted apportionment is mandatory.
+5. Census Reporter API timed out (HTTP 000); NHGIS noted only.
