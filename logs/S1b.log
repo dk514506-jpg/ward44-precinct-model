@@ -1,0 +1,9 @@
+Done. Both deliverables are written and validated.
+
+- `tables/crosswalk_legacy_to_2023.csv` — 73 rows, 41/41 legacy precincts, exact columns, weights sum to 1 (max dev 4.5e-13), sha256 `eb4a1f00…4740cf9`.
+- `deliverables/S1b-census.md` — method, deviations, (a)/(b)/(c), closes `S1B-OK`.
+
+Two things you should see explicitly, both documented in the census:
+
+1. **Deviation D1 (material):** I could not clip the destination layer to Ward 44 as step 3 literally says. The 2022 remap moved legacy 44002 entirely into current ward 32 (precinct 32005), so a W44-only destination yields 40 precincts, coverage as low as 37.9%, and fails the acceptance gate. I used the full citywide M1 layer as destination and kept legacy restricted to W44; 5 of 73 rows point to wards 32/46/47.
+2. **Sanity (a) fails for one precinct, honestly reported:** legacy 44003 assigns 94.42% because the pinned M1 layer has 20,914 m² of uncovered slivers (Lake View, inside the new ward boundary; sampled points belong to no M1 precinct, nearest edge 5–8 m). That's a source-data gap, not threshold loss (threshold dropped only 124 m² total). (b) passes for all 21 W44 current precincts; (c) block agreement is 36/41 = 87.8%, with all five disagreements being split precincts or a 2–2 count tie.

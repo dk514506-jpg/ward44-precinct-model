@@ -19,3 +19,15 @@
 - Plan: area-intersection overlay nvke-umup (legacy) x 6piy-vbxa via census-block
   substrate (M5) on geopandas; NOTE geopandas absent on miniconda python — install
   or use shapely-only route; decision at Stage 1b dispatch.
+
+## Stage 1b — legacy→current precinct crosswalk
+- Manifest: manifests/stage-1b-manifest.md sha256 a145ce7081ff4a6b6c9b40d356fb3f0152a4c8b949dbe6e7a73b296215760546 (commit d4ad2fc)
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, session PERSISTED (cost convention active), exit 0
+- Gate: PASS — orchestrator re-verified: 73 rows, 41/41 legacy precincts, weight-sum dev 4.5e-13,
+  0 dup pairs, dest wards 32/44/46/47, spot checks 44002→32005 (w=1.0) and 44003 split 50.1/49.9, sha matches
+- Key findings: remap moved W44 territory OUT (44002→W32 fully; 44016/44025/44030 partly→W46/47) —
+  D1 flagged, not clipped; D4 coverage slivers 20,914 m² under 44003 (94.4% assigned, honest FAIL recorded)
+- Output: tables/crosswalk_legacy_to_2023.csv sha eb4a1f0083c82996eebf7a3edd2894a3ede7bef0c7a51baf2fd15c1414740cf9
+- Block-level agreement 36/41 (87.8%); all 5 disagreements are split-precinct artifacts, recorded not tuned.
+- First dispatch attempt killed by orchestrator (own --no-session convention slip) and re-dispatched; cost of
+  aborted attempt = one wasted launch, no data work.
