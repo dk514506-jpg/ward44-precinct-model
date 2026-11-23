@@ -111,3 +111,15 @@
   defect. Core layer (population, tenure, income, education, units, median rent) complete.
   Tract-level retrieval remains available if the fold needs it; do not re-dispatch silently.
 - Provenance: raw/stage-4/*.json -> verified/stage-4/ (copied by orchestrator)
+
+## Stage 5 — municipal signals retrieval
+- Manifest: manifests/stage-5-manifest.md sha256 07b6368789a9fe03f12e03e2abe0e7ae8b2432bd92e83d0d14c42ac9e2cad5c6
+- Seat: flash tier, cmd -p --yolo, persisted, exit 0
+- Gate: PASS — 7/7 sha256 reproduce; hard gate values hit (R2=7684, R5=18003);
+  columns trimmed via $select throughout; one declared filter deviation on R7 (zero-row
+  literal replaced by scout-confirmed field, recorded)
+- Declared gaps: speed humps/traffic circles/bump-outs have no location layer (CDOT FOIA
+  would be required — named, not substituted); no single development-pipeline dataset
+  (proxies listed in census); bike-lane class (protected vs painted) absent from layer
+- Provenance: raw/stage-5/ -> verified/stage-5/ (orchestrator)
+- Note: R4 bike routes are citywide geometry clipped to ward bbox at fold time

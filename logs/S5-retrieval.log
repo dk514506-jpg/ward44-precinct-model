@@ -1,0 +1,20 @@
+All seven manifest items are retrieved, hashed, and recorded.
+
+**`raw/stage-5/` — exactly R1–R7:**
+
+| Item | Rows | Size | Check |
+|---|---:|---:|---|
+| R1 311 (24 mo, W44) | 29,470 | 3,019,523 | matches scout |
+| R2 Crimes (24 mo) | **7,684** | 740,962 | gate value exact |
+| R3 Permits (24 mo) | 1,310 | 136,179 | matches scout |
+| R4 Bike routes | 13 features | 13,422 | 13 segs, MultiLineString |
+| R5 Parcel universe W44 | **18,003** | 1,652,234 | gate value exact |
+| R6 Assessed values (twp 73, 2022–26) | 503,941 | 32,431,610 | 11 pages; per-year counts match scout |
+| R7 Affordable housing CA 6 | 24 props / 523 units | 2,655 | see deviation |
+
+Two things worth flagging:
+
+- **Portal UA block:** `data.cityofchicago.org` hangs on curl's default UA from this host (TLS completes, then zero bytes). Browser UA returns 200 instantly. Documented in the census; no query semantics changed.
+- **R7 filter deviation (declared):** the manifest's literal `$where=community_area='6'` returns 0 rows — that column holds "Lake View". I used the scout-confirmed `community_area_number=6` (2,655-byte result, 24 properties). Only filter changed, item still CA 6.
+
+R6 needed 11 pages at the 50k Socrata ceiling; its 503,941 total equals the scout's 2022–2026 sum exactly. All hashes re-verified, and `deliverables/S5-census.md` closes with `S5-OK`.
