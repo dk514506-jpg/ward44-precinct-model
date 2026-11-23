@@ -64,3 +64,19 @@ class), grey hatch for the 3 non-4A precincts; third-break values printed under 
 map. Regenerate all ten with:
 
     ~/miniconda/bin/python maps/render_bundle3.py
+
+## F7 — factions x institution coverage (transit-overlaid)
+
+Single map, M1 (2023-2024) geometry. Precincts are coloured by the six Layer C
+factions (A-F) exported verbatim from `deliverables/layer-C-strawman.md` §1.2 to
+`tables/w44_factions.csv` (Okabe-Ito colorblind-safe palette; legend maps colour
+to faction id + analytical label). The five LIVE residential associations (ELVN,
+SELVN, CLVN, SNA, WLVN) are drawn as dashed outlines = union of their F4
+`mapped_precincts`, labelled at the union centroid; these are
+ESTIMATE(street-grid) boundaries, not surveyed lines. Chambers (Northalsted,
+Lakeview East, Lakeview Roscoe Village) are stars at commercial-corridor nodes.
+Transit overlay follows the f5f convention (114 in-ward bus stops + 4 labeled
+rail stations). Dissolved/absorbed and zero-overlap institutions are listed as
+excluded in `deliverables/S-f7-census.md`.
+
+- f7_faction_institutions.png — Layer C factions x institution coverage

@@ -84,19 +84,26 @@ def draw_outline(ax):
     return m4
 
 
-def draw_transit(ax, path):
-    """Overlay in-ward bus stops (blue circles) and rail stations (red squares)."""
+def draw_transit(ax, path, rail_zorder=6, rail_label_zorder=7,
+                 rail_label_offset=(5, 4), rail_label_offsets=None):
+    """Overlay in-ward bus stops (blue circles) and rail stations (red squares).
+
+    rail_label_offsets maps a station name to an (x, y) label offset in points,
+    overriding rail_label_offset for that station.
+    """
     t = pd.read_csv(path)
     t = t[t.in_ward.astype(str).str.lower().isin(['true', '1', 'yes'])]
     bus, rail = t[t.type == 'bus'], t[t.type == 'rail']
     ax.scatter(bus.lon, bus.lat, s=9, marker='o', c='#1f6fe0',
                edgecolors='white', linewidths=0.25, zorder=5)
     ax.scatter(rail.lon, rail.lat, s=52, marker='s', c='#d62728',
-               edgecolors='white', linewidths=0.6, zorder=6)
+               edgecolors='white', linewidths=0.6, zorder=rail_zorder)
+    overrides = rail_label_offsets or {}
     for _, r in rail.iterrows():
-        ax.annotate(r['name'], (r.lon, r.lat), xytext=(5, 4),
+        ax.annotate(r['name'], (r.lon, r.lat),
+                    xytext=overrides.get(r['name'], rail_label_offset),
                     textcoords='offset points', fontsize=6.3, color='#111111',
-                    zorder=7,
+                    zorder=rail_label_zorder,
                     bbox=dict(boxstyle='round,pad=0.16', fc='white', ec='none',
                               alpha=0.75))
     handles = [

@@ -1,0 +1,154 @@
+Stage 8 executed end-to-end.
+
+**Fetched once, clipped to M4** (`raw/stage-8/`): P1 16,923 polygons → **5,230 in-ward / 5,137 PIN10 / 21 precincts**; P2 846 streets; P3 1,228 signals/crossings; P4 4 CPS schools; P5 1 library; P6 9 parks; P7 18 worship/community POIs. Polling overlay omitted per ruling.
+
+**Joined** R5 class roll (base-row class, modal fallback for 1,073 condo PIN10) and R6 tax-year-2025 `board_tot` (2026 is entirely null), with condo buildings aggregated by summed value + unit count. Canonical table: `tables/w44_parcels_stage8.csv`.
+
+**Rendered:**
+- `maps/p8_44003_static.png`, `p8_44017_static.png`, `p8_44019_static.png`, `p8_44002_static.png` — two panels each: class fill + assessed-value fill, with streets, signals/crossings, parks, transit, boundaries, legends, and vintage footnotes.
+- `maps/prototype_interactive.html` — ward-wide Folium map with parcel/street/anchor/transit/boundary toggles, parcel popups (PIN10, class, value, condo units), and boundary click-highlighting. Headless-Chrome verified: no console errors, popups and click highlight work.
+
+**Finding worth flagging:** none of the four prototype precincts contains a CPS school, library, or worship/community centre; parks appear in only 3 of 4 (44017 has none). That is a data result, not a missing layer—the full anchor set is visible on the interactive map.
+
+Census with URLs, hashes, counts, join rules, and limitations: `deliverables/S8-census.md` (ends `S8-OK`).
+rror: setting an array element with a sequence.
+P1 in-ward parcels: 6100 | distinct pin10 5137 | precincts [np.int64(44001), np.int64(44002), np.int64(44003), np.int64(44004), np.int64(44005), np.int64(44006), np.int64(44007), np.int64(44008), np.int64(44009), np.int64(44010), np.int64(44011), np.int64(44012), np.int64(44013), np.int64(44014), np.int64(44015), np.int64(44016), np.int64(44017), np.int64(44018), np.int64(44019), np.int64(44020), np.int64(44021)]
+join: 5153/6100 parcels with 2025 board_tot; 947 without R5 class; condo unit rows 1052
+/home/greenknight/ward44-model/maps/build_stage8.py:125: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  tab['ward_precinct'] = tab.ward_precinct.astype('Int64')
+per-precinct parcels: {np.int64(44001): 45, np.int64(44002): 440, np.int64(44003): 44, np.int64(44004): 157, np.int64(44005): 175, np.int64(44006): 157, np.int64(44007): 73, np.int64(44008): 87, np.int64(44009): 517, np.int64(44010): 388, np.int64(44011): 555, np.int64(44012): 93, np.int64(44013): 475, np.int64(44014): 491, np.int64(44015): 79, np.int64(44016): 663, np.int64(44017): 149, np.int64(44018): 279, np.int64(44019): 548, np.int64(44020): 327, np.int64(44021): 358}
+P2 in-ward streets: 846 | {'service': 533, 'residential': 152, 'secondary': 118, 'tertiary': 36, 'pedestrian': 4, 'unclassified': 2, 'primary': 1}
+P3 in-ward signals/crossings: 1228 | {'crossing': 1188, 'traffic_signals': 40}
+P4 in-ward schools: 4
+P5 in-ward libraries: 1
+P6 in-ward parks: 9 | ['Lincoln', 'Sheil CC', 'Martin', 'Kelly (John)', 'Donahue', 'Kenmore', 'Weisman', 'Wendt', 'Evergreen']
+P7 in-ward civic: 18 | {'place_of_worship': 16, 'community_centre': 2}
+CLIP-JOIN-DONE
+P1 in-ward parcels: 5230 | distinct pin10 5137 | precincts [np.int64(44001), np.int64(44002), np.int64(44003), np.int64(44004), np.int64(44005), np.int64(44006), np.int64(44007), np.int64(44008), np.int64(44009), np.int64(44010), np.int64(44011), np.int64(44012), np.int64(44013), np.int64(44014), np.int64(44015), np.int64(44016), np.int64(44017), np.int64(44018), np.int64(44019), np.int64(44020), np.int64(44021)]
+join: 5073/5230 parcels with 2025 board_tot; 157 without R5 class; condo unit rows 1044
+/home/greenknight/ward44-model/maps/build_stage8.py:127: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  tab['ward_precinct'] = tab.ward_precinct.astype('Int64')
+per-precinct parcels: {np.int64(44001): 45, np.int64(44002): 417, np.int64(44003): 40, np.int64(44004): 61, np.int64(44005): 175, np.int64(44006): 153, np.int64(44007): 71, np.int64(44008): 87, np.int64(44009): 515, np.int64(44010): 384, np.int64(44011): 411, np.int64(44012): 75, np.int64(44013): 337, np.int64(44014): 345, np.int64(44015): 79, np.int64(44016): 540, np.int64(44017): 135, np.int64(44018): 277, np.int64(44019): 523, np.int64(44020): 254, np.int64(44021): 306}
+P2 in-ward streets: 846 | {'service': 533, 'residential': 152, 'secondary': 118, 'tertiary': 36, 'pedestrian': 4, 'unclassified': 2, 'primary': 1}
+P3 in-ward signals/crossings: 1228 | {'crossing': 1188, 'traffic_signals': 40}
+P4 in-ward schools: 4
+P5 in-ward libraries: 1
+P6 in-ward parks: 9 | ['Lincoln', 'Sheil CC', 'Martin', 'Kelly (John)', 'Donahue', 'Kenmore', 'Weisman', 'Wendt', 'Evergreen']
+P7 in-ward civic: 18 | {'place_of_worship': 16, 'community_centre': 2}
+CLIP-JOIN-DONE
+Traceback (most recent call last):
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 255, in <module>
+    main()
+    ~~~~^^
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 250, in main
+    render(wp, letter, base + (classes, cmap))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 142, in render
+    sub = par[par.ward_precinct == wp].copy()
+              ^^^^^^^^^^^^^^^^^
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/pandas/core/generic.py", line 6321, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'GeoDataFrame' object has no attribute 'ward_precinct'. Did you mean: 'ward_precinct_x'?
+Traceback (most recent call last):
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 256, in <module>
+    main()
+    ~~~~^^
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 251, in main
+    render(wp, letter, base + (classes, cmap))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 172, in render
+    draw_base(axc, st, cross, sigs, sch, lib, pk, civ, tr)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 75, in draw_base
+    ax.plot(r.geometry.xy[0], r.geometry.xy[1], color='#6b6b6b',
+            ^^^^^^^^^^^^^
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/shapely/geometry/base.py", line 227, in xy
+    raise NotImplementedError
+NotImplementedError
+Traceback (most recent call last):
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 257, in <module>
+    main()
+    ~~~~^^
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 252, in main
+    render(wp, letter, base + (classes, cmap))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 173, in render
+    draw_base(axc, st, cross, sigs, sch, lib, pk, civ, tr)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/greenknight/ward44-model/maps/render_stage8.py", line 76, in draw_base
+    grp.plot(ax=ax, color='#6b6b6b',
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+             linewidth=STREET_W.get(hw, 0.9), alpha=0.75,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             solid_capstyle='round', zorder=3)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/geopandas/plotting.py", line 1408, in __call__
+    return plot_dataframe(data, *args, **kwargs)
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/geopandas/plotting.py", line 951, in plot_dataframe
+    return plot_series(
+        df.geometry,
+    ...<9 lines>...
+        **style_kwds,
+    )
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/geopandas/plotting.py", line 683, in plot_series
+    _plot_linestring_collection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        ax, lines, values_, color=color_, cmap=cmap, autolim=autolim, **lines_kwds
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/geopandas/plotting.py", line 397, in _plot_linestring_collection
+    collection = LineCollection(segments, **kwargs)
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/matplotlib/collections.py", line 1768, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        zorder=zorder,
+        ^^^^^^^^^^^^^^
+        **kwargs)
+        ^^^^^^^^^
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/matplotlib/collections.py", line 214, in __init__
+    self._internal_update(kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/matplotlib/artist.py", line 1313, in _internal_update
+    return self._update_props(
+           ~~~~~~~~~~~~~~~~~~^
+        kwargs, "{cls.__name__}.set() got an unexpected keyword argument "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "{prop_name!r}")
+        ^^^^^^^^^^^^^^^^
+  File "/home/greenknight/miniconda/lib/python3.13/site-packages/matplotlib/artist.py", line 1271, in _update_props
+    raise AttributeError(
+        errfmt.format(cls=type(self), prop_name=k),
+        name=k)
+AttributeError: LineCollection.set() got an unexpected keyword argument 'solid_capstyle'
+WROTE /home/greenknight/ward44-model/maps/p8_44003_static.png | parcels=40 classes=12 value>0=34 schools=0 libs=0 parks=1 worship/cc=0 signals=4 crossings=28 transit=7
+WROTE /home/greenknight/ward44-model/maps/p8_44017_static.png | parcels=135 classes=19 value>0=129 schools=0 libs=0 parks=0 worship/cc=0 signals=1 crossings=26 transit=6
+WROTE /home/greenknight/ward44-model/maps/p8_44019_static.png | parcels=523 classes=30 value>0=501 schools=0 libs=0 parks=1 worship/cc=0 signals=5 crossings=119 transit=6
+WROTE /home/greenknight/ward44-model/maps/p8_44002_static.png | parcels=417 classes=26 value>0=396 schools=0 libs=0 parks=1 worship/cc=0 signals=0 crossings=81 transit=3
+RENDER-DONE
+WROTE /home/greenknight/ward44-model/maps/p8_44003_static.png | parcels=40 classes=12 value>0=34 schools=0 libs=0 parks=1 worship/cc=0 signals=4 crossings=28 transit=7
+WROTE /home/greenknight/ward44-model/maps/p8_44017_static.png | parcels=135 classes=19 value>0=129 schools=0 libs=0 parks=0 worship/cc=0 signals=1 crossings=26 transit=6
+WROTE /home/greenknight/ward44-model/maps/p8_44019_static.png | parcels=523 classes=30 value>0=501 schools=0 libs=0 parks=1 worship/cc=0 signals=5 crossings=119 transit=6
+WROTE /home/greenknight/ward44-model/maps/p8_44002_static.png | parcels=417 classes=26 value>0=396 schools=0 libs=0 parks=1 worship/cc=0 signals=0 crossings=81 transit=3
+RENDER-DONE
+/home/greenknight/miniconda/lib/python3.13/site-packages/folium/raster_layers.py:129: UserWarning: CartoDB tiles now require an API key. Please provide one to continue using the tiles. You can request the key at https://carto.com/basemaps/apikey/.
+  tiles = tiles.build_url(fill_subdomain=False, scale_factor="{r}")  # type: ignore
+WROTE /home/greenknight/ward44-model/maps/prototype_interactive.html (2,382,212 bytes) | parcels=5230 streets=846 anchors=32 transit=118 precincts=21 classes=54
+WROTE /home/greenknight/ward44-model/maps/prototype_interactive.html (2,382,108 bytes) | parcels=5230 streets=846 anchors=32 transit=118 precincts=21 classes=54
+WROTE /home/greenknight/ward44-model/maps/prototype_interactive.html (2,376,817 bytes) | parcels=5230 streets=846 anchors=32 transit=118 precincts=21 classes=54
+WROTE /home/greenknight/ward44-model/maps/prototype_interactive.html (2,377,177 bytes) | parcels=5230 streets=846 anchors=32 transit=118 precincts=21 classes=54
+WROTE /home/greenknight/ward44-model/maps/prototype_interactive.html (2,376,412 bytes) | parcels=5230 streets=846 anchors=32 transit=118 precincts=21 classes=54
+WROTE /home/greenknight/ward44-model/maps/p8_44003_static.png | parcels=40 classes=12 value>0=34 schools=0 libs=0 parks=1 worship/cc=0 signals=4 crossings=28 transit=7
+WROTE /home/greenknight/ward44-model/maps/p8_44017_static.png | parcels=135 classes=19 value>0=129 schools=0 libs=0 parks=0 worship/cc=0 signals=1 crossings=26 transit=6
+WROTE /home/greenknight/ward44-model/maps/p8_44019_static.png | parcels=523 classes=30 value>0=501 schools=0 libs=0 parks=1 worship/cc=0 signals=5 crossings=119 transit=6
+WROTE /home/greenknight/ward44-model/maps/p8_44002_static.png | parcels=417 classes=26 value>0=396 schools=0 libs=0 parks=1 worship/cc=0 signals=0 crossings=81 transit=3
+RENDER-DONE
