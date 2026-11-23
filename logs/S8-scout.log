@@ -1,0 +1,9 @@
+Done — `deliverables/S8-scout.md` is written and closes with `S8-SCOUT-OK`.
+
+**T1 CONFIRMED** — parcel polygons are `77tz-riq7` (*ccgisdata - Parcel 2021*): MultiPolygon, PIN-keyed via `pin10`+`pinu.zfill(4)`, 1.43M rows countywide. The ward set is **5,880 features / 2.26 MB**, full bbox **16,923 / 7.28 MB** — both fetchable in **one bounded request**. Caveat: it's 2021 vintage and `chicagoward` is pre-2022-remap geography, so clip to M4 (yields 5,230, all 21 precincts). R5 is condo-unit-level, so aggregate to `pin10` (98.4% coverage) before joining.
+
+**T2 GAP** — no polling-place dataset on `data.cityofchicago.org` (only ward-precinct boundaries). The only Socrata polling layers are Cook County **suburban, 2016/2014** vintage. The city's real source is chicagoelections.gov, which 403s us.
+
+**T3 CONFIRMED** — CPS `pb6d-zzuh` (SY2526, 17 in bbox), libraries `x8fc-8rcq` (3 in bbox), parks via ArcGIS `CPD_Boundaries` layer 2 (30 polygons — the Socrata `ej32-qgdr` is a dead map asset). OSM: worship 50, community centre 9, traffic signals 167.
+
+Render recommendation: static PNG via `render_map.py` plus Folium HTML, one parcel fetch then local M4 clip.

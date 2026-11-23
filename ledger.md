@@ -178,3 +178,18 @@
 - f7_faction_institutions.png: 6-faction choropleth + 5 live association outlines + 3 chamber
   stars + transit overlay; initial 3/4 rail-station defect caught by vision gate, micro-fixed, re-verified 4/4
 - Render script: maps/render_f7.py (faction/institution layer support)
+
+## Stage 8 scout — precinct-detail layers (gate PASS, 2026-11-23)
+- Orchestrator re-probes: 5,880 chicagoward=44 parcel polygons (77tz-riq7) and 17 CPS
+  schools in bbox (pb6d-zzuh SY2526) — both reproduce exactly.
+- T1 CONFIRMED: 2021 parcel polygons (newest available), PIN10 reconstruction rule
+  (pin10+pinu.zfill(4)), ONE bounded request 2.26MB trimmed -> spatial clip to M4 = 5,230
+  in-ward polygons covering all 21 precincts. JOIN RULE: aggregate R5 to pin10 first
+  (98.4% coverage); unit-level join loses 77% of R5 rows. VINTAGE FLAGS: parcels 2021,
+  parks 2016 (ArcGIS fallback, Socrata layer dead), chicagoward column is pre-2022-remap
+  (never trust it — spatial clip to M4 only).
+- T2 GAP: no current City-of-Chicago polling-place layer on either portal; Socrata
+  polling datasets are suburban 2014/2016; chicagoelections.gov 403s. -> principal
+  decision required (FOIA/campaign-supplied/defer).
+- T3 CONFIRMED: CPS schools SY2526, libraries 2026, parks 2016 ArcGIS, OSM POIs
+  (50 worship, 9 community centres, 167 signals — amenity= key required).
