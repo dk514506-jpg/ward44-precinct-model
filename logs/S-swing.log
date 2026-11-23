@@ -1,0 +1,21 @@
+Done. Both artifacts are written and verified.
+
+**What I built**
+
+`tables/swing_bch_to_surcharge.csv` (21 rows, 9 columns) and `deliverables/S-swing-census.md`.
+
+**Headline numbers**
+
+- W44 aggregate: BCH 51.30% → surcharge advisory 77.56% → **+26.26 pts**. Amendment 203: 75.87% (+24.57 pts).
+- Precinct swings range **+7.97 (44008) to +39.05 (44004)**; mean +25.88, sd 6.33.
+- Excluding the two recut precincts, the range is +18.34 to +34.97.
+- Swing correlates **−0.839** with the 2024 BCH base — biggest gains in the weakest BCH precincts.
+- Measures 207 and 203 correlate **r = 0.987**; no reordering, just a level shift.
+
+**Three things I verified rather than assumed**
+
+1. **`ballots_2024` source.** The BCH table's `ballots` column is the March 2024 *primary* turnout (matches E3 on all 21 precincts), not the November GE. I took 2024 ballots from E4's `EISContestID=0` summary rows instead, and confirmed that row equals each precinct's presidential-contest total including under/over votes across all 1,291 city precincts — so it is genuinely ballots cast.
+2. **The 2025 recut is real and measured**, per `deliverables/S1-census.md` §M2 (bbox comparison, 12 precincts citywide). 44004/44008 are flagged, not adjusted, as instructed. They happen to be the ranking's top and bottom, so the headline spread is partly a geography artifact — I called that out explicitly.
+3. **A data anomaly I did not paper over.** In `turnout_2026_precincts.csv`, 44008 reports 736 registered against 1,220 ballots (ratio 1.658), and its registration fell from 1,483 despite the recut moving territory *into* it. Its ballots and its 1,153 votes on 203 are consistent with neighbors, so the registration slot is the bad one. Registration feeds no percentage or swing, so the math is unaffected — declared in §5.
+
+The CSV is ordered by `ward_precinct` for a stable join key (charter rule 5); the ranking you asked for is the table in §2. sha256 `c2734142…b92cf`, closing marker `SWING-OK`.
