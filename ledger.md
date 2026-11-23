@@ -123,3 +123,11 @@
   (proxies listed in census); bike-lane class (protected vs painted) absent from layer
 - Provenance: raw/stage-5/ -> verified/stage-5/ (orchestrator)
 - Note: R4 bike routes are citywide geometry clipped to ward bbox at fold time
+
+## Stage 6 — institutions scout (gate PASS, 2026-11-23)
+- 74 status records; LVCC umbrella CONFIRMED; 5 of 12 Master-Plan branches dissolved/absorbed
+  (Belmont Harbor dissolved; Hawthorne + Triangle absorbed 2025-05-20; Sheil Park 2006; West DePaul paper-only)
+- Chambers: Northalsted + Lakeview Roscoe Village + Lakeview East CONFIRMED; no Central Lake View chamber exists
+- Lakeview Urbanists CONFIRMED, tagged DISCLOSED ASSET; tenant-org field mapped with INFERRED labels
+- Orchestrator spot-checks: northalsted.com 200; lakeviewcitizens.org 406-to-curl (WAF UA block, site live — caveat recorded)
+- No bulk downloads; public directory only; member/donor data out of scope per charter
