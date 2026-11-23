@@ -31,3 +31,14 @@
 - Block-level agreement 36/41 (87.8%); all 5 disagreements are split-precinct artifacts, recorded not tuned.
 - First dispatch attempt killed by orchestrator (own --no-session convention slip) and re-dispatched; cost of
   aborted attempt = one wasted launch, no data work.
+
+## Stage 2 — election returns retrieval
+- Manifest: manifests/stage-2-manifest.md sha256 d9009e85a450cd371d26a915ea3ef5ec7af314e3788fe3d84f05a1027f2037bd
+- Scout: PASS (S2-scout.md; orchestrator re-probed 241/57 CSV, ISBE 66 header, 210/56 line count — all reproduced)
+- Retrieval seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, session persisted, exit 0
+- Gate: PASS — 13/13 sha256 reproduce (first gate regex mis-parsed census format; re-parsed and all matched);
+  E1=22 lines, E6=42 lines, E8=73,931,339 bytes exact
+- Provenance: raw/stage-2/ -> verified/stage-2/ (2026-11-23, orchestrator)
+- Open items: 2024 income-tax advisory WITHDRAWN pending principal ruling;
+  2026 figures UNOFFICIAL (proclamation not posted); BCH machine extraction = Stage 2b;
+  E8 fixed-width extraction = Stage 2c.
