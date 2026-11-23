@@ -42,3 +42,7 @@
 - Open items: 2024 income-tax advisory WITHDRAWN pending principal ruling;
   2026 figures UNOFFICIAL (proclamation not posted); BCH machine extraction = Stage 2b;
   E8 fixed-width extraction = Stage 2c.
+
+## RULING 2026-11-23 — 2024 income-tax advisory question
+- Principal ruling: DROPPED, no substitution. Measure set = BCH (2024) + five Nov 2026 questions.
+- Manifest stage-2 deferred-section amended in place with the ruling recorded.

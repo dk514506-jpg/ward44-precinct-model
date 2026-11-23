@@ -56,9 +56,9 @@ E8s SUMMARY (citywide check values, not precinct)
     NOTE: label every 2026 figure UNOFFICIAL until proclamation posts (gap declared by scout).
 
 ## Deferred / NOT in this manifest
-- 2024 income-tax advisory: scout found NO such question on the 2024 Chicago ballot
-  (canvass lists BCH + ward questions only). AWAITING PRINCIPAL RULING — item withdrawn
-  from retrieval until resolved; do not substitute the 2026 surcharge advisory silently.
+- 2024 income-tax advisory: RULED OUT by principal 2026-11-23 — dropped, no substitution.
+  (Scout found no such question on the 2024 Chicago ballot; Dallas confirmed drop rather
+  than re-scope. Measure set = BCH + the five Nov 2026 questions.)
 - 2026 official proclamation PDF: not yet posted (404s probed); re-check at Stage 3 gate.
 - BCH machine-readable per-precinct CSV: none public; PDF extraction = Stage 2b.
 - Cook County Clerk canvasses: explicitly suburban; do NOT use for W44.
