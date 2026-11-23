@@ -193,3 +193,9 @@
   decision required (FOIA/campaign-supplied/defer).
 - T3 CONFIRMED: CPS schools SY2526, libraries 2026, parks 2016 ArcGIS, OSM POIs
   (50 worship, 9 community centres, 167 signals — amenity= key required).
+
+## Stage 8b — class translation + revised prototypes (gate PASS via rescue close, 2026-11-23)
+- Seat: flash tier, exit 8 (turn cap) after Tasks 1-4 landed; census = orchestrator rescue
+- Gate: PASS — 54/54 codes mapped to hashed official doc (orchestrator diff-verified);
+  single-panel statics vision-verified (8 plain-English legend entries w/ counts);
+  interactive rebuilt + structurally verified (visual browser check declared as open gap)
