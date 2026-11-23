@@ -199,3 +199,18 @@
 - Gate: PASS — 54/54 codes mapped to hashed official doc (orchestrator diff-verified);
   single-panel statics vision-verified (8 plain-English legend entries w/ counts);
   interactive rebuilt + structurally verified (visual browser check declared as open gap)
+
+## SESSION PAUSE (2026-11-23, principal directive: no generation until return)
+- Style approved for single-panel prototypes with TWO NAMED ISSUES to diagnose next session:
+  1. Line/geometric misalignment: streets and parcel edges don't always line up with lots
+     or precinct boundaries. HYPOTHESIS to check first: 2021 parcel vintage vs 2022-remap
+     precinct geometry (M1) — legacy-parcel-vs-current-boundary edge drift; second
+     hypothesis: parcel-vs-street CRS/precision offset. Diagnose before any production run.
+  2. Interactive HTML failed to load for principal (Obsidian import suspected; file is
+     3.3MB standalone folium). Alternative delivery: GitHub-hosted link / served page.
+- Design-reference research OWED before production: principal wants better cartographic
+  design inspiration as a reference standard (candidate leads: county parcel-viewer UIs,
+  Chicago Clerk ward maps, OSM carto styles, election-map minimalism).
+- PRODUCTION RUN (21 precincts + final interactive) = first FORMAL CHARGE per gating
+  discussion; must wait for design-reference + alignment diagnosis + principal return.
+- All artifacts through 8b committed and pushed (github.com/dk514506-jpg/ward44-precinct-model).
