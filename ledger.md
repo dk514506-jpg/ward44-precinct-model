@@ -131,3 +131,13 @@
 - Lakeview Urbanists CONFIRMED, tagged DISCLOSED ASSET; tenant-org field mapped with INFERRED labels
 - Orchestrator spot-checks: northalsted.com 200; lakeviewcitizens.org 406-to-curl (WAF UA block, site live — caveat recorded)
 - No bulk downloads; public directory only; member/donor data out of scope per charter
+
+## Stage 7 — FOLD (gate PASS, 2026-11-23)
+- Manifest sha 6a60455d26271d2a7f89a1cc64b21a2a28e5641faa6b07d2b617f6939645a076
+- Seat: flash tier, 120-turn cap, exit 0
+- Gate: PASS — F1 21x92 zero unmatched; F2 mass conservation 4.37e-16, ESTIMATE labels;
+  F3 reconciles (crime 7684, permits 1310; 315/4.1% crime points unassignable DECLARED);
+  F4 institutions mapped (street-grid ESTIMATE declared); F5 5/5 PNGs PIL-verified +
+  orchestrator vision-check on swing map (legible, correct structure)
+- Declared limitations recorded (2019 estimates, median-of-medians, UNOFFICIAL 2026, etc.)
+- Reusable instrument: maps/render_map.py (charter map requirement fulfilled)

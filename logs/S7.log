@@ -1,0 +1,10 @@
+Stage 7 fold complete. All outputs are built, verified against the pinned inputs, and the census closes `S7-OK`.
+
+**Deliverables**
+- `tables/w44_precinct_master.csv` — 21×92, zero unmatched keys; 2019 legacy columns crosswalk-allocated and flagged.
+- `tables/w44_acs_precincts.csv` — 21×24, area-overlap apportionment; per-BG mass conservation **4.37e-16**; 9 material BG straddlers; 53/53 ACS BGs matched.
+- `tables/w44_signals_precincts.csv` — 21×16, date-split M1/M2 point-in-polygon; 311 29,450 / crime 7,336 / permits 1,303 matched, with 20 / 315 / 2 unmatched declared (crime: 36 in-ward slivers, 279 outside ward).
+- `tables/w44_institutions.csv` — 42 records (30 C / 3 I / 9 G), 15 with an ESTIMATE street-grid precinct list.
+- `maps/render_map.py` + five PNGs — reuses on six table/column pairs; every PNG PIL-opened and non-trivial; hashes recorded.
+
+**Key declared findings:** 2024 GE ballots > registration in 4 precincts (44006/14/20/21); 44008 2026 reg 736 vs ballots 1,220; 44004/44008 recut; 2019 shares are estimates; all 2026 figures remain unofficial. No editorial content, no network use, no cleanup.
