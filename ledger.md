@@ -91,3 +91,13 @@
   50/51 BGs multi-precinct (max 7); 9 BGs straddle the ward line; 2020 geography vintage
   aligns exactly with ACS 2020-2024 — no crosswalk needed.
 - Decision input recorded: principal chose free Census API key registration.
+
+## Stage 4 — API key received and verified (2026-11-23)
+- Principal registered + activated Census API key; key delivered via email screenshot,
+  transcribed by vision analysis (40 hex chars), verified with one live block-group probe (200 + data).
+- Key handling: stored at ~/.census_api_key (chmod 600, outside repo), passed to seats as
+  CENSUS_API_KEY env var only. Redaction gate in manifest: grep repo for key string = 0 hits.
+- First attempt with a truncated 17-char string (transit truncation) 302'd — caught by probe,
+  re-read from the email image before any dispatch. Probe-before-dispatch discipline vindicated.
+- Manifest status: DRAFTED-AWAITING-KEY -> DISPATCHED. Seat: flash tier, cmd -p --yolo,
+  session persisted, prompt = manifest text (no separate brief file; noted as dispatch slip).
