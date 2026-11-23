@@ -1,0 +1,10 @@
+Stage 1 retrieval complete. All six manifest items are in `raw/stage-1/` (nothing extra), and the census is at `deliverables/S1-census.md`.
+
+Findings worth flagging:
+- Counts all hit bounds: M1 1,291/21, M2 1,291/21, M3 2,069/41, M4 exactly 1, M5 38,784 rows (367 in Ward 44), M6 read.
+- The M1→M2 recut is real and measurable: 12 precincts shift geometry, including 44004 and 44008 exactly as the manifest warned.
+- M2 dropped the `shape_leng`/`shape_area` columns M1 has — schema drift declared.
+- M6's JSON is a "story" asset carrying only the one-line description ("Change to the units used in two columns."); the story body naming the two columns isn't in the artifact and was left unfetched as off-manifest.
+- `ogrinfo`/`geopandas` absent, so counts were measured by direct DBF/SHP parsing; that's recorded as a method note, not a gap.
+
+S1-OK

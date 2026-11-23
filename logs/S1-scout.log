@@ -1,0 +1,17 @@
+Scout pass complete. `deliverables/S1-scout.md` written, closes with `S1-SCOUT-OK`. Nothing downloaded, nothing cleaned up.
+
+The one finding that matters most: **there is no single "2022 remap precinct file."** The Board of Elections approved the 1290-precinct map in Aug 2022, then changed it twice, and each dataset states which elections it governs:
+
+| id | file | rows | governs |
+|---|---|---|---|
+| `ruvz-nczq` | Ward Precincts (2022) | 1290 | **Nov 8 2022 only** |
+| `6piy-vbxa` | Ward Precincts (2023-2024) | 1291 | Feb 2023 → Nov 2024 (2023 aldermanic/runoff, BCH) |
+| `i8fv-xe4b` | Ward Precincts (2025-) | 1291 | Mar 2026 primary onward (the five Nov 2026 measures) |
+
+If Stage 1 follows the brief literally and pulls only `ruvz-nczq`, it gets geometry that governs exactly one election and none of the Stage 2/3 returns.
+
+Second: **`i8fv-xe4b` re-cut Ward 44 precincts 4 and 8** (per its own description) while keeping the same keys 44004/44008. Same key set, different geometry — so a per-generation geometry hash is needed, not just a key-set check.
+
+Third: **item 3 is a GAP.** No public crosswalk — catalog searches on both Chicago and Cook County domains return zero, the Nov 2024 "Change Notice" is only a units fix, and the 2022 press release carries counts only (W44: 21 new / 41 old / −20). It is derivable via area-overlay of `nvke-umup` against `6piy-vbxa`, and the census-block datasets (`3aji-w8h2`, 38,784 rows) support that.
+
+Also worth flagging for retrieval: `chicagoelections.gov` HTML 403s every curl attempt; only static PDFs and the `cboeprod.blob.core.usgovcloudapi.net` asset host respond. All four catalog/export endpoints confirmed 200.
