@@ -154,3 +154,12 @@
      believed applied (file grew, TENSION columns now hold counter-signals) but unverified line-by-line.
 - Strawman sha256 d0419ba2451f3cf65af50ad56777bcbf173b7896a468bff231dcb307a6f5aef2 (pre-micro; current on disk is +77 bytes)
 - Faction map derived from data patterns (6 factions A-F); recommendations barred by charter.
+
+## Stage 7c — OSM transit overlay (gate PASS, 2026-11-23)
+- Manifest: stage-7c (backoff ladder honored; endpoint verified by orchestrator pre-dispatch)
+- Gate: PASS — 442 points (433 bus / 9 rail bbox-wide), 118 in-ward flag=True; filter retained
+  flagged rather than dropped (auditable, disclosed deviation); render vision-verified (4 labeled
+  rail stations in-ward: Addison, Belmont, Southport, Wellington; 114 bus stops plotted)
+- Notes: Paulina (Brown Line) absent from OSM result — tagging variance, recorded not absorbed;
+  Sheridan/Diversey/Fullerton/Lawrence/Wilson correctly flagged out-of-ward
+- Outputs: tables/w44_transit_points.csv, maps/f5f_transit_points.png (sha df09e5754bc2…)

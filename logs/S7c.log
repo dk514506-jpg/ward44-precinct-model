@@ -1,0 +1,23 @@
+Stage 7c complete and closed `S7C-OK`.
+
+**Retrieval** (both primary endpoint; UA `ward44-model/1.0 (research)`):
+- **T1 bus stops** — 200 first try, 433 elements.
+- **T2 rail stations** — rode the full ladder through three 502 capacity storms (15s → 60s → 240s) and succeeded on the 4th attempt, 9 elements. Mirror never needed. All retries timestamped in `logs/S7c.log` and the census table.
+
+**Processing** (M4 point-in-polygon via geopandas/shapely; bbox fully contains the ward):
+- bus: 433 pre → **114 in-ward**
+- rail: 9 pre → **4 in-ward**; 6 in/near ward at ≤200 m (matches the ~6 expectation)
+- CSV: **442 rows** (all bbox elements retained with an `in_ward` flag) → `tables/w44_transit_points.csv`
+
+**Rail naming:** Addison, Belmont, Southport, Wellington in-ward; Sheridan (132 m out) and Diversey (7 m out) near-ward. Declared, not backfilled: Paulina and a second (Brown) Addison did not appear in the payload; `way[railway=station]` returned zero; no Metra tagged.
+
+**Render:** `maps/f5f_transit_points.png` built on the `render_map.py` base conventions (M2 precincts + heavy M4 outline), PIL-verified and visually checked — 114 blue bus markers, 4 labeled red rail stations. `maps/render_map.py` untouched.
+
+**Deviation:** `lines_served` is blank for all rows — no element carries `route_ref`/`line` tags, so line identity was not invented. Census at `deliverables/S7c-census.md` (sha `7402b4e0…`) records queries, retry trail, counts, and artifact hashes.
+e wait time and retry again.
+
+## F
+[2026-11-23T17:35:26Z] T2 primary: backoff sleep 240s before retry
+[2026-11-23T17:39:26Z] T2 primary: POST attempt
+[2026-11-23T17:40:01Z] T2 primary: HTTP 200
+[2026-11-23T17:40:01Z] T2 primary: SUCCESS 200, 7005 bytes -> /home/greenknight/ward44-model/raw/stage-7c/T2-rail-stations.json
