@@ -54,3 +54,12 @@
   (5) anti-corporate/public financing.
 - Source of record: kalenfor44.com (extracted verbatim 2026-11-23).
 - Layer C strawman drafts against exactly this set; orchestrator messaging role stays EDITORIAL ONLY.
+
+## Stage 2c — 2026 ENR extraction
+- Manifest: manifests/stage-2c-manifest.md sha256 935a5ea4d769e1661a6809d0b0ed3a42e2ec6197238dda8efd0fefcf47203e06
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, persisted, exit 0
+- Gate: PASS — 4 output hashes reproduce; 21/21 W44 rows; cross-checks vs E8s all zero-diff (54/54 option pairs, 6/6 questions, turnout totals exact)
+- Material finding: contest ids in export are form ids MINUS 10; label-matched, offset confirmed constant
+- Data condition: ballots>registered in 10 precincts incl. W44 pct8 (736 reg / 1220 ballots) — reported verbatim, not adjusted
+- ALL 2026 outputs UNOFFICIAL until proclamation
+- First campaign signal: W44 Yes shares — 207 surcharge advisory 77.6%, 203 CC Millionaire Amendment 75.9% (precinct spread real)

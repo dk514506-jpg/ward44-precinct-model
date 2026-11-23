@@ -1,0 +1,19 @@
+Seat 2c is closed. All acceptance criteria met.
+
+**Deliverable:** `deliverables/S2c-census.md` (marker `S2C-OK` on the last line).
+
+**Outputs in `tables/`**, each prefixed with `# UNOFFICIAL until proclamation`:
+| file | rows |
+|---|---|
+| `referenda_2026_precincts.csv` | 15,492 (6 × 1,291 × 2) |
+| `referenda_2026_wide.csv` | 1,291 |
+| `schoolboard_2026_precincts.csv` | 7,921 |
+| `turnout_2026_precincts.csv` | 1,291 |
+
+**Verification:** inputs hashed exact; E8 streamed (74 MB, never loaded whole); UTF-8 decode gave uniform 311-char records, so the 14-field fixed-width spec is sound. All **54** option-level sums and all **6** per-question Yes+No citywide totals match E8s with **diff 0**; registration/ballots equal the E8s totals row (1,536,708 / 793,400); 1,291 precincts per question.
+
+**Two things reported rather than tuned:**
+1. **Contest-id offset — material.** The manifest's form ids (203–208, 121–141) do *not* exist for these contests in this file; they're 10 higher. Using them directly would have pulled seven unrelated contests (monument statue, shared-housing, South Works remediation…). I matched by exact label (each label unique across all 219 file contests) and confirmed `file_id = manifest_id − 10`. Outputs carry the manifest ids.
+2. **`ballots > registered` in 10 precincts** (incl. Ward 44 p08: 736 reg / 1,220 ballots) — genuine in source, byte-confirmed, not adjusted.
+
+Also noted: `ward_precinct` is 4 digits for wards 1–9 (key is `ward*1000+precinct`, collision-free, not zero-padded), and the school-board subdistricts render as 1A–10B.
