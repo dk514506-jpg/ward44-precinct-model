@@ -141,3 +141,16 @@
   orchestrator vision-check on swing map (legible, correct structure)
 - Declared limitations recorded (2019 estimates, median-of-medians, UNOFFICIAL 2026, etc.)
 - Reusable instrument: maps/render_map.py (charter map requirement fulfilled)
+
+## Stage 7b — Layer C strawman (gate: ACCEPTED WITH NAMED RESIDUALS, 2026-11-23)
+- Seat: flash tier; exit 8 after substantive completion (strawman 501 lines, census S7B-OK);
+  micro-continuation applied partial corrections then also hit cap mid-revert (self-caught scope slip).
+- Orchestrator gate: structure PASS — 5 planks equal depth, per-cell citations column=value,
+  STRAWMAN banners per section, DISCLOSED ASSET tags present, TENSION/OPEN-QUESTION schema honored.
+- NAMED RESIDUALS (for principal's editing round):
+  1. Safe Streets Evidence cells use crime_rate_per_1000 as a "safety-need signal" — plank-boundary
+     import (crime belongs to Public Safety; traffic-crash column is a declared S5 gap).
+  2. Prior seat's PASS-2 CORRECTIONS section never written; its two named cell separations are
+     believed applied (file grew, TENSION columns now hold counter-signals) but unverified line-by-line.
+- Strawman sha256 d0419ba2451f3cf65af50ad56777bcbf173b7896a468bff231dcb307a6f5aef2 (pre-micro; current on disk is +77 bytes)
+- Faction map derived from data patterns (6 factions A-F); recommendations barred by charter.
