@@ -38,3 +38,12 @@ Record the failure trail; the Treasurer Tableau route (public.tableau.com views 
 S2-scout §8) is the named fallback — attempt ONLY its documented download endpoints;
 no screen-scraping. If both fail, declare GAP: BCH precinct-level unavailable from
 public machine sources; model proceeds with citywide + ward-turnout signal only.
+
+## ABSORBED OBLIGATION (Stage 3 closed-by-absorption, ledger 2026-11-23)
+Charter Stage 3 (ballot measures) was absorbed into Stage 2/2c (same source file).
+Its surviving obligation is re-homed HERE: retrieve and file the official full
+ballot-question text for all five 2026 measures + BCH, from the proclamations/
+referendum pages, and confirm each nickname mapping (vacant-property charge = 208
+Land Owners; ICE-cost = 206 Midway Blitz; gunshot = 204; school-funding surcharge
+= 207; IL surcharge advisory = 203; BCH = Mar 2024 transfer tax). Record verbatim
+question texts in deliverables/S2d-census.md under a "QUESTION TEXT" section.

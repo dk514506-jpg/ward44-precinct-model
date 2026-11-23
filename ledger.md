@@ -63,3 +63,11 @@
 - Data condition: ballots>registered in 10 precincts incl. W44 pct8 (736 reg / 1220 ballots) — reported verbatim, not adjusted
 - ALL 2026 outputs UNOFFICIAL until proclamation
 - First campaign signal: W44 Yes shares — 207 surcharge advisory 77.6%, 203 CC Millionaire Amendment 75.9% (precinct spread real)
+
+## Stage 3 — CLOSED BY ABSORPTION (2026-11-23)
+- Ballot-measure retrieval was absorbed into Stage 2 (E8 file carries the measures) and
+  Stage 2c (extraction + cross-checks). No separate Stage 3 dispatch warranted.
+- SURVIVING OBLIGATION re-homed to Stage 2d: official full ballot-question texts for the
+  five 2026 measures + BCH, verbatim, with nickname→official-text confirmation
+  (charter rule 4). Amended into manifests/stage-2d-manifest.md (absorption section).
+- Charter numbering note: stage sequence now runs 0,1,1b,2,2b,2c,2d,4,5,6,7.
