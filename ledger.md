@@ -46,3 +46,11 @@
 ## RULING 2026-11-23 — 2024 income-tax advisory question
 - Principal ruling: DROPPED, no substitution. Measure set = BCH (2024) + five Nov 2026 questions.
 - Manifest stage-2 deferred-section amended in place with the ruling recorded.
+
+## RULING 2026-11-23 — Layer C plank set (editorial direction)
+- Five planks, EQUAL weight, no emphasis ordering: (1) affordable housing/upzoning,
+  (2) safe streets, (3) people-powered government (participatory budgeting,
+  aldermanic-prerogative abolition), (4) public safety via non-police investment,
+  (5) anti-corporate/public financing.
+- Source of record: kalenfor44.com (extracted verbatim 2026-11-23).
+- Layer C strawman drafts against exactly this set; orchestrator messaging role stays EDITORIAL ONLY.
