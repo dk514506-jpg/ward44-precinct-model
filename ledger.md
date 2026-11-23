@@ -172,3 +172,9 @@
 - 10 maps: Biggs/Dominguez tally+pct (21 precincts); Zaccor/Sherratt tally+pct (18 4A precincts,
   3 grey not-data); Zaccor x renter, Zaccor votes x income bivariate; all transit-overlaid
 - Bundle: deliverables/ward44-maps-bundle-3-2026-11-23.zip
+
+## Stage 7d — faction x institutions overlay (gate PASS, 2026-11-23)
+- w44_factions.csv exported from strawman §1.2, exact-match verified (A:2 B:6 C:6 D:1 E:5 F:1)
+- f7_faction_institutions.png: 6-faction choropleth + 5 live association outlines + 3 chamber
+  stars + transit overlay; initial 3/4 rail-station defect caught by vision gate, micro-fixed, re-verified 4/4
+- Render script: maps/render_f7.py (faction/institution layer support)
