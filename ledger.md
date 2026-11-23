@@ -163,3 +163,12 @@
 - Notes: Paulina (Brown Line) absent from OSM result — tagging variance, recorded not absorbed;
   Sheridan/Diversey/Fullerton/Lawrence/Wilson correctly flagged out-of-ward
 - Outputs: tables/w44_transit_points.csv, maps/f5f_transit_points.png (sha df09e5754bc2…)
+
+## Map bundle 3 — candidate support (gate PASS, 2026-11-23)
+- Seat: flash tier, 70 turns, exit 0; census MAP3-OK
+- Gate: PASS — Biggs per-precinct sum reproduces 11,764; Zaccor 6,537 across 18 4A precincts;
+  4/4 sampled renders PIL-verified; denominators documented per contest; no votes>ballots found
+- Renderer extended backward-compatibly: --transit, --notdata-label/--notdata-color, --bivar-missing-color
+- 10 maps: Biggs/Dominguez tally+pct (21 precincts); Zaccor/Sherratt tally+pct (18 4A precincts,
+  3 grey not-data); Zaccor x renter, Zaccor votes x income bivariate; all transit-overlaid
+- Bundle: deliverables/ward44-maps-bundle-3-2026-11-23.zip

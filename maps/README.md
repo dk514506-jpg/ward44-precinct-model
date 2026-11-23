@@ -33,6 +33,34 @@ Bivariate example:
       --bivariate-table tables/w44_acs_precincts.csv --bivariate-y median_hh_income_est \
       --output maps/f6a_crime_income.png --annotate \
       --x-label "crime rate per 1,000 residents" --y-label "median household income (\$)"
-- f6a_crime_income.png          — crime rate x median household income (bivariate)
-- f6b_crime_renter.png          — crime rate x renter share (bivariate)
-- f6c_crime_schoolboard.png     — crime rate x Biggs (Board President) vote share
+
+## Map Bundle 3 — candidate support (transit-overlaid, 2026 UNOFFICIAL)
+
+All ten maps use M1 (2023-2024) precinct geometry, the W44 boundary outline, and the
+pinned transit overlay (`tables/w44_transit_points.csv`): 114 in-ward bus stops (blue
+circles) and 4 labeled rail stations (red squares — Addison, Belmont, Southport,
+Wellington). Legend entry: **transit: bus stops / rail**.
+
+Tally maps use a sequential votes scale (YlOrRd); share maps use a sequential
+percentage scale (YlGnBu). Share denominator = candidate votes divided by that
+precinct's contest candidate-vote sum (contest 121 = four candidates; contest 128 =
+three candidates). Subdistrict 4A covers 18 of 21 precincts; precincts 3, 9 and 12 are
+4B-only and are drawn grey hatched with "outside Subdistrict 4A" — not data, never
+zero. Full method and discrepancies: `deliverables/S-map3-census.md`.
+
+- g1_biggs_tally.png       — Biggs votes, Board President (contest 121, all 21 precincts)
+- g2_biggs_pct.png         — Biggs share of contest-121 ballots
+- g3_dominguez_tally.png   — Dominguez votes, Board President
+- g4_dominguez_pct.png     — Dominguez share of contest-121 ballots
+- g5_zaccor_tally.png      — Zaccor votes, Subdistrict 4A (contest 128, 18 precincts)
+- g6_zaccor_pct.png        — Zaccor share of 4A ballots
+- g7_sherratt_tally.png    — Sherratt votes, Subdistrict 4A
+- g8_sherratt_pct.png      — Sherratt share of 4A ballots
+- g9_zaccor_vs_renter.png  — bivariate: Zaccor share x renter share (ACS ESTIMATE)
+- g10_zaccor_vs_income.png — bivariate: Zaccor votes x median household income (ACS ESTIMATE)
+
+Bivariate method follows f6a–f6c: 3x3 rank terciles, 18 valid 4A precincts (6 per
+class), grey hatch for the 3 non-4A precincts; third-break values printed under each
+map. Regenerate all ten with:
+
+    ~/miniconda/bin/python maps/render_bundle3.py

@@ -31,7 +31,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Rectangle, Patch
+from matplotlib.lines import Line2D
 import geopandas as gpd
 import pandas as pd
 
@@ -83,6 +84,57 @@ def draw_outline(ax):
     return m4
 
 
+def draw_transit(ax, path):
+    """Overlay in-ward bus stops (blue circles) and rail stations (red squares)."""
+    t = pd.read_csv(path)
+    t = t[t.in_ward.astype(str).str.lower().isin(['true', '1', 'yes'])]
+    bus, rail = t[t.type == 'bus'], t[t.type == 'rail']
+    ax.scatter(bus.lon, bus.lat, s=9, marker='o', c='#1f6fe0',
+               edgecolors='white', linewidths=0.25, zorder=5)
+    ax.scatter(rail.lon, rail.lat, s=52, marker='s', c='#d62728',
+               edgecolors='white', linewidths=0.6, zorder=6)
+    for _, r in rail.iterrows():
+        ax.annotate(r['name'], (r.lon, r.lat), xytext=(5, 4),
+                    textcoords='offset points', fontsize=6.3, color='#111111',
+                    zorder=7,
+                    bbox=dict(boxstyle='round,pad=0.16', fc='white', ec='none',
+                              alpha=0.75))
+    handles = [
+        Line2D([], [], marker='o', linestyle='', markersize=5,
+               markerfacecolor='#1f6fe0', markeredgecolor='white',
+               label='bus stops'),
+        Line2D([], [], marker='s', linestyle='', markersize=6,
+               markerfacecolor='#d62728', markeredgecolor='white', label='rail'),
+    ]
+    leg = ax.legend(handles=handles, title='transit', loc='lower left',
+                    fontsize=7, title_fontsize=7.5, framealpha=0.85,
+                    borderpad=0.5, handletextpad=0.5)
+    ax.add_artist(leg)
+    return len(bus), len(rail)
+
+
+def annotate_notdata(ax, m, mask, label):
+    """Write the not-data label on each selected polygon."""
+    import textwrap
+    wrapped = textwrap.fill(label, 15)
+    for _, r in m[mask].iterrows():
+        if r.geometry.is_empty:
+            continue
+        pt = r.geometry.representative_point()
+        ax.annotate(wrapped, (pt.x, pt.y), xytext=(0, -9),
+                    textcoords='offset points', ha='center', va='top',
+                    fontsize=6.2, color='#3f3f3f', style='italic', zorder=8)
+
+
+def notdata_legend(ax, label):
+    handle = Patch(facecolor='#c8c8c8', edgecolor='#555555', hatch='///',
+                   label=label)
+    leg = ax.legend(handles=[handle], loc='lower right', fontsize=7,
+                    framealpha=0.85)
+    ax.add_artist(leg)
+    return leg
+
+
 def draw_bivariate_legend(lax, xlab, ylab):
     for yi in range(3):
         for xi in range(3):
@@ -123,6 +175,16 @@ def main(argv=None):
     ap.add_argument('--y-label', default=None)
     ap.add_argument('--annotate', action='store_true',
                     help='label each polygon with its precinct number')
+    # overlay / not-data options (bundle 3)
+    ap.add_argument('--transit', action='store_true',
+                    help='overlay in-ward bus stops and rail stations')
+    ap.add_argument('--transit-table',
+                    default=f'{ROOT}/tables/w44_transit_points.csv')
+    ap.add_argument('--notdata-label', default=None,
+                    help='label missing polygons and hatch them grey')
+    ap.add_argument('--notdata-color', default='#c8c8c8')
+    ap.add_argument('--bivar-missing-color', default=MISSING_FILL,
+                    help='fill for unclassified precincts in bivariate mode')
     args = ap.parse_args(argv)
 
     df = pd.read_csv(args.table, comment='#')
@@ -150,9 +212,11 @@ def main(argv=None):
 
         m['xcls'], xbreaks = rank_terciles(m[args.column])
         m['ycls'], ybreaks = rank_terciles(m[args.bivariate_y])
-        m['fill'] = [BIVAR[int(y)][int(x)] if pd.notna(x) and pd.notna(y) else MISSING_FILL
+        m['fill'] = [BIVAR[int(y)][int(x)] if pd.notna(x) and pd.notna(y)
+                     else args.bivar_missing_color
                      for x, y in zip(m.xcls, m.ycls)]
         nmiss = int((m.xcls.isna() | m.ycls.isna()).sum())
+        missmask = m.xcls.isna() | m.ycls.isna()
 
         fig = plt.figure(figsize=(12, 8.5))
         gs = fig.add_gridspec(1, 2, width_ratios=[1.55, 1], left=0.02, right=0.97,
@@ -160,12 +224,17 @@ def main(argv=None):
         ax = fig.add_subplot(gs[0, 0])
         lax = fig.add_subplot(gs[0, 1])
 
-        m.plot(ax=ax, color=m.fill, edgecolor='white', linewidth=0.6)
-        miss = m[m.xcls.isna() | m.ycls.isna()]
+        m.plot(ax=ax, color=m.fill, edgecolor='white', linewidth=0.6, zorder=1)
+        miss = m[missmask]
         if len(miss):
-            miss.plot(ax=ax, color=MISSING_FILL, hatch='///', edgecolor='white',
-                      linewidth=0.6)
+            miss.plot(ax=ax, color=args.bivar_missing_color, hatch='///',
+                      edgecolor='white', linewidth=0.6, zorder=2)
         draw_outline(ax)
+        if args.transit:
+            draw_transit(ax, args.transit_table)
+        if args.notdata_label and nmiss:
+            annotate_notdata(ax, m, missmask, args.notdata_label)
+            notdata_legend(ax, args.notdata_label)
 
         if args.annotate:
             for _, r in m.iterrows():
@@ -191,7 +260,8 @@ def main(argv=None):
         lax.set_position([0.62, 0.34, 0.20, 0.24])
         lax.set_title('joint class', fontsize=9, pad=6)
 
-        note = (f'tan = no data ({nmiss} precincts)' if nmiss
+        miss_name = 'grey hatch = no data' if args.notdata_label else 'tan = no data'
+        note = (f'{miss_name} ({nmiss} precincts)' if nmiss
                 else 'all 21 precincts classified')
         lax.text(0.5, 1.30, note, transform=lax.transAxes, fontsize=7.5,
                  color='#333333', ha='center')
@@ -228,9 +298,17 @@ def main(argv=None):
 
     fig, ax = plt.subplots(figsize=(9, 8))
     m.plot(column=args.column, ax=ax, cmap=args.cmap, norm=norm, legend=False,
-           edgecolor='white', linewidth=0.5,
-           missing_kwds={'color': '#d9d9d9', 'edgecolor': 'white', 'label': 'missing'})
+           edgecolor='white', linewidth=0.5, zorder=1)
+    missmask = m[args.column].isna()
+    if missmask.any():
+        m[missmask].plot(ax=ax, color=args.notdata_color, hatch='///',
+                         edgecolor='white', linewidth=0.5, zorder=2)
     m4 = draw_outline(ax)
+    if args.transit:
+        draw_transit(ax, args.transit_table)
+    if args.notdata_label and missmask.any():
+        annotate_notdata(ax, m, missmask, args.notdata_label)
+        notdata_legend(ax, args.notdata_label)
 
     sm = plt.cm.ScalarMappable(
         cmap=plt.get_cmap(args.cmap),
