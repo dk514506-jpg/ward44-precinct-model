@@ -101,3 +101,13 @@
   re-read from the email image before any dispatch. Probe-before-dispatch discipline vindicated.
 - Manifest status: DRAFTED-AWAITING-KEY -> DISPATCHED. Seat: flash tier, cmd -p --yolo,
   session persisted, prompt = manifest text (no separate brief file; noted as dispatch slip).
+
+## Stage 4 — ACS block-group retrieval
+- Manifest: manifests/stage-4-manifest.md (dispatched with manifest-as-brief; slip noted)
+- Seat: flash tier, cmd -p --yolo, persisted, exit 0
+- Gate: PASS — 53/53 BG rows, 23/23 tracts 200, structure verified; key redaction gate 0 hits
+- ORCHESTRATOR RULING on seat's deferred question: D5 (B08201 vehicles) and D7 bedroom-detail
+  (B25031) accepted as DECLARED GAPS at block-group level — publication-coverage limit, not a
+  defect. Core layer (population, tenure, income, education, units, median rent) complete.
+  Tract-level retrieval remains available if the fold needs it; do not re-dispatch silently.
+- Provenance: raw/stage-4/*.json -> verified/stage-4/ (copied by orchestrator)

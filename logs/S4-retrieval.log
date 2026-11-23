@@ -1,0 +1,18 @@
+Retrieval is complete. The key was already present and verified (`~/.census_api_key`, 40 chars, chmod 600; env var set), and the log showed the prior "dispatched" commit had fetched nothing — so I executed the manifest exactly.
+
+**Results**
+- `raw/stage-4/acs_<tract>.json` — 23/23 requests HTTP 200, 24,524 bytes total, 53 BG rows (exactly the expected count)
+- `tables/acs_2024_blockgroups.csv` — 53 rows, 39 columns (geoid/tract/block_group + 36 vars), sha256 `00d8a48e…6b73630`
+- `deliverables/S4-census.md` — per-request status table, schema, acceptance evidence, anomalies
+- `logs/S4-retrieval.log` — status lines appended, key redacted
+
+**Material finding:** `B08201` (vehicles) and `B25031` (rent by bedrooms) return `null` at block-group level on all 53 rows despite HTTP 200. A diagnostic probe shows real values at tract level (e.g. tract 060400: `B08201_001E`=1578, `B25031_001E`=1991), so these tables simply aren't published at level 150 in ACS 2024 5-year. I kept the columns, left them empty, and documented the GAP — no upsampling or synthesis. `B25064_001E` works fine at BG. Also recorded: 9 median sentinels across 5 BGs, one zero-population BG (`170310619024`), and the 8xxx tracts verified non-empty (1,282 / 1,709 / 1,874).
+
+**Acceptance:** all pass — 53 rows, 23/23 200, no synthesized values, MOE columns labeled, and repo-wide key scan = **0 hits / 347 files**.
+
+Two things remain for the gate: copying `raw/stage-4/` to `verified/stage-4/` and the ledger entry. There's also an open decision on whether to accept D5/D7-by-bedrooms as declared gaps or authorize an off-manifest tract-level fallback. I left the concurrent `S5-*` artifacts untouched.
+ed=raw/stage-4/acs_17031063302.json
+17031063303 status=200 bytes=979 rows=2 error=- saved=raw/stage-4/acs_17031063303.json
+17031063400 status=200 bytes=1001 rows=2 error=- saved=raw/stage-4/acs_17031063400.json
+17031831900 status=200 bytes=1006 rows=2 error=- saved=raw/stage-4/acs_17031831900.json
+17031832000 status=200 bytes=781 rows=1 error=- saved=raw/stage-4/acs_17031832000.json
