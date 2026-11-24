@@ -1,9 +1,15 @@
 DISPATCH — SCOUT-B (session-driven browser probes; deepseek-v4.1-flash, cap
-30). Load discipline: these are fragile session sources — bounded attempts,
+36). Load discipline: these are fragile session sources — bounded attempts,
 trail recorded for every step; if a page blocks, follow
 blocked-page-recovery patterns (alternate paths/UA), never hammering.
 
 YOUR ITEMS:
+- E6 TIF REDEVELOPMENT AGREEMENTS — City Clerk document search and/or the
+  Legistar matter search: probe the access path for redevelopment/
+  agreement documents; locate developer/vendor name fields and any
+  PIN/address references; assess whether a captured list of agreements
+  (title + document link + date) is feasible without downloads in the
+  capture phase. Same access-path discipline as E7 (S-A4).
 - E7 LEGISTAR OFFICIAL RECORD — chicago.legistar.com: establish the working
   access path step-by-step (search UI vs the JSON endpoints some Legistar
   installs expose — probe /api/ paths and Legislation.aspx forms); locate

@@ -19,7 +19,7 @@ The orchestrator assembles the manifest candidates at the gate.
 | seat | model (cmd/GOAT) | cap | items | mode |
 |---|---|---|---|---|
 | SCOUT-A | tencent/hy4-flash | 25 | E1-E5 | Socrata /api/views metadata probes (one pattern, five datasets) |
-| SCOUT-B | deepseek/deepseek-v4.1-flash | 30 | E7, E8, E10 | session-driven browser probes (fragile pages; blocked-page-recovery discipline) |
+| SCOUT-B | deepseek/deepseek-v4.1-flash | 36 | E6, E7, E8, E10 | session-driven browser probes (fragile pages; blocked-page-recovery discipline) |
 | SCOUT-C | tencent/hy4-flash | 15 | E9, E11 | light availability probes (registry alternatives, news feeds) |
 
 ## PER-ITEM TARGET VERDICTS (three-way; a silent skip is a gate FAIL)
