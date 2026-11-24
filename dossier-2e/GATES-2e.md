@@ -83,3 +83,19 @@
   multi-line location field — seat-declared ambiguity).
 - SLICE-C-ADDL-BUYERS note: recoverable at join time via declaration_id
   (present in both SLICE-C and the ay2h-5hx3 capture); no new retrieval.
+
+## CHARGE-2E-WORKSPACE-CURATORSHIP-v3 — DOCENT SEAT GATED PASS (G5)
+- Seat: docent profile (~/.hermes/profiles/docent/), model ~z-ai/glm-flash-latest
+  on Nous (principal ruling), hermes -p one-shot, exit 0.
+- Deliverable: deliverables/docent-legibility-review.md (26.6KB) — first-contact
+  tests across 9 artifact classes; wayfinding map with 23-object walk log;
+  14-question ledger each pinned to a named object; 4 label proposals with exact
+  facts-only text; prioritized fix list; AMBIGUITIES section present.
+- Facts-only grep: 0 hits. INTERPRETATION paragraphs: 0 (none needed).
+- Boundary: writes confined to the deliverable (+ seat log); A0 baseline recorded.
+- Cost: EMPTY — no usage metering located in the docent profile's logs; blocker
+  recorded (profile-seat cost metering), never estimated.
+- Notable findings routed to the principal's ratification: Q10 — verified/ holds
+  stages 1,2,4,5 only; stages 7/8b gate-passed copies are NOT in verified/
+  (wayfinding break, label L4); Q6 — interactive HTML render-verification still
+  an open gap carried on the object itself.
