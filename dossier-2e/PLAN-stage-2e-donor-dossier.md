@@ -73,9 +73,11 @@ G2. ROSTER (seat, gated): donor-entity roster — exact legal names + observed
     Peak and JBJ specifically resolved: every plausible legal string checked at
     SOS and ISBE; absence recorded as a declared gap, never assumed.
     PRE-LOCK-PROBE: before the lock, ONE bounded probe (<= 2 calls, field
-    names/headers only, no bulk capture) is permitted to confirm the permit
-    dataset's applicant/contact field names; the probe itself is recorded as a
-    manifest row marked PRE-LOCK-PROBE. All substantive captures follow the lock.
+    names/headers only, no bulk capture) is permitted to confirm any dataset's
+    field names/pagination; the probe itself is recorded as a manifest row
+    marked PRE-LOCK-PROBE. All substantive captures follow the lock. (The S6
+    field names were already probe-verified by the orchestrator 2026-11-24 and
+    are stated in the charge, so the seat should normally need no probe.)
 G3. CROSS-MATCH (seat, gated, BULK route): capture the ward-scoped S6a-S6c
     slices (chunked pin10 IN queries over the 5,230 in-ward pin10s), then
     exact-match join of the roster against buyer_name / seller_name /
