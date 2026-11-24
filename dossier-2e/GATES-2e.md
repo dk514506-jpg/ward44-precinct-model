@@ -253,3 +253,25 @@
   PROPERTIES INC, CLUSTER-BY-MAIL) = 29 pins, member set byte-equal to the
   D1-derived mail-key set.
 - GATE VERDICT: PASS. D3 launched on this gate.
+
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D3 (G3) GATED PASS
+- Seat: tencent/hy4-flash, cmd -p --yolo --tools-all, cap 30 — exit 0 (clean).
+- Deliverables (all shas REPRODUCED by orchestrator):
+  appeal_reductions.csv 405,582 rows (135,194 pin10-year-source groups x 3
+  stages; 400,549 OK + 5,033 BOARD_ABSENT — value_status counts verified);
+  reduction_by_owner.csv 39,209 rows; reduction_by_cluster.csv 5,086 rows;
+  close-D3.md.
+- G0: 12/12 frozen-input shas MATCH (third independent pass).
+- Coverage: 1999-2026 no gaps; HISTVAL/R6 year sets measured DISJOINT (0
+  overlap years — conflict rule vacuously satisfied, peer column blank);
+  R6 filtered to universe (414,244 county-wide rows excluded, counted).
+- Falsifier recomputations (orchestrator, from frozen source rows): 
+  1429216002/2015 HISTVAL -> 65,246/65,246/55,862 EXACT;
+  1420104007/2023 R6 -> mailed 141,370,479, certified 286,693, stage
+  reduction 141,083,786 EXACT (matches close §5 largest single reduction).
+- Zero-baseline rule held (5,940/5,732 pin14s counted, no percent vs zero
+  denominator); increases in separate columns, never called reductions.
+- Facts-only grep: 0 hits on all three CSVs + close file (orchestrator scan).
+- Non-additivity of owner/cluster headline totals declared (co-owner and
+  dual-cluster membership); tnes declared not a value source.
+- GATE VERDICT: PASS. D4 launched on this gate.
