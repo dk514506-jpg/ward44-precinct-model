@@ -16,10 +16,12 @@ addressee_seats:
     lane: cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash, session
     persisted, --max-turns 100.
   - DOCENT seat — profile ~/.hermes/profiles/docent/ (SOUL.md governs; the
-    seat-caster roles.json row is the casting rubric); lane: cmd -p --yolo
-    --tools-all -m deepseek/deepseek-v4.1-flash, session persisted,
-    --max-turns 100 (flash tier per dated principal lane ruling, overriding
-    the roles.json micro cap).
+    seat-caster roles.json row is the casting rubric); lane: hermes -p docent
+    one-shot under the docent profile, model ~z-ai/glm-flash-latest on Nous
+    (PRINCIPAL RULING 2026-11-24: profile seats routed via Nous are seated on
+    the profile's own model, GLM-flash-latest — replaces both the flash-tier
+    cmd-lane ruling and the mimo substitution for the docent dispatch),
+    session persisted, --max-turns 100.
 status: STAGED — dispatch awaits the principal's explicit order
 stage: /home/greenknight/ward44-model
 
