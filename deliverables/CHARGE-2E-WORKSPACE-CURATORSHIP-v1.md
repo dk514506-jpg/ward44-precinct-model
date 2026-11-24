@@ -8,24 +8,35 @@ authority: Dallas (principal), directive 2026-11-24 Discord DM — authorize the
   curator and docent to review the project and identify polish/organizing needs
 addressee_seats:
   - name: CURATOR seat
-    definition: FIRST-CLASS PROFILE (commissioned 2026-11-24 by principal
-      ruling — curator and docent are first-class profiles, same as the other
-      named roles): ~/.hermes/profiles/curator/ with SOUL.md role contract
-      (mechanical auditor; review-only; counts-not-adjectives; named questions
-      for locked decisions).
-    lane: hermes -p curator seat or `cmd -p --yolo --tools-all` under the
-      curator profile; session persisted; model live-resolved at dispatch.
+    definition: FIRST-CLASS PROFILE (commissioned 2026-11-24; role concept
+      REVISED by principal direction the same day — the curator is the STEWARD
+      OF THE EVIDENCE COLLECTION, modeled on the actual museum profession:
+      acquisition decisions (with declared refusals), authentication
+      (sha/gate receipts as certificates), cataloging (every object carries
+      its entry), conservation (drift/staleness/duplication with prescribed
+      treatments), and exhibition (what hangs together, in what order, under
+      what labels, and WHY). Acquisitions/deaccessions/reorders are proposals
+      to the principal, never self-applied. The earlier audit-only draft is
+      superseded; SOUL.md governs.
+    lane: profile ~/.hermes/profiles/curator/ (SOUL.md role contract);
+      `cmd -p --yolo --tools-all` under that profile; session persisted;
+      model live-resolved at dispatch.
   - name: DOCENT seat
-    definition: FIRST-CLASS PROFILE (commissioned 2026-11-24 by principal
-      ruling): ~/.hermes/profiles/docent/ with SOUL.md role contract
-      (guided-tour navigability review; review-only; executed link-checks;
-      staleness findings quote the stale text). The seat-caster roles.json row
-      (guided-tour, lowest capability floor) remains the casting rubric.
-    lane: hermes -p docent seat or `cmd -p --yolo --tools-all -m
-      deepseek/deepseek-v4.1-flash` under the docent profile, session
+    definition: FIRST-CLASS PROFILE (commissioned 2026-11-24; role concept
+      REVISED by principal direction the same day — the docent INTERPRETS the
+      collection for visitors, modeled on the actual museum profession:
+      guided tours that tell the story connecting the objects, audience-aware
+      (principal / campaign volunteer / journalist are different tours over
+      the same evidence), every interpretive claim traceable to a collection
+      object, mid-tour Q&A answered from the record, and interpretation beyond
+      the evidence labeled as INTERPRETATION). The earlier navigability-audit
+      draft is superseded; SOUL.md governs. The seat-caster roles.json row
+      remains the casting rubric.
+    lane: profile ~/.hermes/profiles/docent/ (SOUL.md role contract);
+      `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash`, session
       persisted, --max-turns 100. PRINCIPAL RULING 2026-11-24: flash tier
-      assigned by Dallas directly — overrides the roles.json micro cap for
-      this dispatch (dated lane ruling).
+      assigned by Dallas directly — dated lane ruling overriding the
+      roles.json micro cap for this dispatch.
 status: STAGED — charge anatomy complete; dispatch awaits the principal's
   explicit order (standing law: authoring never launches)
 stage: /home/greenknight/ward44-model
