@@ -298,3 +298,19 @@
   frozen source capture (no re-retrieval), BOR rows carried verbatim, output
   to appeal_decisions-v2.csv (original preserved for audit).
 - appeal_decisions.csv sha 332d00228b7888fe... (unchanged, preserved).
+
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D4r (G4 REVISED) GATED PASS
+- Seat: tencent/hy4-flash, cmd -p --yolo --tools-all, cap 20 — exit 0 (clean).
+- Deliverables: appeal_decisions-v2.csv (162,767 rows; sha c61b888ccd4c879d...
+  REPRODUCED by orchestrator) + close-D4.md. Prior defective CSV preserved
+  byte-unchanged for audit.
+- Orchestrator full-table verification (not spot-sampling): BOR block 120,697
+  rows; Assessor block 42,070 rows; label census EXACT
+  {BOR_APPELLANT_AND_ATTORNEY_FIELDS: 120,697, ASSESSOR_AGENT_FIELDS: 42,070}
+  — zero person names in the label column; 0 numeric entries in
+  agent_name_as_filed; 0 rows outside the 5,137 universe; EVERY Assessor row
+  content-checked against the frozen source capture by
+  (pin14, year, case_no): agent_name, agent_code, mailed_tot, certified_tot
+  — 0 mismatches.
+- A4 falsifier re-run: practitioner names sit in their declared columns,
+  byte-equal to the capture. GATE VERDICT: PASS. D5 launched on this gate.
