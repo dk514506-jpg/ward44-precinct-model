@@ -18,18 +18,20 @@ stage: /home/greenknight/ward44-model/dossier-2e/dossier-work/d-ownership
 ## campaign todo list; the brief for each micro-seat embeds ITS item verbatim
 ## plus the shared always-on rules.)
 
-| todo | seat (profile) | goal (charge) | cap | handoff |
-|---|---|---|---|---|
-| D1 | builder | G0 verification + G1 owner-year table | 15 | owner_year.csv + verification table |
-| D2 | builder | G2 clusters | 20 | ownership_clusters.csv |
-| D3 | builder | G3 reduction history | 30 | appeal_reductions.csv + by-owner/by-cluster |
-| D4 | builder | G4 appeal-decision facts | 20 | appeal_decisions.csv |
-| D5 | builder | G5 ratios + G6 class shifts | 20 | sale_ratios.csv + class_shifts.csv |
-| D6 | orchestrator | gate D1-D5 | — | GATES-2e.md entry |
-| D7 | mechanic | boundary + shas + grep | 15 | verification-mechanic.md part 1 |
-| D8 | mechanic | independent numeric reproduction | 30 | verification-mechanic.md part 2 (REPRODUCED/DISCREPANT per check) |
-| D9 | author | appendix + close report (from D7/D8-verified outputs ONLY) | 40 | ownership-reduction-appendix.md + close-report-d.md |
-| D10 | orchestrator | final gate + promote | — | GATES-2e.md close entry |
+| todo | role | model (principal ruling 2026-11-24) | goal (charge) | cap | handoff |
+|---|---|---|---|---|---|
+| D1-D5 | builder | tencent/hy4-flash (cmd/GOAT) | G0/G1 verification+owner-year; G2 clusters; G3 reductions; G4 decisions; G5/G6 ratios+shifts (one micro-seat per goal) | 15-30 each | per-goal CSVs + close-<todo>.md |
+| D6 | orchestrator | — | gate D1-D5 | — | GATES-2e.md entry |
+| D7-D8 | mechanic | minimax/minimax-m3.1-flash (cmd/GOAT) | boundary/sha/grep check; independent numeric reproduction (own code) | 15/30 | verification-mechanic.md |
+| D9 | author | deepseek/deepseek-v4.1-flash (cmd/GOAT) | appendix + close report (from verified outputs ONLY) | 40 | ownership-reduction-appendix.md + close-report-d.md |
+| D10 | orchestrator | — | final gate + promote | — | GATES-2e.md close entry |
+| standby | adjudicator | meta/muse-spark-1.3-contributor (OpenRouter, opencode lane) | adjudicate measured disputes (D8 DISCREPANT) | as needed | verdict file |
+
+MODEL LANE VERIFICATION (2026-11-24): all three cmd ids live on the GOAT
+catalog (149 models scanned: deepseek/deepseek-v4.1-flash = default,
+minimax/minimax-m3.1-flash, tencent/hy4-flash all present);
+meta/muse-spark-1.3-contributor live on the OpenRouter catalog.
+Briefs: dossier-2e/dossier-work/d-ownership/briefs/D-D<1,2,3,4,5,7,8,9>-brief.md.
 
 ## SHARED BRIEF TEXT (embedded in every micro-seat brief, verbatim)
 

@@ -1,0 +1,1 @@
+Micro-seat briefs for DISPATCH-2E-SEATD-v2; models per principal ruling 2026-11-24 (builder=hy4-flash, mechanic=minimax-m3.1-flash, author=deepseek-v4.1-flash on cmd/GOAT; adjudicator=muse-spark-1.3-contributor on openrouter, standby).
