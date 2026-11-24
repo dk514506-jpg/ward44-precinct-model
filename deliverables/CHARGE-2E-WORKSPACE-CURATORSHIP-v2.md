@@ -14,7 +14,10 @@ authority: Dallas (principal), directives 2026-11-24 — commission curator and
   museum professions; then review the project for polish and organization
 addressee_seats:
   - CURATOR seat — profile ~/.hermes/profiles/curator/ (SOUL.md governs)
-  - DOCENT seat — profile ~/.hermes/profiles/docent/ (SOUL.md governs);
+  - DOCENT seat — profile ~/.hermes/profiles/docent/ (SOUL.md governs; role
+    concept REVISED 2026-11-24 by principal direction: LEGIBILITY-first —
+    first-contact tests, wayfinding maps, question ledgers and label proposals
+    rather than narration);
     cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash, --max-turns 100
     (flash tier per dated principal lane ruling, overriding the roles.json
     micro cap)
@@ -65,14 +68,18 @@ fails this charge.
   dossier lands; "Ground Game" — target-sheet inputs), each naming its objects
   (by catalog reference), its intended visitor, and the thesis of the
   juxtaposition.
-- G5 FIRST GUIDED TOURS (docent): deliverables/docent-tour-principal.md — a
-  narrated walk through the actual collection for the principal's decision
-  context: stops at named objects (opened and cited), the story that connects
-  them (the campaign's evidentiary arc: who lives here, what changed, who
-  bought, what the voters said), and honest stops where the collection is
-  silent. Plus docent-tour-offers.md listing the volunteer tour and journalist
-  tour as described offers (not written). Interpretation beyond the evidence
-  is labeled INTERPRETATION.
+- G5 DOCENT LEGIBILITY REVIEW (docent): deliverables/docent-legibility-review.md —
+  the collection tested for understandability by a visitor who has never seen it:
+  (a) FIRST-CONTACT TEST over each artifact class (tables, maps, manifests,
+  deliverables, bundles): what can an uninformed reader determine from the object
+  alone — name, source, date, meaning of columns/legend, trust signal — and what
+  fails; (b) WAYFINDING MAP of the actual paths between objects, traversed not
+  remembered, with broken/missing links named at both endpoints; (c) QUESTION
+  LEDGER — the questions a visitor would ask at each exhibit and whether the
+  object or a label answers them; unanswered questions become LABEL PROPOSALS
+  (exact proposed text, facts-only, per the campaign guardrail); (d) a prioritized
+  legibility fix list (what label, on what object, would remove the most confusion).
+  Interpretation beyond the evidence, if any, is labeled INTERPRETATION.
 - G6 CLOSE REPORT: deliverables/close-report-curatorship.md — per-goal status,
   declared gaps, ambiguities. No cost figures from the seats.
 
@@ -103,11 +110,12 @@ fails this charge.
 - A4 exhibition proposals each name >= 5 objects by catalog reference and a
   one-sentence thesis. FALSIFIER: an exhibition of unnamed objects or without
   a thesis.
-- A5 the tour document cites >= 10 distinct objects by path, each actually
-  opened (the docent's walk log records what was opened); every number in the
-  tour traces to a cited object; interpretive paragraphs carry the
-  INTERPRETATION label. FALSIFIER: an untraceable number; a claimed stop whose
-  object is not in the walk log; an unlabeled inference.
+- A5 the legibility review records the FIRST-CONTACT TEST over every artifact
+  class with per-class results, a wayfinding map produced by traversal (the
+  walk log records what was opened), a question ledger with >= 10 visitor
+  questions, and label proposals whose proposed text is facts-only. FALSIFIER:
+  an artifact class with no first-contact result; a wayfinding claim with no
+  walk-log entry; a label proposal containing editorial language.
 - A6 zero writes outside the three deliverable paths + close report.
   FALSIFIER: any other file modified (git status at gate shows only the
   deliverables as new).
