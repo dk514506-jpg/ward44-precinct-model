@@ -7,6 +7,8 @@ authority: Dallas (principal), directive 2026-11-24 Discord DM — retrieve the 
   data in bulk first, so the main dossier charge can carry it as reference material
 addressee_seat: retrieval seat, deepseek/deepseek-v4.1-flash, cmd -p --yolo lane,
   session PERSISTED, --max-turns 200 (download-heavy seat)
+env_inputs: CENSUS_API_KEY (env var only, never written to any file; redaction
+  gate at close)
 status: STAGED FOR DISPATCH
 stage: /home/greenknight/ward44-model/dossier-2e
 related_charge: /home/greenknight/ward44-model/dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md
@@ -14,11 +16,14 @@ related_charge: /home/greenknight/ward44-model/dossier-2e/CHARGE-2E-DONOR-DOSSIE
 
 ## PRIMARY OBJECTIVE
 
-Capture the four ward-scoped bulk property datasets into dossier-2e/slices/ as
-hash-pinned reference material: one capture per dataset, sliced to the 5,230
-in-ward pin10s, each capture accompanied by its sha256 and a row-count census. A
-deliverable that returns partial captures, unhashed captures, or captures not
-sliced to the ward PIN universe fails this charge regardless of report quality.
+Capture the ward-scoped bulk property datasets into dossier-2e/slices/ as
+hash-pinned reference material: the donor-relevant captures (SLICE-A/B/C/D),
+plus the principal-approved context layers (SLICE-E/F/G/H/I/J and the census
+context leg under slices/context/), each capture accompanied by its sha256 and
+a row-count census. A deliverable that returns partial captures, unhashed
+captures, or donor-relevant captures not sliced to the ward PIN universe fails
+this charge regardless of report quality. Context layers are captured only:
+never joined, never analyzed (A8).
 
 ## SECONDARY GOALS (dependency order)
 
@@ -27,7 +32,7 @@ sliced to the ward PIN universe fails this charge regardless of report quality.
   captured_at, file, sha256, row_count. One PRE-LOCK-PROBE row is permitted
   (<= 2 calls, $limit=1, field names only) per dataset; all substantive captures
   follow the manifest.
-- G2 CAPTURES (four slices, same PIN universe):
+- G2 CAPTURES (donor-relevant slices, same PIN universe):
   - SLICE-A Parcel Sales: https://datacatalog.cookcountyil.gov/resource/wvhk-k5uv.csv
     $where pin10 IN (...) — chunked, <= 500 pin10 values per query. Fields of
     record: pin, sale_date, sale_price, doc_no, deed_type, seller_name,
@@ -49,7 +54,43 @@ sliced to the ward PIN universe fails this charge regardless of report quality.
   rows whose pin10 is NOT in the 5,230 universe (must be 0; if the source field
   is pin14, derive pin10 = first 10 digits and say so), duplicate row_id count,
   sha256. Write slices/census.md with these numbers per slice.
-- G4 CLOSE REPORT: dossier-2e/slices/close-report-slices.md — per-goal
+- G4 CONTEXT LAYER CAPTURES (added 2026-11-24, principal-approved; captured
+  into slices/context/; CONTEXT-ONLY — never joined to donors, never analyzed,
+  never part of the main dossier charge's acceptance):
+  - SLICE-E DEMOLITIONS: Chicago Building Permits ydr8-5enu (same dataset as
+    the verified R3), $where permit_type contains DEMOLITION AND lat/lon within
+    the ward bbox. Fields: issue_date, permit_type, lat, lon, and whatever
+    address/PIN fields the PRE-LOCK-PROBE shows.
+  - SLICE-F EVICTIONS: Cook County 6z8x-wfk4 (updated 2026-11-24), sliced to
+    the ward by the PIN/address/geography fields the probe confirms; if it
+    slices only by address string, capture the citywide set filtered to the
+    ward's street segments ONLY IF small enough (report measured size); else
+    declare EMPTY with the blocker.
+  - SLICE-G CRASHES: Chicago 85ca-t3if (Traffic Crashes - Crashes), $where
+    lat/lon in ward bbox. Fields: crash_date, lat/lon, and the
+    pedestrian/cyclist indicators the probe confirms (e.g. injuries columns).
+  - SLICE-H ALDERMANIC MENU: ATTEMPT with declared gap expected. Source
+    attempt: the City Office of Budget and Management's aldermanic-menu
+    publication (the orchestrator's probe of
+    chicago.gov/city/en/depts/obm/supp_info/aldermanic_menu.html returned 404
+    on 2026-11-24). The seat makes <= 3 bounded attempts to locate a
+    machine-readable menu file; if none is found, record EMPTY with the trail
+    as the declared gap. No guess-URLs beyond the probe.
+  - SLICE-I TIF: Chicago jkpc-3pjb (TIF District Boundaries - Map,
+    2026-09-29) + v3a3-hhqn (TIF Projects - Map, 2026-11-17). Boundaries
+    clipped to the ward; projects filtered to intersecting district ids.
+  - SLICE-J DELINQUENT TAXES: Cook County 7qie-z5gv (updated 2026-11-24),
+    sliced by PIN fields to the ward universe.
+- G5 CENSUS CONTEXT LEG (slices/context/, env CENSUS_API_KEY passed by the
+  orchestrator; NEVER write the key to any file — redaction gate applies):
+  tract-level demographic + housing change, 23 geometry-correct W44 tracts
+  (per Stage 4 scout): (a) 2010 and 2020 decennial P1/P3 (or equivalent
+  variables) total population and tenure; (b) ACS 2010-2014 and 2020-2024
+  5-year median rent (B25064), median household income (B19013), and renter
+  share (B25003). Output: slices/context/w44_context_census.csv with vintage
+  columns labeled. A variable that does not exist for both vintages is a
+  declared gap (e.g. published-at-BG-only items), never silently substituted.
+- G6 CLOSE REPORT: dossier-2e/slices/close-report-slices.md — per-goal
   DONE/NOT-DONE, the census table, every declared gap with its named blocker,
   ambiguities encountered. The seat does NOT write cost (orchestrator reads the
   session ledger).
@@ -86,9 +127,24 @@ sliced to the ward PIN universe fails this charge regardless of report quality.
   the capture header, or a capture header field absent from the manifest.
 - A5 EMPTY slots stay EMPTY with reasons. FALSIFIER: any slot carrying a value
   the artifacts do not support.
-- A6 no donor-related analysis, no roster construction, no file outside
-  slices/ is written. FALSIFIER: any file outside slices/ modified or created
-  by the seat.
+- A6 no donor-related analysis, no roster construction, and no file outside
+  slices/ is written by the seat. FALSIFIER: any file outside slices/ modified
+  or created by the seat.
+- A7 each context slice that exists carries its own sha256 + row-count entry in
+  source_manifest.csv and a census line in census.md; EMPTY slices carry their
+  named blocker in the close report. FALSIFIER: a context capture missing its
+  manifest/census entry, or an EMPTY slot carrying data.
+- A8 SEPARATION GATE: no context-layer data appears in any donor-facing table
+  or in the manifest's donor-slice entries — context captures live only under
+  slices/context/ and are labeled CONTEXT in the manifest. FALSIFIER: any
+  context field or row outside slices/context/, or a donor slice and a context
+  slice sharing a capture file.
+- A9 census leg: w44_context_census.csv covers exactly the 23 geometry-correct
+  W44 tracts (per the Stage 4 scout list derived from M4 geometry), both
+  vintages labeled, and the repo redaction grep for the Census key string
+  returns 0 hits. FALSIFIER: a tract count other than 23 (or the measured
+  count you derive, with the difference reported); an unlabeled vintage; any
+  key-string hit.
 
 ## NON-GOALS
 
@@ -96,6 +152,10 @@ sliced to the ward PIN universe fails this charge regardless of report quality.
   donors. The buyer/seller names are captured, never interpreted.
 - No CRS recordings-portal queries (that is the main charge's G3c tier).
 - No git operations.
+- CONTEXT LAYERS ARE CONTEXT: SLICE-E/F/G/H/I/J and the census leg are captured
+  for later narrative use by the campaign, never joined to donors, never
+  characterized, never analyzed in this charge. They are not inputs to the main
+  dossier charge and carry none of its acceptance weight.
 
 ## DEFECT LEDGER
 
@@ -108,6 +168,16 @@ sliced to the ward PIN universe fails this charge regardless of report quality.
   deviation from the <= 500 chunk size is recorded in the manifest per chunk.
 - D4: SLICE-D's 2011-2015 sets are large; skip-with-measured-size is a valid
   disposition, recorded as a declared gap with the measured size.
+- D5: crash lat/lon is frequently blank in the source; SLICE-G's row count is
+  a measured fact, and blank-geometry rows are counted in census.md, never
+  geocoded or dropped silently.
+- D6: decennial tenure variables differ across 2010/2020 vintages; a variable
+  absent from one vintage is a declared gap (A9), never substituted.
+- D7: the Census key is delivered as env var only; any key string appearing in
+  any file under slices/ is a gate FAIL (A9 redaction grep).
+- D8: SLICE-H is expected to be a declared gap (machine-readable menu not
+  located at the probed URL, 2026-11-24); the <= 3 bounded attempts exist to
+  convert the gap into a lead if the City has moved the file, not to scrape.
 
 ## MEASURED BASELINE (re-derive at disk; do not tune to match)
 
