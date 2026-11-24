@@ -18,9 +18,11 @@ addressee_seats:
       min_tool_reliability 0.6, cost_tier_cap MICRO). Correction 2026-11-24:
       an earlier draft of this charge wrongly called it newly-defined; the
       principal corrected the record and roles.json governs.
-    lane: cmd -p --yolo --tools-all, model cast per seat-caster rubric within
-      the MICRO cap (free-tier model); session persisted, --max-turns 100.
-      Model id live-resolved at dispatch per standing rule.
+    lane: cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash, session
+      persisted, --max-turns 100. PRINCIPAL RULING 2026-11-24: flash tier
+      assigned by Dallas directly — overrides the roles.json micro cap for
+      this dispatch (recorded as a dated lane ruling; the rubric row still
+      governs capability floor, not cost, for this seat).
 status: STAGED — charge anatomy complete; dispatch awaits the principal's
   explicit order (standing law: authoring never launches)
 stage: /home/greenknight/ward44-model
