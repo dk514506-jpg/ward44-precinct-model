@@ -72,13 +72,21 @@ in the dossier itself, never silence (see A3, A6).
 - G3 IN-WARD PROPERTY CROSS-MATCH (BULK route, amended 2026-11-24 twice: bulk
   ward-scoped slices per principal direction; slices PRE-CAPTURED by
   CHARGE-2E-SLICES-DONOR-v1 as frozen reference material):
-  REFERENCE MATERIAL (pre-staged by the SPLIT slice charges, do NOT
-  re-retrieve): dossier-2e/slices/ — SLICE-A Parcel Sales (wvhk-k5uv),
-  SLICE-B Parcel Addresses (3723-97qp), SLICE-C PTAX-203 (it54-y4c6 +
-  dwt7-rycp), optional SLICE-D historical 2011-2015 set — all sliced to the
-  in-ward pin10 universe, sha-pinned in slices/source_manifest.csv
-  (CHARGE-2E-SLICES-DONOR-v1 outputs). Context layers live separately under
-  slices/context/ (CHARGE-2E-SLICES-CONTEXT-v1) and are NOT dossier inputs. FIRST ACTION: verify every sha256 in the manifest
+  REFERENCE MATERIAL (FROZEN 2026-11-24; do NOT re-retrieve): the consolidated
+  reference manifest is dossier-2e/slices/REFERENCE-MANIFEST-2e.csv (sha256
+  recorded below at dispatch) — 11 objects, roles DONOR/HISTORICAL/CONTEXT:
+  SLICE-A slice-a-parcel-sales.csv (35,985 rows), SLICE-B
+  slice-b-parcel-addresses.csv (457,565), SLICE-C slice-c-ptax203.csv
+  (19,765), SLICE-C-ADDL-PINS slice-c-additional-pins.csv (5,213;
+  declaration_id joins to SLICE-C), SLICE-HISTORICAL
+  historical/slice-historical-4f2q-h3b7.csv (6,980 logical rows; 16,549
+  physical lines — multi-line location field, seat-declared ambiguity),
+  CONTEXT layers (E demolitions 2,010; G crashes 46,739; I TIF 5+18; J
+  tax-sale buyers 209; census leg w44_context_census.csv 460 rows / 23
+  tracts). FIRST ACTION: verify every sha256 in REFERENCE-MANIFEST-2e.csv
+  reproduces at disk; a mismatch is a STOP-and-report condition, never a
+  silent re-retrieval. If absent or unverified, STOP and report NOT-DONE
+  with the named blocker — never substitute live retrieval. FIRST ACTION: verify every sha256 in the manifest
   reproduces at disk; a mismatch is a STOP-and-report condition, never a silent
   re-retrieval. If slices/ is absent or unverified, STOP and report NOT-DONE
   with the named blocker — never substitute live retrieval without saying so.

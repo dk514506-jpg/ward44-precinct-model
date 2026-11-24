@@ -72,3 +72,14 @@
   an aggregate-count ordering; 827 structural duplicate document_number rows
   (same document recorded against multiple PINs — expected shape, census-counted).
 - Scope: writes confined to slices/historical/.
+5feb92118ffd49c000ff2d78c7a30af4dcf0065577688d48d2c5cf12c2f64dbe  dossier-2e/slices/REFERENCE-MANIFEST-2e.csv
+
+## REFERENCE MATERIAL FROZEN (2026-11-24, orchestrator)
+- dossier-2e/slices/REFERENCE-MANIFEST-2e.csv: 11 objects (sha256 per file,
+  reproduced by the orchestrator at freeze time), roles DONOR (4),
+  HISTORICAL (1), CONTEXT (6 incl. census leg).
+- Donor dossier charge v2 G3 repointed to the frozen manifest; historical
+  file row-count duality documented (6,980 logical / 16,549 physical lines,
+  multi-line location field — seat-declared ambiguity).
+- SLICE-C-ADDL-BUYERS note: recoverable at join time via declaration_id
+  (present in both SLICE-C and the ay2h-5hx3 capture); no new retrieval.
