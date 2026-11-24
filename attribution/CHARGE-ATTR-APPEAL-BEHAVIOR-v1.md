@@ -35,10 +35,22 @@ appeal_decisions.csv and sale_ratios.csv (superseded by the -v2 artifacts).
   EACH non-blank owner string on record at that pin10-year; aggregates are
   NOT additive across owners. The 23 BLANK-status owner rows are excluded
   and counted.
-- Outcome fields, verbatim as filed: BOR leg outcome_result_as_filed
-  (No Change / Decrease / Increase); Assessor leg change (change / no change)
-  with status. No reclassification beyond exact-string mapping to
-  {WIN=Decrease|change, FLAT=No Change|no change, LOSS=Increase}.
+- Outcome fields, verbatim as filed: **BOR leg only** — outcome_result_as_filed
+  (No Change / Decrease / Increase) maps to
+  {WIN=Decrease, FLAT=No Change, LOSS=Increase} by exact string.
+  **AMENDMENT 2026-11-24 (pre-dispatch, from the judge seat's probe
+  direction, author-verified at disk):** the v2 capture does NOT carry the
+  Assessor leg's change value — measured census on all 42,070 Assessor rows:
+  outcome_result_as_filed carries the hearing type ('Current year appeal'
+  41,895 + variant 175), outcome_status_as_filed and outcome_change_as_filed
+  are EMPTY on every row; the source `change` column ('change'/'no change')
+  is not present in any v2 column. Therefore: Assessor decision rows count
+  in decision_row_count but are outcome UNMAPPED (never classified by
+  inference from reason codes); WIN-share denominators include BOR-leg
+  classified rows only; an `assessor_rows_unmapped` column carries the
+  count. The Assessor leg's reduction behavior still enters G1 through
+  reduction_by_owner.csv certified-stage dollars (value-derived, not
+  decision-derived).
 - Facts-only grep list applies (charge-inline, zero hits, never requoted in
   outputs). No characterization of any person, firm, or government body —
   including the Assessor and BOR; win/loss vocabulary is confined to the
