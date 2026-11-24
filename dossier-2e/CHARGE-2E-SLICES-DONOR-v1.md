@@ -31,25 +31,39 @@ universe fails this charge regardless of report quality.
 ## SECONDARY GOALS (dependency order)
 
 - G1 SOURCE MANIFEST: before any capture, write slices/source_manifest.csv —
-  columns: slice_id, dataset_id, endpoint, query_template, chunk_count,
-  captured_at, file, sha256, row_count. One PRE-LOCK-PROBE row is permitted
-  (<= 2 calls, $limit=1, field names only) per dataset; all substantive
-  captures follow the manifest.
+  columns: slice_id, scope(DONOR), dataset_id, endpoint, query_template,
+  fields(capture header fields), chunk_count, captured_at, file, sha256,
+  row_count. One PRE-LOCK-PROBE row is permitted (<= 2 calls, $limit=1, field
+  names only) per dataset; all substantive captures follow the manifest. The
+  fields column is what acceptance A4 checks; the scope column is the
+  donor/context separation key.
 - G2 CAPTURES (donor-relevant slices, same PIN universe):
   - SLICE-A Parcel Sales: https://datacatalog.cookcountyil.gov/resource/wvhk-k5uv.csv
-    $where pin10 IN (...) — chunked, <= 500 pin10 values per query. Fields of
-    record: pin, sale_date, sale_price, doc_no, deed_type, seller_name,
-    buyer_name, year, row_id.
+    SOURCE FIELD IS pin (14-DIGIT), NOT pin10 (orchestrator-verified 2026-11-24;
+    judge-confirmed). Query form: $where substring(pin,1,10) IN (...) — chunked,
+    <= 500 values per query (judge-probe: 500-value substring query returns HTTP
+    200, ~9.6KB URL; if a chunk fails, retry that chunk once at 250 values, and
+    record the retry in the manifest). Fields of record: pin, sale_date,
+    sale_price, doc_no, deed_type, seller_name, buyer_name, year, row_id.
+    pin10 = first 10 digits of pin.
   - SLICE-B Parcel Addresses: https://datacatalog.cookcountyil.gov/resource/3723-97qp.csv
     same chunking. Fields of record: pin, pin10, year, owner_address_name,
     mail_address_name, prop_address_full, row_id. NOTE: multiple years per PIN —
     capture ALL rows for the PIN universe (history is part of the value).
-  - SLICE-C PTAX-203: base dataset it54-y4c6 + companion dwt7-rycp (additional
-    buyers), same chunking where a PIN field exists; if the PIN field name
-    differs (PRE-LOCK-PROBE confirms), record the actual field in the manifest
-    and slice on it. If a dataset cannot be sliced by PIN at all, declare it
-    EMPTY with the named blocker — never substitute an unsliced full capture
-    without recording the deviation.
+  - SLICE-C PTAX-203 (HOST CORRECTED 2026-11-24: Illinois EDP portal, NOT
+    datacatalog.cookcountyil.gov — the cook-domain id 404s; orchestrator error
+    recorded, judge-confirmed):
+    https://illinois-edp.data.socrata.com/resource/it54-y4c6.csv
+    (+ dwt7-rycp Additional Buyers, + ay2h-5hx3 Additional PINs)
+    Pre-verified fields (orchestrator probe 2026-11-24): line_1_primary_pin
+    (DASHED format e.g. 02-05-407-015 — normalize by stripping dashes to pin14,
+    then pin10 = first 10), step_4_seller_name, step_4_buyer_name,
+    line_11_full_consideration, line_5_instrument_type, date_recorded,
+    document_number, line_1_county. Slice: $where line_1_county = 'Cook' AND
+    substring(replace(line_1_primary_pin,'-',''),1,10) IN (...) chunked as
+    SLICE-A. If replace()/substring() composition is rejected by the endpoint,
+    fall back to capturing Cook-county rows filtered by the dashed PIN list and
+    normalize at load, recording the deviation in the manifest.
   - SLICE-D (optional) Historical recorder set 4f2q-h3b7, same chunking; skip
     with a declared gap if the row count/size makes it impractical, stating the
     measured size.
@@ -111,20 +125,25 @@ universe fails this charge regardless of report quality.
 
 - D1: SLICE-B carries multiple years per PIN; row count may exceed naive
   expectations — the census distinguishes rows from distinct PINs.
-- D2: PTAX-203's PIN field name is unverified (catalog probed, resource probe
-  returned a format error 2026-11-24); the PRE-LOCK-PROBE resolves it, and a
-  genuine unsliceable dataset is a declared gap, not a workaround.
+- D2: RESOLVED AT AUTHORING 2026-11-24: PTAX-203's host and PIN field are now
+  measured (illinois-edp.data.socrata.com, line_1_primary_pin, dashed format).
+  The PRE-LOCK-PROBE remains only to confirm the composed SOQL function form
+  executes; a genuine unsliceable dataset is still a declared gap.
 - D3: Socrata rate limits or query-length caps may force smaller chunks; any
   deviation from the <= 500 chunk size is recorded in the manifest per chunk.
-- D4: SLICE-D's 2011-2015 sets are large; skip-with-measured-size is a valid
-  disposition, recorded as a declared gap with the measured size.
+- D4: SLICE-D's set covers 2013 through March 27, 2015 (not 2011-2015 —
+  correction per judge review); skip-with-measured-size is a valid disposition,
+  recorded as a declared gap with the measured size.
 
 ## MEASURED BASELINE (re-derive at disk; do not tune to match)
 
-- pin10 universe = 5,230 values derived from tables/w44_parcels_stage8.csv
-  (5,231 lines incl. header), pin10 column, deduplicated. Re-derive and print
-  your count; if it differs from 5,230, report the measured value and the
-  difference. Never tune to match.
+- pin10 universe = 5,137 DISTINCT pin10 values derived from
+  tables/w44_parcels_stage8.csv (5,230 data rows contain 93 duplicate rows
+  across 49 duplicated PINs — CORRECTED per judge disk-check 2026-11-24; the
+  earlier "5,230 pin10s" figure was wrong). Acceptance A2/A3 key to the 5,137
+  distinct values. Re-derive and print both your row count and distinct count;
+  if they differ, report the measured values and the difference. Never tune to
+  match.
 - SLICE-A probe row (orchestrator, 2026-11-24): township_code 70 sale row,
   seller FALCON CALUMET AVE RENTAL LLC, buyer KAMM HOWARD REVOCABLE TRUST —
   cite, do not re-derive.
