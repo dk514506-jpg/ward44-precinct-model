@@ -1,0 +1,25 @@
+Seat A is complete. All three goals are closed and every deliverable passes integrity, coverage, and the facts-only check.
+
+## What I built
+
+**G0 — manifest lock (DONE).** `source_manifest_a.csv` — 37 rows: 6 marked PRE-LOCK-PROBE, 31 sha-pinned artifacts (17 D-2 PDFs, report-grid index, Socrata, 2 fallback files, 10 A-1 2026Q4 lists). Manifest written before substantive retrievals; shas verified to reproduce.
+
+**G1 — donor census (DONE).** `tables/donor_census.csv` — 1,032 rows:
+- 856 D-2 Part 1 individual + 77 D-2 Part 2 transfers-in + 14 A-1 2026Q4 + 85 Socrata lobbyist rows.
+- Every one of the 17 D-2 periods reconciles to its filing's own "TOTAL FOR THIS PART" at **$0.00 difference** (P1 and P2).
+- Global cross-check: 947 donations / $819,866.67 vs the fallback's published 947 / $819,867; lobbyist $58,450 / 85 exact.
+- 155 flagged rows (85 lobbyist, 50 individual-employer-token, 20 organization-name-token); 69 distinct flagged donors. The `flag_rule` column keeps the literal-only subset recoverable.
+
+**G2 — entity roster (DONE, one declared gap).** `tables/donor_entity_roster.csv` — 95 rows, 71 donors, **0 uncovered** of the flagged strings:
+- **Peak → CONFIRMED**: donor string "Peak Properties", $500, 12/15/2022, evidence M-A-D2-02:P1:row119.
+- **JBJ Properties → ABSENT-DECLARED**: 5 sources, 8 exact variants, query date 2026-11-24.
+- Critical no-fuzzy catch: **BJB Properties, Inc.** (a transposition, $2,000, 7/17/2024) and employer **JAB Real Estate** exist but are different exact strings — recorded, not attributed to JBJ.
+- Employer entities (DLG Management, Baird & Warner, JAB variants…) are included as a join surface for Seat B.
+
+## Declared gaps
+1. **Illinois SOS registry unreachable** (403 / HTTP2 reset / timeouts) — no SOS legal-name lookups; evidence rests on filing lines (`work/sos-attempts.md`).
+2. 2026Q4 has no D-2 yet (in progress); its 14 A-1 early contributions are included, labeled.
+3. No D-2 exists before the committee's 2022-08-26 creation.
+
+Everything is confined to `dossier-2e/dossier-work/a-census/`; `close-a.md` holds the per-period table, ambiguities, declared gaps, and the handoff shas. Facts-only grep: **0 hits** across all deliverables.
+SEAT_EXIT=0

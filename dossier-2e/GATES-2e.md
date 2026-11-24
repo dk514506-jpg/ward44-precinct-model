@@ -112,3 +112,18 @@
   gap for stages 7/8b (L4); interactive HTML render verification (L3); the
   docent's prioritized legibility fix list; the curator's exhibition proposals
   and conservation treatments.
+
+## DISPATCH-2E-DONOR-DOSSIER — PHASE A (CENSUS & ROSTER) GATED PASS
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, persisted, exit 0. Cost $0.1676.
+- Census: 1,032 itemized donor rows (incl. 14 labeled ISBE-A1-Q4-2026; strict
+  D-2-only reading filters to 933 rows / $802,166.67 — both reconcile to
+  per-period filing totals, $0.00 difference). Committee created 2022-08-26;
+  "since 2019" begins at first reporting period (declared).
+- Roster: 95 entities, 0 uncovered flagged donors; Peak = CONFIRMED
+  ("Peak Properties", $500); JBJ Properties = ABSENT-DECLARED (no exact string
+  in 5 sources; 8 variants tried; BJB Properties Inc. and JAB Real Estate
+  recorded as distinct exact strings — transposition ambiguity declared).
+- Declared gap: Illinois SOS registry unreachable (403/stream resets; trail in
+  work/sos-attempts.md) — roster evidence is ISBE filing lines (permitted basis).
+- Handoff shas reproduced by orchestrator, 0 mismatches. Facts-only grep 0 hits.
+- Seat B launched on this gate.
