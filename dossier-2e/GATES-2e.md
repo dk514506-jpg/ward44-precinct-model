@@ -346,8 +346,41 @@
   numeric reproduction) launched concurrently, minimax/minimax-m3.1-flash.
 - Adjudicator remains cold (no DISCREPANT yet).
 
-## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D7 (MECHANIC: BOUNDARY/SHA/GREP) GATED
-## PASS (after orchestrator applied its prescribed remedies)
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D8 (MECHANIC: INDEPENDENT REPRODUCTION) —
+## 6 REPRODUCED + 1 DISCREPANT → ADJUDICATOR FIRED → DISPUTE RESOLVED
+- Seat: minimax/minimax-m3.1-flash — D8 cap 30 (no output), D8b cap 45
+  (incremental persistence worked: G0 + check (a) fully evidenced), D8c cap
+  45 (completed checks (b)-(f) + final verdict). Deliverable:
+  verification-reproduction.md (62KB, own-code reproduction from frozen
+  inputs, sample sizes stated).
+- VERDICTS: G0 12/12; (a) reduction history — headline figures + 168-cell
+  per-year table + 202-group x 3-stage sample + full 28-year re-derivation of
+  1420104007 ALL MATCH; (b) owner-year 407,797 distinct keys REPRODUCED;
+  (c) clusters 5,086 = 3,297+1,789 + M-000010 re-derived REPRODUCED;
+  (d) appeal decisions v2 counts + 5 name spot-checks REPRODUCED; (e) sale
+  ratios incl. FULL-TABLE recompute of 4,830 detail rows + exclusion recount
+  (0 = 0; the flagged "945 gap" is a row-grain definition difference, declared)
+  REPRODUCED; (f) class shifts both deltas + direction logic REPRODUCED.
+- DISCREPANT (e′): sale_ratios.csv summary rows — payload offset ONE column
+  RIGHT of the header on 15,293/15,293 rows (slot 27 summary_sale_events
+  empty; values at 28..39). The D7 'no data shifted' declaration and the
+  orchestrator's RESOLVED-DECLARED adjudication are ERRONEOUS on this point —
+  the adjudicator STRUCK them. Computed statistics correct; serialization
+  defect only. SALE detail rows (4,830) correctly aligned.
+- ADJUDICATOR (meta/muse-spark-1.3-contributor via opencode/OpenRouter):
+  FINDING D8 UPHELD (its own byte-level verification at disk); no
+  intended-design reading exists; REMEDY (A) specified exactly — re-emit
+  15,293 summary rows with payload one column LEFT (new_row =
+  old[0:27] + old[28:39] + [''] + [old[39]]), SALE rows untouched, provenance
+  tag stays as declared trailing field; header rename rejected (would break
+  aligned SALE rows). Verdict file: adjudicator-verdict-eprime.md.
+  Defect-ledger text supplied (blast radius: 15,293 summary rows + all
+  header-name consumers of summary fields; no other artifact).
+- ORCHESTRATOR ERROR recorded: the D7-era adjudication (mine) was falsified
+  by D8's mechanical census. Defect class: adjudication-from-incomplete-
+  census — the D7 check verified field-count constancy, not payload-to-header
+  alignment. Check added to my gate practice: alignment census, not just
+  shape census.
 - Seat: minimax/minimax-m3.1-flash, cmd -p --yolo --tools-all — first run cap
   15 (cap-hit after flagging 2 schema anomalies, adjudicated RESOLVED-
   DECLARED: class_shifts.csv uniform 36/239 — the 33 was a close-D5.md

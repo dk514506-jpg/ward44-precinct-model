@@ -362,3 +362,10 @@ clean), 1 check DISCREPANT (one fixed-string-list hit in `close-D5.md` line 48
 plus a stale internal column figure in the same file). No data artifact is
 defective; the sole remedy is a one-word prose edit in an orchestrator-authored
 file plus a re-scan, after which the verdict becomes D7-PASS.
+
+ORCHESTRATOR AMENDMENT 2026-11-24 (post-adjudicator): this file's
+RESOLVED-DECLARED entry for sale_ratios.csv (the "no data shifted" finding on
+the summary rows' 40th field) is STRUCK by adjudicator-verdict-eprime.md —
+the D8 mechanic's census proved a one-column payload offset on all 15,293
+summary rows (slot 27 empty; values at 28..39). Remedy (A) ruled and executed
+by micro-seat D5r. C1/C2/C3 verdicts and the C4 grep finding are unaffected.
