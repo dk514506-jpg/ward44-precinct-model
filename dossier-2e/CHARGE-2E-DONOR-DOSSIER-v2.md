@@ -69,30 +69,29 @@ in the dossier itself, never silence (see A3, A6).
   This roster IS the canonical variant table — the join authority for G3 and the
   artifact the orchestrator's re-verification runs against. Peak and JBJ get
   explicit rows with resolution status CONFIRMED / ABSENT-DECLARED.
-- G3 IN-WARD PROPERTY CROSS-MATCH (BULK route, amended 2026-11-24 per principal
-  direction: bulk ward-scoped slices, not per-name portal queries):
-  S6a PARCEL SALES SLICE: dataset wvhk-k5uv (Assessor - Parcel Sales, updated
-  2026-11-15; carries seller_name, buyer_name, sale_date, sale_price, pin,
-  doc_no, deed_type). Chunked $where pin10 IN (...) over the 5,230 pin10s from
-  tables/w44_parcels_stage8.csv (chunk size <= 500 per query; chunking recorded
-  in the manifest). Captured to raw/ as the SALES capture.
-  S6b PARCEL ADDRESSES SLICE: dataset 3723-97qp (owner_address_name +
-  taxpayer/mailing name per PIN; owner names intermittently updated per the
-  dataset's own caveat - carried verbatim in the dossier). Same chunked slice.
-  S6c PTAX-203 SLICE: dataset it54-y4c6 (+ companion dwt7-rycp additional
-  buyers) filtered to the same PIN universe - covers transfers Parcel Sales
-  excludes (quit claims, sub-$10k).
-  S6d HISTORICAL RECORDER SETS (optional): 4f2q-h3b7 foreclosure/mortgage/
-  quit-claim set, 2011-2015 window, same PIN slice.
+- G3 IN-WARD PROPERTY CROSS-MATCH (BULK route, amended 2026-11-24 twice: bulk
+  ward-scoped slices per principal direction; slices PRE-CAPTURED by
+  CHARGE-2E-PARCEL-SLICES-v1 as frozen reference material):
+  REFERENCE MATERIAL (pre-staged, do NOT re-retrieve): dossier-2e/slices/ —
+  SLICE-A Parcel Sales (wvhk-k5uv: seller_name, buyer_name, sale_date,
+  sale_price, doc_no, deed_type), SLICE-B Parcel Addresses (3723-97qp:
+  owner_address_name, mail_address_name), SLICE-C PTAX-203 (it54-y4c6 +
+  dwt7-rycp: transfers incl. quit claims), optional SLICE-D historical
+  2011-2015 set — all sliced to the 5,230 in-ward pin10s, sha-pinned in
+  slices/source_manifest.csv. FIRST ACTION: verify every sha256 in the manifest
+  reproduces at disk; a mismatch is a STOP-and-report condition, never a silent
+  re-retrieval. If slices/ is absent or unverified, STOP and report NOT-DONE
+  with the named blocker — never substitute live retrieval without saying so.
   JOIN: exact-match roster entity strings against buyer_name / seller_name /
-  owner_address_name / taxpayer name across the captured slices. NO fuzzy
-  matching; no field corrected to force a match. Near-misses ->
-  tables/donor_tier2_unverified.csv.
+  owner_address_name / mail_address_name / PTAX buyer-seller names across the
+  frozen captures. NO fuzzy matching; no field corrected to force a match.
+  Near-misses -> tables/donor_tier2_unverified.csv.
   G3c CRS VERIFICATION TIER (cookcountyclerkil.gov recordings system, probed
   200 2026-11-24): per-entity name queries ONLY for (a) roster entities with
-  zero bulk hits, and (b) a sample of confirmed hits for cross-verification.
-  Manual-query cadence with courtesy delays; NO bulk attempt against CRS; free
-  index summaries only (document images are paid - never purchased).
+  zero frozen-capture hits, and (b) a sample of confirmed hits for
+  cross-verification. Manual-query cadence with courtesy delays; NO bulk
+  attempt against CRS; free index summaries only (document images are paid -
+  never purchased).
 - G4 NEWS TIE-IN: for each entity with confirmed in-ward property activity,
   targeted search for named developments; each tie carries URL + publication
   date + verbatim supporting sentence. Unconfirmed claims stay in tier-2.
