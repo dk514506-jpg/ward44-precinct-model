@@ -381,6 +381,27 @@
   census — the D7 check verified field-count constancy, not payload-to-header
   alignment. Check added to my gate practice: alignment census, not just
   shape census.
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D5r (REMEDY EXECUTOR) GATED PASS — D8 CLOSED
+- Seat: tencent/hy4-flash, cap 15 — exit 0 (clean). Deliverables:
+  sale_ratios-v2.csv (sha 6622a07c94e196ec... REPRODUCED by orchestrator)
+  + close-D5r.md. Prior sale_ratios.csv byte-unchanged (sha verified).
+- Orchestrator independent verification: 20,123 rows / 39-field header;
+  SALE block 0 differing rows; summary census EXACT (idx27 populated
+  15,293/15,293; integer count slots at 27/28/31/34; note at 37;
+  source_file empty at 38; trailing tag constant at 39); both adjudicator-
+  named owners read correctly under header-keyed parsing (1000 W DIVERSEY
+  LLC and MRS BEANS LLC byte-equal to the verdict's dump); grep 0/0.
+- The seat's recorded "coordinate-check failure" is a defect in the
+  ORCHESTRATOR's task text (census indices quoted at pre-shift coordinates;
+  post-shift count slots are 27/28/31/34) — the seat correctly took the
+  adjudicator's formula as authoritative and declared the discrepancy.
+  Recorded: orchestrator spec-coordinate error.
+- DEFECT D6 (sale_ratios summary serialization offset) CLOSED per adjudicator
+  remedy (A). sale_ratios-v2.csv is the AUTHORITATIVE sale-ratios artifact
+  for D9/D10. Mechanic verification chain: D7 (C1-C4) + D8 (a)-(f) all
+  REPRODUCED on the current artifacts. Adjudicator discharged.
+- D8 GATE VERDICT: PASS (6 REPRODUCED + e′ DISCREPANT remedied and
+  re-verified). D9 launched on this gate.
 - Seat: minimax/minimax-m3.1-flash, cmd -p --yolo --tools-all — first run cap
   15 (cap-hit after flagging 2 schema anomalies, adjudicated RESOLVED-
   DECLARED: class_shifts.csv uniform 36/239 — the 33 was a close-D5.md
