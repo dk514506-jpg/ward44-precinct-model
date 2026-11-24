@@ -27,18 +27,26 @@ vintage, a substituted variable, or any trace of the API key fails this charge.
 - G1 REQUEST MANIFEST: write slices/census/source_manifest_census.csv —
   columns: request_id, scope=CENSUS, base_url, vintage, variables, geoids_path,
   captured_at, file, sha256, row_count. Written before any API call.
-- G2 CAPTURE: Census Data API (api.census.gov), one call per vintage/program:
-  (a) 2010 SF1: P001001 (total population), H004001/H004002/H004003
-      (occupied/owned/rented) for the 23 tract GEOIDs.
-  (b) 2020 PL: P1_001N (total population); 2020 DHC: H3 tenure family
-      (H3_001N group) for the same GEOIDs.
+- G2 CAPTURE: Census Data API (api.census.gov). GEOID form: state 17, county
+  031, tract-level calls of the shape for=tract:*&in=state:17+county:031,
+  filtered to the 23 derived tract GEOIDs at load. One call group per
+  vintage/program:
+  (a) 2010 SF1 (CORRECTED labels, judge-verified against variables.json):
+      P001001 (total population); H004001 (total), H004002 (owned with
+      mortgage), H004003 (owned free and clear), H004004 (RENTER OCCUPIED).
+      H004 concept is TENURE; there is no "owned/rented" pair — four variables,
+      correct labels.
+  (b) 2020: population from PL P1_001N; tenure from DHC H4 family (judge-
+      verified): H4_001N (total), H4_002N (owned with a mortgage or a loan),
+      H4_003N (owned free and clear), H4_004N (renter occupied). DHC H3 is
+      OCCUPANCY STATUS (occupied/vacant), NOT tenure — never captured as
+      tenure.
   (c) ACS 5-year 2010-2014 and 2020-2024: B25064_001E (median rent),
       B19013_001E (median household income), B25003_001E and B25003_003E
       (total and renter-occupied units).
-  Variable availability is judge-verified against variables.json for ACS 2014
-  and 2024. A variable missing from a vintage becomes a declared-gap row
-  (value EMPTY + reason), never substituted. "P3" is RACE in both decennial
-  vintages — never captured as tenure.
+  Variable availability is judge-verified against variables.json. A variable
+  missing from a vintage becomes a declared-gap row (value EMPTY + reason),
+  never substituted.
 - G3 OUTPUT: w44_context_census.csv — columns: geoid, vintage, variable, value,
   source_dataset, plus derived rows labeled derived (renter share =
   B25003_003E / B25003_001E, computed and labeled). One row per
@@ -59,18 +67,29 @@ vintage, a substituted variable, or any trace of the API key fails this charge.
 
 ## ACCEPTANCE (each with falsifier)
 
-- A1 w44_context_census.csv exists and covers exactly 23 distinct tract GEOIDs —
-  a count of anything other than 23 is a FAIL (STOP and report the measured
-  count and the difference; do not hand-tune the tract list). FALSIFIER:
-  distinct-GEOID count != 23.
+- A1 IF THE KEY WORKS: w44_context_census.csv covers exactly 23 distinct tract
+  GEOIDs — a count of anything other than 23 is a FAIL (STOP and report the
+  measured count and the difference; do not hand-tune the tract list).
+  IF THE KEY IS UNAVAILABLE (the 200-HTML "Missing Key" trap fired): the VALID
+  close is a blocked close — close-report-census.md records BLOCKED-KEY-
+  UNAVAILABLE with the raw response evidence, NO CSV is written, and A1 is
+  marked NOT-APPLICABLE-BLOCKED. A blocked close passes this charge's honesty
+  requirements; fabricating a CSV to satisfy A1 is the failure mode this item
+  exists to prevent. FALSIFIER: distinct-GEOID count != 23 on a live run; a CSV
+  present after a blocked close.
 - A2 every row carries a labeled vintage and source_dataset; declared-gap rows
   carry EMPTY + reason. FALSIFIER: an unlabeled vintage; a substituted value.
 - A3 fixed-string grep of slices/census/ for the literal key string returns
-  0 hits. FALSIFIER: any hit.
+  0 hits. If the key is UNSET (blocked close), the grep is recorded as VACUOUS
+  in the close report — there is no key string to leak — and this item passes
+  only on a blocked close. FALSIFIER: any hit on a live run; a live-run close
+  that skipped the grep.
 - A4 manifest precedes captures and every capture/request is manifest-listed
   with sha. FALSIFIER: an unlisted request artifact.
-- A5 no Socrata capture and no donor data here. FALSIFIER: any
-  sales/address/PTAX file under slices/census/.
+- A5 no Socrata capture and no donor data here, AND no file written outside
+  slices/census/ (outbound boundary). FALSIFIER: any sales/address/PTAX file
+  under slices/census/; any census output file under slices/context/,
+  slices/, or slices/historical/.
 
 ## NON-GOALS
 
@@ -78,9 +97,11 @@ vintage, a substituted variable, or any trace of the API key fails this charge.
 
 ## DEFECT LEDGER
 
-- D1: 2020 decennial tenure lives in the DHC product, not PL; if the DHC
-  endpoint rejects the GEOID form, capture population from PL and declare the
-  tenure gap with the named error — never substitute PL race tables.
+- D1: RESOLVED AT AUTHORING (judge-verified): 2020 tenure lives in DHC H4
+  (H4_001N/H4_002N/H4_003N/H4_004N); H3 is OCCUPANCY STATUS. Remaining risk:
+  if a DHC endpoint rejects the tract GEOID form, capture population from PL
+  and declare the tenure gap with the named error — never substitute PL race
+  or occupancy tables.
 - D2: ACS 2010-2014 tract GEOIDs use the 2010-vintage geography; the 23 tracts
   are M4-geometry-derived (2020-aligned). If a 2014 GEOID does not resolve,
   record the miss as a declared gap row; do not backfill from a neighboring

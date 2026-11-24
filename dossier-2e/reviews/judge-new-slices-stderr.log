@@ -1,0 +1,1261 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m→ [0mRead dossier-2e/CHARGE-2E-SLICES-HISTORICAL-v1.md
+[0m→ [0mRead dossier-2e/CHARGE-2E-SLICES-CENSUS-v1.md
+[0m→ [0mRead dossier-2e/reviews/slices-v1-fix-map.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && pwd && printf '\n== dossier-2e top ==\n' && ls -la dossier-2e/ && printf '\n== slices ==\n' && ls -la dossier-2e/slices/ 2>/dev/null || echo "NO slices dir" && printf '\n== tables ==\n' && ls -la tables/ | head -50
+/home/greenknight/ward44-model
+
+== dossier-2e top ==
+total 172
+drwxrwxr-x  4 greenknight greenknight  4096 Nov 24 08:41 .
+drwxrwxr-x 15 greenknight greenknight  4096 Nov 24 07:58 ..
+-rw-rw-r--  1 greenknight greenknight  8544 Nov 24 07:58 CHARGE-2E-DONOR-DOSSIER-v1.md
+-rw-rw-r--  1 greenknight greenknight 14294 Nov 24 08:36 CHARGE-2E-DONOR-DOSSIER-v2.md
+-rw-rw-r--  1 greenknight greenknight 12053 Nov 24 08:36 CHARGE-2E-PARCEL-SLICES-v1.md
+-rw-rw-r--  1 greenknight greenknight  5103 Nov 24 08:41 CHARGE-2E-SLICES-CENSUS-v1.md
+-rw-rw-r--  1 greenknight greenknight  9167 Nov 24 08:41 CHARGE-2E-SLICES-CONTEXT-v1.md
+-rw-rw-r--  1 greenknight greenknight  8822 Nov 24 08:41 CHARGE-2E-SLICES-DONOR-v1.md
+-rw-rw-r--  1 greenknight greenknight  4890 Nov 24 08:41 CHARGE-2E-SLICES-HISTORICAL-v1.md
+-rw-rw-r--  1 greenknight greenknight  8454 Nov 24 08:09 PLAN-stage-2e-donor-dossier.md
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 24 08:42 reviews
+drwxrwxr-x  5 greenknight greenknight  4096 Nov 24 08:41 slices
+
+== slices ==
+total 44
+drwxrwxr-x 5 greenknight greenknight 4096 Nov 24 08:41 .
+drwxrwxr-x 4 greenknight greenknight 4096 Nov 24 08:41 ..
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 08:41 census
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 08:42 context
+-rw-rw-r-- 1 greenknight greenknight 1512 Nov 24 08:36 DISPATCH-slices-donor-v1.md
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 08:41 historical
+-rw-rw-r-- 1 greenknight greenknight   14 Nov 24 08:14 seat-run.log
+
+== tables ==
+total 2508
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 23 15:18 .
+drwxrwxr-x 15 greenknight greenknight    4096 Nov 24 07:58 ..
+-rw-rw-r--  1 greenknight greenknight    7546 Nov 23 10:14 acs_2024_blockgroups.csv
+-rw-rw-r--  1 greenknight greenknight     307 Nov 23 09:25 bch_2024_citywide.csv
+-rw-rw-r--  1 greenknight greenknight     575 Nov 23 09:25 bch_2024_precincts.csv
+-rw-rw-r--  1 greenknight greenknight     663 Nov 23 09:48 bch_2024_w44_post.csv
+-rw-rw-r--  1 greenknight greenknight    5172 Nov 23 15:19 class_translation.csv
+-rw-rw-r--  1 greenknight greenknight    3025 Nov 23 08:55 crosswalk_legacy_to_2023.csv
+-rw-rw-r--  1 greenknight greenknight 1056573 Nov 23 09:32 referenda_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight   74274 Nov 23 09:32 referenda_2026_wide.csv
+-rw-rw-r--  1 greenknight greenknight  679145 Nov 23 09:32 schoolboard_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    1170 Nov 23 10:22 swing_bch_to_surcharge.csv
+-rw-rw-r--  1 greenknight greenknight   27227 Nov 23 09:32 turnout_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    4331 Nov 23 11:07 w44_acs_precincts.csv
+-rw-rw-r--  1 greenknight greenknight     921 Nov 23 13:47 w44_factions.csv
+-rw-rw-r--  1 greenknight greenknight   10601 Nov 23 11:08 w44_institutions.csv
+-rw-rw-r--  1 greenknight greenknight  434844 Nov 23 15:19 w44_parcels_stage8.csv
+-rw-rw-r--  1 greenknight greenknight   11419 Nov 23 11:06 w44_precinct_master.csv
+-rw-rw-r--  1 greenknight greenknight    3209 Nov 23 12:24 w44_schoolboard_4a_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    2938 Nov 23 11:07 w44_signals_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    2401 Nov 23 12:52 w44_support_map3.csv
+-rw-rw-r--  1 greenknight greenknight   28612 Nov 23 11:40 w44_transit_points.csv
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '\n== reviews ==\n' && ls -la dossier-2e/reviews/ 2>/dev/null && printf '\n== all charge files ==\n' && ls -la dossier-2e/CHARGE* 2>/dev/null && printf '\n== git status (informational only, no git ops by us on charge seats) ==\n' && git status --short 2>/dev/null | head -40
+== reviews ==
+total 236
+drwxrwxr-x 2 greenknight greenknight  4096 Nov 24 08:42 .
+drwxrwxr-x 4 greenknight greenknight  4096 Nov 24 08:41 ..
+-rw-rw-r-- 1 greenknight greenknight  3177 Nov 24 08:03 judge-delta-stderr.log
+-rw-rw-r-- 1 greenknight greenknight  3799 Nov 24 08:42 judge-new-slices-stderr.log
+-rw-rw-r-- 1 greenknight greenknight  2367 Nov 24 08:42 judge-prompt-new-slices.md
+-rw-rw-r-- 1 greenknight greenknight  2586 Nov 24 08:28 judge-prompt-slices-v1.md
+-rw-rw-r-- 1 greenknight greenknight  2582 Nov 24 07:58 judge-prompt-v1.md
+-rw-rw-r-- 1 greenknight greenknight  1502 Nov 24 08:02 judge-prompt-v2-delta.md
+-rw-rw-r-- 1 greenknight greenknight 43590 Nov 24 08:37 judge-slices-stderr.log
+-rw-rw-r-- 1 greenknight greenknight  8346 Nov 24 08:00 judge-stderr.log
+-rw-rw-r-- 1 greenknight greenknight   128 Nov 24 08:42 judge-verdict-new-slices.md
+-rw-rw-r-- 1 greenknight greenknight  5848 Nov 24 08:37 judge-verdict-slices-v1.md
+-rw-rw-r-- 1 greenknight greenknight  6043 Nov 24 08:00 judge-verdict-v1.md
+-rw-rw-r-- 1 greenknight greenknight  3626 Nov 24 08:03 judge-verdict-v2-delta.md
+-rw-rw-r-- 1 greenknight greenknight  3239 Nov 24 08:39 slices-v1-fix-map.md
+-rw-rw-r-- 1 greenknight greenknight  3257 Nov 24 08:02 v1-fix-map.md
+
+== all charge files ==
+-rw-rw-r-- 1 greenknight greenknight  8544 Nov 24 07:58 dossier-2e/CHARGE-2E-DONOR-DOSSIER-v1.md
+-rw-rw-r-- 1 greenknight greenknight 14294 Nov 24 08:36 dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md
+-rw-rw-r-- 1 greenknight greenknight 12053 Nov 24 08:36 dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md
+-rw-rw-r-- 1 greenknight greenknight  5103 Nov 24 08:41 dossier-2e/CHARGE-2E-SLICES-CENSUS-v1.md
+-rw-rw-r-- 1 greenknight greenknight  9167 Nov 24 08:41 dossier-2e/CHARGE-2E-SLICES-CONTEXT-v1.md
+-rw-rw-r-- 1 greenknight greenknight  8822 Nov 24 08:41 dossier-2e/CHARGE-2E-SLICES-DONOR-v1.md
+-rw-rw-r-- 1 greenknight greenknight  4890 Nov 24 08:41 dossier-2e/CHARGE-2E-SLICES-HISTORICAL-v1.md
+
+== git status (informational only, no git ops by us on charge seats) ==
+?? briefs/S-map2-brief.md
+?? deliverables/S2b-census.md
+?? deliverables/S7b-plank-intake.md
+?? dossier-2e/reviews/judge-new-slices-stderr.log
+?? dossier-2e/reviews/judge-prompt-new-slices.md
+?? dossier-2e/reviews/judge-verdict-new-slices.md
+?? logs/S-map3-render.log
+?? logs/S2b.log
+?? logs/s8b_interactive.png
+?? raw/stage-1/
+?? raw/stage-1b-scratch/
+?? raw/stage-2/
+?? raw/stage-2d/
+?? raw/stage-4/
+?? raw/stage-5/
+?? raw/stage-7c/
+?? raw/stage-8b/
+?? scratch-quarantine-S1S2/
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== acs_2024_blockgroups.csv (head) ==\n' && head -8 tables/acs_2024_blockgroups.csv && printf '\n== line count ==\n' && wc -l tables/acs_2024_blockgroups.csv && printf '\n== w44_parcels_stage8.csv header ==\n' && head -3 tables/w44_parcels_stage8.csv && printf '\n== wc ==\n' && wc -l tables/w44_parcels_stage8.csv
+== acs_2024_blockgroups.csv (head) ==
+geoid,tract,block_group,B01003_001E,B25003_001E,B25003_002E,B25003_003E,B19013_001E,B15003_001E,B15003_022E,B15003_023E,B15003_025E,B08201_001E,B08201_002E,B08201_003E,B25024_001E,B25024_002E,B25024_003E,B25024_004E,B25024_005E,B25024_006E,B25024_007E,B25024_008E,B25024_009E,B25024_010E,B25024_011E,B25064_001E,B25031_001E,B25031_002E,B25031_003E,B25031_004E,B25031_005E,B25031_006E,B25031_007E,B01003_001M,B25003_001M,B25003_002M,B25003_003M,B19013_001M
+170310604001,17031060400,1,1520,740,271,469,102391,1095,578,378,0,,,,801,55,24,54,171,314,61,122,0,0,0,1866,,,,,,,,297,157,87,140,42612
+170310604002,17031060400,2,860,322,136,186,163021,557,211,175,6,,,,350,118,0,36,104,30,62,0,0,0,0,2536,,,,,,,,329,131,84,110,42545
+170310604003,17031060400,3,1153,516,321,195,200455,838,393,275,0,,,,557,51,11,59,118,253,53,0,12,0,0,2815,,,,,,,,236,113,104,73,68156
+170310605001,17031060500,1,1329,738,206,532,52143,1012,405,97,14,,,,797,107,41,80,129,157,22,4,257,0,0,-666666666,,,,,,,,171,68,49,69,40197
+170310610001,17031061000,1,2284,1143,317,826,121332,1643,784,257,29,,,,1274,10,42,63,275,375,137,78,294,0,0,2211,,,,,,,,342,117,96,113,15749
+170310611001,17031061100,1,1368,751,247,504,117330,975,523,189,25,,,,826,31,22,27,318,170,67,148,43,0,0,1950,,,,,,,,228,131,72,124,50774
+170310612001,17031061200,1,1954,870,348,522,122857,1375,725,281,22,,,,935,161,0,75,303,185,119,85,0,7,0,2071,,,,,,,,240,91,86,99,10641
+
+== line count ==
+54 tables/acs_2024_blockgroups.csv
+
+== w44_parcels_stage8.csv header ==
+pid,pin14,pin10,ward_precinct,parceltype,property_class,assessed_value,unit_count,r6_class,lot_area_m2,pin_lot_area_m2,value_per_m2
+0,14213130520000,1421313052,44021,1,517,291500.0,0.0,517,686.669,686.669,424.5132
+1,14213130510000,1421313051,44021,1,EX,0.0,0.0,EX,476.999,476.999,
+
+== wc ==
+5231 tables/w44_parcels_stage8.csv
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== census dir ==\n' && ls -la dossier-2e/slices/census/ && printf '\n== historical dir ==\n' && ls -la dossier-2e/slices/historical/ && printf '\n== context dir ==\n' && ls -la dossier-2e/slices/context/ && printf '\n== DISPATCH donor ==\n' && cat dossier-2e/slices/DISPATCH-slices-donor-v1.md && printf '\n== seat-run.log ==\n' && cat dossier-2e/slices/seat-run.log
+== census dir ==
+total 20
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 08:41 .
+drwxrwxr-x 5 greenknight greenknight 4096 Nov 24 08:41 ..
+-rw-rw-r-- 1 greenknight greenknight 1325 Nov 24 08:41 DISPATCH-slices-census-v1.md
+
+== historical dir ==
+total 20
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 08:41 .
+drwxrwxr-x 5 greenknight greenknight 4096 Nov 24 08:41 ..
+-rw-rw-r-- 1 greenknight greenknight 1123 Nov 24 08:41 DISPATCH-slices-historical-v1.md
+
+== context dir ==
+total 20
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 08:42 .
+drwxrwxr-x 5 greenknight greenknight 4096 Nov 24 08:41 ..
+-rw-rw-r-- 1 greenknight greenknight 1366 Nov 24 08:42 DISPATCH-slices-context-v1.md
+
+== DISPATCH donor ==
+DISPATCH — CHARGE-2E-SLICES-DONOR-v1
+
+Your contract is the charge file at:
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-SLICES-DONOR-v1.md
+
+Read it FIRST with an absolute path read. It is the full spec: goals G1-G4,
+acceptance A1-A6, non-goals, defect ledger, measured baseline.
+
+Hard operating rules:
+- Your ONLY writable workspace is /home/greenknight/ward44-model/dossier-2e/slices/ .
+  Any read outside /home/greenknight/ward44-model is auto-rejected; you may READ
+  tables/w44_parcels_stage8.csv (the PIN universe) but never write outside slices/.
+- Never run git. Never clean up — files on disk are the deliverable.
+- The pin10 universe is pre-measured in the charge; re-derive it once from the
+  table, print the count, and do not tune to match if it differs.
+- Socrata field names for SLICE-A/B are pre-verified in the charge; do not
+  re-derive them. SLICE-C's PIN field name is genuinely unknown — that is what
+  the one PRE-LOCK-PROBE is for.
+- Do NOT capture the context layers (demolitions, evictions, crashes, TIF,
+  delinquent taxes, census) — they belong to a separate charge. Do not write
+  into slices/context/.
+- Batch captures; write the manifest BEFORE captures; write files in small
+  appends; keep every capture chunk on disk as you go.
+- Record ambiguities in the close report; never resolve silently. If a dataset
+  cannot be sliced by PIN, declare EMPTY with the named blocker.
+- Close report path: /home/greenknight/ward44-model/dossier-2e/slices/close-report-slices.md
+
+== seat-run.log ==
+SEAT_EXIT=143
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== distinct tracts from acs_2024_blockgroups.csv ==\n' && awk -F, 'NR>1 && $2!="" {print $2}' tables/acs_2024_blockgroups.csv | sort -u | tee /tmp/tracts.txt | wc -l && printf '\n== tract list ==\n' && cat /tmp/tracts.txt && printf '\n== distinct block groups (full geoid col1) count ==\n' && awk -F, 'NR>1 && $1!="" {print $1}' tables/acs_2024_blockgroups.csv | sort -u | wc -l
+== distinct tracts from acs_2024_blockgroups.csv ==
+23
+
+== tract list ==
+17031060400
+17031060500
+17031061000
+17031061100
+17031061200
+17031061500
+17031061901
+17031061902
+17031062000
+17031062100
+17031062200
+17031062300
+17031062400
+17031062900
+17031063000
+17031063100
+17031063200
+17031063301
+17031063302
+17031063303
+17031063400
+17031831900
+17031832000
+
+== distinct block groups (full geoid col1) count ==
+53
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== parcels: data rows (lines-1) ==\n' && awk 'END{print NR-1}' tables/w44_parcels_stage8.csv && printf '\n== distinct pin10 ==\n' && awk -F, 'NR>1{print $3}' tables/w44_parcels_stage8.csv | sort -u | wc -l && printf '\n== duplicate pin10 rows (rows beyond first per pin10) ==\n' && awk -F, 'NR>1{print $3}' tables/w44_parcels_stage8.csv | sort | uniq -d | wc -l && printf '\n== distinct pin10 that are duplicated ==\n' && awk -F, 'NR>1{print $3}' tables/w44_parcels_stage8.csv | sort | uniq -c | awk '$1>1' | wc -l
+== parcels: data rows (lines-1) ==
+5230
+
+== distinct pin10 ==
+5137
+
+== duplicate pin10 rows (rows beyond first per pin10) ==
+49
+
+== distinct pin10 that are duplicated ==
+49
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== search 4f2q-h3b7 ==\n' && grep -rn "4f2q-h3b7" --include=*.md . 2>/dev/null && printf '\n== search "historical" host/socrata domain ==\n' && grep -rn -i "4f2q\|socrata.com\|data.socrata\|illinois-edp" dossier-2e/*.md 2>/dev/null | head -60
+== search 4f2q-h3b7 ==
+./dossier-2e/CHARGE-2E-SLICES-HISTORICAL-v1.md:40:- G3 CAPTURE (only if G2 passes the gate): dataset 4f2q-h3b7 (Foreclosures,
+./dossier-2e/CHARGE-2E-SLICES-CONTEXT-v1.md:119:  3723-97qp, it54-y4c6, or 4f2q-h3b7.
+./dossier-2e/PLAN-stage-2e-donor-dossier.md:57:    quit claims); optional historical recorder set 4f2q-h3b7 (2011-2015). All
+./dossier-2e/reviews/judge-verdict-slices-v1.md:20:13. MINOR — D4/SLICE-D: `4f2q-h3b7` is "2013 through March 27, 2015," not the "2011-2015 sets."
+./dossier-2e/reviews/judge-verdict-slices-v1.md:42:- HTTP probes: field lists for wvhk-k5uv, 3723-97qp, 4f2q-h3b7, 85ca-t3if, ydr8-5enu; `pin10` query error; 500-value `pin`/`substring` queries HTTP 200; 404s + catalog 0 for four Cook IDs; Census `variables.json` checks; Census key-missing HTML at HTTP 200; ACS B25064/B19013/B25003 present in 2014 and 2024.
+./dossier-2e/reviews/judge-prompt-new-slices.md:32:   4f2q-h3b7? Does its column list carry a PIN field?
+./dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md:55:  - SLICE-D (optional) Historical recorder set 4f2q-h3b7, same chunking; skip
+
+== search "historical" host/socrata domain ==
+dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md:55:  - SLICE-D (optional) Historical recorder set 4f2q-h3b7, same chunking; skip
+dossier-2e/CHARGE-2E-SLICES-CONTEXT-v1.md:119:  3723-97qp, it54-y4c6, or 4f2q-h3b7.
+dossier-2e/CHARGE-2E-SLICES-DONOR-v1.md:57:    https://illinois-edp.data.socrata.com/resource/it54-y4c6.csv
+dossier-2e/CHARGE-2E-SLICES-DONOR-v1.md:129:  measured (illinois-edp.data.socrata.com, line_1_primary_pin, dashed format).
+dossier-2e/CHARGE-2E-SLICES-HISTORICAL-v1.md:40:- G3 CAPTURE (only if G2 passes the gate): dataset 4f2q-h3b7 (Foreclosures,
+dossier-2e/PLAN-stage-2e-donor-dossier.md:57:    quit claims); optional historical recorder set 4f2q-h3b7 (2011-2015). All
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && which curl && curl -s --max-time 20 -o /tmp/sf1_vars.json -w "SF1 variables.json HTTP %{http_code} size %{size_download}\n" "https://api.census.gov/data/2010/dec/sf1/variables.json" ; curl -s --max-time 20 -o /tmp/pl_vars.json -w "PL variables.json HTTP %{http_code} size %{size_download}\n" "https://api.census.gov/data/2020/dec/pl/variables.json" ; curl -s --max-time 20 -o /tmp/dhc_vars.json -w "DHC variables.json HTTP %{http_code} size %{size_download}\n" "https://api.census.gov/data/2020/dec/dhc/variables.json" ; curl -s --max-time 20 -o /tmp/acs14_vars.json -w "ACS2014 variables.json HTTP %{http_code} size %{size_download}\n" "https://api.census.gov/data/2014/acs/acs5/variables.json" ; curl -s --max-time 20 -o /tmp/acs24_vars.json -w "ACS2024 variables.json HTTP %{http_code} size %{size_download}\n" "https://api.census.gov/data/2024/acs/acs5/variables.json"
+/usr/bin/curl
+SF1 variables.json HTTP 200 size 2291912
+PL variables.json HTTP 200 size 108496
+DHC variables.json HTTP 200 size 2689500
+ACS2014 variables.json HTTP 200 size 8420906
+ACS2024 variables.json HTTP 200 size 10508565
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== 2010 SF1 vars ==\n' && for v in P001001 H004001 H004002 H004003 H003001 H003002 H003003; do python3 -c "import json;d=json.load(open('/tmp/sf1_vars.json'))['variables'];print('$v', 'PRESENT' if '$v' in d else 'ABSENT', d.get('$v',{}).get('label',''))"; done && printf '\n== 2020 PL vars ==\n' && for v in P1_001N P2_001N; do python3 -c "import json;d=json.load(open('/tmp/pl_vars.json'))['variables'];print('$v', 'PRESENT' if '$v' in d else 'ABSENT', d.get('$v',{}).get('label',''))"; done && printf '\n== 2020 DHC vars ==\n' && for v in H3_001N H3_002N H3_003N H1_001N P1_001N; do python3 -c "import json;d=json.load(open('/tmp/dhc_vars.json'))['variables'];print('$v', 'PRESENT' if '$v' in d else 'ABSENT', d.get('$v',{}).get('label',''))"; done
+== 2010 SF1 vars ==
+P001001 PRESENT Total
+H004001 PRESENT Total
+H004002 PRESENT Total!!Owned with a mortgage or a loan
+H004003 PRESENT Total!!Owned free and clear
+H003001 PRESENT Total
+H003002 PRESENT Total!!Occupied
+H003003 PRESENT Total!!Vacant
+
+== 2020 PL vars ==
+P1_001N PRESENT  !!Total:
+P2_001N PRESENT  !!Total:
+
+== 2020 DHC vars ==
+H3_001N PRESENT  !!Total:
+H3_002N PRESENT  !!Total:!!Occupied
+H3_003N PRESENT  !!Total:!!Vacant
+H1_001N PRESENT  !!Total
+P1_001N PRESENT  !!Total
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== ACS 2014 vars ==\n' && for v in B25064_001E B19013_001E B25003_001E B25003_003E; do python3 -c "import json;d=json.load(open('/tmp/acs14_vars.json'))['variables'];print('$v', 'PRESENT' if '$v' in d else 'ABSENT')"; done && printf '\n== ACS 2024 vars ==\n' && for v in B25064_001E B19013_001E B25003_001E B25003_003E; do python3 -c "import json;d=json.load(open('/tmp/acs24_vars.json'))['variables'];print('$v', 'PRESENT' if '$v' in d else 'ABSENT')"; done && printf '\n== DHC groups containing H3 ==\n' && python3 -c "import json;d=json.load(open('/tmp/dhc_vars.json'))['variables'];print(sorted(set(k.split('_')[0] for k in d if k.startswith('H')))[:40])"
+== ACS 2014 vars ==
+B25064_001E PRESENT
+B19013_001E PRESENT
+B25003_001E PRESENT
+B25003_003E PRESENT
+
+== ACS 2024 vars ==
+B25064_001E PRESENT
+B19013_001E PRESENT
+B25003_001E PRESENT
+B25003_003E PRESENT
+
+== DHC groups containing H3 ==
+['H1', 'H10', 'H11', 'H12', 'H12A', 'H12B', 'H12C', 'H12D', 'H12E', 'H12F', 'H12G', 'H12H', 'H12I', 'H13', 'H13A', 'H13B', 'H13C', 'H13D', 'H13E', 'H13F', 'H13G', 'H13H', 'H13I', 'H14', 'H15', 'H2', 'H3', 'H4', 'H4A', 'H4B', 'H4C', 'H4D', 'H4E', 'H4F', 'H4G', 'H4H', 'H4I', 'H4J', 'H4K', 'H4L']
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== ALL 2010 SF1 H004 group ==\n' && python3 -c "
+import json
+d=json.load(open('/tmp/sf1_vars.json'))['variables']
+for k in sorted(d):
+    if k.startswith('H004'):
+        print(k, '|', d[k].get('label',''))
+" && printf '\n== 2010 SF1 H003 (tenure?) group ==\n' && python3 -c "
+import json
+d=json.load(open('/tmp/sf1_vars.json'))['variables']
+for k in sorted(d):
+    if k.startswith('H003'):
+        print(k, '|', d[k].get('label',''))
+"
+== ALL 2010 SF1 H004 group ==
+H004001 | Total
+H004002 | Total!!Owned with a mortgage or a loan
+H004003 | Total!!Owned free and clear
+H004004 | Total!!Renter occupied
+
+== 2010 SF1 H003 (tenure?) group ==
+H003001 | Total
+H003002 | Total!!Occupied
+H003003 | Total!!Vacant
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== DHC H3 group (all) ==\n' && python3 -c "
+import json
+d=json.load(open('/tmp/dhc_vars.json'))['variables']
+for k in sorted(d):
+    if k.startswith('H3_'):
+        print(k, '|', d[k].get('label',''))
+" && printf '\n== DHC H4 group (first 20) ==\n' && python3 -c "
+import json
+d=json.load(open('/tmp/dhc_vars.json'))['variables']
+for k in sorted(d):
+    if k.startswith('H4_'):
+        print(k, '|', d[k].get('label',''))
+" | head -20
+== DHC H3 group (all) ==
+H3_001N |  !!Total:
+H3_002N |  !!Total:!!Occupied
+H3_003N |  !!Total:!!Vacant
+
+== DHC H4 group (first 20) ==
+H4_001N |  !!Total:
+H4_002N |  !!Total:!!Owned with a mortgage or a loan
+H4_003N |  !!Total:!!Owned free and clear
+H4_004N |  !!Total:!!Renter occupied
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && t=17031060400 && printf '== SF1 data call ==\n' && curl -s --max-time 25 -w "\nHTTP %{http_code}\n" "https://api.census.gov/data/2010/dec/sf1?get=NAME,P001001,H004001,H004002,H004003,H004004&for=tract:$t&in=state:17%20county:031" && printf '\n== PL data call ==\n' && curl -s --max-time 25 -w "\nHTTP %{http_code}\n" "https://api.census.gov/data/2020/dec/pl?get=NAME,P1_001N&for=tract:$t&in=state:17%20county:031" && printf '\n== DHC H3 data call ==\n' && curl -s --max-time 25 -w "\nHTTP %{http_code}\n" "https://api.census.gov/data/2020/dec/dhc?get=NAME,H3_001N,H4_004N&for=tract:$t&in=state:17%20county:031" && printf '\n== ACS2014 data call ==\n' && curl -s --max-time 25 -w "\nHTTP %{http_code}\n" "https://api.census.gov/data/2014/acs/acs5?get=NAME,B25064_001E,B19013_001E,B25003_001E,B25003_003E&for=tract:$t&in=state:17%20county:031"
+== SF1 data call ==
+
+HTTP 302
+
+== PL data call ==
+
+HTTP 302
+
+== DHC H3 data call ==
+
+HTTP 302
+
+== ACS2014 data call ==
+
+HTTP 302
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && t=17031060400 && printf '== SF1 data call (follow redirect) ==\n' && curl -sL --max-time 25 -w "\nHTTP %{http_code}\n" "https://api.census.gov/data/2010/dec/sf1?get=NAME,P001001,H004001,H004002,H004003,H004004&for=tract:$t&in=state:17%20county:031" && printf '\n== PL data call ==\n' && curl -sL --max-time 25 -w "\nHTTP %{http_code}\n" "https://api.census.gov/data/2020/dec/pl?get=NAME,P1_001N&for=tract:$t&in=state:17%20county:031" && printf '\n== DHC data call ==\n' && curl -sL --max-time 25 -w "\nHTTP %{http_code}\n" "https://api.census.gov/data/2020/dec/dhc?get=NAME,H3_001N,H4_004N&for=tract:$t&in=state:17%20county:031" && printf '\n== ACS2014 data call ==\n' && curl -sL --max-time 25 -w "\nHTTP %{http_code}\n" "https://api.census.gov/data/2014/acs/acs5?get=NAME,B25064_001E,B19013_001E,B25003_001E,B25003_003E&for=tract:$t&in=state:17%20county:031"
+== SF1 data call (follow redirect) ==
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="text/javascript" src="assets/jquery-1.4.4.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            function getCookie(name) {
+                const value = `; ${document.cookie}`;
+                const parts = value.split(`; ${name}=`);
+                if (parts.length === 2) return parts.pop().split(';').shift();
+                return null;
+            }
+
+            // Get the referrer from the cookie
+            document.getElementById('text-field').value = decodeURIComponent(getCookie('originalReferer'));
+            
+            $(".menu-activator").click(function () {
+                $(".gov-menu").toggle()
+                $(".chevron").toggleClass('rotate')
+            })
+        })
+    </script>
+</head>
+
+<body>
+    <header>
+        <div data-v-8adc6fed="" data-v-2f72e816="" class="gov-banner noprint">
+            <div data-v-8adc6fed="" class="aqua-layout horizontal align-start justify-start banner-header">
+                <img data-v-8adc6fed=""
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAMAAABBPP0LAAAAG1BMVEUdM7EeNLIeM7HgQCDaPh/bPh/bPx/////bPyBEby41AAAAUElEQVQI123MNw4CABDEwD3jC/9/MQ1BQrgeOSkIqYe2o2FZtthXgQLgbHVMZdlsfUQFQnHtjP1+8BUhBDKOqtmfot6ojqPzR7TjdU+f6vkED+IDPhTBcMAAAAAASUVORK5CYII="
+                    alt="U.S flag" class="usflag" role="img" aria-hidden="true">
+                <span data-v-8adc6fed="">
+                    <div data-v-8adc6fed="" class="aqua-layout horizontal" tabindex="0">
+                        <div data-v-8adc6fed="" tabindex="0"
+                            aria-label="An official website of the United States government">
+                            An official website of the United States government
+                        </div>
+                        <div data-v-8adc6fed="" class="menu-activator"
+                            aria-label="Here's how you know. Press enter for more information." tabindex="0">
+                            <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start"> Here&rsquo;s how you
+                                know <div data-v-8adc6fed="" class="chevron"><img data-v-8adc6fed="" class="aqua-icon"
+                                        src="assets/images/chevron-down.svg"
+                                        style="width: 0.75rem; height: 0.75rem; max-height: 0.75rem; transition: all 500ms ease 0s; filter: invert(30%) sepia(8%) saturate(3837%) hue-rotate(171deg) brightness(99%) contrast(89%);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </span>
+            </div>
+            <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start gov-menu" style="display: none;">
+                <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start menu-paragraph"><img
+                        data-v-8adc6fed="" class="menu-svg" src="assets/images/icon-gov-building.svg" role="img"
+                        alt="government building image" aria-hidden="true">
+                    <div data-v-8adc6fed="" tabindex="0" aria-label="Official websites use .gov. A .gov website belongs to an official government
+                organization in the United States."><strong data-v-8adc6fed=""> Official websites use .gov </strong>
+                        <br data-v-8adc6fed=""> A <strong data-v-8adc6fed="">.gov</strong> website belongs to an
+                        official government organization in the United States.
+                    </div>
+                </div>
+                <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start menu-paragraph"><img
+                        data-v-8adc6fed="" class="menu-svg" src="assets/images/icon-lock.svg" role="img"
+                        alt="lock image" aria-hidden="true">
+                    <div data-v-8adc6fed="" tabindex="0" aria-label="Secure .gov websites use HTTPS. A lock or https:// means you’ve safely connected to the
+                .gov website. Share sensitive information only on official, secure
+                websites."><strong data-v-8adc6fed=""> Secure .gov websites use HTTPS </strong>
+                        <br data-v-8adc6fed=""> A <strong data-v-8adc6fed="">lock</strong> ( <img data-v-8adc6fed=""
+                            class="menu-lock" src="assets/images/lock.svg" role="img" alt="lock image"
+                            aria-hidden="true"> ) or <strong data-v-8adc6fed="">https://</strong> means you&lsquo;ve
+                        safely connected to the .gov website. Share sensitive information only on official, secure
+                        websites.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div data-v-beed8774="" data-v-2f72e816="" role="banner" class="AppHeader noprint" aqua-relative="">
+            <div data-v-beed8774="" class="aqua-layout horizontal align-center justify-center"><!---->
+                <div data-v-beed8774="" class="aqua-flex" style="flex: 0 0 auto;">
+                    <div data-v-beed8774="" class="aqua-layout vertical">
+                        <div data-v-beed8774="" class="logoArea">
+                            <a data-v-fb9b02c5="" data-v-beed8774="" href="/" class="" id="census-home-link">
+                                <div data-v-fb9b02c5="" style="display: none;"></div>
+                                <img data-v-beed8774="" class="header-logo" src="assets/images/census-logo-gray.svg"
+                                    alt="United States Census Bureau - Census Data Homepage">
+                            </a>
+                        </div>
+                    </div>
+                </div><!----><!---->
+                <div data-v-beed8774="" class="aqua-layout vertical"></div>
+            </div>
+        </div>
+        </div>
+    </header>
+    <div class="flex-container content">
+        <div class="content-wrap center">
+            <h1>Missing Key</h1>
+            <p>
+                A valid <em>key</em> must be included with each data API request.
+                If you don't have one, <a href="key_signup.html" target="_blank">request an API Key here</a>.
+                For more information, <a href="https://www.census.gov/library/video/2026/adrm/requesting-a-census-data-api-key.html" target="_blank">watch video</a>.
+            </p>
+            <p>
+                If you have questions, please reach out to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2e4d4b405d5b5d004a4f5a4f6e4d4b405d5b5d00494158">[email&#160;protected]</a>.
+            </p>
+            <div class="aqua-layout vertical align-start justify-start">
+                <div class="input-title">Your link</div>
+                <input type="text" id="text-field" disabled>
+            </div>
+        </div>
+    </div>
+
+    <div data-v-56f1d3f7="" class="aqua-flex" style="flex: 0 0 auto;">
+        <footer data-v-db923c0a="" data-v-56f1d3f7="" class="PageFooter">
+            <div data-v-db923c0a="" class="aqua-layout align-center justify-center links aqua-text-caption">
+                <a data-v-db923c0a="" target="_blank"
+                    href="https://www.census.gov/about/policies/section-508.html">Accessibility</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/quality/">Information Quality</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/foia/">FOIA</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/privacy/">Data Protection and Privacy
+                    Policy</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.commerce.gov/">U.S. Department of Commerce</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank"
+                    href="https://www2.census.gov/data/api-documentation/data-census-gov-release-notes.pdf?#">Release
+                    Notes</a>
+            </div>
+        </footer>
+    </div>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+
+</html>
+HTTP 200
+
+== PL data call ==
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="text/javascript" src="assets/jquery-1.4.4.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            function getCookie(name) {
+                const value = `; ${document.cookie}`;
+                const parts = value.split(`; ${name}=`);
+                if (parts.length === 2) return parts.pop().split(';').shift();
+                return null;
+            }
+
+            // Get the referrer from the cookie
+            document.getElementById('text-field').value = decodeURIComponent(getCookie('originalReferer'));
+            
+            $(".menu-activator").click(function () {
+                $(".gov-menu").toggle()
+                $(".chevron").toggleClass('rotate')
+            })
+        })
+    </script>
+</head>
+
+<body>
+    <header>
+        <div data-v-8adc6fed="" data-v-2f72e816="" class="gov-banner noprint">
+            <div data-v-8adc6fed="" class="aqua-layout horizontal align-start justify-start banner-header">
+                <img data-v-8adc6fed=""
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAMAAABBPP0LAAAAG1BMVEUdM7EeNLIeM7HgQCDaPh/bPh/bPx/////bPyBEby41AAAAUElEQVQI123MNw4CABDEwD3jC/9/MQ1BQrgeOSkIqYe2o2FZtthXgQLgbHVMZdlsfUQFQnHtjP1+8BUhBDKOqtmfot6ojqPzR7TjdU+f6vkED+IDPhTBcMAAAAAASUVORK5CYII="
+                    alt="U.S flag" class="usflag" role="img" aria-hidden="true">
+                <span data-v-8adc6fed="">
+                    <div data-v-8adc6fed="" class="aqua-layout horizontal" tabindex="0">
+                        <div data-v-8adc6fed="" tabindex="0"
+                            aria-label="An official website of the United States government">
+                            An official website of the United States government
+                        </div>
+                        <div data-v-8adc6fed="" class="menu-activator"
+                            aria-label="Here's how you know. Press enter for more information." tabindex="0">
+                            <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start"> Here&rsquo;s how you
+                                know <div data-v-8adc6fed="" class="chevron"><img data-v-8adc6fed="" class="aqua-icon"
+                                        src="assets/images/chevron-down.svg"
+                                        style="width: 0.75rem; height: 0.75rem; max-height: 0.75rem; transition: all 500ms ease 0s; filter: invert(30%) sepia(8%) saturate(3837%) hue-rotate(171deg) brightness(99%) contrast(89%);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </span>
+            </div>
+            <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start gov-menu" style="display: none;">
+                <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start menu-paragraph"><img
+                        data-v-8adc6fed="" class="menu-svg" src="assets/images/icon-gov-building.svg" role="img"
+                        alt="government building image" aria-hidden="true">
+                    <div data-v-8adc6fed="" tabindex="0" aria-label="Official websites use .gov. A .gov website belongs to an official government
+                organization in the United States."><strong data-v-8adc6fed=""> Official websites use .gov </strong>
+                        <br data-v-8adc6fed=""> A <strong data-v-8adc6fed="">.gov</strong> website belongs to an
+                        official government organization in the United States.
+                    </div>
+                </div>
+                <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start menu-paragraph"><img
+                        data-v-8adc6fed="" class="menu-svg" src="assets/images/icon-lock.svg" role="img"
+                        alt="lock image" aria-hidden="true">
+                    <div data-v-8adc6fed="" tabindex="0" aria-label="Secure .gov websites use HTTPS. A lock or https:// means you’ve safely connected to the
+                .gov website. Share sensitive information only on official, secure
+                websites."><strong data-v-8adc6fed=""> Secure .gov websites use HTTPS </strong>
+                        <br data-v-8adc6fed=""> A <strong data-v-8adc6fed="">lock</strong> ( <img data-v-8adc6fed=""
+                            class="menu-lock" src="assets/images/lock.svg" role="img" alt="lock image"
+                            aria-hidden="true"> ) or <strong data-v-8adc6fed="">https://</strong> means you&lsquo;ve
+                        safely connected to the .gov website. Share sensitive information only on official, secure
+                        websites.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div data-v-beed8774="" data-v-2f72e816="" role="banner" class="AppHeader noprint" aqua-relative="">
+            <div data-v-beed8774="" class="aqua-layout horizontal align-center justify-center"><!---->
+                <div data-v-beed8774="" class="aqua-flex" style="flex: 0 0 auto;">
+                    <div data-v-beed8774="" class="aqua-layout vertical">
+                        <div data-v-beed8774="" class="logoArea">
+                            <a data-v-fb9b02c5="" data-v-beed8774="" href="/" class="" id="census-home-link">
+                                <div data-v-fb9b02c5="" style="display: none;"></div>
+                                <img data-v-beed8774="" class="header-logo" src="assets/images/census-logo-gray.svg"
+                                    alt="United States Census Bureau - Census Data Homepage">
+                            </a>
+                        </div>
+                    </div>
+                </div><!----><!---->
+                <div data-v-beed8774="" class="aqua-layout vertical"></div>
+            </div>
+        </div>
+        </div>
+    </header>
+    <div class="flex-container content">
+        <div class="content-wrap center">
+            <h1>Missing Key</h1>
+            <p>
+                A valid <em>key</em> must be included with each data API request.
+                If you don't have one, <a href="key_signup.html" target="_blank">request an API Key here</a>.
+                For more information, <a href="https://www.census.gov/library/video/2026/adrm/requesting-a-census-data-api-key.html" target="_blank">watch video</a>.
+            </p>
+            <p>
+                If you have questions, please reach out to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6102040f1214124f050015002102040f1214124f060e17">[email&#160;protected]</a>.
+            </p>
+            <div class="aqua-layout vertical align-start justify-start">
+                <div class="input-title">Your link</div>
+                <input type="text" id="text-field" disabled>
+            </div>
+        </div>
+    </div>
+
+    <div data-v-56f1d3f7="" class="aqua-flex" style="flex: 0 0 auto;">
+        <footer data-v-db923c0a="" data-v-56f1d3f7="" class="PageFooter">
+            <div data-v-db923c0a="" class="aqua-layout align-center justify-center links aqua-text-caption">
+                <a data-v-db923c0a="" target="_blank"
+                    href="https://www.census.gov/about/policies/section-508.html">Accessibility</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/quality/">Information Quality</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/foia/">FOIA</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/privacy/">Data Protection and Privacy
+                    Policy</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.commerce.gov/">U.S. Department of Commerce</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank"
+                    href="https://www2.census.gov/data/api-documentation/data-census-gov-release-notes.pdf?#">Release
+                    Notes</a>
+            </div>
+        </footer>
+    </div>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+
+</html>
+HTTP 200
+
+== DHC data call ==
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="text/javascript" src="assets/jquery-1.4.4.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            function getCookie(name) {
+                const value = `; ${document.cookie}`;
+                const parts = value.split(`; ${name}=`);
+                if (parts.length === 2) return parts.pop().split(';').shift();
+                return null;
+            }
+
+            // Get the referrer from the cookie
+            document.getElementById('text-field').value = decodeURIComponent(getCookie('originalReferer'));
+            
+            $(".menu-activator").click(function () {
+                $(".gov-menu").toggle()
+                $(".chevron").toggleClass('rotate')
+            })
+        })
+    </script>
+</head>
+
+<body>
+    <header>
+        <div data-v-8adc6fed="" data-v-2f72e816="" class="gov-banner noprint">
+            <div data-v-8adc6fed="" class="aqua-layout horizontal align-start justify-start banner-header">
+                <img data-v-8adc6fed=""
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAMAAABBPP0LAAAAG1BMVEUdM7EeNLIeM7HgQCDaPh/bPh/bPx/////bPyBEby41AAAAUElEQVQI123MNw4CABDEwD3jC/9/MQ1BQrgeOSkIqYe2o2FZtthXgQLgbHVMZdlsfUQFQnHtjP1+8BUhBDKOqtmfot6ojqPzR7TjdU+f6vkED+IDPhTBcMAAAAAASUVORK5CYII="
+                    alt="U.S flag" class="usflag" role="img" aria-hidden="true">
+                <span data-v-8adc6fed="">
+                    <div data-v-8adc6fed="" class="aqua-layout horizontal" tabindex="0">
+                        <div data-v-8adc6fed="" tabindex="0"
+                            aria-label="An official website of the United States government">
+                            An official website of the United States government
+                        </div>
+                        <div data-v-8adc6fed="" class="menu-activator"
+                            aria-label="Here's how you know. Press enter for more information." tabindex="0">
+                            <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start"> Here&rsquo;s how you
+                                know <div data-v-8adc6fed="" class="chevron"><img data-v-8adc6fed="" class="aqua-icon"
+                                        src="assets/images/chevron-down.svg"
+                                        style="width: 0.75rem; height: 0.75rem; max-height: 0.75rem; transition: all 500ms ease 0s; filter: invert(30%) sepia(8%) saturate(3837%) hue-rotate(171deg) brightness(99%) contrast(89%);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </span>
+            </div>
+            <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start gov-menu" style="display: none;">
+                <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start menu-paragraph"><img
+                        data-v-8adc6fed="" class="menu-svg" src="assets/images/icon-gov-building.svg" role="img"
+                        alt="government building image" aria-hidden="true">
+                    <div data-v-8adc6fed="" tabindex="0" aria-label="Official websites use .gov. A .gov website belongs to an official government
+                organization in the United States."><strong data-v-8adc6fed=""> Official websites use .gov </strong>
+                        <br data-v-8adc6fed=""> A <strong data-v-8adc6fed="">.gov</strong> website belongs to an
+                        official government organization in the United States.
+                    </div>
+                </div>
+                <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start menu-paragraph"><img
+                        data-v-8adc6fed="" class="menu-svg" src="assets/images/icon-lock.svg" role="img"
+                        alt="lock image" aria-hidden="true">
+                    <div data-v-8adc6fed="" tabindex="0" aria-label="Secure .gov websites use HTTPS. A lock or https:// means you’ve safely connected to the
+                .gov website. Share sensitive information only on official, secure
+                websites."><strong data-v-8adc6fed=""> Secure .gov websites use HTTPS </strong>
+                        <br data-v-8adc6fed=""> A <strong data-v-8adc6fed="">lock</strong> ( <img data-v-8adc6fed=""
+                            class="menu-lock" src="assets/images/lock.svg" role="img" alt="lock image"
+                            aria-hidden="true"> ) or <strong data-v-8adc6fed="">https://</strong> means you&lsquo;ve
+                        safely connected to the .gov website. Share sensitive information only on official, secure
+                        websites.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div data-v-beed8774="" data-v-2f72e816="" role="banner" class="AppHeader noprint" aqua-relative="">
+            <div data-v-beed8774="" class="aqua-layout horizontal align-center justify-center"><!---->
+                <div data-v-beed8774="" class="aqua-flex" style="flex: 0 0 auto;">
+                    <div data-v-beed8774="" class="aqua-layout vertical">
+                        <div data-v-beed8774="" class="logoArea">
+                            <a data-v-fb9b02c5="" data-v-beed8774="" href="/" class="" id="census-home-link">
+                                <div data-v-fb9b02c5="" style="display: none;"></div>
+                                <img data-v-beed8774="" class="header-logo" src="assets/images/census-logo-gray.svg"
+                                    alt="United States Census Bureau - Census Data Homepage">
+                            </a>
+                        </div>
+                    </div>
+                </div><!----><!---->
+                <div data-v-beed8774="" class="aqua-layout vertical"></div>
+            </div>
+        </div>
+        </div>
+    </header>
+    <div class="flex-container content">
+        <div class="content-wrap center">
+            <h1>Missing Key</h1>
+            <p>
+                A valid <em>key</em> must be included with each data API request.
+                If you don't have one, <a href="key_signup.html" target="_blank">request an API Key here</a>.
+                For more information, <a href="https://www.census.gov/library/video/2026/adrm/requesting-a-census-data-api-key.html" target="_blank">watch video</a>.
+            </p>
+            <p>
+                If you have questions, please reach out to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c2a1a7acb1b7b1eca6a3b6a382a1a7acb1b7b1eca5adb4">[email&#160;protected]</a>.
+            </p>
+            <div class="aqua-layout vertical align-start justify-start">
+                <div class="input-title">Your link</div>
+                <input type="text" id="text-field" disabled>
+            </div>
+        </div>
+    </div>
+
+    <div data-v-56f1d3f7="" class="aqua-flex" style="flex: 0 0 auto;">
+        <footer data-v-db923c0a="" data-v-56f1d3f7="" class="PageFooter">
+            <div data-v-db923c0a="" class="aqua-layout align-center justify-center links aqua-text-caption">
+                <a data-v-db923c0a="" target="_blank"
+                    href="https://www.census.gov/about/policies/section-508.html">Accessibility</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/quality/">Information Quality</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/foia/">FOIA</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/privacy/">Data Protection and Privacy
+                    Policy</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.commerce.gov/">U.S. Department of Commerce</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank"
+                    href="https://www2.census.gov/data/api-documentation/data-census-gov-release-notes.pdf?#">Release
+                    Notes</a>
+            </div>
+        </footer>
+    </div>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+
+</html>
+HTTP 200
+
+== ACS2014 data call ==
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="text/javascript" src="assets/jquery-1.4.4.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            function getCookie(name) {
+                const value = `; ${document.cookie}`;
+                const parts = value.split(`; ${name}=`);
+                if (parts.length === 2) return parts.pop().split(';').shift();
+                return null;
+            }
+
+            // Get the referrer from the cookie
+            document.getElementById('text-field').value = decodeURIComponent(getCookie('originalReferer'));
+            
+            $(".menu-activator").click(function () {
+                $(".gov-menu").toggle()
+                $(".chevron").toggleClass('rotate')
+            })
+        })
+    </script>
+</head>
+
+<body>
+    <header>
+        <div data-v-8adc6fed="" data-v-2f72e816="" class="gov-banner noprint">
+            <div data-v-8adc6fed="" class="aqua-layout horizontal align-start justify-start banner-header">
+                <img data-v-8adc6fed=""
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAMAAABBPP0LAAAAG1BMVEUdM7EeNLIeM7HgQCDaPh/bPh/bPx/////bPyBEby41AAAAUElEQVQI123MNw4CABDEwD3jC/9/MQ1BQrgeOSkIqYe2o2FZtthXgQLgbHVMZdlsfUQFQnHtjP1+8BUhBDKOqtmfot6ojqPzR7TjdU+f6vkED+IDPhTBcMAAAAAASUVORK5CYII="
+                    alt="U.S flag" class="usflag" role="img" aria-hidden="true">
+                <span data-v-8adc6fed="">
+                    <div data-v-8adc6fed="" class="aqua-layout horizontal" tabindex="0">
+                        <div data-v-8adc6fed="" tabindex="0"
+                            aria-label="An official website of the United States government">
+                            An official website of the United States government
+                        </div>
+                        <div data-v-8adc6fed="" class="menu-activator"
+                            aria-label="Here's how you know. Press enter for more information." tabindex="0">
+                            <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start"> Here&rsquo;s how you
+                                know <div data-v-8adc6fed="" class="chevron"><img data-v-8adc6fed="" class="aqua-icon"
+                                        src="assets/images/chevron-down.svg"
+                                        style="width: 0.75rem; height: 0.75rem; max-height: 0.75rem; transition: all 500ms ease 0s; filter: invert(30%) sepia(8%) saturate(3837%) hue-rotate(171deg) brightness(99%) contrast(89%);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </span>
+            </div>
+            <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start gov-menu" style="display: none;">
+                <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start menu-paragraph"><img
+                        data-v-8adc6fed="" class="menu-svg" src="assets/images/icon-gov-building.svg" role="img"
+                        alt="government building image" aria-hidden="true">
+                    <div data-v-8adc6fed="" tabindex="0" aria-label="Official websites use .gov. A .gov website belongs to an official government
+                organization in the United States."><strong data-v-8adc6fed=""> Official websites use .gov </strong>
+                        <br data-v-8adc6fed=""> A <strong data-v-8adc6fed="">.gov</strong> website belongs to an
+                        official government organization in the United States.
+                    </div>
+                </div>
+                <div data-v-8adc6fed="" class="aqua-layout horizontal justify-start menu-paragraph"><img
+                        data-v-8adc6fed="" class="menu-svg" src="assets/images/icon-lock.svg" role="img"
+                        alt="lock image" aria-hidden="true">
+                    <div data-v-8adc6fed="" tabindex="0" aria-label="Secure .gov websites use HTTPS. A lock or https:// means you’ve safely connected to the
+                .gov website. Share sensitive information only on official, secure
+                websites."><strong data-v-8adc6fed=""> Secure .gov websites use HTTPS </strong>
+                        <br data-v-8adc6fed=""> A <strong data-v-8adc6fed="">lock</strong> ( <img data-v-8adc6fed=""
+                            class="menu-lock" src="assets/images/lock.svg" role="img" alt="lock image"
+                            aria-hidden="true"> ) or <strong data-v-8adc6fed="">https://</strong> means you&lsquo;ve
+                        safely connected to the .gov website. Share sensitive information only on official, secure
+                        websites.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div data-v-beed8774="" data-v-2f72e816="" role="banner" class="AppHeader noprint" aqua-relative="">
+            <div data-v-beed8774="" class="aqua-layout horizontal align-center justify-center"><!---->
+                <div data-v-beed8774="" class="aqua-flex" style="flex: 0 0 auto;">
+                    <div data-v-beed8774="" class="aqua-layout vertical">
+                        <div data-v-beed8774="" class="logoArea">
+                            <a data-v-fb9b02c5="" data-v-beed8774="" href="/" class="" id="census-home-link">
+                                <div data-v-fb9b02c5="" style="display: none;"></div>
+                                <img data-v-beed8774="" class="header-logo" src="assets/images/census-logo-gray.svg"
+                                    alt="United States Census Bureau - Census Data Homepage">
+                            </a>
+                        </div>
+                    </div>
+                </div><!----><!---->
+                <div data-v-beed8774="" class="aqua-layout vertical"></div>
+            </div>
+        </div>
+        </div>
+    </header>
+    <div class="flex-container content">
+        <div class="content-wrap center">
+            <h1>Missing Key</h1>
+            <p>
+                A valid <em>key</em> must be included with each data API request.
+                If you don't have one, <a href="key_signup.html" target="_blank">request an API Key here</a>.
+                For more information, <a href="https://www.census.gov/library/video/2026/adrm/requesting-a-census-data-api-key.html" target="_blank">watch video</a>.
+            </p>
+            <p>
+                If you have questions, please reach out to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ec8f89829f999fc2888d988dac8f89829f999fc28b839a">[email&#160;protected]</a>.
+            </p>
+            <div class="aqua-layout vertical align-start justify-start">
+                <div class="input-title">Your link</div>
+                <input type="text" id="text-field" disabled>
+            </div>
+        </div>
+    </div>
+
+    <div data-v-56f1d3f7="" class="aqua-flex" style="flex: 0 0 auto;">
+        <footer data-v-db923c0a="" data-v-56f1d3f7="" class="PageFooter">
+            <div data-v-db923c0a="" class="aqua-layout align-center justify-center links aqua-text-caption">
+                <a data-v-db923c0a="" target="_blank"
+                    href="https://www.census.gov/about/policies/section-508.html">Accessibility</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/quality/">Information Quality</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/foia/">FOIA</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.census.gov/privacy/">Data Protection and Privacy
+                    Policy</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank" href="https://www.commerce.gov/">U.S. Department of Commerce</a>
+                <span data-v-db923c0a="" aria-hidden="true">&nbsp;|&nbsp;</span>
+                <a data-v-db923c0a="" target="_blank"
+                    href="https://www2.census.gov/data/api-documentation/data-census-gov-release-notes.pdf?#">Release
+                    Notes</a>
+            </div>
+        </footer>
+    </div>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+
+</html>
+HTTP 200
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== prior judge verdict on 4f2q-h3b7 / census ==\n' && grep -n -i "4f2q\|historical\|MISSING KEY\|missing key\|variables.json\|H004\|DHC\|H3\|tract" dossier-2e/reviews/judge-verdict-slices-v1.md | head -60 && printf '\n== judge stderr mentions of 4f2q ==\n' && grep -n -i -A2 -B2 "4f2q" dossier-2e/reviews/judge-slices-stderr.log | head -80
+== prior judge verdict on 4f2q-h3b7 / census ==
+13:6. MAJOR — G5 decennial: "P1/P3 ... total population and tenure" is factually wrong. 2010 SF1 uses `P001001`/`H003001` (P3 is race); 2020 PL has `P1_001N`/`P3_001N` (P3 is race) and no tenure — tenure exists only in `dec/dhc` as `H3_001N`. A seat taking "P3" literally silently captures race as tenure.
+17:10. MAJOR — A9 + D7: scope conflict (A9 "repo redaction grep" vs D7 "any file under slices/"); no pattern/escaping defined; `key=$CENSUS_API_KEY` in argv expands into command strings captured in the session ledger; and an unset key yields HTTP 200 "Missing Key" HTML. Gate can false-FAIL, false-PASS, and ingest non-data.
+18:11. MAJOR — A9: "a tract count other than 23 (or the measured count you derive, with the difference reported)" makes the tract-count falsifier vacuous — any count passes if reported.
+20:13. MINOR — D4/SLICE-D: `4f2q-h3b7` is "2013 through March 27, 2015," not the "2011-2015 sets."
+21:14. MINOR — G5 output contract: "renter share (B25003)" is a count table (`B25003_003E`/`B25003_001E`) with no derivation or CSV column schema given.
+26:2. Embed the 23-tract list and bbox literals from S4/S7c so no external hunt is needed.
+42:- HTTP probes: field lists for wvhk-k5uv, 3723-97qp, 4f2q-h3b7, 85ca-t3if, ydr8-5enu; `pin10` query error; 500-value `pin`/`substring` queries HTTP 200; 404s + catalog 0 for four Cook IDs; Census `variables.json` checks; Census key-missing HTML at HTTP 200; ACS B25064/B19013/B25003 present in 2014 and 2024.
+
+== judge stderr mentions of 4f2q ==
+167-all pin10 len 10? {10}
+168-[0m
+169:[0m$ [0mfor d in wvhk-k5uv 3723-97qp it54-y4c6 dwt7-rycp 6z8x-wfk4 85ca-t3if ydr8-5enu jkpc-3pjb v3a3-hhqn 7qie-z5gv 4f2q-h3b7; do echo "=== $d ==="; curl -s --max-time 25 "https://datacatalog.cookcountyil.gov/resource/${d}.json?\$limit=1" | python3 -c "
+170-import sys,json
+171-try:
+--
+196-=== 7qie-z5gv ===
+197-ERR: {'error': True, 'message': 'Not found'}
+198:=== 4f2q-h3b7 ===
+199-FIELDS: ['consideration_amount', 'document_number', 'document_type', 'pin', 'recorded_date']
+200-[0m
+--
+270-,{"latitude":"41.7905354059","longitude":"-87.8000592256"}]
+271-[0m
+272:[0m$ [0mfor host in datacatalog.cookcountyil.gov data.cookcountyil.gov; do for d in it54-y4c6 dwt7-rycp 6z8x-wfk4 7qie-z5gv 4f2q-h3b7; do code=$(curl -s -o /tmp/probe.body -w "%{http_code}" --max-time 25 "https://${host}/api/views/${d}.json"); echo "$host $d -> HTTP $code :: $(python3 -c "import json;d=json.load(open('/tmp/probe.body'));print(d.get('name',d.get('message','?'))[:80])" 2>/dev/null || head -c 80 /tmp/probe.body)"; done; done
+273-datacatalog.cookcountyil.gov it54-y4c6 -> HTTP 404 :: Cannot find view with id it54-y4c6
+274-datacatalog.cookcountyil.gov dwt7-rycp -> HTTP 404 :: Cannot find view with id dwt7-rycp
+275-datacatalog.cookcountyil.gov 6z8x-wfk4 -> HTTP 404 :: Cannot find view with id 6z8x-wfk4
+276-datacatalog.cookcountyil.gov 7qie-z5gv -> HTTP 404 :: Cannot find view with id 7qie-z5gv
+277:datacatalog.cookcountyil.gov 4f2q-h3b7 -> HTTP 200 :: Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 thro
+278-data.cookcountyil.gov it54-y4c6 -> HTTP 000 :: Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 thro
+279-data.cookcountyil.gov dwt7-rycp -> HTTP 000 :: Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 thro
+--
+610-except Exception as e: print('ERR',str(e)[:80])
+611-")"; done
+612:echo "=== 4f2q-h3b7 full name ==="; curl -s --max-time 25 "https://datacatalog.cookcountyil.gov/api/views/4f2q-h3b7.json" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('name'));print('rowsUpdatedAt',d.get('rowsUpdatedAt'))"
+613-=== catalog search for Cook dataset ids ===
+614-it54-y4c6 -> 0 []
+--
+616-6z8x-wfk4 -> 0 []
+617-7qie-z5gv -> 0 []
+618:=== 4f2q-h3b7 full name ===
+619-Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 through March 27, 2015
+620-rowsUpdatedAt 1428443983
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== 4f2q-h3b7 count(*) on cook domain ==\n' && curl -s --max-time 30 -w "\nHTTP %{http_code}\n" "https://datacatalog.cookcountyil.gov/resource/4f2q-h3b7.json?\$select=count%28%2A%29" && printf '\n== 4f2q-h3b7 limit=1 field/value ==\n' && curl -s --max-time 30 -w "\nHTTP %{http_code}\n" "https://datacatalog.cookcountyil.gov/resource/4f2q-h3b7.json?\$limit=1" && printf '\n== substring(pin,1,10) probe (one value) ==\n' && curl -s --max-time 30 -w "\nHTTP %{http_code}\n" "https://datacatalog.cookcountyil.gov/resource/4f2q-h3b7.json?\$select=substring(pin,1,10)& \$where=pin%20is%20not%20null&\$limit=1"
+== 4f2q-h3b7 count(*) on cook domain ==
+[{"count":"511173"}]
+
+HTTP 200
+
+== 4f2q-h3b7 limit=1 field/value ==
+[{"pin":"17-09-301-010-1088","document_number":"1409022081","document_type":"MORTGAGE","recorded_date":"2014-03-31T00:00:00.000","consideration_amount":"22000000"}]
+
+HTTP 200
+
+== substring(pin,1,10) probe (one value) ==
+
+HTTP 000
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && B="https://datacatalog.cookcountyil.gov/resource/4f2q-h3b7.json" && p=1421313052 && printf '== sample substring(pin,1,10) values ==\n' && curl -s --max-time 25 -w "\nHTTP %{http_code}\n" "${B}?\$select=substring(pin,1,10)%20AS%20p10&\$limit=3" && printf '\n== does clean pin10 match stored substring(pin,1,10)? ==\n' && curl -s --max-time 25 -w "\nHTTP %{http_code}\n" "${B}?\$select=count(*)%20AS%20n&\$where=substring(pin,1,10)%3D'${p}'" && printf '\n== does dash-stripped pin10 match? ==\n' && curl -s --max-time 25 -w "\nHTTP %{http_code}\n" "${B}?\$select=count(*)%20AS%20n&\$where=substring(replace(pin,'-',''),1,10)%3D'${p}'" && printf '\n== distinct pin sample dash formats (5) ==\n' && curl -s --max-time 25 -w "\nHTTP %{http_code}\n" "${B}?\$select=pin&\$limit=5"
+== sample substring(pin,1,10) values ==
+[{"p10":"17-09-301-"}
+,{"p10":"14-07-314-"}
+,{"p10":"14-17-228-"}]
+
+HTTP 200
+
+== does clean pin10 match stored substring(pin,1,10)? ==
+[{"n":"0"}]
+
+HTTP 200
+
+== does dash-stripped pin10 match? ==
+[{"n":"0"}]
+
+HTTP 200
+
+== distinct pin sample dash formats (5) ==
+[{"pin":"17-09-301-010-1088"}
+,{"pin":"14-07-314-041-1016"}
+,{"pin":"14-17-228-028-1010"}
+,{"pin":"17-21-435-069-1003"}
+,{"pin":"17-22-310-025-1122"}]
+
+HTTP 200
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && B="https://datacatalog.cookcountyil.gov/resource/4f2q-h3b7.json" && for v in 1709301010 1407314041 1417222802; do printf "stripped-pin10=$v -> "; curl -s --max-time 25 "${B}?\$select=count(*)%20AS%20n&\$where=substring(replace(pin,'-',''),1,10)%3D'${v}'"; printf "\n"; done && printf '\n== env key presence (no value) ==\n' && if [ -n "${CENSUS_API_KEY+x}" ]; then echo "CENSUS_API_KEY is SET"; else echo "CENSUS_API_KEY is UNSET"; fi
+stripped-pin10=1709301010 -> [{"n":"313"}]
+
+stripped-pin10=1407314041 -> [{"n":"8"}]
+
+stripped-pin10=1417222802 -> [{"n":"0"}]
+
+
+== env key presence (no value) ==
+CENSUS_API_KEY is UNSET
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '===== DISPATCH historical =====\n' && cat dossier-2e/slices/historical/DISPATCH-slices-historical-v1.md && printf '\n===== DISPATCH census =====\n' && cat dossier-2e/slices/census/DISPATCH-slices-census-v1.md && printf '\n===== DISPATCH context =====\n' && cat dossier-2e/slices/context/DISPATCH-slices-context-v1.md
+===== DISPATCH historical =====
+DISPATCH — CHARGE-2E-SLICES-HISTORICAL-v1 (OPTIONAL)
+
+Your contract is the charge file at:
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-SLICES-HISTORICAL-v1.md
+
+Read it FIRST with an absolute path read. It is the full spec.
+
+Hard operating rules:
+- Your ONLY writable workspace is
+  /home/greenknight/ward44-model/dossier-2e/slices/historical/ . Any read
+  outside /home/greenknight/ward44-model is auto-rejected; you may READ
+  tables/w44_parcels_stage8.csv but never write outside slices/historical/.
+- Never run git. Never clean up — files on disk are the deliverable.
+- G2 SIZE GATE COMES FIRST: measure county-wide count + PIN field, print both.
+  An honest SKIP-BY-MEASUREMENT is a VALID close; an unmeasured skip is not.
+- This is the 2013–March 2015 recorder set only. No donor joins, no analysis.
+  Do not capture the donor-core slices (parcel sales/addresses/PTAX) or the
+  context layers — separate charges.
+- Manifest before captures; small appends; keep every chunk on disk as you go.
+- Close report path:
+  /home/greenknight/ward44-model/dossier-2e/slices/historical/close-report-historical.md
+
+===== DISPATCH census =====
+DISPATCH — CHARGE-2E-SLICES-CENSUS-v1
+
+Your contract is the charge file at:
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-SLICES-CENSUS-v1.md
+
+Read it FIRST with an absolute path read. It is the full spec.
+
+Hard operating rules:
+- Your ONLY writable workspace is
+  /home/greenknight/ward44-model/dossier-2e/slices/census/ . Any read outside
+  /home/greenknight/ward44-model is auto-rejected; you may READ
+  tables/acs_2024_blockgroups.csv (to derive the 23 tract GEOIDs) but never
+  write outside slices/census/.
+- CENSUS_API_KEY arrives as an environment variable. Read it INSIDE a script.
+  NEVER on a command line, never echoed, never in a URL written to a file or
+  log. If you catch yourself about to, stop and log the near-miss in the close
+  report. A 200-but-HTML "Missing Key" response = unset key: STOP, report,
+  write no data rows.
+- Never run git. Never clean up — files on disk are the deliverable.
+- "P3" is RACE in both decennial vintages — never captured as tenure.
+- Manifest before API calls; small appends; every response artifact on disk.
+- 23 distinct tract GEOIDs or STOP-and-report — never hand-tune the tract list.
+- No Socrata captures here (other charges own those). No donor work.
+- Close report path:
+  /home/greenknight/ward44-model/dossier-2e/slices/census/close-report-census.md
+
+===== DISPATCH context =====
+DISPATCH — CHARGE-2E-SLICES-CONTEXT-v1
+
+Your contract is the charge file at:
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-SLICES-CONTEXT-v1.md
+
+Read it FIRST with an absolute path read. It is the full spec.
+
+Hard operating rules:
+- Your ONLY writable workspace is
+  /home/greenknight/ward44-model/dossier-2e/slices/context/ . Any read outside
+  /home/greenknight/ward44-model is auto-rejected; you may READ
+  tables/w44_parcels_stage8.csv but never write outside slices/context/.
+- Never run git. Never clean up — files on disk are the deliverable.
+- CONTEXT-ONLY: captured, hashed, censused. Never joined to donors, never
+  analyzed, never characterized.
+- SLICE-F (evictions) and possibly SLICE-H (aldermanic menu) are EXPECTED
+  declared gaps — do not probe them beyond what the charge says.
+- NO Census API calls: no key is provided to this seat; the census leg lives in
+  a separate charge.
+- Do not capture parcel sales/addresses/PTAX or the historical recorder set —
+  separate charges.
+- Field names for SLICE-E (latitude/longitude, pin_list) and SLICE-G are
+  pre-verified in the charge; do not re-derive them.
+- Manifest before captures; small appends; keep every capture on disk as you
+  go; record ambiguities, never resolve silently.
+- Close report path:
+  /home/greenknight/ward44-model/dossier-2e/slices/context/close-report-context.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== context charge lines 108-128 ==\n' && sed -n '108,128p' dossier-2e/CHARGE-2E-SLICES-CONTEXT-v1.md && printf '\n== donor charge G1 manifest + SLICE-A/B host/field lines ==\n' && grep -n -i "manifest\|slice-a\|slice-b\|slice-c\|domain\|substring\|500\|host\|wvhk\|it54" dossier-2e/CHARGE-2E-SLICES-DONOR-v1.md | head -50
+== context charge lines 108-128 ==
+  source_manifest_context.csv and a census line in census_context.md,
+  reproduced by the orchestrator at gate. FALSIFIER: a sha that does not
+  reproduce; a capture missing its manifest/census entry.
+- A2 EMPTY slots stay EMPTY with named blockers (SLICE-F and SLICE-H are
+  EXPECTED EMPTY — pre-measured declared gaps; do not probe them). FALSIFIER:
+  any slot carrying a value the artifacts do not support.
+- A3 SEPARATION GATE: no context file or field appears anywhere outside
+  slices/context/, every source_manifest_context.csv row carries
+  scope=CONTEXT, and no manifest query_template references a donor-slice
+  dataset. FALSIFIER: any context field or row outside slices/context/; a
+  manifest row without scope=CONTEXT; a query_template naming wvhk-k5uv,
+  3723-97qp, it54-y4c6, or 4f2q-h3b7.
+- A4 no donor-relevant capture and no donor analysis in this charge, and NO
+  Census API call (the key is not provided to this seat; the census leg lives
+  in CHARGE-2E-SLICES-CENSUS-v1). FALSIFIER: any parcel-sales/address/PTAX
+  capture under slices/context/, any roster-like file, any api.census.gov
+  request in the session ledger.
+
+## NON-GOALS
+
+- No donor work of any kind; no characterization; no analysis. Names in these
+
+== donor charge G1 manifest + SLICE-A/B host/field lines ==
+25:as hash-pinned reference material: SLICE-A Parcel Sales, SLICE-B Parcel
+26:Addresses, SLICE-C PTAX-203, and SLICE-D historical recorder set (optional,
+34:- G1 SOURCE MANIFEST: before any capture, write slices/source_manifest.csv —
+38:  names only) per dataset; all substantive captures follow the manifest. The
+42:  - SLICE-A Parcel Sales: https://datacatalog.cookcountyil.gov/resource/wvhk-k5uv.csv
+44:    judge-confirmed). Query form: $where substring(pin,1,10) IN (...) — chunked,
+45:    <= 500 values per query (judge-probe: 500-value substring query returns HTTP
+47:    record the retry in the manifest). Fields of record: pin, sale_date,
+50:  - SLICE-B Parcel Addresses: https://datacatalog.cookcountyil.gov/resource/3723-97qp.csv
+54:  - SLICE-C PTAX-203 (HOST CORRECTED 2026-11-24: Illinois EDP portal, NOT
+55:    datacatalog.cookcountyil.gov — the cook-domain id 404s; orchestrator error
+57:    https://illinois-edp.data.socrata.com/resource/it54-y4c6.csv
+64:    substring(replace(line_1_primary_pin,'-',''),1,10) IN (...) chunked as
+65:    SLICE-A. If replace()/substring() composition is rejected by the endpoint,
+67:    normalize at load, recording the deviation in the manifest.
+85:- 2026-11-24 orchestrator probes already confirmed SLICE-A and SLICE-B field
+95:  in source_manifest.csv and reproduced by the orchestrator at gate. FALSIFIER:
+96:  a manifest sha that does not reproduce; a missing capture.
+106:- A4 field names in the captures match the manifest's declared fields; any
+108:  close report, never silently adapted. FALSIFIER: a manifest field absent from
+109:  the capture header, or a capture header field absent from the manifest.
+126:- D1: SLICE-B carries multiple years per PIN; row count may exceed naive
+128:- D2: RESOLVED AT AUTHORING 2026-11-24: PTAX-203's host and PIN field are now
+133:  deviation from the <= 500 chunk size is recorded in the manifest per chunk.
+146:- SLICE-A probe row (orchestrator, 2026-11-24): township_code 70 sale row,
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== block group data rows / distinct ===\n' && awk -F, 'NR>1 && $1!="" {n++; g[$1]=1} END{print "data rows:",n; print "distinct geoid:",length(g)}' tables/acs_2024_blockgroups.csv && printf '\n== 2014 ACS geoid resolution sanity (one tract, no key -> trap; variables only) ==\n' && python3 -c "
+import json
+d=json.load(open('/tmp/acs14_vars.json'))['variables']
+print('ACS2014 B25064_001E label:', d['B25064_001E']['label'])
+d2=json.load(open('/tmp/dhc_vars.json'))['variables']
+print('DHC H3_001N concept:', d2['H3_001N'].get('concept'), '| label:', d2['H3_001N']['label'])
+print('DHC H4_004N concept:', d2['H4_004N'].get('concept'), '| label:', d2['H4_004N']['label'])
+" && printf '\n== hist sample pin char lengths ==\n' && python3 -c "
+for s in ['17-09-301-010-1088','14-07-314-041-1016','1421313052']:
+    print(s,'len',len(s),'substr(1,10)=',repr(s[:10]))
+"
+== block group data rows / distinct ===
+data rows: 53
+distinct geoid: 53
+
+== 2014 ACS geoid resolution sanity (one tract, no key -> trap; variables only) ==
+ACS2014 B25064_001E label: Estimate!!Median gross rent
+DHC H3_001N concept: OCCUPANCY STATUS | label:  !!Total:
+DHC H4_004N concept: TENURE | label:  !!Total:!!Renter occupied
+
+== hist sample pin char lengths ==
+17-09-301-010-1088 len 18 substr(1,10)= '17-09-301-'
+14-07-314-041-1016 len 18 substr(1,10)= '14-07-314-'
+1421313052 len 10 substr(1,10)= '1421313052'
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && printf '== donor charge 20-35 ==\n' && sed -n '20,35p' dossier-2e/CHARGE-2E-SLICES-DONOR-v1.md && printf '\n== donor charge SLICE-D mentions ==\n' && grep -n -i "slice-d\|historical\|out of scope\|not.*this charge\|excluded\|four charges" dossier-2e/CHARGE-2E-SLICES-DONOR-v1.md && printf '\n== census 'H3'/'H004'/'P3' textual ==\n' && grep -n "H004\|H3\|P1_001N\|P001001\|P3" dossier-2e/CHARGE-2E-SLICES-CENSUS-v1.md
+== donor charge 20-35 ==
+  - /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv
+
+## PRIMARY OBJECTIVE
+
+Capture the donor-relevant ward-scoped property datasets into dossier-2e/slices/
+as hash-pinned reference material: SLICE-A Parcel Sales, SLICE-B Parcel
+Addresses, SLICE-C PTAX-203, and SLICE-D historical recorder set (optional,
+honest-skip allowed), all sliced to the in-ward pin10 universe, each capture
+carrying its sha256 and a row/distinct-PIN census. A deliverable that returns
+partial captures, unhashed captures, or captures not sliced to the ward PIN
+universe fails this charge regardless of report quality.
+
+## SECONDARY GOALS (dependency order)
+
+- G1 SOURCE MANIFEST: before any capture, write slices/source_manifest.csv —
+  columns: slice_id, scope(DONOR), dataset_id, endpoint, query_template,
+
+== donor charge SLICE-D mentions ==
+4:  direction 2026-11-24 into FOUR charges: donor-core [this file], historical
+5:  [CHARGE-2E-SLICES-HISTORICAL-v1], context, census); SLICE-D was moved OUT of
+6:  this charge to the historical charge by principal ruling 2026-11-24 (four-way
+26:Addresses, SLICE-C PTAX-203, and SLICE-D historical recorder set (optional,
+68:  (SLICE-D historical recorder set was MOVED to CHARGE-2E-SLICES-HISTORICAL-v1
+134:  The historical recorder set lives in a separate charge and is out of scope
+135:  here (see the moved-SLICE-D note in G2).
+
+== census H3/H004/P3 textual ==
+31:  (a) 2010 SF1: P001001 (total population), H004001/H004002/H004003
+33:  (b) 2020 PL: P1_001N (total population); 2020 DHC: H3 tenure family
+34:      (H3_001N group) for the same GEOIDs.
+40:  (value EMPTY + reason), never substituted. "P3" is RACE in both decennial
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && sed -n '64,72p;130,138p' dossier-2e/CHARGE-2E-SLICES-DONOR-v1.md
+substring(replace(line_1_primary_pin,'-',''),1,10) IN (...) chunked as
+    SLICE-A. If replace()/substring() composition is rejected by the endpoint,
+    fall back to capturing Cook-county rows filtered by the dashed PIN list and
+    normalize at load, recording the deviation in the manifest.
+  (SLICE-D historical recorder set was MOVED to CHARGE-2E-SLICES-HISTORICAL-v1
+  by principal ruling 2026-11-24 — do not capture it here.)
+- G3 CENSUS + INTEGRITY: for each capture — total rows, distinct pin10s covered,
+  rows whose pin10 is NOT in the in-ward universe (must be 0; if the source
+  field is pin14, derive pin10 = first 10 digits and say so), duplicate row_id
+  The PRE-LOCK-PROBE remains only to confirm the composed SOQL function form
+  executes; a genuine unsliceable dataset is still a declared gap.
+- D3: Socrata rate limits or query-length caps may force smaller chunks; any
+  deviation from the <= 500 chunk size is recorded in the manifest per chunk.
+  The historical recorder set lives in a separate charge and is out of scope
+  here (see the moved-SLICE-D note in G2).
+
+## MEASURED BASELINE (re-derive at disk; do not tune to match)
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && python3 -c "
+import json
+d=json.load(open('/tmp/sf1_vars.json'))['variables']
+for k in ['H004001','H004002','H004003','H004004','H003001','H003002','H003003','P001001']:
+    print(k,'concept:',repr(d[k].get('concept')),'| label:',repr(d[k].get('label')))
+" && printf '\n== census charge full lines 30-41 ==\n' && sed -n '30,41p' dossier-2e/CHARGE-2E-SLICES-CENSUS-v1.md
+H004001 concept: 'TENURE' | label: 'Total'
+H004002 concept: 'TENURE' | label: 'Total!!Owned with a mortgage or a loan'
+H004003 concept: 'TENURE' | label: 'Total!!Owned free and clear'
+H004004 concept: 'TENURE' | label: 'Total!!Renter occupied'
+H003001 concept: 'OCCUPANCY STATUS' | label: 'Total'
+H003002 concept: 'OCCUPANCY STATUS' | label: 'Total!!Occupied'
+H003003 concept: 'OCCUPANCY STATUS' | label: 'Total!!Vacant'
+P001001 concept: 'TOTAL POPULATION' | label: 'Total'
+
+== census charge full lines 30-41 ==
+- G2 CAPTURE: Census Data API (api.census.gov), one call per vintage/program:
+  (a) 2010 SF1: P001001 (total population), H004001/H004002/H004003
+      (occupied/owned/rented) for the 23 tract GEOIDs.
+  (b) 2020 PL: P1_001N (total population); 2020 DHC: H3 tenure family
+      (H3_001N group) for the same GEOIDs.
+  (c) ACS 5-year 2010-2014 and 2020-2024: B25064_001E (median rent),
+      B19013_001E (median household income), B25003_001E and B25003_003E
+      (total and renter-occupied units).
+  Variable availability is judge-verified against variables.json for ACS 2014
+  and 2024. A variable missing from a vintage becomes a declared-gap row
+  (value EMPTY + reason), never substituted. "P3" is RACE in both decennial
+  vintages — never captured as tenure.
+[0m
+JUDGE_EXIT=0

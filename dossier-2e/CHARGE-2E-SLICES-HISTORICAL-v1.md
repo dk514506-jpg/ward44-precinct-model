@@ -38,10 +38,17 @@ failure; an unmeasured skip or an unhashed capture is not.
   SKIP-BY-MEASUREMENT in the close report with the numbers — that closes the
   charge honestly.
 - G3 CAPTURE (only if G2 passes the gate): dataset 4f2q-h3b7 (Foreclosures,
-  Mortgages, and Quit Claim Deeds, 2013 through March 27, 2015), chunked
-  slicing exactly like SLICE-A — field is pin (14-digit) unless the probe
-  says otherwise; substring(pin,1,10) IN (...) at <= 500 values; retry a failed
-  chunk once at 250.
+  Mortgages, and Quit Claim Deeds, 2013 through March 27, 2015), HOST LITERAL:
+  https://datacatalog.cookcountyil.gov/resource/4f2q-h3b7.csv (judge-verified
+  2026-11-24). PIN FORMAT CORRECTED (judge-measured): the field `pin` is an
+  18-CHARACTER DASHED string (e.g. 17-09-301-010-1088), NOT 14-digit — query
+  form: substring(replace(pin,'-',''),1,10) IN (...), chunked <= 500 values,
+  retry a failed chunk once at 250. (The donor charge's line_1_primary_pin
+  replace-form is the same pattern; a wrong substring-on-dashed query matches
+  0 rows silently — that is the failure mode this rule prevents.)
+  STOP CONDITION: if the composed replace()/substring() form is rejected by the
+  endpoint after one retry, STOP and close SKIP-BY-MEASUREMENT naming the
+  error — never fall back to an unsliced capture.
 - G4 CENSUS + CLOSE: census.md line per capture (rows, distinct pin10, sha256)
   + close-report-historical.md (per-goal DONE/SKIP-BY-MEASUREMENT, gaps,
   ambiguities). No cost figures from the seat.
@@ -62,16 +69,18 @@ failure; an unmeasured skip or an unhashed capture is not.
   the charge captures or skips. FALSIFIER: a close report with no measured
   size, or a skip with no numbers.
 - A2 if captured: every capture's sha256 is in the manifest and reproduces; the
-  pin10 set is a subset of the 5,137-distinct in-ward universe (derivation
-  printed). FALSIFIER: a sha that does not reproduce; an out-of-universe pin10
-  in a PIN-sliced capture.
+  capture is NON-EMPTY (the judge's live ward-slice test produced rows, so an
+  empty capture indicates a wrong query form, not sparse data — an empty
+  capture is a FAIL with the query form printed, not a pass); the dash-stripped
+  pin10 derivation is printed in census.md BEFORE the subset test; the pin10
+  set is a subset of the 5,137-distinct in-ward universe. FALSIFIER: a sha that
+  does not reproduce; an empty capture; an out-of-universe pin10.
 - A3 if skipped: the close report carries SKIP-BY-MEASUREMENT with the measured
   county-wide count and the named blocker, and NOTHING was written beyond the
   manifest and close report. FALSIFIER: a skip with capture files present, or
   an unmeasured skip.
 - A4 no donor-charge overlap: no parcel-sales/address/PTAX capture here, and no
   file outside slices/historical/ written. FALSIFIER: any such capture or file.
-
 ## NON-GOALS
 
 - No donor joins or analysis; names captured, never interpreted.
@@ -79,9 +88,11 @@ failure; an unmeasured skip or an unhashed capture is not.
 
 ## DEFECT LEDGER
 
-- D1: the dataset's PIN field name is unverified (judge-verified column list
-  exists for the host but not memorized here); the PRE-LOCK-PROBE resolves it —
-  a genuine unsliceable dataset is a measured skip, not a workaround.
+- D1: RESOLVED AT AUTHORING 2026-11-24 (judge-measured): PIN field name AND
+  FORMAT are known — `pin`, 18-char dashed, replace() normalization required.
+  The PRE-LOCK-PROBE now only confirms the composed form executes. A genuine
+  unsliceable dataset or a rejected query form is a measured skip (STOP
+  condition in G3), never a workaround.
 - D2: 2013–March 2015 vintage boundary is hard (dataset description); no
   extension to later years.
 
