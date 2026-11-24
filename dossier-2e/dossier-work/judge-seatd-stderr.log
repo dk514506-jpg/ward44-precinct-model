@@ -1,0 +1,667 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m→ [0mRead dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md
+[0m
+[0m# [0mTodos
+[•] Verify existence + row counts + headers for all 12 frozen inputs
+[ ] Verify implicitly-needed files (manifests, census_histval.md, donor dossier, class semantics, plan)
+[ ] Verify column availability for each analysis goal (HISTVAL owner names, SLICE-B mail_address_name, BOR attorney/appellant, SLICE-A sale_price/year, R6 class)
+[ ] Re-derive baselines (pin10 universe, HISTVAL coverage, R6, BOR/Assessor rows, overlap years)
+[ ] Check shas against manifests and workspace/writable-scope coherence
+[ ] Compose review with exact sections under 1300 words
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+base=/home/greenknight/ward44-model
+paths=(
+"tables/w44_parcels_stage8.csv"
+"dossier-2e/slices/slice-b-parcel-addresses.csv"
+"dossier-2e/slices/slice-a-parcel-sales.csv"
+"verified/stage-5/R6-assessed-values.csv"
+"dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv"
+"dossier-2e/dossier-work/h-histval/histval-tnes-dgyi.csv"
+"dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv"
+"dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv"
+"dossier-2e/slices/historical/slice-historical-4f2q-h3b7.csv"
+"dossier-2e/slices/context/slice-j-tax-sale-buyers.csv"
+"dossier-2e/dossier-work/a-census/tables/donor_entity_roster.csv"
+"dossier-2e/dossier-work/b-crossmatch/donor_property_hits.csv"
+)
+for p in "${paths[@]}"; do
+  if [ -f "$base/$p" ]; then
+    sz=$(stat -c %s "$base/$p")
+    echo "OK   | $sz bytes | $p"
+  else
+    echo "MISS |            | $p"
+  fi
+done
+OK   | 434844 bytes | tables/w44_parcels_stage8.csv
+OK   | 47926968 bytes | dossier-2e/slices/slice-b-parcel-addresses.csv
+OK   | 4318273 bytes | dossier-2e/slices/slice-a-parcel-sales.csv
+OK   | 32431610 bytes | verified/stage-5/R6-assessed-values.csv
+OK   | 46734513 bytes | dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv
+OK   | 20494773 bytes | dossier-2e/dossier-work/h-histval/histval-tnes-dgyi.csv
+OK   | 88007789 bytes | dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv
+OK   | 14154023 bytes | dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv
+OK   | 1270539 bytes | dossier-2e/slices/historical/slice-historical-4f2q-h3b7.csv
+OK   | 25289 bytes | dossier-2e/slices/context/slice-j-tax-sale-buyers.csv
+OK   | 19009 bytes | dossier-2e/dossier-work/a-census/tables/donor_entity_roster.csv
+OK   | 41853 bytes | dossier-2e/dossier-work/b-crossmatch/donor_property_hits.csv
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+import csv, os
+base="/home/greenknight/ward44-model"
+paths=[
+"tables/w44_parcels_stage8.csv",
+"dossier-2e/slices/slice-b-parcel-addresses.csv",
+"dossier-2e/slices/slice-a-parcel-sales.csv",
+"verified/stage-5/R6-assessed-values.csv",
+"dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv",
+"dossier-2e/dossier-work/h-histval/histval-tnes-dgyi.csv",
+"dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv",
+"dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv",
+"dossier-2e/slices/historical/slice-historical-4f2q-h3b7.csv",
+"dossier-2e/slices/context/slice-j-tax-sale-buyers.csv",
+"dossier-2e/dossier-work/a-census/tables/donor_entity_roster.csv",
+"dossier-2e/dossier-work/b-crossmatch/donor_property_hits.csv",
+]
+for p in paths:
+    fp=os.path.join(base,p)
+    with open(fp,newline='',encoding='utf-8-sig',errors='replace') as f:
+        r=csv.reader(f)
+        try:
+            hdr=next(r)
+        except StopIteration:
+            print(p,"EMPTY"); continue
+        n=0
+        for _ in r: n+=1
+    print("=== %s | rows=%d"%(p,n))
+    print("    COLS(%d): %s"%(len(hdr),hdr))
+PY
+=== tables/w44_parcels_stage8.csv | rows=5230
+    COLS(12): ['pid', 'pin14', 'pin10', 'ward_precinct', 'parceltype', 'property_class', 'assessed_value', 'unit_count', 'r6_class', 'lot_area_m2', 'pin_lot_area_m2', 'value_per_m2']
+=== dossier-2e/slices/slice-b-parcel-addresses.csv | rows=457565
+    COLS(7): ['pin', 'pin10', 'year', 'owner_address_name', 'mail_address_name', 'prop_address_full', 'row_id']
+=== dossier-2e/slices/slice-a-parcel-sales.csv | rows=35985
+    COLS(9): ['pin', 'sale_date', 'sale_price', 'doc_no', 'deed_type', 'seller_name', 'buyer_name', 'year', 'row_id']
+=== verified/stage-5/R6-assessed-values.csv | rows=503941
+    COLS(9): ['pin', 'year', 'class', 'township_code', 'township_name', 'nbhd', 'mailed_tot', 'certified_tot', 'board_tot']
+=== dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv | rows=367868
+    COLS(20): ['pin10', 'pin', 'year', 'class', 'township_code', 'township_name', 'nbhd', 'mailed_bldg', 'mailed_land', 'mailed_tot', 'mailed_hie', 'certified_bldg', 'certified_land', 'certified_tot', 'certified_hie', 'board_bldg', 'board_land', 'board_tot', 'board_hie', 'row_id']
+=== dossier-2e/dossier-work/h-histval/histval-tnes-dgyi.csv | rows=195723
+    COLS(16): ['pin10', 'pin', 'year', 'class', 'town', 'town_name', 'nbhd', 'tax_code', 'first_pass', 'ccao_certified', 'bor_result', 'ccao_appealed', 'ccao_num_reviewed', 'ccao_changed', 'bor_appealed', 'bor_changed']
+=== dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv | rows=120697
+    COLS(41): ['pin', 'township_code', 'tax_year', 'appealtrk', 'appealseq', 'taxcode', 'vol', 'class', 'appealtype', 'appealtypedescription', 'assessor_landvalue', 'assessor_improvementvalue', 'assessor_totalvalue', 'bor_landvalue', 'bor_improvementvalue', 'bor_totalvalue', 'result', 'changereason', 'changereasondescription', 'nochangereason', 'nochangereasondescription', 'majorclass', 'appellant', 'appellant_address', 'appellant_city', 'appellant_state', 'appellant_zip', 'attorneycode', 'attny', 'attorney_firstname', 'attorney_lastname', 'attorney_firmname', 'appealid', 'pin10', 'long', 'lat', 'xcoord_crs_3435', 'ycoord_crs_3435', 'pin_dash', 'centroid_geom', 'rowid']
+=== dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv | rows=42070
+    COLS(25): ['pin', 'year', 'class', 'township_code', 'case_no', 'hearing_type', 'subkey', 'appeal_type', 'status', 'mailed_bldg', 'mailed_land', 'mailed_tot', 'certified_bldg', 'certified_land', 'certified_tot', 'change', 'reason_code1', 'reason_desc1', 'reason_code2', 'reason_desc2', 'reason_code3', 'reason_desc3', 'agent_code', 'agent_name', 'row_id']
+=== dossier-2e/slices/historical/slice-historical-4f2q-h3b7.csv | rows=6980
+    COLS(11): ['pin', 'document_number', 'document_type', 'recorded_date', 'execution_date', 'consideration_amount', 'street', 'city', 'state', 'zip_code', 'location']
+=== dossier-2e/slices/context/slice-j-tax-sale-buyers.csv | rows=209
+    COLS(10): ['tax_sale_year', 'pin', 'classification', 'township_name', 'sold_at_sale', 'tax_amount_offered', 'penalty_amount_offered', 'winning_bid_percent', 'buyer_name', 'location_1']
+=== dossier-2e/dossier-work/a-census/tables/donor_entity_roster.csv | rows=95
+    COLS(10): ['roster_id', 'donor', 'entity', 'variant', 'entity_type', 'resolution_status', 'evidence_ref', 'evidence_period', 'occurrences', 'notes']
+=== dossier-2e/dossier-work/b-crossmatch/donor_property_hits.csv | rows=137
+    COLS(19): ['roster_id', 'roster_entity', 'roster_match_string', 'matched_source_string', 'match_field', 'source_slice', 'source_file', 'source_row_id', 'pin14', 'pin10', 'ward_precinct', 'property_address', 'document_ref', 'document_type', 'record_date', 'year', 'amount', 'provenance_label', 'match_basis']
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+import csv,os,collections
+base="/home/greenknight/ward44-model"
+def years_of(p, ycol, pin10col='pin10', sample=None):
+    fp=os.path.join(base,p)
+    ys=collections.Counter(); pins=set(); n=0
+    with open(fp,newline='',encoding='utf-8-sig',errors='replace') as f:
+        r=csv.DictReader(f)
+        for row in r:
+            n+=1
+            ys[row.get(ycol)]+=1
+            if pin10col in row: pins.add(row[pin10col])
+    return n,ys,len(pins)
+
+for p,yc in [
+ ("verified/stage-5/R6-assessed-values.csv","year"),
+ ("dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv","year"),
+ ("dossier-2e/dossier-work/h-histval/histval-tnes-dgyi.csv","year"),
+ ("dossier-2e/slices/slice-b-parcel-addresses.csv","year"),
+ ("dossier-2e/slices/slice-a-parcel-sales.csv","year"),
+ ("dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv","tax_year"),
+ ("dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv","year"),
+]:
+    n,ys,npins=years_of(p,yc)
+    keys=sorted(ys.items(), key=lambda kv:str(kv[0]))
+    print("=== %s"%p)
+    print("   rows=%d distinct_pin10=%d"%(n,npins))
+    print("   years:", ", ".join("%s:%s"%(k,v) for k,v in keys))
+PY
+=== verified/stage-5/R6-assessed-values.csv
+   rows=503941 distinct_pin10=0
+   years: 2022:100885, 2023:101047, 2024:100868, 2025:100534, 2026:100607
+=== dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv
+   rows=367868 distinct_pin10=5133
+   years: 1999:11869, 2000:12254, 2001:12642, 2002:13076, 2003:13340, 2004:13703, 2005:14058, 2006:14939, 2007:15595, 2008:16369, 2009:16706, 2010:17204, 2011:17339, 2012:17387, 2013:17587, 2014:17736, 2015:17803, 2016:17848, 2017:17940, 2018:18029, 2019:18107, 2020:18150, 2021:18187
+=== dossier-2e/dossier-work/h-histval/histval-tnes-dgyi.csv
+   rows=195723 distinct_pin10=5121
+   years: 2010:17379, 2011:17399, 2012:17432, 2013:17606, 2014:17745, 2015:18068, 2016:17868, 2017:17940, 2018:18029, 2019:18107, 2020:18150
+=== dossier-2e/slices/slice-b-parcel-addresses.csv
+   rows=457565 distinct_pin10=5133
+   years: 1999:11869, 2000:12254, 2001:12642, 2002:13076, 2003:13340, 2004:13703, 2005:14058, 2006:14939, 2007:15595, 2008:16369, 2009:16706, 2010:17204, 2011:17339, 2012:17387, 2013:17587, 2014:17736, 2015:17803, 2016:17848, 2017:17940, 2018:18029, 2019:18107, 2020:18150, 2021:18187, 2022:18076, 2023:18040, 2024:18023, 2025:17787, 2026:17771
+=== dossier-2e/slices/slice-a-parcel-sales.csv
+   rows=35985 distinct_pin10=0
+   years: 1999:3, 2000:1245, 2001:1196, 2002:1273, 2003:1355, 2004:1332, 2005:1399, 2006:1211, 2007:1223, 2008:923, 2009:735, 2010:861, 2011:784, 2012:1115, 2013.0:1555, 2014:1351, 2015.0:1565, 2016:1798, 2017.0:2411, 2018:1769, 2019:1564, 2020:1572, 2021.0:1970, 2022.0:1651, 2023:1092, 2024:996, 2025:1225, 2025.0:235, 2026:576
+=== dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv
+   rows=120697 distinct_pin10=4565
+   years: 2010:6185, 2011:4567, 2012:9603, 2013:7126, 2014:5296, 2015:12422, 2016:5388, 2017:4393, 2018:14316, 2019:4675, 2020:3698, 2021:11968, 2022:6378, 2023:5698, 2024:13815, 2025:5169
+=== dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv
+   rows=42070 distinct_pin10=0
+   years: 1999:265, 2000:7241, 2003:3, 2004:1, 2020:1, 2021:10642, 2022:3832, 2023:2203, 2024:13055, 2025:3288, 2026:1539
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+import csv,os,collections
+base="/home/greenknight/ward44-model"
+def sample(p,cols,n=4):
+    fp=os.path.join(base,p)
+    out=[]
+    with open(fp,newline='',encoding='utf-8-sig',errors='replace') as f:
+        r=csv.DictReader(f)
+        for i,row in enumerate(r):
+            if i>=n: break
+            out.append({c:row.get(c) for c in cols})
+    return out
+for p,cols in [
+ ("tables/w44_parcels_stage8.csv",["pin14","pin10","property_class","r6_class"]),
+ ("verified/stage-5/R6-assessed-values.csv",["pin","year","class","mailed_tot","certified_tot","board_tot"]),
+ ("dossier-2e/slices/slice-a-parcel-sales.csv",["pin","year","sale_price"]),
+ ("dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv",["pin","year","agent_name"]),
+ ("dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv",["pin","pin10","tax_year","appellant","attny"]),
+]:
+    print("=== %s"%p)
+    for s in sample(p,cols): print("   ",s)
+
+# pin10 universe
+fp=os.path.join(base,"tables/w44_parcels_stage8.csv")
+p10=set()
+with open(fp,newline='',encoding='utf-8-sig',errors='replace') as f:
+    for row in csv.DictReader(f): p10.add(row['pin10'])
+print("\nUNIVERSE distinct pin10 =",len(p10))
+
+# distinct pin + derived pin10 for R6 / SLICE-A / Assessor, and overlap with universe
+for p,pincol in [
+ ("verified/stage-5/R6-assessed-values.csv","pin"),
+ ("dossier-2e/slices/slice-a-parcel-sales.csv","pin"),
+ ("dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv","pin"),
+]:
+    fp=os.path.join(base,p); pins=set(); d10=set(); lens=collections.Counter()
+    with open(fp,newline='',encoding='utf-8-sig',errors='replace') as f:
+        for row in csv.DictReader(f):
+            v=row[pincol]; pins.add(v); lens[len(v)]+=1
+            d10.add(v.replace('-','')[:10])
+    print("%s: distinct_pin=%d pin_len_dist=%s derived_pin10=%d overlap_universe=%d"%(
+        p,len(pins),dict(lens),len(d10),len(d10&p10)))
+PY
+=== tables/w44_parcels_stage8.csv
+    {'pin14': '14213130520000', 'pin10': '1421313052', 'property_class': '517', 'r6_class': '517'}
+    {'pin14': '14213130510000', 'pin10': '1421313051', 'property_class': 'EX', 'r6_class': 'EX'}
+    {'pin14': '14213130340000', 'pin10': '1421313034', 'property_class': 'EX', 'r6_class': 'EX'}
+    {'pin14': '14213130720000', 'pin10': '1421313072', 'property_class': '299', 'r6_class': '299'}
+=== verified/stage-5/R6-assessed-values.csv
+    {'pin': '14051000010000', 'year': '2022', 'class': '517', 'mailed_tot': '161284', 'certified_tot': '161284', 'board_tot': '161284'}
+    {'pin': '14051000020000', 'year': '2022', 'class': '590', 'mailed_tot': '25821', 'certified_tot': '25821', 'board_tot': '25821'}
+    {'pin': '14051000030000', 'year': '2022', 'class': '212', 'mailed_tot': '44000', 'certified_tot': '44000', 'board_tot': '44000'}
+    {'pin': '14051000040000', 'year': '2022', 'class': '212', 'mailed_tot': '32209', 'certified_tot': '32209', 'board_tot': '32209'}
+=== dossier-2e/slices/slice-a-parcel-sales.csv
+    {'pin': '14201160070000', 'year': '2001', 'sale_price': '790000'}
+    {'pin': '14201100401021', 'year': '2014', 'sale_price': '397000'}
+    {'pin': '14201160411003', 'year': '2018', 'sale_price': '215000'}
+    {'pin': '14201100090000', 'year': '2005', 'sale_price': '930000'}
+=== dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv
+    {'pin': '14201220170000', 'year': '1999', 'agent_name': ''}
+    {'pin': '14201220130000', 'year': '1999', 'agent_name': ''}
+    {'pin': '14201230280000', 'year': '1999', 'agent_name': ''}
+    {'pin': '14201140010000', 'year': '1999', 'agent_name': ''}
+=== dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv
+    {'pin': '14201140150000', 'pin10': '1420114015', 'tax_year': '2022', 'appellant': 'CYNTHIA M PAPIERNIK', 'attny': '1466'}
+    {'pin': '14201080441007', 'pin10': '1420108044', 'tax_year': '2022', 'appellant': 'PATRICK MCMAHON', 'attny': '11163'}
+    {'pin': '14201100090000', 'pin10': '1420110009', 'tax_year': '2022', 'appellant': 'LAKEWOOD APARTMENTS LL', 'attny': '283'}
+    {'pin': '14201230010000', 'pin10': '1420123001', 'tax_year': '2022', 'appellant': 'SOUTH WAVE LLC', 'attny': '8980'}
+
+UNIVERSE distinct pin10 = 5137
+verified/stage-5/R6-assessed-values.csv: distinct_pin=101947 pin_len_dist={14: 503941} derived_pin10=34578 overlap_universe=5097
+dossier-2e/slices/slice-a-parcel-sales.csv: distinct_pin=14683 pin_len_dist={14: 35985} derived_pin10=3816 overlap_universe=3816
+dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv: distinct_pin=15598 pin_len_dist={14: 42070} derived_pin10=4137 overlap_universe=4137
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+import csv,os
+base="/home/greenknight/ward44-model"
+# dash check
+for p,cols in [
+ ("dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv",["pin"]),
+ ("dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv",["pin","pin_dash"]),
+]:
+    tot=0; dash=0; samples=[]
+    with open(os.path.join(base,p),newline='',encoding='utf-8-sig',errors='replace') as f:
+        for row in csv.DictReader(f):
+            tot+=1
+            v=row.get(cols[0]) or ''
+            if '-' in v:
+                dash+=1
+                if len(samples)<3: samples.append(v)
+    print("%s: col=%s total=%d rows_with_dash=%d samples=%s"%(p,cols[0],tot,dash,samples))
+PY
+echo "---- implicit files ----"
+for f in \
+"dossier-2e/REFERENCE-MANIFEST-2e.csv" \
+"dossier-2e/dossier-work/h-histval/source_manifest_histval.csv" \
+"dossier-2e/dossier-work/i-appeals/work/captures/source_manifest_appeals.csv" \
+"dossier-2e/dossier-work/h-histval/census_histval.md" \
+"dossier-2e/dossier-work/c-assembly/donor-development-dossier.md" \
+"dossier-2e/PLAN-seatD-ownership.md" \
+"dossier-2e/dossier-work/d-ownership" \
+; do
+  if [ -e "/home/greenknight/ward44-model/$f" ]; then echo "OK   $f"; else echo "MISS $f"; fi
+done
+dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv: col=pin total=42070 rows_with_dash=0 samples=[]
+dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv: col=pin total=120697 rows_with_dash=0 samples=[]
+---- implicit files ----
+MISS dossier-2e/REFERENCE-MANIFEST-2e.csv
+OK   dossier-2e/dossier-work/h-histval/source_manifest_histval.csv
+MISS dossier-2e/dossier-work/i-appeals/work/captures/source_manifest_appeals.csv
+OK   dossier-2e/dossier-work/h-histval/census_histval.md
+OK   dossier-2e/dossier-work/c-assembly/donor-development-dossier.md
+OK   dossier-2e/PLAN-seatD-ownership.md
+OK   dossier-2e/dossier-work/d-ownership
+[0m
+[0m✱ [0mGlob "**/*MANIFEST*"[90m in . · 2 matches[0m
+[0m✱ [0mGlob "**/*manifest*"[90m in . · 25 matches[0m
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== REFERENCE-MANIFEST-2e.csv ==="; cat dossier-2e/slices/REFERENCE-MANIFEST-2e.csv
+echo "=== source_manifest_histval.csv ==="; cat dossier-2e/dossier-work/h-histval/source_manifest_histval.csv
+echo "=== source_manifest_appeals.csv ==="; cat dossier-2e/dossier-work/i-appeals/source_manifest_appeals.csv
+=== REFERENCE-MANIFEST-2e.csv ===
+slice_id,role,file,sha256,data_rows
+SLICE-A,DONOR,slice-a-parcel-sales.csv,c8f0e7e3d4f60baa484129fcbc27881a5f5448eae6fa45e751f80284d6427e8d,35985
+SLICE-B,DONOR,slice-b-parcel-addresses.csv,34ede6da9d9d8c7b9dc0fb8872c49affaab517dc01a6f955bb82af6395332135,457565
+SLICE-C,DONOR,slice-c-ptax203.csv,5387576de7b47e941beb06f8c23eb061aa74bbb7a24af40cafdfc3be78281f2e,19765
+SLICE-C-ADDL-PINS,DONOR,slice-c-additional-pins.csv,dff64b63fe940e7ca81cb80dbb5d915aa036916873332883991d02d51371e082,5213
+SLICE-HISTORICAL,HISTORICAL,historical/slice-historical-4f2q-h3b7.csv,ef0936dbf2e46c7a6e815312cda386840089daf47faaf3b9b1f309b6033d816c,16549
+SLICE-E,CONTEXT,context/slice-e-demolitions.csv,d91cae594c5e3607326ed3786937c1c3d25408a1a9df4cc04ebea10685e592e5,2010
+SLICE-G,CONTEXT,context/slice-g-traffic-crashes.csv,57661a9a82503a355d865701b60f3fc3c96a8deb657ae7521ef4f1b5fa3462a5,46739
+SLICE-I-BOUND,CONTEXT,context/slice-i-tif-boundaries.csv,abb89b94bee7a8b6a149d4fc71ba91466aede115dd696e40a08c4c196b10fc63,5
+SLICE-I-PROJ,CONTEXT,context/slice-i-tif-projects.csv,3ce7a1e78ef3b6fa1419f38d98ef073218e8869b08bdb8ded211865fc65727b7,60
+SLICE-J,CONTEXT,context/slice-j-tax-sale-buyers.csv,c5e4d2652e69f9119790700ac7e113fd1d06cf8470e40fa57f34114851667cf6,209
+CENSUS-LEG,CONTEXT,census/w44_context_census.csv,92f3a17c2df8c00d5f8564d96793299614ca5a6caaa68a8076dee2a418168de2,460
+=== source_manifest_histval.csv ===
+capture_id,dataset_id,host,endpoint,query_template,fields,chunk_count,captured_at,file,sha256,row_count,year_coverage
+H1-uzyt-m557-1999-2021,uzyt-m557,datacatalog.cookcountyil.gov,https://datacatalog.cookcountyil.gov/resource/uzyt-m557.json,"year=<Y> AND ((pin>='14200000000000' AND pin<='14219999999999') OR (pin>='14280000000000' AND pin<='14299999999999'))","pin,year,class,township_code,township_name,nbhd,mailed_bldg,mailed_land,mailed_tot,mailed_hie,certified_bldg,certified_land,certified_tot,certified_hie,board_bldg,board_land,board_tot,board_hie,row_id",46,2026-11-24T18:04-18:11Z,histval-uzyt-m557.csv,a81d09b939897676f88e8ef40fe1037eec335432d4b331840edb017d7c762385,367868,1999-2021 (23 years, all present)
+H2-tnes-dgyi-2010-2020,tnes-dgyi,datacatalog.cookcountyil.gov,https://datacatalog.cookcountyil.gov/resource/tnes-dgyi.json,"year=<Y> AND town='73' AND ((pin>='14-20-000-000-0000' AND pin<='14-21-999-999-9999') OR (pin>='14-28-000-000-0000' AND pin<='14-29-999-999-9999'))","pin,year,class,town,town_name,nbhd,tax_code,first_pass,ccao_certified,bor_result,ccao_appealed,ccao_num_reviewed,ccao_changed,bor_appealed,bor_changed",22,2026-11-24T18:11-18:14Z,histval-tnes-dgyi.csv,e3cd7002d22caf91de730ad0d101b7a093947a2c9c6eed71031cfa8aaedd87db,195723,2010-2020 (11 years, all present)
+=== source_manifest_appeals.csv ===
+slice_id,scope,dataset_id,endpoint,query_template,fields,chunk_count,captured_at,file,sha256,row_count
+PRE-LOCK-PROBE-COUNT-7PNY,APPEALS,7pny-nedm,https://datacatalog.cookcountyil.gov/resource/7pny-nedm.csv,$select=count(*)&$where=pin10 in (500-pin chunks from universe_pin10.txt; 11 chunks),,11,2026-11-24,work/ward_counts_7pny-nedm.csv,f86415a3de835ab880ff9352a5bc155e04d075ba1619e3fd337091c1bbc5aa03,120697
+PRE-LOCK-PROBE-COUNT-Y282,APPEALS,y282-6ig3,https://datacatalog.cookcountyil.gov/resource/y282-6ig3.csv,"$select=count(*)&$where=substring(pin,1,10) in (500-pin chunks; 11 chunks)",,11,2026-11-24,work/ward_counts_y282-6ig3.csv,70e893d73fa5913d2da2ad43efe043790664f43728d179309243b385d7f4a01a,42070
+SLICE-APPEALS-BOR-7PNY,APPEALS,7pny-nedm,https://datacatalog.cookcountyil.gov/resource/7pny-nedm.csv,$where=pin10 in ({chunk_pins})&$select=<full field list>&$order=:id&$limit=50000&$offset={offset},"pin,township_code,tax_year,appealtrk,appealseq,taxcode,vol,class,appealtype,appealtypedescription,assessor_landvalue,assessor_improvementvalue,assessor_totalvalue,bor_landvalue,bor_improvementvalue,bor_totalvalue,result,changereason,changereasondescription,nochangereason,nochangereasondescription,majorclass,appellant,appellant_address,appellant_city,appellant_state,appellant_zip,attorneycode,attny,attorney_firstname,attorney_lastname,attorney_firmname,appealid,pin10,long,lat,xcoord_crs_3435,ycoord_crs_3435,pin_dash,centroid_geom,rowid",11,2026-11-24T18:05:26Z,work/captures/slice-appeals-bor-7pny-nedm.csv,6406ddea358be9b5d52d87b338e83ab1fe2eccddef949c85cff69b992e1ab7e5,120697
+SLICE-APPEALS-ASSESSOR-Y282,APPEALS,y282-6ig3,https://datacatalog.cookcountyil.gov/resource/y282-6ig3.csv,"$where=substring(pin,1,10) in ({chunk_pins})&$select=<full field list>&$order=:id&$limit=50000&$offset={offset}","pin,year,class,township_code,case_no,hearing_type,subkey,appeal_type,status,mailed_bldg,mailed_land,mailed_tot,certified_bldg,certified_land,certified_tot,change,reason_code1,reason_desc1,reason_code2,reason_desc2,reason_code3,reason_desc3,agent_code,agent_name,row_id",11,2026-11-24T18:06:57Z,work/captures/slice-appeals-assessor-y282-6ig3.csv,a3fdfc76291af5a384cf4f6eb56829cd2a09c2c466e2d80c288d5673b81cb44c,42070
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+import hashlib,os
+base="/home/greenknight/ward44-model"
+files=[
+"tables/w44_parcels_stage8.csv",
+"dossier-2e/slices/slice-a-parcel-sales.csv",
+"dossier-2e/slices/slice-b-parcel-addresses.csv",
+"dossier-2e/slices/historical/slice-historical-4f2q-h3b7.csv",
+"dossier-2e/slices/context/slice-j-tax-sale-buyers.csv",
+"dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv",
+"dossier-2e/dossier-work/h-histval/histval-tnes-dgyi.csv",
+"dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv",
+"dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv",
+"verified/stage-5/R6-assessed-values.csv",
+"dossier-2e/dossier-work/a-census/tables/donor_entity_roster.csv",
+"dossier-2e/dossier-work/b-crossmatch/donor_property_hits.csv",
+]
+for p in files:
+    h=hashlib.sha256()
+    with open(os.path.join(base,p),'rb') as f:
+        for b in iter(lambda:f.read(1<<20),b''): h.update(b)
+    print("%s  %s"%(h.hexdigest(),p))
+PY
+echo "=== stage-5 manifest R6 refs ==="; grep -i "R6\|assessed" manifests/stage-5-manifest.md
+echo "=== stage-8 manifest universe refs ==="; grep -i "w44_parcels_stage8\|5230\|5137" manifests/stage-8-manifest.md
+24775f4d6f53cf456fcd1ca8d3d886deca7949f5f6c2b1551b2b424712a907b3  tables/w44_parcels_stage8.csv
+c8f0e7e3d4f60baa484129fcbc27881a5f5448eae6fa45e751f80284d6427e8d  dossier-2e/slices/slice-a-parcel-sales.csv
+34ede6da9d9d8c7b9dc0fb8872c49affaab517dc01a6f955bb82af6395332135  dossier-2e/slices/slice-b-parcel-addresses.csv
+ef0936dbf2e46c7a6e815312cda386840089daf47faaf3b9b1f309b6033d816c  dossier-2e/slices/historical/slice-historical-4f2q-h3b7.csv
+c5e4d2652e69f9119790700ac7e113fd1d06cf8470e40fa57f34114851667cf6  dossier-2e/slices/context/slice-j-tax-sale-buyers.csv
+a81d09b939897676f88e8ef40fe1037eec335432d4b331840edb017d7c762385  dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv
+e3cd7002d22caf91de730ad0d101b7a093947a2c9c6eed71031cfa8aaedd87db  dossier-2e/dossier-work/h-histval/histval-tnes-dgyi.csv
+6406ddea358be9b5d52d87b338e83ab1fe2eccddef949c85cff69b992e1ab7e5  dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-bor-7pny-nedm.csv
+a3fdfc76291af5a384cf4f6eb56829cd2a09c2c466e2d80c288d5673b81cb44c  dossier-2e/dossier-work/i-appeals/work/captures/slice-appeals-assessor-y282-6ig3.csv
+75d7bc9653d631bac7aeed35c0e9b233ca7273c87f72dc4874ad823210c2fa48  verified/stage-5/R6-assessed-values.csv
+b278f69b45ab15ad9b6d922181602928ea4dcf88c393e801e248f24f583bd643  dossier-2e/dossier-work/a-census/tables/donor_entity_roster.csv
+599bbeb355d38af520707ebcc361ac65746b5fb38e8bde45ce990b1128989f60  dossier-2e/dossier-work/b-crossmatch/donor_property_hits.csv
+=== stage-5 manifest R6 refs ===
+    keep: pin, property_class, assessed value cols, township (Lake View=73), year cols
+R6  Assessor assessed values, township 73 recent years   CSV   uzyt-m557
+=== stage-8 manifest universe refs ===
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== sha lookup across repo ==="
+for h in 24775f4d6f53cf456fcd1ca8d3d886deca7949f5f6c2b1551b2b424712a907b3 75d7bc9653d631bac7aeed35c0e9b233ca7273c87f72dc4874ad823210c2fa48 b278f69b45ab15ad9b6d922181602928ea4dcf88c393e801e248f24f583bd643 599bbeb355d38af520707ebcc361ac65746b5fb38e8bde45ce990b1128989f60; do
+  echo "-- $h"; grep -rl "$h" . 2>/dev/null | sed 's#^./##'
+done
+echo "=== class semantics / stage 8b files ==="
+grep -rli "8b\|hashed.*class\|class.*semantic" dossier-2e --include=*.md 2>/dev/null | sed 's#^./##'
+=== sha lookup across repo ===
+-- 24775f4d6f53cf456fcd1ca8d3d886deca7949f5f6c2b1551b2b424712a907b3
+dossier-2e/dossier-work/judge-seatd-stderr.log
+dossier-2e/dossier-work/i-appeals/scout_appeals.md
+-- 75d7bc9653d631bac7aeed35c0e9b233ca7273c87f72dc4874ad823210c2fa48
+dossier-2e/dossier-work/judge-seatd-stderr.log
+deliverables/S5-census.md
+-- b278f69b45ab15ad9b6d922181602928ea4dcf88c393e801e248f24f583bd643
+dossier-2e/dossier-work/judge-seatd-stderr.log
+dossier-2e/dossier-work/c-assembly/input-verification.md
+dossier-2e/dossier-work/a-census/close-a.md
+dossier-2e/dossier-work/b-crossmatch/work/sha_verify.txt
+-- 599bbeb355d38af520707ebcc361ac65746b5fb38e8bde45ce990b1128989f60
+dossier-2e/dossier-work/judge-seatd-stderr.log
+dossier-2e/dossier-work/c-assembly/input-verification.md
+dossier-2e/dossier-work/b-crossmatch/close-b.md
+=== class semantics / stage 8b files ===
+dossier-2e/PLAN-seatD-ownership.md
+dossier-2e/slices/context/census_context.md
+dossier-2e/slices/context/close-report-context.md
+dossier-2e/DISPATCH-2E-DONOR-DOSSIER-v1.md
+dossier-2e/GATES-2e.md
+dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md
+dossier-2e/dossier-work/c-assembly/input-verification.md
+dossier-2e/dossier-work/c-assembly/close-report-2e.md
+dossier-2e/dossier-work/c-assembly/donor-development-dossier.md
+dossier-2e/dossier-work/i-appeals/close-report-appeals.md
+dossier-2e/dossier-work/i-appeals/census_appeals.md
+dossier-2e/dossier-work/b-crossmatch/close-b.md
+dossier-2e/dossier-work/judge-verdict-seatd.md
+dossier-2e/PLAN-stage-2e-donor-dossier.md
+dossier-2e/reviews/judge-verdict-v1.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== donor dossier entity refs ==="
+grep -n -i "confirmed\|BJB\|entity\|5 " dossier-2e/dossier-work/c-assembly/donor-development-dossier.md | grep -i "confirmed\|BJB" | head -40
+echo "=== class semantics refs ==="
+grep -rni "stage 8b\|stage-8b\|8b hashed\|hashed official\|class semantic" dossier-2e/PLAN-seatD-ownership.md dossier-2e/dossier-work/c-assembly/ 2>/dev/null | head -30
+echo "=== d-ownership workspace contents ==="
+ls -la dossier-2e/dossier-work/d-ownership/
+=== donor dossier entity refs ===
+17:This dossier joins three public-record streams for each donor entity that has confirmed
+58:with **confirmed in-ward property activity**. Exact-string joining of the roster against the
+59:frozen donor-role parcel extracts yields confirmed activity for exactly **five** entities:
+64:entities with confirmed hits, plus the mandatory RESOLUTIONS and tier-2 sections.
+66:**Summary of confirmed entities**
+377:### 7.1 Peak Properties — CONFIRMED
+401:### 7.2 BJB Properties, Inc. — principal-ruled entity behind "JBJ"; CONFIRMED donor, ZERO in-ward hits in the frozen slices
+404:is **BJB Properties, Inc.** — the filings' exact string ("JBJ" is a transposition). The literal 
+407:**Donor.** "BJB Properties, Inc." is a donor of record: $2,000.00 received 7/17/2024, reporting 
+410:**In-ward property — ZERO hits.** The exact string "BJB Properties, Inc." returns **no** match in 
+414:a near-miss string **"BJB Partners"** and other variants were **not** joined. The zero is therefore 
+417:**News.** Three verified ties naming BJB Properties, listed here with URL, date, and verbatim
+419:rendered only in the tier-2 appendix (§8.2). A separate tie naming "BJB Partners" (151 N
+425:  Verbatim: “Astor House was sold to a new owner in October 2012, and its units are now offered as rentals by BJB Properties, a North Side realtor known for turning single-room occupancy hotels into upscale high-rises.”  
+429:  Verbatim: “Ald. Cappleman recently convened a meeting with the Dept. of Family & Support Services, BJB Properties (the manager of 3838 N. Broadway, Ltd), Catholic Charities, and other social services to assist with the coordination of moving the residents in the 45 remaining units to safer and affordable housing.”  
+433:  Verbatim: “Behind five of those SRO building renovations, including Lake View’s Abbott Hotel, is BJB Properties LLC Principal Jamie Purcell.”  
+449:**Near-misses recorded, not attributed:** "BJB Properties, Inc." ($2,000, 7/17/2024) and employer 
+456:All other 94 roster rows are CONFIRMED donor rows.
+526:  Candidate sentence (NOT verified against a 2xx body): “The transaction refinances existing bank debt for the sponsor BJB Properties, a Chicago-based owner-operator focused on long-term holds that currently owns and manages over 70 communities.”
+=== class semantics refs ===
+dossier-2e/PLAN-seatD-ownership.md:63:   tax-reducing direction (per official class semantics from the hashed
+dossier-2e/PLAN-seatD-ownership.md:64:   official doc used in Stage 8b), listed per owner/cluster.
+=== d-ownership workspace contents ===
+total 8
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 12:46 .
+drwxrwxr-x 8 greenknight greenknight 4096 Nov 24 12:53 ..
+[0m
+[0m→ [0mRead dossier-2e/dossier-work/c-assembly/donor-development-dossier.md[90m [offset=56, limit=25][0m
+[0m→ [0mRead dossier-2e/PLAN-seatD-ownership.md[90m [offset=50, limit=25][0m
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== files with 8b in name ==="; ls -1 manifests/ | grep -i 8
+echo "=== search hashed class doc references ==="
+grep -rni "hashed" dossier-2e/PLAN-seatD-ownership.md dossier-2e/GATES-2e.md manifests/ 2>/dev/null | head -20
+echo "=== grep class semantics across dossier md ==="
+grep -rni "tax-reducing\|official class\|class 517\|class 212\|class 590" dossier-2e --include=*.md 2>/dev/null | head -25
+=== files with 8b in name ===
+stage-8-manifest.md
+=== search hashed class doc references ===
+dossier-2e/PLAN-seatD-ownership.md:63:   tax-reducing direction (per official class semantics from the hashed
+=== grep class semantics across dossier md ===
+dossier-2e/PLAN-seatD-ownership.md:63:   tax-reducing direction (per official class semantics from the hashed
+dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md:94:  official class semantics, mark which shifts are tax-relevant. Output:
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== all files mentioning 'official' class semantics or hashing ==="
+grep -rli "class semantics\|official doc\|hashed official\|tax-reducing" . --include=*.md --include=*.txt 2>/dev/null | sed 's#^./##'
+echo "=== stage-8b section in stage-8-manifest / plan ==="
+grep -rni "stage 8b\|stage-8b\|8b" manifests/stage-8-manifest.md dossier-2e/PLAN-seatD-ownership.md dossier-2e/GATES-2e.md 2>/dev/null | head -20
+=== all files mentioning 'official' class semantics or hashing ===
+dossier-2e/PLAN-seatD-ownership.md
+dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md
+dossier-2e/dossier-work/judge-verdict-seatd.md
+ledger.md
+HANDOFF-2026-11-23-WARD44-MODEL.md
+=== stage-8b section in stage-8-manifest / plan ===
+dossier-2e/PLAN-seatD-ownership.md:64:   official doc used in Stage 8b), listed per owner/cluster.
+dossier-2e/GATES-2e.md:99:  stages 1,2,4,5 only; stages 7/8b gate-passed copies are NOT in verified/
+dossier-2e/GATES-2e.md:112:  gap for stages 7/8b (L4); interactive HTML render verification (L3); the
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== ledger hashed/class ==="; grep -ni "hashed\|class semantic\|8b" ledger.md | head -20
+echo "=== handoff hashed/class ==="; grep -ni "hashed\|class semantic\|8b" HANDOFF-2026-11-23-WARD44-MODEL.md | head -20
+echo "=== possible hashed files anywhere ==="; find . -type f \( -iname "*hash*" -o -iname "*class*semantic*" -o -iname "*official*" \) 2>/dev/null | sed 's#^./##'
+=== ledger hashed/class ===
+24:- Manifest: manifests/stage-1b-manifest.md sha256 a145ce7081ff4a6b6c9b40d356fb3f0152a4c8b949dbe6e7a73b296215760546 (commit d4ad2fc)
+116:- Manifest: manifests/stage-5-manifest.md sha256 07b6368789a9fe03f12e03e2abe0e7ae8b2432bd92e83d0d14c42ac9e2cad5c6
+155:- Strawman sha256 d0419ba2451f3cf65af50ad56777bcbf173b7896a468bff231dcb307a6f5aef2 (pre-micro; current on disk is +77 bytes)
+197:## Stage 8b — class translation + revised prototypes (gate PASS via rescue close, 2026-11-23)
+199:- Gate: PASS — 54/54 codes mapped to hashed official doc (orchestrator diff-verified);
+216:- All artifacts through 8b committed and pushed (github.com/dk514506-jpg/ward44-precinct-model).
+=== handoff hashed/class ===
+33:  polygons, 5,230 in-ward, PIN10 join 98.4%, aggregate R5 to pin10 first) · 8b
+34:  class translation (54 codes -> 8 plain buckets from hashed official doc;
+35:  value_per_m2; single-panel statics p8b_*; f8_value_per_m2.png; interactive).
+71:  stage-0-charter ... stage-8b area; repo pushed through pause commit)
+=== possible hashed files anywhere ===
+[0m
+[0m→ [0mRead ledger.md[90m [offset=195, limit=25][0m
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== search for class mapping artifacts ==="
+grep -rli "8 plain\|plain bucket\|class_translat\|class translation\|bucket" . --include=*.py --include=*.md --include=*.csv --include=*.json 2>/dev/null | sed 's#^./##' | head -30
+echo "=== stage-8-manifest content ==="
+cat manifests/stage-8-manifest.md
+=== search for class mapping artifacts ===
+ledger.md
+maps/render_stage8b_interactive.py
+maps/enrich_area.py
+maps/translate_classes.py
+maps/render_stage8b.py
+tables/class_translation.csv
+deliverables/curatorial-report-2e.md
+deliverables/S8b-census.md
+deliverables/docent-legibility-review.md
+briefs/S8b-brief.md
+HANDOFF-2026-11-23-WARD44-MODEL.md
+=== stage-8-manifest content ===
+# STAGE 8 MANIFEST — prototype precinct-detail maps (locked 2026-11-23)
+# Polling overlay: RULED OUT for now (principal 2026-11-23, no current public layer;
+# declared gap with named unblock: campaign-supplied list or FOIA).
+
+## Retrieval items (fetch once, spatial-clip to M4 locally)
+P1  PARCEL POLYGONS  GeoJSON  77tz-riq7 (2021 parcel layer)
+    https://datacatalog.cookcountyil.gov/resource/77tz-riq7.geojson?$select=pin10,pinu,parceltype,the_geom&$where=within_box(the_geom,41.97,-87.67,41.92,-87.63)&$limit=20000
+    expect ~16,923 features, ~7.3MB; clip to M4 -> ~5,230 in-ward
+P2  OSM STREET NETWORK  Overpass JSON  (UA + backoff per stage-7c conventions)
+    way[highway~"^(residential|primary|secondary|tertiary|living_street|service|pedestrian|unclassified)$"](41.92,-87.67,41.97,-87.63); out geom;
+    expect several hundred ways in-ward
+P3  OSM SIGNALS + CROSSINGS  same session
+    node[highway=traffic_signals](bbox); node[highway=crossing](bbox); out;
+    expect ~167 signals (scout-verified)
+P4  CPS SCHOOLS  CSV  pb6d-zzuh (SY2526): $where=within_box(the_geom,...) -> 17
+P5  LIBRARIES  CSV  x8fc-8rcq: bbox -> 3 (clip to M4)
+P6  PARKS  ArcGIS FeatureServer layer 2 (CPD_Boundaries): bbox envelope query -> 30
+    https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/CPD_Boundaries/FeatureServer/2/query?geometry=-87.67,41.92,-87.63,41.97&geometryType=esriGeometryEnvelope&inSR=4326&outFields=label&f=geojson
+P7  OSM WORSHIP + COMMUNITY CENTRES  same Overpass session
+    (amenity=place_of_worship ~50; amenity=community_centre ~9; out center)
+
+## Join rules (from scout, binding)
+- Aggregate R5 attributes to pin10 (sum assessed values? NO — for base parcels use
+  the parcel's own class/value from R5's pin10-level rollup; condo units aggregate:
+  unit count + summed assessed value per building; document the aggregation).
+- never trust chicagoward; spatial clip only. Parcels=2021 vintage label; parks=2016.
+
+## Prototype renders (4 precincts: 44003 A, 44017 B, 44019 E, 44002 F)
+- STATIC PNG per precinct (~150dpi): precinct boundary; parcel polygons filled by
+  building class (R5 property_class rollup, legend included), assessed-value-per-lot
+  as a second panel OR graduated border — BOTH encodings in the prototype round;
+  streets as centerlines (class-weighted line width); signals/crossings points;
+  schools/libraries/parks/worship/community_centre anchors (distinct markers, labeled);
+  transit overlay (f5f convention); title + vintage footnote.
+- INTERACTIVE: maps/prototype_interactive.html — folium, ward-wide but zoomable,
+  with layer toggles (parcels / streets / anchors / transit), precinct-boundary
+  click highlighting the 4 prototypes; parcel popups: PIN10, class, assessed value.
+- deliverables/S8-census.md: per-item URL/sha/count, join stats, method, shas of outputs.
+- Close: last line `S8-OK`. Max ~90 turns (fetches + 8 statics + html). No cleanup.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== class_translation.csv (head) ==="; sed -n '1,12p' tables/class_translation.csv
+echo "=== rows ==="; wc -l tables/class_translation.csv
+echo "=== relevant columns in S8b brief ==="; grep -ni "hash\|official\|bucket\|tax" briefs/S8b-brief.md | head -15
+=== class_translation.csv (head) ===
+code,official_code,official_description,bucket,ambiguous,parcels
+211,2-11,"Apartment building with 2 to 6 units, any age",flat_2_6,,1470
+299,2-99,Residential condominium,condominium,,1038
+206,2-06,"Two-or-more story residence, over 62 years of age, 2,201 to 4,9999 square feet",single_family,,275
+315,3-15,"Two-or-three story, non-fireproof corridor apartments or California type apartments, interior entrance",multifamily_7plus,YES,244
+EX,EX,Exempt Property,institutional_exempt,,239
+278,2-78,"Two-or-more story residence, up to 62 years of age, 2,001 to 3,800 square feet",single_family,,219
+212,2-12,"Mixed-use commercial/residential building with apartment and commercial area totaling 6 units or less and below 20,000 square feet of building area",commercial_mixed,,219
+295,2-95,Individually owned townhome or row house up to 62 years of age,single_family,,179
+NO-R5,NO-R5,"No R5 class record joined for this PIN10 (declared gap, not a CCAO code)",special_unclear,,157
+391,3-91,"Apartment building over three stories, seven or more units",multifamily_7plus,,131
+210,2-10,"Old style row house (townhome), over 62 years of age",single_family,,127
+=== rows ===
+55 tables/class_translation.csv
+=== relevant columns in S8b brief ===
+3:## Task 1 — Official class-code translation table (load-bearing, verify first)
+4:- Retrieve the official Cook County Assessor property-class-code documentation
+8:- Build tables/class_translation.csv: code, official_description, bucket
+15:  bucket assignment AMBIGUOUS in the census and use the doc's nearest definition.
+23:- SINGLE PANEL per precinct: parcels filled by BUCKET (6-8 colors, colorblind-safe,
+24:  special_unclear/exempt = grey); bucket legend with plain-English names + counts.
+33:- Rebuild maps/prototype_interactive.html: bucket-colored parcels, popups with
+34:  PIN10, plain-English class bucket + original code, assessed value, value/m2,
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+import csv,os,collections
+base="/home/greenknight/ward44-model"
+def group_counts(p, keycols, valcols, show=2):
+    fp=os.path.join(base,p); g=collections.defaultdict(list)
+    with open(fp,newline='',encoding='utf-8-sig',errors='replace') as f:
+        for r in csv.DictReader(f):
+            k=tuple(r[c] for c in keycols)
+            if len(g[k])<12: g[k].append({c:r.get(c) for c in valcols})
+    mult=[(k,v) for k,v in g.items() if len(v)>1]
+    print("=== %s key=%s : groups_with_multiple(sample cap)=%d"%(p,keycols,len(mult)))
+    for k,v in mult[:show]:
+        print("   key",k,"n_sample",len(v))
+        for row in v[:4]: print("      ",row)
+# SLICE-B multiple owners per pin10-year?
+group_counts("dossier-2e/slices/slice-b-parcel-addresses.csv",["pin10","year"],["pin","owner_address_name","mail_address_name"],1)
+# HISTVAL multiple pin14 per pin10-year?
+group_counts("dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv",["pin10","year"],["pin","mailed_tot","certified_tot","board_tot"],1)
+# R6 multiple pin14 per derived pin10-year?
+fp=os.path.join(base,"verified/stage-5/R6-assessed-values.csv"); g=collections.defaultdict(list)
+with open(fp,newline='',encoding='utf-8-sig',errors='replace') as f:
+    for r in csv.DictReader(f):
+        k=(r['pin'][:10],r['year'])
+        if len(g[k])<12: g[k].append((r['pin'],r['mailed_tot'],r['certified_tot'],r['board_tot'],r['class']))
+mult=[(k,v) for k,v in g.items() if len(v)>1]
+print("=== R6 pin10-year groups with >1 pin14: %d (sample)"%len(mult))
+for k,v in mult[:2]:
+    print("   key",k,"rows",v[:5])
+PY
+=== dossier-2e/slices/slice-b-parcel-addresses.csv key=['pin10', 'year'] : groups_with_multiple(sample cap)=24126
+   key ('1420118044', '2018') n_sample 12
+       {'pin': '14201180441021', 'owner_address_name': 'CHELSEA KIELY', 'mail_address_name': 'CHELSEA KIELY'}
+       {'pin': '14201180441024', 'owner_address_name': 'WAVELAND RACINE CONDOS', 'mail_address_name': 'WAVELAND RACINE CONDOS'}
+       {'pin': '14201180441007', 'owner_address_name': 'MARGARET M MCCLOSKEY', 'mail_address_name': 'MARGARET M MCCLOSKEY'}
+       {'pin': '14201180441003', 'owner_address_name': 'KRISTY BROOKS', 'mail_address_name': 'KRISTY BROOKS'}
+=== dossier-2e/dossier-work/h-histval/histval-uzyt-m557.csv key=['pin10', 'year'] : groups_with_multiple(sample cap)=18910
+   key ('1420108039', '1999') n_sample 6
+       {'pin': '14201080391001', 'mailed_tot': '28424', 'certified_tot': '28424', 'board_tot': '28424'}
+       {'pin': '14201080391002', 'mailed_tot': '23340', 'certified_tot': '23340', 'board_tot': '23340'}
+       {'pin': '14201080391003', 'mailed_tot': '29447', 'certified_tot': '29447', 'board_tot': '29447'}
+       {'pin': '14201080391004', 'mailed_tot': '28424', 'certified_tot': '28424', 'board_tot': '28424'}
+=== R6 pin10-year groups with >1 pin14: 21515 (sample)
+   key ('1405102036', '2022') rows [('14051020361001', '25000', '25000', '25000', '299'), ('14051020361002', '25000', '25000', '25000', '299'), ('14051020361003', '25000', '25000', '25000', '299'), ('14051020361004', '25000', '25000', '25000', '299'), ('14051020361005', '25000', '25000', '25000', '299')]
+   key ('1405102037', '2022') rows [('14051020371001', '28001', '28001', '28001', '299'), ('14051020371002', '29001', '29001', '29001', '299'), ('14051020371003', '30000', '30000', '30000', '299'), ('14051020371004', '14000', '14000', '14000', '299'), ('14051020371005', '34000', '34000', '34000', '299')]
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== grep list refs ==="; grep -rni "grep list\|grep-list\|facts-only grep\|NO CHARACTER\|banned.*term" dossier-2e --include=*.md 2>/dev/null | head -25
+echo "=== close-report-d schema refs ==="; grep -rni "close-report-d\|close report.*schema\|standing schema" dossier-2e --include=*.md 2>/dev/null | head -15
+=== grep list refs ===
+dossier-2e/PLAN-seatD-ownership.md:73:- Reductions and ratios are numbers; no characterization anywhere. Facts-only
+dossier-2e/PLAN-seatD-ownership.md:74:  grep list applies to all deliverables.
+dossier-2e/CHARGE-2E-SLICES-CONTEXT-v1.md:128:- No donor work of any kind; no characterization; no analysis. Names in these
+dossier-2e/slices/context/close-report-context.md:31:| **A4** no donor capture / no donor analysis / no Census API call | **PASS** | no sales/address/PTAX/roster capture, no join, no characterization; no `api.census.gov` request was made. |
+dossier-2e/slices/context/close-report-context.md:148:no eviction probing, no joins to donors, no characterization of names, no CRS
+dossier-2e/DISPATCH-2E-DONOR-DOSSIER-v1.md:72:- Facts-only: the charge's grep list applies to every deliverable; zero hits.
+dossier-2e/GATES-2e.md:94:- Facts-only grep: 0 hits. INTERPRETATION paragraphs: 0 (none needed).
+dossier-2e/GATES-2e.md:105:  HEAD drift (reported, not reconciled); facts-only grep 0 hits both files.
+dossier-2e/GATES-2e.md:110:  consolidated ambiguities filled; facts-only grep re-run: 0 hits.
+dossier-2e/GATES-2e.md:128:- Handoff shas reproduced by orchestrator, 0 mismatches. Facts-only grep 0 hits.
+dossier-2e/GATES-2e.md:163:  the report clean: facts-only grep 0 hits confirmed by the orchestrator.
+dossier-2e/GATES-2e.md:175:  URL+date+verbatim sentence, 0 missing fields); facts-only grep: 1 hit =
+dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md:105:- Facts-only: the charge's grep list applies to every deliverable; reductions,
+dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md:106:  ratios and clusters are numbers with mechanisms; no characterization of any
+dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md:143:  dossier-entity overlaps labeled by mechanism; facts-only grep 0 hits.
+dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md:153:- No messaging, framing, or recommendation. No characterization of any actor.
+dossier-2e/dossier-work/judge-prompt-seatd.md:41:   is the mechanism-labeling airtight; grep-list applicability?
+dossier-2e/dossier-work/c-assembly/close-report-2e.md:56:- **A6 (facts-only grep):** the charge's stem list was scanned across the dossier and the news
+dossier-2e/dossier-work/c-assembly/close-report-2e.md:162:5. **Facts-only grep vs a quoted news sentence (Seat C).** The charge exempts verbatim-quoted
+dossier-2e/dossier-work/c-assembly/close-report-2e.md:196:## 5. Facts-only grep result (charge A6)
+dossier-2e/dossier-work/c-assembly/DISPATCH-seatC-v1.md:57:- Facts-only: the charge's grep list applies to every deliverable (zero hits;
+dossier-2e/dossier-work/i-appeals/census_appeals.md:4:Facts only. No analysis, no joins, no characterization.
+dossier-2e/dossier-work/a-census/DISPATCH-seatA-v1.md:44:- Facts-only: the charge's grep list applies to your deliverables.
+dossier-2e/dossier-work/b-crossmatch/DISPATCH-seatB-gap1.md:33:- STEP 3: re-run your facts-only grep (0 hits required); update close-b.md
+dossier-2e/dossier-work/b-crossmatch/close-b.md:946:- **Facts-only grep (the 15 A6 editorial stems, CHARGE-2E-DONOR-DOSSIER-v2 acceptance A6)** over
+=== close-report-d schema refs ===
+dossier-2e/DISPATCH-2E-DONOR-DOSSIER-v1.md:59:  TIER-2 appendix, FACTS ONLY banner), G6 close report schema per the charge.
+dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md:151:- G6 CLOSE REPORT: dossier-2e/close-report-2e.md — schema: (1) per-goal DONE/
+dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md:101:  close-report-d.md per the standing schema.
+dossier-2e/dossier-work/c-assembly/DISPATCH-seatC-v1.md:52:- G6 CLOSE REPORT: dossier-2e/close-report-2e.md schema per the charge:
+dossier-2e/reviews/v1-fix-map.md:17:| 11 | MINOR | FIXED — A3 absence trail minimums (>=3 sources, >=5 string variants, query date); close report path + schema defined (G6: dossier-2e/close-report-2e.md). |
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+import csv,collections
+p="tables/w44_parcels_stage8.csv"
+c=collections.Counter()
+with open(p,newline='',encoding='utf-8-sig',errors='replace') as f:
+    for r in csv.DictReader(f): c[r['pin10']]+=1
+dups={k:v for k,v in c.items() if v>1}
+print("rows",sum(c.values()),"distinct",len(c),"dup_rows",sum(c.values())-len(c),"dup_PINs",len(dups),"extra_rows",sum(v-1 for v in dups.values()))
+PY
+rows 5230 distinct 5137 dup_rows 93 dup_PINs 49 extra_rows 93
+[0m
+[0m# [0mTodos
+[✓] Verify existence + row counts + headers for all 12 frozen inputs
+[✓] Verify implicitly-needed files (manifests, census_histval.md, donor dossier, class semantics, plan)
+[✓] Verify column availability for each analysis goal (HISTVAL owner names, SLICE-B mail_address_name, BOR attorney/appellant, SLICE-A sale_price/year, R6 class)
+[✓] Re-derive baselines (pin10 universe, HISTVAL coverage, R6, BOR/Assessor rows, overlap years)
+[✓] Check shas against manifests and workspace/writable-scope coherence
+[•] Compose review with exact sections under 1300 words
+[0m
+JUDGE_EXIT=0
