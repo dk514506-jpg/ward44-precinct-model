@@ -99,3 +99,16 @@
   stages 1,2,4,5 only; stages 7/8b gate-passed copies are NOT in verified/
   (wayfinding break, label L4); Q6 — interactive HTML render-verification still
   an open gap carried on the object itself.
+
+## CHARGE-2E-WORKSPACE-CURATORSHIP-v3 — CLOSED (all goals DONE)
+- Curator seat: G1-G4 + G6 DONE; A0 baseline discipline held through a mid-run
+  HEAD drift (reported, not reconciled); facts-only grep 0 hits both files.
+- Docent seat: G5 DONE (gated PASS, see prior entry).
+- G6 consolidation: PENDING-DOCENT replaced with docent per-goal status;
+  measured difference recorded (docent produced 5 label proposals L1-L5 + a
+  6th wayfinding item; the consolidation brief said 4 — recorded, not tuned);
+  consolidated ambiguities filled; facts-only grep re-run: 0 hits.
+- Principal ratifications owed (proposals, not applied): verified/ promotion
+  gap for stages 7/8b (L4); interactive HTML render verification (L3); the
+  docent's prioritized legibility fix list; the curator's exhibition proposals
+  and conservation treatments.
