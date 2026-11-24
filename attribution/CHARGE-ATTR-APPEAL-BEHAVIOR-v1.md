@@ -101,9 +101,45 @@ appeal_decisions.csv and sale_ratios.csv (superseded by the -v2 artifacts).
 - A7 boundary: writes ONLY inside attribution/behavior/. FALSIFIER: any file
   outside, or any git write.
 
-## NON-GOALS
-No retrieval; no new captures; no messaging or characterization; no edits to
-any existing artifact; no cost figures.
+## AMENDMENT RECORD 2026-11-24 (post judge-lens-1; findings M1-M8 folded)
+- M1 (wording correction): the amendment's "outcome_status_as_filed and
+  outcome_change_as_filed are EMPTY on every row" is corrected — measured:
+  outcome_status_as_filed empty on 100% of rows BOTH legs; outcome_change_as_filed
+  empty on all 120,697 BOR rows but populated on 34,560 of 42,070 Assessor rows
+  ('closed' 34,468, 'closed pending c of e' 92) with DISPOSITION strings that
+  carry no change-value token. The operative rule stands: no change value
+  exists on the Assessor leg; Assessor rows outcome UNMAPPED.
+- M2 (reporting requirement): G1 additionally carries
+  `decisions_excluded_blank_owner` — the count of decision rows whose
+  pin10-year has ONLY BLANK-status owner rows (judge-measured: 1,437), so
+  decision_row_count reconciles against the 162,767 source rows.
+- M3 (column named): G1/G2's "certified-stage reduction dollars" = the exact
+  column `reduction_mailed_to_certified_dollars` (the D3 convention: the
+  certified-stage delta is mailed minus certified). No other reading.
+- M4 (events column named): G1's events = `reduction_events_total`
+  (all stages, as named in reduction_by_owner.csv); the phrase "certified-
+  stage events" is struck; no appeal_reductions.csv dependency.
+- M5 (literal names): G3/G4 use the v2 header names verbatim:
+  attorney_lastname_as_filed, attorney_firmname_as_filed,
+  agent_name_as_filed.
+- M6 (entity key defined): the practitioner entity is (a) BOR: the verbatim
+  pair (attorney_lastname_as_filed, attorney_firmname_as_filed), output as
+  two columns + a concatenated `practitioner_key` string; (b) Assessor:
+  agent_name_as_filed. G4's >=3 threshold counts DISTINCT owner strings
+  served by that entity key.
+- M7 (role-class vocabulary): role-class derives from source_dataset
+  (BOR -> attorney layer; ASSESSOR -> agent layer); the as-filed role code
+  (attorney_code_as_filed: Attorney / Individual/Pro Se / Exempt) rides as
+  its own verbatim column; rows with a blank practitioner field are
+  UNATTRIBUTED and counted, never dropped.
+- M8 (input cleanup): ownership_clusters.csv and appeal_reductions.csv are
+  REMOVED from FROZEN INPUTS and from A1 (now 3 inputs: owner_year,
+  reduction_by_owner, appeal_decisions-v2) — no goal consumed them and the
+  cluster file has no owner-keyed join path.
+
+## AMENDED ACCEPTANCE NOTE
+A1's sha table covers the 3 remaining inputs; all other acceptance items
+unchanged. The systematic_flag rule is unchanged except M3's named column.
 
 ## DISPATCH NOTE
 Staged. Awaits the principal's explicit dispatch order (standing law
