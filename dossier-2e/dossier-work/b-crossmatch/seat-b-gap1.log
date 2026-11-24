@@ -1,0 +1,20 @@
+GAP-1 is closed. Summary:
+
+**Retrieval (manifest-locked first).** Both SUP-001/SUP-002 rows were written into `source_manifest_b.csv` with `PENDING-AT-CAPTURE` before any network call, then finalised at capture. No block (HTTP 200 on all 51 chunks), declaration_id set non-empty (19,765) — neither STOP condition fired.
+
+- **R1** it54-y4c6 → 19,765 rows, `fb311626…ee4b06`, 11 chunks = the same 5,137-pin10 universe as my G3 run
+- **R2** dwt7-rycp → 9,607 buyer rows, `6eaa5fe3…c112`, 40 chunks
+
+**The key corroboration:** R1's 19,765 rows are the exact count of the frozen SLICE-C, and the per-pin10 multiset is identical (0 rows either-side-only). The recovery re-expressed the same declaration universe with the key the frozen file lacked.
+
+**Join result: 0 new exact hits.** No row was appended — `donor_property_hits.csv` is byte-identical (`599bbeb3…`, 137 rows). One new near-miss (`JONATHAN PIZER` → R0076, TOKEN-SET-EQUAL, PIN 1421306038/44012) quarantined in tier-2, 45 → 46 rows (`9c9f2669…`).
+
+I did not accept the zero on one code path. Three independent checks: a second flat-CSV implementation returned 0; every distinctive roster surname in the 7,435 buyer strings is a *different individual* (`KENNETH ANDREW KOEHLER`, `THOMAS SILVERSTEIN`, `JAY B JOYCE`, `JABEN ROSS TEMPLE`); and each named entity — Peak, BJB, JBJ, JAB, DLG, GB, Koehler, Borovicka — is 0 on both exact and substring, so §7's resolutions stand unchanged.
+
+Two things worth flagging beyond the dispatch text:
+
+1. **it54-y4c6 now carries `declaration_id`** on the live endpoint — the frozen SLICE-C does not. That schema drift is why the original GAP-1 declaration was correct at the time and the recovery is possible now. I recorded it in AMBIGUITY 4 and left the frozen file untouched.
+2. **Data-shape quirks declared, not corrected:** 1,955 duplicate (declaration_id, buyer_name) rows and 7 empty buyer names. Neither affects the result (no duplicates are roster matches), and collapsing them would have been a silent field edit.
+
+`close-b.md` now has §14 with per-chunk retrieval counts, the verbatim join code, the three-way zero justification, and the updated HANDOFF block. The tier-2 rewrite preserved all 45 original rows verbatim (checked against HEAD); the only 15 facts-only grep hits were my own enumeration of the stem list, which I rewrote out so the report greps clean. All new files are inside `b-crossmatch/`; no git writes, no deletions.
+SEAT_EXIT=0

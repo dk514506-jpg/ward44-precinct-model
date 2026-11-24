@@ -149,3 +149,16 @@
   files" falsely (dwt7-rycp was never captured; slice-c-ptax203 omitted
   declaration_id in its field selection). Authoring error recorded. Closure
   micro-continuation dispatched (bounded retrieval + deferred join).
+
+## PHASE B MICRO-CONTINUATION (GAP-1 CLOSURE) — GATED PASS
+- Bounded retrieval: 5,137-pin10 PTAX declaration supplement + 9,607
+  additional-buyer rows (dwt7-rycp); both sha-reproduced by the orchestrator.
+- Join result: 0 new exact hits — roster entities are NOT among the additional
+  buyers (exact/substring/normalized all zero, justified in close-b.md §14);
+  additional buyers are co-buyers on transactions already attributed. Tier-2
+  gained 1 row (46 total); hits remain 137.
+- Data-shape quirks declared, not corrected: 1,955 duplicate
+  (declaration_id,buyer_name) rows; 7 empty buyer names.
+- Seat self-caught grep contamination (its own stem enumeration) and rewrote
+  the report clean: facts-only grep 0 hits confirmed by the orchestrator.
+- GAP-1 CLOSED. Phase B complete — Seat C launched on this gate.

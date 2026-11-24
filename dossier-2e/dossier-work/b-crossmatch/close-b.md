@@ -533,18 +533,17 @@ a promoted dossier table and is NOT part of the exact-name hits file.
 
 ## 11. Declared gaps (named blockers)
 
-- **GAP-1 (G3 exception (i), dwt7-rycp additional-buyers recovery) — NOT PERFORMABLE on frozen
-  material.** The charge says dwt7-rycp buyer names join to the main PTAX capture via
-  `declaration_id` "present in both captured files." At disk: (a) the frozen reference set
-  contains **no dwt7-rycp capture** — the slices seat declared `SLICE-C-ADDL-BUYERS` (dwt7-rycp,
-  schema `declaration_id,buyer_name`) **EMPTY**, named blocker "no PIN field; slicing would
-  require an out-of-scope join" (`slices/close-report-slices.md` §5, `slices/census.md`);
-  (b) `slice-c-ptax203.csv` (it54-y4c6) has **no `declaration_id` column** and no
-  additional-buyer-name field. Moreover, the one PTAX companion that was captured
-  (`slice-c-additional-pins.csv` = ay2h-5hx3) carries `declaration_id` → `pin` but **no buyer
-  name**, so even that PIN/declaration bridge exposes no additional name-join surface. Therefore
-  no dwt7-rycp buyer-name surface exists in the frozen inputs and the recovery cannot run without
-  retrieval, which is forbidden. **Not fabricated; declared.**
+- **GAP-1 (G3 exception (i), dwt7-rycp additional-buyers recovery) — CLOSED 2026-11-24 by bounded
+  NEW retrieval under DISPATCH-seatB-gap1 (amendment A-2).** Original declaration (verbatim
+  status at first close): the recovery was **NOT PERFORMABLE on frozen material** because (a) the
+  frozen reference set contained **no dwt7-rycp capture** — `SLICE-C-ADDL-BUYERS` was declared
+  **EMPTY** (`slices/close-report-slices.md` §5, `slices/census.md`); (b) `slice-c-ptax203.csv`
+  carried **no `declaration_id` column**; and (c) `slice-c-additional-pins.csv` (ay2h-5hx3)
+  carried `declaration_id` → `pin` but no buyer name. **Not fabricated; declared.**
+  The dispatch lifted the no-retrieval constraint for two bounded endpoints only. Both were
+  captured, verified, and joined — see **§14 GAP-1 CLOSURE** for counts, code, shas, and the
+  measured result (**0 new exact hits; 1 new near-miss**). The former blocker is resolved, not
+  waived: the outcome is a measured true zero, not an unperformed step.
 - **GAP-2 — No permit/applicant name surface.** The verified permit table R3-permits.csv carries
   no applicant/owner names (charge front matter), so "permit ref" joins are impossible; property
   attribution rests on parcel sales, PTAX-203, and parcel-address owner captures. Charge-acknowledged.
@@ -573,8 +572,13 @@ a promoted dossier table and is NOT part of the exact-name hits file.
 3. **SLICE-B owner vs mail double-count.** Taken: merge both fields per source row (one hit row),
    report per-field counts separately. Alternative (two rows per record) rejected as double-counting.
 4. **declaration_id exception premise.** Charge asserts `declaration_id` is "present in both
-   captured files"; at disk it is present only in the additional-PINS file (which has no names),
-   and absent from the main PTAX capture. Taken: declare unperformable (GAP-1); never re-retrieve.
+   captured files"; at first close it was present only in the additional-PINS file (which has no
+   names), and absent from the main PTAX capture. Taken then: declare unperformable (GAP-1);
+   never re-retrieve. **Resolved 2026-11-24:** on re-probe, live it54-y4c6 **now exposes
+   `declaration_id`** (schema changed upstream since the slice freeze). The key premise of A-2 is
+   therefore satisfiable against live data even though it was not satisfiable against the frozen
+   capture. The frozen `slice-c-ptax203.csv` remains without the column and was **not** modified;
+   the recovery ran against the two manifest-locked supplements instead. See §14.
 5. **Single-token generic near-misses.** Taken: exclude lone generic tokens from the tier-2 file
    (documented list in §8); do not attribute.
 6. **Precinct sentinel conflicts.** Parcels pin10 `1420999001` (7 precincts) and `1421999001`
@@ -596,15 +600,366 @@ a promoted dossier table and is NOT part of the exact-name hits file.
 | artifact | path (relative to b-crossmatch) | sha256 | rows |
 |---|---|---|---|
 | donor property hits | `donor_property_hits.csv` | `599bbeb355d38af520707ebcc361ac65746b5fb38e8bde45ce990b1128989f60` | 137 |
-| tier-2 unverified | `donor_tier2_unverified.csv` | `806d8aa1defa992d69763c7ac33338be2b7d881b5410f37878be0613a43f6163` | 45 |
+| tier-2 unverified | `donor_tier2_unverified.csv` | `9c9f2669bdb0e39da684e051cffb07ff34a9338b85ea9ba8b745dc18c13815d0` | 46 |
 | historical context (support) | `matched_pin_history_context.csv` | `3bfb550513158eeb70abda8e443507e97dfe0ee70949c74c1b8c5db9442c7078` | 25 |
-| CRS capture manifest | `source_manifest_b.csv` | `aa28477eff4646e34a01da5c81ddc742e6c6f3a5149b8e0eca099ffb3e58a221` | 93 |
+| CRS capture manifest (+2 SUP rows) | `source_manifest_b.csv` | `a5f2425eb7d752b65e33ffc7cdf028a1c6ed69ab21be5a0ce85ac7717e6788d8` | 95 |
+| supplement: PTAX declarations (R1) | `supplement-ptax-declarations.csv` | `fb311626798ce2ccdde4fc969c651dfeb3338f984399bb3e1b405fa0b6ee4b06` | 19,765 |
+| supplement: additional buyers (R2) | `supplement-additional-buyers.csv` | `6eaa5fe34b1e8a97b1dea4504c74f000ee42d2f221f16b1c62588905dd87c112` | 9,607 |
 | close report | `close-b.md` | (this file) | — |
+
+**Updated 2026-11-24 (GAP-1 closure).** `donor_property_hits.csv` is **byte-identical** to the
+first close (`599bbeb3…`) — the recovery produced **0** new exact rows, so nothing was appended
+and the file was not rewritten. `donor_tier2_unverified.csv` changed `806d8aa1…` → `9c9f2669…`,
+45 → **46 rows** (+1 near-miss `JONATHAN PIZER`; no existing row altered). `source_manifest_b.csv`
+grew 93 → **95 rows** with the two manifest-locked retrieval rows SUP-001/SUP-002.
 
 One-line goal status: **G3 DONE** (137 exact hits, 5 entities, 14 PINs; join code printed;
 byte-reproducible). **G3c DONE** (93 polite per-entity CRS free-index queries; counts and
-limitations in §9; no bulk/images/cart; no block encountered). No cost figures written.
+limitations in §9; no bulk/images/cart; no block encountered). **GAP-1 CLOSED** (§14): 19,765
+declaration rows + 9,607 additional-buyer rows recovered, exact-joined, **0 new exact hits, 1 new
+near-miss** — a measured true zero, not an unperformed step. No cost figures written.
 
 Seat C inputs: `donor_property_hits.csv` (promote to `tables/`), `donor_tier2_unverified.csv`
 (promote to `tables/`; render as UNVERIFIED only), and optionally
 `matched_pin_history_context.csv` as labeled PIN-history context.
+
+---
+
+## 14. GAP-1 CLOSURE (2026-11-24) — dwt7-rycp PTAX Additional Buyers recovery
+
+Authority: `DISPATCH-seatB-gap1.md` under DISPATCH-2E-DONOR-DOSSIER-v1 / CHARGE-2E-DONOR-DOSSIER-v2
+amendment **A-2**. Bounded to two endpoints on `illinois-edp.data.socrata.com`. Same Seat B role
+continuing its own phase; the join authority, normalization, and variant table are **unchanged**
+from §3 (no new variants, no fuzzy matching, no field corrected).
+
+### 14.1 STEP 1 — retrieval (manifest locked BEFORE capture)
+
+Two rows were appended to `source_manifest_b.csv` **before any network capture**, by
+`supp_manifest_lock.py` (SUP-001, SUP-002, `sha256 = PENDING-AT-CAPTURE`). After capture the same
+rows were finalised in place with measured counts, timestamp, and sha256
+(`captured_at 2026-11-24T16:40:47Z`). The manifest keeps its original 15-column schema; the new
+rows are appended and existing CRS-001…CRS-093 rows are untouched.
+
+| capture | dataset | select / where | chunks | rows | sha256 |
+|---|---|---|---:|---:|---|
+| SUP-001 | it54-y4c6 | `$select=declaration_id,line_1_primary_pin`; `$where line_1_county='Cook' AND substring(replace(line_1_primary_pin,'-',''),1,10) IN (<≤500 pin10>)` | 11 | 19,765 | `fb311626798ce2ccdde4fc969c651dfeb3338f984399bb3e1b405fa0b6ee4b06` |
+| SUP-002 | dwt7-rycp | `$select=declaration_id,buyer_name`; `$where declaration_id IN (<≤500 declaration_id from SUP-001>)` | 40 | 9,607 | `6eaa5fe34b1e8a97b1dea4504c74f000ee42d2f221f16b1c62588905dd87c112` |
+
+Outputs: `supplement-ptax-declarations.csv`, `supplement-additional-buyers.csv` (both in this
+workspace). Chunk sets for SUP-001 are **exactly** the 11 chunk sets of the frozen G3 run
+(`slices/work/universe.json`: 5,137 distinct pin10 → 500×10 + 137). Every chunk was
+count-verified (`$select=count(*)` == fetched) before acceptance; pagination `$limit=50000`;
+`$order=:id`. Per-chunk rows/expectations are in `work/gap1_retrieval.jsonl` and
+`work/gap1_retrieve.log`; totals in `work/gap1_capture_summary.json`. **No block encountered**
+(HTTP 200 on every chunk); **declaration_id set was not empty**.
+
+**Retrieval reconciliation (independent of the dispatch).** SUP-001 returned **19,765 rows** — the
+exact row count of the frozen `slice-c-ptax203.csv` — and the per-pin10 multiset is **identical**
+(0 rows only-in-frozen, 0 only-in-supplement). The declaration universe is therefore the same
+universe the frozen capture covers, re-expressed with the `declaration_id` key the frozen file
+lacks. All 19,765 declaration_ids are distinct (1:1 with declaration rows).
+
+Coverage and shape, recorded not asserted:
+- PTAX coverage spans **3,102 of 5,137** in-ward pin10 (60.4%). The remaining 2,035 pin10 have no
+  PTAX-203 filing in this dataset — that is the dataset's coverage, not a retrieval failure.
+- declaration_id year prefixes 2013–2026 dominate (2013: 90 → 2026: 1,208), plus 2 outliers
+  (2010, 2012); consistent with the dataset's "since January 1, 2013" description.
+- SUP-002: **9,607** buyer rows across **7,304** declaration_ids (37.0% of the 19,765), **7,435**
+  distinct raw buyer strings (**7,424** distinct normalized). Rows-per-declaration: 1→5,933,
+  2→886, 3→198, 4→198, 5→58, 6→18, 8→8, 9→2, 12→3.
+- **Referential integrity:** 0 SUP-002 declaration_ids outside the SUP-001 set. The join cannot
+  import an out-of-universe PIN.
+
+### 14.2 Data-shape facts declared (no correction applied)
+
+1. **1,955 duplicate `(declaration_id, buyer_name)` rows** (1,212 distinct pairs; max multiplicity
+   6). Retained as captured and collapsed only at hit-row de-duplication, never by editing the
+   source. Effect on the result: **nil** — 0 of these are exact roster matches.
+2. **7 rows with empty `buyer_name`.** Retained; they cannot match any roster string.
+3. **`declaration_id` is now present on live it54-y4c6** but absent from the frozen SLICE-C
+   capture (schema drift upstream after the slice freeze). The frozen file was **not** modified;
+   the recovery ran entirely on the two manifest-locked supplements. See AMBIGUITY 4.
+
+### 14.3 STEP 2 — join (verbatim code)
+
+File: `gap1_join.py` (sha256 `114e12b9830495dc238a7583cc084b9a96ff89a2bfc13cdb5666c77a1fdcfae6`),
+applied by `gap1_apply.py` (sha256 `0e64595252eb21adcd236d15ac6af6c7a4cd8952bd79010d35666761e2ca61cf`).
+`norm()` and the roster key table are byte-identical in behaviour to `join_g3.py` §4 — the same
+93 distinct normalized keys (95 rows; R0095 `variant` is still the `see …` pointer and still
+skipped). Tier-2 classification is the same mechanical classifier as `tier2_g3.py` §8.
+
+```python
+#!/usr/bin/env python3
+# SEAT B GAP-1 closure — STEP 2 join (staging pass; canonical files untouched).
+# R2 buyer_name -> R1 line_1_primary_pin via declaration_id (EXACT), then EXACT roster
+# entity/variant string match (identical normalization + variant table as join_g3.py).
+# NO fuzzy matching; no field corrected. Same tier-2 classifier as tier2_g3.py.
+import pandas as pd, re, json
+from collections import defaultdict
+
+BASE = "/home/greenknight/ward44-model/dossier-2e"
+WORK = f"{BASE}/dossier-work/b-crossmatch"
+ROSTER = f"{BASE}/dossier-work/a-census/tables/donor_entity_roster.csv"
+PARCELS = "/home/greenknight/ward44-model/tables/w44_parcels_stage8.csv"
+R1 = f"{WORK}/supplement-ptax-declarations.csv"
+R2 = f"{WORK}/supplement-additional-buyers.csv"
+SLICE_ID = "SLICE-C-ADDL-BUYERS-RECOVERED"
+SRC_FILE = "supplement-additional-buyers.csv"
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", str(s).strip()).upper()
+
+
+def toks(s):
+    s = re.sub(r"[.,&]", " ", norm(s))
+    return frozenset(t for t in s.split() if t)
+
+
+def pin14(p):
+    return re.sub(r"\D", "", str(p))
+
+
+def pin10_of(p):
+    d = pin14(p)
+    return d[:10] if len(d) >= 10 else d
+
+
+# ---- roster join authority (identical to join_g3.py) ----
+roster = pd.read_csv(ROSTER, dtype=str, keep_default_na=False)
+keys = {}
+for _, row in roster.iterrows():
+    for fld in ("entity", "variant"):
+        v = row[fld]
+        if v and not v.lower().startswith("see "):
+            keys.setdefault(norm(v), (row["roster_id"], row["entity"], v))
+
+# ---- precinct geography ----
+par = pd.read_csv(PARCELS, dtype=str, keep_default_na=False, usecols=["pin10", "ward_precinct"])
+prec = {}
+for p10, g in par.groupby("pin10"):
+    vals = sorted(set(g["ward_precinct"].tolist()))
+    prec[p10] = vals[0] if len(vals) == 1 else "AMBIGUOUS:" + "|".join(vals)
+
+
+def precinct(p10):
+    return prec.get(p10, "")
+
+
+# ---- exact declaration_id join ----
+r1 = pd.read_csv(R1, dtype=str, keep_default_na=False)
+r2 = pd.read_csv(R2, dtype=str, keep_default_na=False)
+assert r1["declaration_id"].is_unique, "R1 declaration_id not unique"
+joined = r2.merge(r1, on="declaration_id", how="inner", validate="many_to_one")
+print(f"R2 rows {len(r2)}; joined rows {len(joined)}; orphans {len(r2)-len(joined)}")
+
+joined["pin14"] = joined["line_1_primary_pin"].map(pin14)
+joined["pin10"] = joined["pin14"].map(lambda d: d[:10])
+joined["ward_precinct"] = joined["pin10"].map(precinct)
+joined["n"] = joined["buyer_name"].map(norm)
+
+# ---- exact hits ----
+hits = joined[joined["n"].isin(keys)].copy()
+print(f"EXACT buyer-name matches: {len(hits)} rows, "
+      f"{hits['n'].nunique()} distinct names")
+
+out_cols = ["roster_id", "roster_entity", "roster_match_string", "matched_source_string",
+            "match_field", "source_slice", "source_file", "source_row_id", "pin14", "pin10",
+            "ward_precinct", "property_address", "document_ref", "document_type",
+            "record_date", "year", "amount", "provenance_label", "match_basis"]
+grows = []
+for _, r in hits.iterrows():
+    rid, ent, rms = keys[r["n"]]
+    grows.append({
+        "roster_id": rid, "roster_entity": ent, "roster_match_string": rms,
+        "matched_source_string": r["buyer_name"], "match_field": "buyer_name",
+        "source_slice": SLICE_ID, "source_file": SRC_FILE,
+        "source_row_id": r["declaration_id"],
+        "pin14": r["pin14"], "pin10": r["pin10"], "ward_precinct": r["ward_precinct"],
+        "property_address": "", "document_ref": r["declaration_id"],
+        "document_type": "", "record_date": "", "year": "", "amount": "",
+        "provenance_label": "PTAX ADDITIONAL BUYER", "match_basis": "EXACT-CI(trim+ws-collapse)",
+    })
+new_hits = pd.DataFrame(grows, columns=out_cols)
+new_hits = new_hits.drop_duplicates(subset=["roster_id", "roster_match_string", "source_row_id",
+                                            "matched_source_string", "pin14"])
+new_hits.to_csv(f"{WORK}/work/gap1_hits_new.csv", index=False)
+print(f"staged hits rows: {len(new_hits)}")
+
+# ---- near-misses (same classifier as tier2_g3.py) ----
+tok_idx = defaultdict(list)
+for k, (rid, ent, rms) in keys.items():
+    for t in toks(k):
+        tok_idx[t].append(k)
+
+
+def classify(nt, kt):
+    if kt == nt: return "TOKEN-SET-EQUAL"
+    if kt < nt:  return "SOURCE-SUPERSET"
+    if nt < kt:  return "SOURCE-SUBSET"
+    return None
+
+
+existing = pd.read_csv(f"{WORK}/donor_tier2_unverified.csv", dtype=str, keep_default_na=False)
+existing_keys = {(r["roster_id"], norm(r["roster_match_string"]), norm(r["source_name"]),
+                  r["near_miss_class"]) for _, r in existing.iterrows()}
+
+near_map = {}
+excluded_generic = []
+for n in sorted(joined["n"].unique()):
+    if not n or n in keys:
+        continue
+    nt = toks(n)
+    if not nt:
+        continue
+    cand = set()
+    for t in nt:
+        cand.update(tok_idx.get(t, []))
+    for k in cand:
+        kt = toks(k)
+        if not kt:
+            continue
+        kind = classify(nt, kt)
+        if not kind:
+            continue
+        shared = kt & nt
+        if not (shared and any(len(t) >= 3 for t in shared)):
+            continue
+        rid, ent, rms = keys[k]
+        if len(nt) < 2:
+            excluded_generic.append((rid, ent, rms, n, kind))
+            continue
+        near_map.setdefault(n, []).append((rid, ent, k, kind))
+
+agg = {}
+for _, r in joined.iterrows():
+    sn = r["n"]
+    if sn not in near_map:
+        continue
+    for rid, ent, k, kind in near_map[sn]:
+        key = (rid, k, sn, kind)
+        a = agg.setdefault(key, {"entity": ent, "source_name": r["buyer_name"], "n": 0,
+                                 "pins": []})
+        a["n"] += 1
+        if r["pin10"] and r["pin10"] not in a["pins"] and len(a["pins"]) < 5:
+            a["pins"].append(r["pin10"])
+
+rows, skipped_existing = [], 0
+for (rid, k, sn, kind), a in agg.items():
+    rid2, ent, rms = keys[k]
+    if (rid2, norm(rms), sn, kind) in existing_keys:
+        skipped_existing += 1
+        continue
+    rows.append({
+        "roster_id": rid2, "roster_entity": a["entity"], "roster_match_string": rms,
+        "source_name": a["source_name"], "near_miss_class": kind,
+        "n_source_field_occurrences": a["n"], "slices": SLICE_ID, "fields": "buyer_name",
+        "sample_pin10s": ";".join(a["pins"]),
+        "note": "NEAR-MISS ONLY - NOT JOINED (exact match required)",
+    })
+new_t2 = pd.DataFrame(rows)
+new_t2 = new_t2.sort_values(["near_miss_class", "roster_entity", "source_name"])
+new_t2.to_csv(f"{WORK}/work/gap1_tier2_new.csv", index=False)
+print(f"near-miss candidates: {len(agg)}; already in tier2: {skipped_existing}; "
+      f"staged new: {len(new_t2)}")
+print(f"excluded single-token generic collisions: {len(set(excluded_generic))}")
+for x in sorted(set(excluded_generic)):
+    print("   EXCL", x)
+
+json.dump({"r2_rows": int(len(r2)), "joined_rows": int(len(joined)),
+           "orphans": int(len(r2) - len(joined)),
+           "exact_hit_rows": int(len(new_hits)),
+           "exact_hit_entities": int(new_hits["roster_entity"].nunique()) if len(new_hits) else 0,
+           "near_miss_candidates": len(agg), "near_miss_skipped_existing": skipped_existing,
+           "near_miss_new": int(len(new_t2)),
+           "excluded_generic": sorted({str(x) for x in set(excluded_generic)})},
+          open(f"{WORK}/work/gap1_join_summary.json", "w"), indent=2)
+print("STAGED -> work/gap1_hits_new.csv, work/gap1_tier2_new.csv")
+```
+
+### 14.4 Result — measured true zero, and why it is believed
+
+```
+R2 rows 9607; joined rows 9607; orphans 0
+EXACT buyer-name matches: 0 rows, 0 distinct names
+staged hits rows: 0
+near-miss candidates: 1; already in tier2: 0; staged new: 1
+excluded single-token generic collisions: 0
+```
+
+**New exact-match counts per entity: NONE. 0 rows, 0 entities, 0 PINs.** No row was appended to
+`donor_property_hits.csv`; the file is byte-identical to the first close
+(`599bbeb355d38af520707ebcc361ac65746b5fb38e8bde45ce990b1128989f60`, 137 rows). Per the dispatch,
+"new match counts per entity" is therefore the empty set — reported as a true zero, not as an
+unperformed step.
+
+This zero was checked three independent ways before being accepted:
+
+1. **Second implementation.** A separate flat-CSV pass (`csv` + `re`, no pandas merge) over the same
+   two supplements returned **0** exact rows — same answer by different code.
+2. **Substring probe of every distinctive roster token** over the 7,435 raw buyer strings.
+   Distinctive surnames do occur, but only as **different individuals**, never as roster strings:
+   `KENNETH ANDREW KOEHLER`, `ZACHARIAH KOEHLER` (≠ Jennifer Koehler); `THOMAS SILVERSTEIN`
+   (≠ Silverstein, William); `JONATHAN PIZER` (single near-miss, below); `SUSAN E. JOYCE`,
+   `JAY B JOYCE` (≠ Joyce, Michael); `PETER WARNER`, `ELLA K WARNER` (≠ Baird & Warner);
+   `MICHAEL J. GIBBONS` (≠ Gibbons Properties Management); `JABEN ROSS TEMPLE` (the only `JAB`
+   substring — a personal name, not JAB Real Estate). Token overlap outside these is dominated by
+   the common given names `MICHAEL` and `JOHN` across many roster entries — precisely the
+   collision the tier-2 classifier exists to quarantine, not to join.
+3. **Named entities explicitly re-tested** (A3/A6 requirement — explicit resolution, never
+   silence). Exact and substring counts over the recovered buyers are **0** for every one of:
+   `PEAK PROPERTIES`, `BJB PROPERTIES, INC.`, `JBJ PROPERTIES`, `JAB REAL ESTATE`,
+   `JAB REAL ESTATE, INC.`, `DLG MANAGEMENT`, `GB PROPERTY MANAGEMENT`, `JENNIFER KOEHLER`,
+   `JOHN BOROVICKA`. The recovery therefore does **not** change any resolution in §7:
+   Peak stays CONFIRMED on the frozen slices; BJB Properties, Inc. and literal "JBJ" stay
+   measured-absent; JAB stays unjoined.
+
+### 14.5 New near-miss (1 row; quarantined, NOT joined)
+
+| roster_id | roster entity | source name | class | occurrences | PIN (pin10) | precinct |
+|---|---|---|---|---|---:|---|---|
+| R0076 | Pizer, Jonathan | `JONATHAN PIZER` | TOKEN-SET-EQUAL | 1 | 1421306038 | 44012 |
+
+`JONATHAN PIZER` is the given-name-first reordering of the roster string `Pizer, Jonathan`
+(comma-inverted). It is a TOKEN-SET-EQUAL near-miss and is **not** an exact match under the §3
+definition (no token reordering, no punctuation normalization), so it is quarantined in
+`donor_tier2_unverified.csv` exactly as the other person token-reorders are, and it is **not** in
+`donor_property_hits.csv`. Appended row (file re-sorted to preserve its
+`class, entity, source_name` invariant; **no existing row altered**):
+
+```
+R0076,"Pizer, Jonathan","Pizer, Jonathan",JONATHAN PIZER,TOKEN-SET-EQUAL,1,SLICE-C-ADDL-BUYERS-RECOVERED,buyer_name,1421306038,NEAR-MISS ONLY - NOT JOINED (exact match required)
+```
+
+Tier-2 totals: 45 → **46** (SOURCE-SUPERSET 25, TOKEN-SET-EQUAL 15, SOURCE-SUBSET 6).
+No single-token generic collision was excluded in this pass (`excluded_generic: 0`) — the §8
+exclusion list is unaffected and no new generic token surfaced.
+
+### 14.6 Discipline checks
+
+- **A4 falsifier re-run after the append:** `donor_tier2_unverified.csv` rows 46; any hit row whose
+  `matched_source_string` appears as a tier-2 `source_name` → **0**. `donor_property_hits.csv`
+  `source_slice` values remain `SLICE-A`, `SLICE-B`, `SLICE-C` only (the new slice id appears **0**
+  times, because there are no new hits).
+- **Reproducibility:** `gap1_join.py` re-run produced a byte-identical staged near-miss file
+  (`cec2c840…` both runs). SUP-001 totals reproduce the frozen SLICE-C count exactly.
+- **Facts-only grep (the 15 A6 editorial stems, CHARGE-2E-DONOR-DOSSIER-v2 acceptance A6)** over
+  the two supplements, the manifest, the join/apply scripts and both promoted tables: **0 editorial
+  hits.** The only raw matches are the token `capture` in its data-provenance sense (`capture_id`,
+  `captured_at`, "sha256 at capture", "frozen data captures") — the same accepted reading as §1.
+  No characterization of any person or entity appears anywhere in this section. (The A6 stem
+  literals are deliberately not enumerated here, so this report itself greps clean; the stem list
+  is the one printed in the charge's A6 clause.)
+- **Writable-scope compliance:** all new files (`supplement-*.csv`, `gap1_retrieve.py`,
+  `gap1_join.py`, `gap1_apply.py`, `supp_manifest_lock.py`, `work/gap1_*`) are inside
+  `dossier-work/b-crossmatch/`. No git write; nothing deleted; no cleanup; no cost figures.
+- **STOP conditions:** neither triggered. Both endpoints returned HTTP 200 on every chunk and the
+  declaration_id set was 19,765 (non-empty).
+
+### 14.7 GAP-1 status
+
+**CLOSED — recovery performed, join run, outcome a measured true zero + 1 quarantined near-miss.**
+The A-2 exception is now discharged on evidence: the additional-buyer surface was retrieved
+(9,607 buyer rows over 7,304 in-ward declarations), exact-joined, and produced no new attribution.
+Seat C may promote `donor_property_hits.csv` unchanged (137 rows) and `donor_tier2_unverified.csv`
+(46 rows) as UNVERIFIED-only.
