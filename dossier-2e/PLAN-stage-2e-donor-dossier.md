@@ -17,7 +17,10 @@ backed and every miss honestly declared.
 
 - Stage 5: 1,310 in-ward building permits; 18,003 assessor parcels; affordable-
   housing and 311/crime layers. All sha-gated.
-- Stage 8/8b: 5,230 in-ward parcel polygons (2021 vintage), PIN10 join at 98.4%.
+- Stage 8/8b: 5,230 in-ward parcel records by pin (tables/w44_parcels_stage8.csv,
+  gated by the stage-8 gate). NOTE verified 2026-11-24: this table carries
+  pin/class/value/geometry attributes only — NO owner-name field, and neither do
+  R5/R6/R3. Person/entity attribution requires NEW retrieval (see S6).
 - Stage 6: 41 institutions with verbatim boundaries.
 - Stage 7 fold: w44_precinct_master.csv 21x92 — the precinct key every dossier
   row can be attached to.
@@ -40,8 +43,12 @@ S4. Targeted news record (Block Club Chicago, Pioneer Press) on named Lakeview
     developments. Already-known Lawson-linked projects: 2800 N. Sheridan
     355-unit tower (Continuum/Antunovich/CDP); Briar Street Theatre
     redevelopment; Cubs parking expansion (Chicago Realty Ventures).
-S5. In-repo verified data (permits, parcels, institutions, master table) for the
-    local cross-match. Read-only.
+S5. In-repo verified data (precinct master, institutions, parcels) for precinct
+    keys and geography. Read-only. These files carry NO owner/applicant strings
+    (verified at disk 2026-11-24), so they key geography, not attribution.
+S6. City of Chicago building-permits dataset queried WITH applicant/contact
+    fields selected (the verified R3 was trimmed to five columns and has none).
+    This is the primary property-attribution source for G3.
 
 ## 3. Method (charter discipline: scout -> manifest lock -> retrieve -> gate -> commit)
 
@@ -53,11 +60,16 @@ G2. ROSTER (seat, gated): donor-entity roster — exact legal names + observed
     variants per entity, each entry carrying the filing line(s) it derives from.
     Peak and JBJ specifically resolved: every plausible legal string checked at
     SOS and ISBE; absence recorded as a declared gap, never assumed.
+G0. MANIFEST LOCK (seat, first action): write source_manifest.csv — endpoint,
+    query, fields, timestamp, capture sha256 — BEFORE any retrieval; every later
+    capture must appear in it (charge A9).
 G3. CROSS-MATCH (seat, gated): exact-match join of the roster against
-    (a) verified in-ward permits (applicant/owner fields), (b) assessor parcel
-    ownership strings, (c) institutions layer. NO fuzzy matching: a match
-    requires an exact entity-string or verified-variant hit; near-misses are
-    recorded as TIER-2 UNVERIFIED, visibly separated.
+    (a) building-permits applicant/contact fields freshly retrieved with those
+    fields selected (S6), and (b) any publicly reachable deed/recorder index
+    (optional; if unreachable, declared gap). The verified repo files join as
+    GEOGRAPHY (precinct keys, PINs), not as attribution. NO fuzzy matching: a
+    match requires an exact entity-string or roster-backed variant hit;
+    near-misses are recorded as TIER-2 UNVERIFIED, visibly separated.
 G4. NEWS TIE-IN (seat): for each confirmed donor-entity with in-ward property
     activity, targeted search for the named developments; verify each claimed
     tie with a dated, URL-cited source. Anything not independently confirmed
@@ -87,9 +99,10 @@ G6. TARGET-SHEET FEED (deferred): precincts with donor-linked development feed
 
 ## 5. Independence and staging
 
-- This stage is staged in ~/ward44-dossier (own git). The ward44-model repo gains
-  one pointer note at close (ledger addendum) AFTER the dossier gates PASS, so
-  the main sequence records the outcome without inheriting the work files.
+- Staging: dossier-2e/ is a self-contained subtree of the ward44-model repo,
+  separate from the numbered stage sequence. The seat writes only inside it and
+  never runs git; the orchestrator commits at close. The main ledger gains a
+  pointer note only AFTER the dossier gates PASS.
 - Judge QA (this review): tencent/hy4-flash via OpenRouter reviews plan + charge
   before any dispatch. Judge independence: judge != retrieval seat model
   (deepseek-v4.1-flash) and != orchestrator.

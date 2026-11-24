@@ -1,0 +1,195 @@
+---
+charge_id: CHARGE-2E-DONOR-DOSSIER-v2
+supersedes: CHARGE-2E-DONOR-DOSSIER-v1 (kept for provenance; v1 verdict
+  NOT-CONFORMANT by judge tencent/hy4-flash 2026-11-24, 12 findings — all
+  addressed; fix map in dossier-2e/reviews/v1-fix-map.md)
+subject: Donor-development dossier for Ald. Bennett Lawson (44th Ward) — retrieval and cross-match
+issued: 2026-11-24
+issued_by: Silvey (orchestrator)
+authority: Dallas (principal), directive 2026-11-24 Discord DM — investigate whether
+  Lawson donors (Peak, JBJ Properties, others) participated in Lakeview gentrification
+addressee_seat: retrieval seat, deepseek/deepseek-v4.1-flash, cmd -p --yolo lane
+status: STAGED — v2 post-judge; NOT DISPATCHED until principal ratifies
+stage: /home/greenknight/ward44-model/dossier-2e
+related_plan: /home/greenknight/ward44-model/dossier-2e/PLAN-stage-2e-donor-dossier.md
+read_only_inputs:
+  - /home/greenknight/ward44-model/verified/stage-5/ (R3-permits.csv = 1,310 data rows;
+    NOTE: 5 columns only, NO applicant/owner fields)
+  - /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv (5,230 data rows;
+    pin-level attributes; NO owner-name field)
+  - /home/greenknight/ward44-model/tables/w44_precinct_master.csv (21 data rows)
+  - /home/greenknight/ward44-model/tables/w44_institutions.csv (42 data rows)
+measured_constraints:
+  - "VERIFIED 2026-11-24 at disk: no verified dataset in ward44-model carries owner
+    or applicant name strings (R5/R6 headers = pin/class/township/ward/lat/lon;
+    R3 = issue_date/permit_type/ward/lat/lon). All person/entity attribution in
+    this charge therefore comes from NEW retrieval (G3 sources), never from the
+    verified files. The verified files contribute geometry/precinct keys only."
+---
+
+## PRIMARY OBJECTIVE
+
+Produce a donor-development dossier: for every real-estate-signature donor to
+"Friends of Bennett Lawson" since 2019, a dossier row linking (a) the donation
+record from public campaign-finance filings, to (b) that donor entity's property
+activity inside Ward 44 (permits with named applicant/owner, deed-recorded parcel
+interests where publicly retrievable), to (c) independently confirmed news coverage
+of the named developments, keyed to the precinct each development sits in. A
+deliverable that reports donations without the property join, or property without
+the precinct key, fails this charge regardless of prose quality. Peak and JBJ
+Properties MUST receive explicit resolution — confirmed hits or declared absence —
+in the dossier itself, never silence (see A3, A6).
+
+## SECONDARY GOALS (dependency order)
+
+- G0 SOURCE MANIFEST LOCK: before any retrieval, write dossier-2e/source_manifest.csv
+  — one row per retrieval: source_id, endpoint/URL, exact query or dataset id,
+  fields selected, retrieval timestamp, sha256 of the captured file. No retrieval
+  outside the manifest. This is the charter's manifest-lock step made into an
+  artifact; the gate (A9) checks it.
+- G1 DONOR CENSUS: full itemized donor pull from ISBE D-2 filings, all periods
+  since 2019, plus Socrata lobbyist-contribution rows (p9p7-vfqc) naming Lawson.
+  Output: tables/donor_census.csv (donor, employer/occupation, address, amount,
+  date, source doc id, source kind). Real-estate signature flag per row, by
+  MECHANICAL rule only: (i) occupation/employer string contains one of the
+  enumerated class tokens [developer, real estate, property management, landlord,
+  REIT, holdings, construction, builder, apartments, properties] (case-insensitive),
+  or (ii) source_kind = LOBBYIST-GIFT (a p9p7-vfqc row). No client-relationship
+  inference: a lobbyist row is flagged as a lobbyist gift, full stop; whose
+  clients the lobbyist has is never inferred or reported.
+- G2 ENTITY ROSTER: for each flagged donor, the exact legal entity name(s) and
+  observed variants, each backed by the filing line or SOS record it derives from.
+  Output: tables/donor_entity_roster.csv (donor, entity, variant, evidence_ref).
+  This roster IS the canonical variant table — the join authority for G3 and the
+  artifact the orchestrator's re-verification runs against. Peak and JBJ get
+  explicit rows with resolution status CONFIRMED / ABSENT-DECLARED.
+- G3 IN-WARD PROPERTY CROSS-MATCH (NEW retrieval, since verified files carry no
+  owner strings): query the City of Chicago building-permits dataset with the
+  applicant/contact fields selected (source_manifest row; scout confirms the exact
+  field names, commonly contact/applicant name fields, BEFORE the manifest locks),
+  clipped to the ward bbox; exact-match join of roster entity strings against
+  applicant/owner strings. If a public deed/recorder index is reachable without
+  login, it may be added as a source_manifest row; otherwise its absence is a
+  declared gap. Output: tables/donor_property_hits.csv. Near-miss strings go to
+  tables/donor_tier2_unverified.csv, visibly separated. NO fuzzy matching; no
+  field is "corrected" to force a match.
+- G4 NEWS TIE-IN: for each entity with confirmed in-ward property activity,
+  targeted search for named developments; each tie carries URL + publication
+  date + verbatim supporting sentence. Unconfirmed claims stay in tier-2.
+  Output: tables/donor_news_ties.csv.
+- G5 DOSSIER ASSEMBLY: deliverables/donor-development-dossier.md — one section
+  per confirmed entity: donations (amount/date/source), in-ward property
+  (permit number/address/PIN/precinct), news ties (URL/date), precinct geography.
+  Plus a RESOLUTIONS section covering every explicitly-named principal question
+  entity (Peak, JBJ) and every ABSENT-DECLARED roster entity: one paragraph of
+  facts + the search trail. Plus an UNVERIFIED TIER-2 appendix: every tier-2 row
+  rendered as a one-line entry labeled UNVERIFIED — the dossier must never state
+  a tier-2 item as fact. Top-of-file banner: FACTS ONLY — EDITORIAL LAYER BELONGS
+  TO THE PRINCIPAL.
+- G6 CLOSE REPORT: dossier-2e/close-report-2e.md — schema: (1) per-goal DONE/
+  NOT-DONE with artifact paths; (2) per-period itemized-total reconciliation
+  table (A1); (3) declared-gaps list with named blockers; (4) ambiguities
+  encountered and the non-goal-adjacent reading taken; (5) cost note (the seat
+  does NOT write cost — orchestrator reads the session ledger).
+
+## RULING CONTEXT (do not reopen)
+
+- Messaging role of the orchestrator = EDITORIAL ONLY (standing ruling). This
+  charge produces factual dossiers; no messaging, framing, or recommendation.
+- Gaps are declared, never backfilled (ward44 charter rule). No fuzzy matching
+  is a hard rule — one wrong attribution is defamatory.
+- Staging: ALL seat writes go inside /home/greenknight/ward44-model/dossier-2e/
+  only. The orchestrator owns git; the seat never runs git commands.
+- Sources are public record only: ISBE filings, Socrata datasets, SOS entity
+  registry, dated news coverage. No FOIA, no paid databases, nothing behind
+  logins or paywalls.
+
+## ACCEPTANCE (each with falsifier)
+
+- A1 donor_census.csv exists; per-period sums reconcile against the D-2 filings'
+  own reported itemized totals, printed per period in the close report. Under the
+  D1 fallback the census rows carry census_basis=PRIMARY|FALLBACK and the
+  reconciliation runs against the fallback source's own published totals
+  (chicagopolitics.org aggregate), labeled FALLBACK; a fallback with NO
+  reconcilable total is a declared gap, not a silent pass. FALSIFIER: any period
+  whose sum differs from the applicable source total by > $0.01 without a
+  reconciling note, or a donor string appearing in a source but absent from the
+  census.
+- A2 roster covers 100% of census rows flagged by the G1 mechanical rule, each
+  entity entry carrying an evidence_ref resolvable to a filing line or SOS
+  record. FALSIFIER: any flagged donor with no roster row; any evidence_ref that
+  does not resolve; any entity admitted on name similarity alone.
+- A3 Peak and JBJ each carry an explicit roster resolution row AND a RESOLUTIONS
+  paragraph in the dossier. An ABSENT-DECLARED trail must name >= 3 distinct
+  sources queried, >= 5 exact string variants tried, and the query date. FALSIFIER:
+  either name absent from roster or dossier; an absence trail with fewer than
+  the named minimums.
+- A4 donor_property_hits.csv contains only exact-string matches against the
+  roster as published. The seat prints the join code it ran plus match counts;
+  the orchestrator re-runs that same code against the captured source files and
+  must reproduce the counts. FALSIFIER: re-run counts differ; any sampled row's
+  joined fields not reproducible from the manifest-locked captures; any tier-2
+  string appearing in the hits file.
+- A5 every news tie carries URL + date + verbatim sentence, and at gate time the
+  URL resolves 2xx AND the sentence appears in the fetched text. A 403/bot-block
+  is not a pass: the tie is marked UNVERIFIED-RESOLUTION with the curl transcript
+  attached, and moves to tier-2. FALSIFIER: any tie lacking a field; any URL
+  whose fetched text lacks the sentence; any 403-case not marked.
+- A6 dossier sections exist only for entities with confirmed hits, PLUS the
+  RESOLUTIONS section (A3) and the tier-2 appendix — both mandatory even if
+  empty-as-of-no-findings (each states its emptiness explicitly). Every fact in
+  the dossier traces to a table row (orchestrator spot-checks 5 facts across
+  sections). Facts-only check: grep the deliverable for the stems [gentrif,
+  corrupt, pay-to-play, kickback, upscale, displac, speculat, patronage, shady,
+  scheme, "tied to", "linked to", "bought the alderman", capture] — zero hits
+  required outside the verbatim-quoted news sentences. FALSIFIER: any untraceable
+  fact; any grep hit outside quoted material; a missing RESOLUTIONS or tier-2
+  section.
+- A7 provenance gate: raw/ holds every source capture with per-file sha256 in
+  source_manifest.csv (G0). Every donor/property/news row in tables/ and the
+  dossier carries a source ref resolvable to a manifest row or a dated URL.
+  Unrelated third-party donor data from the filings is NOT copied into any
+  committed artifact beyond what the dossier cites. FALSIFIER: any row whose
+  source ref does not resolve; any manifest capture missing its sha; bulk
+  non-cited donor rows in any committed file.
+- A8 every declared gap carries the named blocker in the close report. EMPTY
+  slots stay EMPTY with reasons, never filled with plausible values. FALSIFIER:
+  any measured-format slot carrying a value the artifacts do not support.
+- A9 manifest-lock gate: source_manifest.csv exists BEFORE any raw/ capture
+  (file timestamps ordered), covers every capture, and no capture lies outside
+  it. FALSIFIER: a raw/ file absent from the manifest; a manifest row with no
+  capture.
+
+## NON-GOALS
+
+- No target-sheet construction, no persuadability scoring (deferred, plan G6).
+- No messaging, framing, or recommendation text of any kind.
+- No FOIA filings, no purchased data, no scraping behind logins or paywalls.
+- No writes outside /home/greenknight/ward44-model/dossier-2e/ (read-only access
+  to the ward44-model inputs listed in front matter).
+- No git operations by the seat (orchestrator commits at close).
+- No attempt to obtain owner names from non-public or login-walled sources.
+
+## DEFECT LEDGER (known residuals this charge carries or names)
+
+- D1: ISBE filing retrieval may hit PDF-viewer endpoints that resist programmatic
+  download; fallback per A1 (labeled FALLBACK, reconciled against the fallback's
+  own totals). The fallback never becomes unlabeled primary.
+- D2: permit applicant fields reflect the applicant of record at application, not
+  necessarily the current owner; dossier rows carry the field's meaning verbatim.
+- D3: entity variants not present in any public record cannot be discovered; the
+  roster is complete only over discoverable variants — declared limitation.
+- D4: news coverage behind paywalls is cited by headline + date only, marked
+  UNVERIFIED-FULL-TEXT, never paraphrased from memory; same treatment for any
+  403-resolved URL per A5.
+- D5: deed-level ownership may be unreachable without login/recorder portals
+  blocking automation; if so, property attribution rests on permit applicants
+  only, and the close report names this as the coverage limit.
+
+## MEASURED BASELINE (re-derive at disk; do not tune to match)
+
+- Ward 44 = 21 precincts (w44_precinct_master.csv, 22 lines incl. header).
+- R3-permits.csv = 1,311 lines incl. header (1,310 data rows).
+- w44_parcels_stage8.csv = 5,231 lines incl. header (5,230 data rows).
+- Re-derive each at disk; if any differs, report the measured value and the
+  difference. Never tune to match.

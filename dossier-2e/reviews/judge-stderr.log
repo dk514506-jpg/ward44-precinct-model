@@ -1,0 +1,117 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m→ [0mRead dossier-2e/PLAN-stage-2e-donor-dossier.md
+[0m→ [0mRead dossier-2e/CHARGE-2E-DONOR-DOSSIER-v1.md
+[0m
+[0m$ [0mecho "=== cwd ===" && pwd && echo "=== verified dirs/tables ===" && for p in /home/greenknight/ward44-model/verified/stage-5 /home/greenknight/ward44-model/verified/stage-8 /home/greenknight/ward44-model/tables/w44_precinct_master.csv /home/greenknight/ward44-model/tables/w44_institutions.csv; do if [ -e "$p" ]; then echo "EXISTS: $p"; else echo "MISSING: $p"; fi; done && echo "=== dossier workspace ===" && ls -la /home/greenknight/ward44-dossier 2>&1 | head -30 && echo "=== dossier-2e dir ===" && ls -la /home/greenknight/ward44-model/dossier-2e 2>&1 | head -30
+=== cwd ===
+/home/greenknight/ward44-model
+=== verified dirs/tables ===
+EXISTS: /home/greenknight/ward44-model/verified/stage-5
+MISSING: /home/greenknight/ward44-model/verified/stage-8
+EXISTS: /home/greenknight/ward44-model/tables/w44_precinct_master.csv
+EXISTS: /home/greenknight/ward44-model/tables/w44_institutions.csv
+=== dossier workspace ===
+ls: cannot access '/home/greenknight/ward44-dossier': No such file or directory
+=== dossier-2e dir ===
+total 48
+drwxrwxr-x  3 greenknight greenknight 4096 Nov 24 07:58 .
+drwxrwxr-x 15 greenknight greenknight 4096 Nov 24 07:58 ..
+-rw-rw-r--  1 greenknight greenknight 8544 Nov 24 07:58 CHARGE-2E-DONOR-DOSSIER-v1.md
+-rw-rw-r--  1 greenknight greenknight 6163 Nov 24 07:58 PLAN-stage-2e-donor-dossier.md
+drwxrwxr-x  2 greenknight greenknight 4096 Nov 24 07:59 reviews
+[0m
+[0m$ [0mecho "=== verified/ ===" && ls -la /home/greenknight/ward44-model/verified/ 2>&1 && echo "=== stage-5 ===" && ls -la /home/greenknight/ward44-model/verified/stage-5/ 2>&1 && echo "=== tables ===" && ls -la /home/greenknight/ward44-model/tables/ 2>&1 && echo "=== search for stage-8/8b dirs ===" && find /home/greenknight/ward44-model -maxdepth 3 -iname '*stage-8*' 2>/dev/null && echo "=== reviews dir ===" && ls -la /home/greenknight/ward44-model/dossier-2e/reviews/ 2>&1
+=== verified/ ===
+total 24
+drwxrwxr-x  6 greenknight greenknight 4096 Nov 23 10:22 .
+drwxrwxr-x 15 greenknight greenknight 4096 Nov 24 07:58 ..
+drwxrwxr-x  2 greenknight greenknight 4096 Nov 23 08:50 stage-1
+drwxrwxr-x  2 greenknight greenknight 4096 Nov 23 09:22 stage-2
+drwxrwxr-x  2 greenknight greenknight 4096 Nov 23 10:15 stage-4
+drwxrwxr-x  2 greenknight greenknight 4096 Nov 23 10:22 stage-5
+=== stage-5 ===
+total 37184
+drwxrwxr-x 2 greenknight greenknight     4096 Nov 23 10:22 .
+drwxrwxr-x 6 greenknight greenknight     4096 Nov 23 10:22 ..
+-rw-rw-r-- 1 greenknight greenknight  3019523 Nov 23 10:22 R1-311.csv
+-rw-rw-r-- 1 greenknight greenknight   740962 Nov 23 10:22 R2-crimes.csv
+-rw-rw-r-- 1 greenknight greenknight   136179 Nov 23 10:22 R3-permits.csv
+-rw-rw-r-- 1 greenknight greenknight    13422 Nov 23 10:22 R4-bike-routes.geojson
+-rw-rw-r-- 1 greenknight greenknight  1652234 Nov 23 10:22 R5-parcel-universe.csv
+-rw-rw-r-- 1 greenknight greenknight 32431610 Nov 23 10:22 R6-assessed-values.csv
+-rw-rw-r-- 1 greenknight greenknight     2655 Nov 23 10:22 R7-affordable-housing.csv
+=== tables ===
+total 2508
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 23 15:18 .
+drwxrwxr-x 15 greenknight greenknight    4096 Nov 24 07:58 ..
+-rw-rw-r--  1 greenknight greenknight    7546 Nov 23 10:14 acs_2024_blockgroups.csv
+-rw-rw-r--  1 greenknight greenknight     307 Nov 23 09:25 bch_2024_citywide.csv
+-rw-rw-r--  1 greenknight greenknight     575 Nov 23 09:25 bch_2024_precincts.csv
+-rw-rw-r--  1 greenknight greenknight     663 Nov 23 09:48 bch_2024_w44_post.csv
+-rw-rw-r--  1 greenknight greenknight    5172 Nov 23 15:19 class_translation.csv
+-rw-rw-r--  1 greenknight greenknight    3025 Nov 23 08:55 crosswalk_legacy_to_2023.csv
+-rw-rw-r--  1 greenknight greenknight 1056573 Nov 23 09:32 referenda_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight   74274 Nov 23 09:32 referenda_2026_wide.csv
+-rw-rw-r--  1 greenknight greenknight  679145 Nov 23 09:32 schoolboard_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    1170 Nov 23 10:22 swing_bch_to_surcharge.csv
+-rw-rw-r--  1 greenknight greenknight   27227 Nov 23 09:32 turnout_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    4331 Nov 23 11:07 w44_acs_precincts.csv
+-rw-rw-r--  1 greenknight greenknight     921 Nov 23 13:47 w44_factions.csv
+-rw-rw-r--  1 greenknight greenknight   10601 Nov 23 11:08 w44_institutions.csv
+-rw-rw-r--  1 greenknight greenknight  434844 Nov 23 15:19 w44_parcels_stage8.csv
+-rw-rw-r--  1 greenknight greenknight   11419 Nov 23 11:06 w44_precinct_master.csv
+-rw-rw-r--  1 greenknight greenknight    3209 Nov 23 12:24 w44_schoolboard_4a_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    2938 Nov 23 11:07 w44_signals_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    2401 Nov 23 12:52 w44_support_map3.csv
+-rw-rw-r--  1 greenknight greenknight   28612 Nov 23 11:40 w44_transit_points.csv
+=== search for stage-8/8b dirs ===
+/home/greenknight/ward44-model/manifests/stage-8-manifest.md
+/home/greenknight/ward44-model/raw/stage-8
+/home/greenknight/ward44-model/raw/stage-8b
+=== reviews dir ===
+total 40
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 07:59 .
+drwxrwxr-x 3 greenknight greenknight 4096 Nov 24 07:58 ..
+-rw-rw-r-- 1 greenknight greenknight 2582 Nov 24 07:58 judge-prompt-v1.md
+-rw-rw-r-- 1 greenknight greenknight 1558 Nov 24 08:00 judge-stderr.log
+-rw-rw-r-- 1 greenknight greenknight    0 Nov 24 07:59 judge-verdict-v1.md
+[0m
+[0m$ [0mecho "=== precinct master lines ===" && wc -l /home/greenknight/ward44-model/tables/w44_precinct_master.csv && echo "=== institutions lines ===" && wc -l /home/greenknight/ward44-model/tables/w44_institutions.csv && echo "=== stage8 parcels lines ===" && wc -l /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv && echo "=== permits lines ===" && wc -l /home/greenknight/ward44-model/verified/stage-5/R3-permits.csv && echo "=== manifest stage-8 head ===" && sed -n '1,25p' /home/greenknight/ward44-model/manifests/stage-8-manifest.md
+=== precinct master lines ===
+22 /home/greenknight/ward44-model/tables/w44_precinct_master.csv
+=== institutions lines ===
+43 /home/greenknight/ward44-model/tables/w44_institutions.csv
+=== stage8 parcels lines ===
+5231 /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv
+=== permits lines ===
+1311 /home/greenknight/ward44-model/verified/stage-5/R3-permits.csv
+=== manifest stage-8 head ===
+# STAGE 8 MANIFEST — prototype precinct-detail maps (locked 2026-11-23)
+# Polling overlay: RULED OUT for now (principal 2026-11-23, no current public layer;
+# declared gap with named unblock: campaign-supplied list or FOIA).
+
+## Retrieval items (fetch once, spatial-clip to M4 locally)
+P1  PARCEL POLYGONS  GeoJSON  77tz-riq7 (2021 parcel layer)
+    https://datacatalog.cookcountyil.gov/resource/77tz-riq7.geojson?$select=pin10,pinu,parceltype,the_geom&$where=within_box(the_geom,41.97,-87.67,41.92,-87.63)&$limit=20000
+    expect ~16,923 features, ~7.3MB; clip to M4 -> ~5,230 in-ward
+P2  OSM STREET NETWORK  Overpass JSON  (UA + backoff per stage-7c conventions)
+    way[highway~"^(residential|primary|secondary|tertiary|living_street|service|pedestrian|unclassified)$"](41.92,-87.67,41.97,-87.63); out geom;
+    expect several hundred ways in-ward
+P3  OSM SIGNALS + CROSSINGS  same session
+    node[highway=traffic_signals](bbox); node[highway=crossing](bbox); out;
+    expect ~167 signals (scout-verified)
+P4  CPS SCHOOLS  CSV  pb6d-zzuh (SY2526): $where=within_box(the_geom,...) -> 17
+P5  LIBRARIES  CSV  x8fc-8rcq: bbox -> 3 (clip to M4)
+P6  PARKS  ArcGIS FeatureServer layer 2 (CPD_Boundaries): bbox envelope query -> 30
+    https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/CPD_Boundaries/FeatureServer/2/query?geometry=-87.67,41.92,-87.63,41.97&geometryType=esriGeometryEnvelope&inSR=4326&outFields=label&f=geojson
+P7  OSM WORSHIP + COMMUNITY CENTRES  same Overpass session
+    (amenity=place_of_worship ~50; amenity=community_centre ~9; out center)
+
+## Join rules (from scout, binding)
+- Aggregate R5 attributes to pin10 (sum assessed values? NO — for base parcels use
+  the parcel's own class/value from R5's pin10-level rollup; condo units aggregate:
+  unit count + summed assessed value per building; document the aggregation).
+[0m
+JUDGE_EXIT=0
