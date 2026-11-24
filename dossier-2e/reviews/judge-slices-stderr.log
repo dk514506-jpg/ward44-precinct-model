@@ -1,0 +1,686 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m→ [0mRead dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md
+[0m
+[0m$ [0mecho "=== dossier-2e dir ===" && ls -la /home/greenknight/ward44-model/dossier-2e/ 2>&1 && echo "=== slices dir ===" && ls -la /home/greenknight/ward44-model/dossier-2e/slices/ 2>&1 && echo "=== tables dir ===" && ls -la /home/greenknight/ward44-model/tables/ 2>&1 | head -50
+=== dossier-2e dir ===
+total 100
+drwxrwxr-x  4 greenknight greenknight  4096 Nov 24 08:27 .
+drwxrwxr-x 15 greenknight greenknight  4096 Nov 24 07:58 ..
+-rw-rw-r--  1 greenknight greenknight  8544 Nov 24 07:58 CHARGE-2E-DONOR-DOSSIER-v1.md
+-rw-rw-r--  1 greenknight greenknight 14254 Nov 24 08:12 CHARGE-2E-DONOR-DOSSIER-v2.md
+-rw-rw-r--  1 greenknight greenknight 11677 Nov 24 08:27 CHARGE-2E-PARCEL-SLICES-v1.md
+-rw-rw-r--  1 greenknight greenknight  8454 Nov 24 08:09 PLAN-stage-2e-donor-dossier.md
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 24 08:28 reviews
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 24 08:13 slices
+=== slices dir ===
+total 32
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 08:13 .
+drwxrwxr-x 4 greenknight greenknight 4096 Nov 24 08:27 ..
+-rw-rw-r-- 1 greenknight greenknight 1340 Nov 24 08:13 DISPATCH-slices-v1.md
+-rw-rw-r-- 1 greenknight greenknight   14 Nov 24 08:14 seat-run.log
+=== tables dir ===
+total 2508
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 23 15:18 .
+drwxrwxr-x 15 greenknight greenknight    4096 Nov 24 07:58 ..
+-rw-rw-r--  1 greenknight greenknight    7546 Nov 23 10:14 acs_2024_blockgroups.csv
+-rw-rw-r--  1 greenknight greenknight     307 Nov 23 09:25 bch_2024_citywide.csv
+-rw-rw-r--  1 greenknight greenknight     575 Nov 23 09:25 bch_2024_precincts.csv
+-rw-rw-r--  1 greenknight greenknight     663 Nov 23 09:48 bch_2024_w44_post.csv
+-rw-rw-r--  1 greenknight greenknight    5172 Nov 23 15:19 class_translation.csv
+-rw-rw-r--  1 greenknight greenknight    3025 Nov 23 08:55 crosswalk_legacy_to_2023.csv
+-rw-rw-r--  1 greenknight greenknight 1056573 Nov 23 09:32 referenda_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight   74274 Nov 23 09:32 referenda_2026_wide.csv
+-rw-rw-r--  1 greenknight greenknight  679145 Nov 23 09:32 schoolboard_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    1170 Nov 23 10:22 swing_bch_to_surcharge.csv
+-rw-rw-r--  1 greenknight greenknight   27227 Nov 23 09:32 turnout_2026_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    4331 Nov 23 11:07 w44_acs_precincts.csv
+-rw-rw-r--  1 greenknight greenknight     921 Nov 23 13:47 w44_factions.csv
+-rw-rw-r--  1 greenknight greenknight   10601 Nov 23 11:08 w44_institutions.csv
+-rw-rw-r--  1 greenknight greenknight  434844 Nov 23 15:19 w44_parcels_stage8.csv
+-rw-rw-r--  1 greenknight greenknight   11419 Nov 23 11:06 w44_precinct_master.csv
+-rw-rw-r--  1 greenknight greenknight    3209 Nov 23 12:24 w44_schoolboard_4a_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    2938 Nov 23 11:07 w44_signals_precincts.csv
+-rw-rw-r--  1 greenknight greenknight    2401 Nov 23 12:52 w44_support_map3.csv
+-rw-rw-r--  1 greenknight greenknight   28612 Nov 23 11:40 w44_transit_points.csv
+[0m
+[0m$ [0mecho "=== related charge exists? ===" && ls -la /home/greenknight/ward44-model/dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md 2>&1 && echo "=== stage8 file ===" && ls -la /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv 2>&1 && echo "=== wc ===" && wc -l /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv 2>&1
+=== related charge exists? ===
+-rw-rw-r-- 1 greenknight greenknight 14254 Nov 24 08:12 /home/greenknight/ward44-model/dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md
+=== stage8 file ===
+-rw-rw-r-- 1 greenknight greenknight 434844 Nov 23 15:19 /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv
+=== wc ===
+5231 /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv
+[0m
+[0m$ [0mecho "=== header ===" && head -1 /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv && echo "=== pin10 dedup count ===" && python3 -c "
+import csv
+p='/home/greenknight/ward44-model/tables/w44_parcels_stage8.csv'
+r=csv.DictReader(open(p))
+print('fields:', r.fieldnames)
+rows=list(r)
+print('rows:',len(rows))
+for f in r.fieldnames:
+    if 'pin' in f.lower():
+        vals=set(x[f] for x in rows if x.get(f))
+        print(f,'distinct nonblank:',len(vals),'sample:',list(vals)[:3])
+"
+=== header ===
+pid,pin14,pin10,ward_precinct,parceltype,property_class,assessed_value,unit_count,r6_class,lot_area_m2,pin_lot_area_m2,value_per_m2
+=== pin10 dedup count ===
+fields: ['pid', 'pin14', 'pin10', 'ward_precinct', 'parceltype', 'property_class', 'assessed_value', 'unit_count', 'r6_class', 'lot_area_m2', 'pin_lot_area_m2', 'value_per_m2']
+rows: 5230
+pin14 distinct nonblank: 5137 sample: ['14203110120000', '14202280370000', '14292020130000']
+pin10 distinct nonblank: 5137 sample: ['1420218002', '1420307028', '1420501027']
+pin_lot_area_m2 distinct nonblank: 4853 sample: ['690.558', '383.621', '293.832']
+[0m
+[0m$ [0mecho "=== DISPATCH ===" && cat /home/greenknight/ward44-model/dossier-2e/slices/DISPATCH-slices-v1.md && echo "=== seat-run.log ===" && cat /home/greenknight/ward44-model/dossier-2e/slices/seat-run.log && echo "=== reviews dir ===" && ls -la /home/greenknight/ward44-model/dossier-2e/reviews/
+=== DISPATCH ===
+DISPATCH — CHARGE-2E-PARCEL-SLICES-v1
+
+Your contract is the charge file at:
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md
+
+Read it FIRST with an absolute path read. It is the full spec: goals G1-G4,
+acceptance A1-A6, non-goals, defect ledger, measured baseline.
+
+Hard operating rules:
+- Your ONLY writable workspace is /home/greenknight/ward44-model/dossier-2e/slices/ .
+  Any read outside /home/greenknight/ward44-model is auto-rejected; you may READ
+  tables/w44_parcels_stage8.csv (the PIN universe) but never write outside slices/.
+- Never run git. Never clean up — files on disk are the deliverable.
+- The 5,230-pin universe is pre-measured in the charge; re-derive it once from
+  the table, print the count, and do not tune to match if it differs.
+- Socrata field names for SLICE-A/B are pre-verified in the charge; do not
+  re-derive them. SLICE-C's PIN field name is genuinely unknown — that is what
+  the one PRE-LOCK-PROBE is for.
+- Batch captures; write the manifest BEFORE captures; write files in small
+  appends; keep every capture chunk on disk as you go.
+- Record ambiguities in the close report; never resolve silently. If a dataset
+  cannot be sliced by PIN, declare EMPTY with the named blocker.
+- Close report path: /home/greenknight/ward44-model/dossier-2e/slices/close-report-slices.md
+=== seat-run.log ===
+SEAT_EXIT=143
+=== reviews dir ===
+total 144
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 24 08:28 .
+drwxrwxr-x 4 greenknight greenknight 4096 Nov 24 08:27 ..
+-rw-rw-r-- 1 greenknight greenknight 3177 Nov 24 08:03 judge-delta-stderr.log
+-rw-rw-r-- 1 greenknight greenknight 2586 Nov 24 08:28 judge-prompt-slices-v1.md
+-rw-rw-r-- 1 greenknight greenknight 2582 Nov 24 07:58 judge-prompt-v1.md
+-rw-rw-r-- 1 greenknight greenknight 1502 Nov 24 08:02 judge-prompt-v2-delta.md
+-rw-rw-r-- 1 greenknight greenknight 4974 Nov 24 08:28 judge-slices-stderr.log
+-rw-rw-r-- 1 greenknight greenknight 8346 Nov 24 08:00 judge-stderr.log
+-rw-rw-r-- 1 greenknight greenknight  194 Nov 24 08:28 judge-verdict-slices-v1.md
+-rw-rw-r-- 1 greenknight greenknight 6043 Nov 24 08:00 judge-verdict-v1.md
+-rw-rw-r-- 1 greenknight greenknight 3626 Nov 24 08:03 judge-verdict-v2-delta.md
+-rw-rw-r-- 1 greenknight greenknight 3257 Nov 24 08:02 v1-fix-map.md
+[0m
+[0m$ [0mecho "=== G3 refs in donor charge v2 ===" && grep -n -i "slice\|sha\|frozen\|reference\|G3" /home/greenknight/ward44-model/dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md | head -60
+=== G3 refs in donor charge v2 ===
+28:    route is BULK ward-scoped slices of Cook County open data — wvhk-k5uv
+31:    transfers incl. quit claims) — all sliced to the 5,230 in-ward pin10s and
+32:    joined locally. CRS recordings portal (probed 200) is the G3c
+53:  fields selected, retrieval timestamp, sha256 of the captured file. No retrieval
+69:  This roster IS the canonical variant table — the join authority for G3 and the
+72:- G3 IN-WARD PROPERTY CROSS-MATCH (BULK route, amended 2026-11-24 twice: bulk
+73:  ward-scoped slices per principal direction; slices PRE-CAPTURED by
+74:  CHARGE-2E-PARCEL-SLICES-v1 as frozen reference material):
+75:  REFERENCE MATERIAL (pre-staged, do NOT re-retrieve): dossier-2e/slices/ —
+76:  SLICE-A Parcel Sales (wvhk-k5uv: seller_name, buyer_name, sale_date,
+77:  sale_price, doc_no, deed_type), SLICE-B Parcel Addresses (3723-97qp:
+78:  owner_address_name, mail_address_name), SLICE-C PTAX-203 (it54-y4c6 +
+79:  dwt7-rycp: transfers incl. quit claims), optional SLICE-D historical
+80:  2011-2015 set — all sliced to the 5,230 in-ward pin10s, sha-pinned in
+81:  slices/source_manifest.csv. FIRST ACTION: verify every sha256 in the manifest
+83:  re-retrieval. If slices/ is absent or unverified, STOP and report NOT-DONE
+87:  frozen captures. NO fuzzy matching; no field corrected to force a match.
+89:  G3c CRS VERIFICATION TIER (cookcountyclerkil.gov recordings system, probed
+91:  zero frozen-capture hits, and (b) a sample of confirmed hits for
+162:  corrupt, pay-to-play, kickback, upscale, displac, speculat, patronage, shady,
+167:- A7 provenance gate: raw/ holds every source capture with per-file sha256 in
+175:  ref does not resolve; any manifest capture missing its sha; any committed
+[0m
+[0m$ [0mpython3 -c "
+import csv
+p='/home/greenknight/ward44-model/tables/w44_parcels_stage8.csv'
+rows=list(csv.DictReader(open(p)))
+p10=[x['pin10'] for x in rows]
+blank=sum(1 for v in p10 if not v.strip())
+print('total rows:',len(p10))
+print('blank pin10:',blank)
+print('distinct incl blank:',len(set(p10)))
+print('distinct excl blank:',len(set(v for v in p10 if v.strip())))
+from collections import Counter
+c=Counter(v for v in p10 if v.strip())
+dups={k:v for k,v in c.items() if v>1}
+print('pin10 values duplicated:',len(dups),'extra rows:',sum(v-1 for v in dups.values()))
+print('sample dups:',list(dups.items())[:5])
+print('all pin10 len 10?', set(len(v) for v in p10 if v.strip()))
+"
+total rows: 5230
+blank pin10: 0
+distinct incl blank: 5137
+distinct excl blank: 5137
+pin10 values duplicated: 49 extra rows: 93
+sample dups: [('1428114059', 2), ('1421999001', 3), ('1421306031', 2), ('1421306030', 2), ('1421306035', 2)]
+all pin10 len 10? {10}
+[0m
+[0m$ [0mfor d in wvhk-k5uv 3723-97qp it54-y4c6 dwt7-rycp 6z8x-wfk4 85ca-t3if ydr8-5enu jkpc-3pjb v3a3-hhqn 7qie-z5gv 4f2q-h3b7; do echo "=== $d ==="; curl -s --max-time 25 "https://datacatalog.cookcountyil.gov/resource/${d}.json?\$limit=1" | python3 -c "
+import sys,json
+try:
+    j=json.load(sys.stdin)
+    if isinstance(j,list) and j: print('FIELDS:', sorted(j[0].keys()))
+    elif isinstance(j,dict): print('ERR:', str(j)[:300])
+    else: print('EMPTY LIST')
+except Exception as e: print('PARSE FAIL:', str(e)[:200])
+"; done
+=== wvhk-k5uv ===
+FIELDS: ['buyer_name', 'class', 'deed_type', 'doc_no', 'is_multisale', 'is_mydec_date', 'mydec_deed_type', 'nbhd', 'num_parcels_sale', 'pin', 'row_id', 'sale_date', 'sale_filter_deed_type', 'sale_filter_less_than_10k', 'sale_filter_same_sale_within_365', 'sale_price', 'seller_name', 'township_code', 'year']
+=== 3723-97qp ===
+FIELDS: ['mail_address_city_name', 'mail_address_full', 'mail_address_name', 'mail_address_state', 'mail_address_zipcode_1', 'owner_address_city_name', 'owner_address_full', 'owner_address_name', 'owner_address_state', 'owner_address_zipcode_1', 'pin', 'pin10', 'prop_address_city_name', 'prop_address_full', 'prop_address_state', 'prop_address_zipcode_1', 'row_id', 'year']
+=== it54-y4c6 ===
+ERR: {'error': True, 'message': 'Not found'}
+=== dwt7-rycp ===
+ERR: {'error': True, 'message': 'Not found'}
+=== 6z8x-wfk4 ===
+ERR: {'error': True, 'message': 'Not found'}
+=== 85ca-t3if ===
+ERR: {'error': True, 'message': 'Not found'}
+=== ydr8-5enu ===
+ERR: {'error': True, 'message': 'Not found'}
+=== jkpc-3pjb ===
+ERR: {'error': True, 'message': 'Not found'}
+=== v3a3-hhqn ===
+ERR: {'error': True, 'message': 'Not found'}
+=== 7qie-z5gv ===
+ERR: {'error': True, 'message': 'Not found'}
+=== 4f2q-h3b7 ===
+FIELDS: ['consideration_amount', 'document_number', 'document_type', 'pin', 'recorded_date']
+[0m
+[0m$ [0mecho "=== wvhk-k5uv pin sample ===" && curl -s --max-time 25 "https://datacatalog.cookcountyil.gov/resource/wvhk-k5uv.json?\$limit=5" | python3 -c "
+import sys,json
+for r in json.load(sys.stdin): print(repr(r.get('pin')), 'len', len(str(r.get('pin',''))))
+"
+echo "=== does \$where pin10 work on wvhk-k5uv? ===" && curl -s --max-time 25 "https://datacatalog.cookcountyil.gov/resource/wvhk-k5uv.json?\$where=pin10%20in('1420218002')&\$limit=1" | python3 -c "
+import sys; d=sys.stdin.read(); print(d[:400])
+"
+=== wvhk-k5uv pin sample ===
+'20223260160000' len 14
+'25151170160000' len 14
+'20023020390000' len 14
+'20114000191005' len 14
+'20352090130000' len 14
+=== does $where pin10 work on wvhk-k5uv? ===
+{"message":"Query coordinator error: query.soql.no-such-column; No such column: pin10; position: Map(row -> 1, column -> 326, line -> \"SELECT `pin`, `year`, `township_code`, `nbhd`, `class`, `sale_date`, `is_mydec_date`, `sale_price`, `doc_no`, `deed_type`, `mydec_deed_type`, `seller_name`, `is_multisale`, `num_parcels_sale`, `buyer_name`, `sale_type`, `sale_filter_same_sale_within_365`, `sale_fi
+[0m
+[0m$ [0mfor d in 85ca-t3if ydr8-5enu jkpc-3pjb v3a3-hhqn; do echo "=== chicago $d ==="; curl -s --max-time 25 "https://data.cityofchicago.org/resource/${d}.json?\$limit=1" | python3 -c "
+import sys,json
+try:
+    j=json.load(sys.stdin)
+    if isinstance(j,list) and j: print('FIELDS:', sorted(j[0].keys()))
+    else: print('ERR/EMPTY:', str(j)[:250])
+except Exception as e: print('PARSE FAIL:', str(e)[:200])
+"; done
+=== chicago 85ca-t3if ===
+FIELDS: ['alignment', 'beat_of_occurrence', 'crash_date', 'crash_day_of_week', 'crash_hour', 'crash_month', 'crash_record_id', 'crash_type', 'damage', 'date_police_notified', 'device_condition', 'first_crash_type', 'idot_control_no', 'injuries_fatal', 'injuries_incapacitating', 'injuries_no_indication', 'injuries_non_incapacitating', 'injuries_reported_not_evident', 'injuries_total', 'injuries_unknown', 'lighting_condition', 'most_severe_injury', 'num_units', 'posted_speed_limit', 'prim_contributory_cause', 'report_type', 'road_defect', 'roadway_surface_cond', 'sec_contributory_cause', 'street_direction', 'street_name', 'street_no', 'traffic_control_device', 'trafficway_type', 'weather_condition']
+=== chicago ydr8-5enu ===
+FIELDS: [':@computed_region_43wa_7qmu', ':@computed_region_6mkv_f3dw', ':@computed_region_awaf_s7ux', ':@computed_region_bdys_3d7i', ':@computed_region_rpca_8um6', ':@computed_region_vrxf_vc4k', 'application_start_date', 'building_fee_paid', 'building_fee_subtotal', 'building_fee_unpaid', 'building_fee_waived', 'census_tract', 'community_area', 'contact_1_city', 'contact_1_name', 'contact_1_state', 'contact_1_type', 'contact_1_zipcode', 'contact_2_city', 'contact_2_name', 'contact_2_state', 'contact_2_type', 'contact_2_zipcode', 'id', 'issue_date', 'latitude', 'location', 'longitude', 'other_fee_paid', 'other_fee_subtotal', 'other_fee_unpaid', 'other_fee_waived', 'permit_', 'permit_type', 'pin_list', 'processing_time', 'reported_cost', 'review_type', 'street_direction', 'street_name', 'street_number', 'subtotal_paid', 'subtotal_unpaid', 'subtotal_waived', 'total_fee', 'ward', 'work_description', 'xcoordinate', 'ycoordinate', 'zoning_fee_paid', 'zoning_fee_subtotal', 'zoning_fee_unpaid', 'zoning_fee_waived']
+=== chicago jkpc-3pjb ===
+FIELDS: []
+=== chicago v3a3-hhqn ===
+FIELDS: []
+[0m
+[0m$ [0mfor d in it54-y4c6 dwt7-rycp 6z8x-wfk4 7qie-z5gv; do echo "=== cook $d ==="; curl -s --max-time 25 "https://data.cookcountyil.gov/resource/${d}.json?\$limit=1" | python3 -c "
+import sys,json
+try:
+    j=json.load(sys.stdin)
+    if isinstance(j,list) and j: print('FIELDS:', sorted(j[0].keys()))
+    else: print('ERR/EMPTY:', str(j)[:250])
+except Exception as e: print('PARSE FAIL:', str(e)[:200])
+"; done
+=== cook it54-y4c6 ===
+PARSE FAIL: Expecting value: line 1 column 1 (char 0)
+=== cook dwt7-rycp ===
+PARSE FAIL: Expecting value: line 1 column 1 (char 0)
+=== cook 6z8x-wfk4 ===
+PARSE FAIL: Expecting value: line 1 column 1 (char 0)
+=== cook 7qie-z5gv ===
+PARSE FAIL: Expecting value: line 1 column 1 (char 0)
+[0m
+[0m$ [0mfor d in jkpc-3pjb v3a3-hhqn 85ca-t3if; do echo "=== $d metadata ==="; curl -s --max-time 25 "https://data.cityofchicago.org/api/views/${d}.json" | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+print('name:',d.get('name'),'| error:',d.get('message'))
+cols=[c.get('fieldName') for c in d.get('columns',[]) if not c.get('fieldName','').startswith(':')]
+print('fields:',cols)
+" 2>&1 | head -20; done
+echo "=== crash lat/lon explicit ==="; curl -s --max-time 25 "https://data.cityofchicago.org/resource/85ca-t3if.json?\$select=latitude,longitude&\$where=latitude%20is%20not%20null&\$limit=2" | python3 -c "import sys;print(sys.stdin.read()[:300])"
+=== jkpc-3pjb metadata ===
+name: Boundaries - Tax Increment Financing Districts - Map | error: None
+fields: []
+=== v3a3-hhqn metadata ===
+name: Tax Increment Financing (TIF) Projects - Map | error: None
+fields: []
+=== 85ca-t3if metadata ===
+name: Traffic Crashes - Crashes | error: None
+fields: ['crash_record_id', 'crash_date_est_i', 'crash_date', 'posted_speed_limit', 'traffic_control_device', 'device_condition', 'weather_condition', 'lighting_condition', 'first_crash_type', 'trafficway_type', 'lane_cnt', 'alignment', 'roadway_surface_cond', 'road_defect', 'report_type', 'crash_type', 'intersection_related_i', 'private_property_i', 'hit_and_run_i', 'damage', 'date_police_notified', 'prim_contributory_cause', 'sec_contributory_cause', 'street_no', 'street_direction', 'street_name', 'beat_of_occurrence', 'photos_taken_i', 'statements_taken_i', 'dooring_i', 'work_zone_i', 'work_zone_type', 'workers_present_i', 'num_units', 'crash_month', 'most_severe_injury', 'injuries_total', 'injuries_fatal', 'injuries_incapacitating', 'injuries_non_incapacitating', 'injuries_reported_not_evident', 'injuries_no_indication', 'injuries_unknown', 'crash_hour', 'crash_day_of_week', 'idot_control_no', 'latitude', 'longitude', 'location']
+=== crash lat/lon explicit ===
+[{"latitude":"41.7974598716","longitude":"-87.6207681622"}
+,{"latitude":"41.7905354059","longitude":"-87.8000592256"}]
+[0m
+[0m$ [0mfor host in datacatalog.cookcountyil.gov data.cookcountyil.gov; do for d in it54-y4c6 dwt7-rycp 6z8x-wfk4 7qie-z5gv 4f2q-h3b7; do code=$(curl -s -o /tmp/probe.body -w "%{http_code}" --max-time 25 "https://${host}/api/views/${d}.json"); echo "$host $d -> HTTP $code :: $(python3 -c "import json;d=json.load(open('/tmp/probe.body'));print(d.get('name',d.get('message','?'))[:80])" 2>/dev/null || head -c 80 /tmp/probe.body)"; done; done
+datacatalog.cookcountyil.gov it54-y4c6 -> HTTP 404 :: Cannot find view with id it54-y4c6
+datacatalog.cookcountyil.gov dwt7-rycp -> HTTP 404 :: Cannot find view with id dwt7-rycp
+datacatalog.cookcountyil.gov 6z8x-wfk4 -> HTTP 404 :: Cannot find view with id 6z8x-wfk4
+datacatalog.cookcountyil.gov 7qie-z5gv -> HTTP 404 :: Cannot find view with id 7qie-z5gv
+datacatalog.cookcountyil.gov 4f2q-h3b7 -> HTTP 200 :: Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 thro
+data.cookcountyil.gov it54-y4c6 -> HTTP 000 :: Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 thro
+data.cookcountyil.gov dwt7-rycp -> HTTP 000 :: Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 thro
+data.cookcountyil.gov 6z8x-wfk4 -> HTTP 000 :: Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 thro
+data.cookcountyil.gov 7qie-z5gv -> HTTP 000 :: Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 thro
+
+
+<shell_metadata>
+shell tool terminated command after exceeding timeout 120000 ms. If this command is expected to take longer and is not waiting for interactive input, retry with a larger timeout value in milliseconds.
+</shell_metadata>
+[0m
+[0m$ [0mecho "=== find stage4/M4 tract list on disk ==="; grep -r -l -i "stage 4\|M4\|23 tract\|geometry-correct" /home/greenknight/ward44-model --include=*.md --include=*.csv --include=*.txt 2>/dev/null | head -30; echo "=== tract-related files ==="; ls -R /home/greenknight/ward44-model | grep -i "tract\|scout\|m4\|stage" | head -40; echo "=== TIF raw resource ==="; curl -s --max-time 25 "https://data.cityofchicago.org/resource/jkpc-3pjb.json?\$limit=1" | head -c 500
+=== find stage4/M4 tract list on disk ===
+/home/greenknight/ward44-model/dossier-2e/reviews/v1-fix-map.md
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md
+/home/greenknight/ward44-model/ledger.md
+/home/greenknight/ward44-model/tables/w44_institutions.csv
+/home/greenknight/ward44-model/manifests/stage-8-manifest.md
+/home/greenknight/ward44-model/manifests/stage-4-manifest.md
+/home/greenknight/ward44-model/manifests/stage-1-manifest.md
+/home/greenknight/ward44-model/manifests/stage-7-manifest.md
+/home/greenknight/ward44-model/manifests/stage-7c-manifest.md
+/home/greenknight/ward44-model/deliverables/S6-scout.md
+/home/greenknight/ward44-model/deliverables/layer-C-strawman.md
+/home/greenknight/ward44-model/deliverables/S-f7-census.md
+/home/greenknight/ward44-model/deliverables/S7c-census.md
+/home/greenknight/ward44-model/deliverables/S8-census.md
+/home/greenknight/ward44-model/deliverables/S4-census.md
+/home/greenknight/ward44-model/deliverables/S5-scout.md
+/home/greenknight/ward44-model/deliverables/S4-scout.md
+/home/greenknight/ward44-model/deliverables/S-map3-census.md
+/home/greenknight/ward44-model/deliverables/S8-scout.md
+/home/greenknight/ward44-model/deliverables/S1b-census.md
+/home/greenknight/ward44-model/deliverables/S1-census.md
+/home/greenknight/ward44-model/deliverables/S5-census.md
+/home/greenknight/ward44-model/deliverables/S7-fold-census.md
+/home/greenknight/ward44-model/briefs/S1-retrieval-brief.md
+/home/greenknight/ward44-model/briefs/S8-scout-brief.md
+/home/greenknight/ward44-model/briefs/S8-brief.md
+/home/greenknight/ward44-model/briefs/S4-scout-brief.md
+/home/greenknight/ward44-model/briefs/S5-scout-brief.md
+/home/greenknight/ward44-model/HANDOFF-2026-11-23-WARD44-MODEL.md
+=== tract-related files ===
+S1-scout-brief.md
+S2-scout-brief.md
+S4-scout-brief.md
+S5-scout-brief.md
+S6-scout-brief.md
+S8-scout-brief.md
+S1-scout.md
+S2-scout.md
+S4-scout.md
+S5-scout.md
+S6-scout.md
+S8-scout.md
+PLAN-stage-2e-donor-dossier.md
+S1-scout.log
+S2-scout.log
+S4-scout.log
+S5-scout.log
+S6-scout.log
+S8-scout.log
+stage-1b-manifest.md
+stage-1-manifest.md
+stage-2b-manifest.md
+stage-2c-manifest.md
+stage-2d-manifest.md
+stage-2-manifest.md
+stage-4-manifest.md
+stage-5-manifest.md
+stage-7b-manifest.md
+stage-7c-manifest.md
+stage-7-manifest.md
+stage-8-manifest.md
+build_stage8.py
+fetch_stage8.py
+render_stage8b_interactive.py
+render_stage8b.py
+render_stage8_interactive.py
+render_stage8.py
+stage-1
+stage-1b-scratch
+stage-2
+=== TIF raw resource ===
+[{}]
+[0m
+[0m$ [0mecho "=== S4 scout tracts ==="; grep -n -i "tract" /home/greenknight/ward44-model/deliverables/S4-scout.md | head -40; echo "=== stage-4 manifest tracts ==="; grep -n -i "tract" /home/greenknight/ward44-model/manifests/stage-4-manifest.md | head -40
+=== S4 scout tracts ===
+34:- `tract` (geoLevelDisplay **140**): `in` = state (required), county (wildcard allowed)
+35:- `block group` (geoLevelDisplay **150**): `in` = state (required), county (wildcard), tract (wildcard)
+37:Required `in`-clause order is **state → county → tract**; for `tract` inside Cook use the
+38:6-digit tract suffix (drop the leading `17031`). Cookies/params must be URL-encoded
+51:  &in=state:17%20county:031%20tract:060100
+55:Concrete one-tract example (tract 060100 = GEOID 17031060100):
+58:https://api.census.gov/data/2024/acs/acs5?get=NAME,B01003_001E,B25003_001E,B25003_002E,B25003_003E,B19013_001E&for=block%20group:*&in=state:17%20county:031%20tract:060100&key=KEY
+61:Volume: enumerate the **23 geometry-correct Ward 44 tracts** (§2) → **~53 block-group rows**
+62:(all BGs in those tracts; 51 of them actually intersect the ward). The 30-tract literal set
+64:per tract, or one `tract:*` county request filtered locally). `tract:*` is legal per the
+105:## TARGET 2 — Census tracts intersecting Ward 44
+111:1. **`tract_fips` is NOT the tract.** Its value is `17031` (Cook County FIPS) on **all
+112:   38,784 rows**. The real 11-digit tract GEOID is `block_full[:11]` and the block group is
+113:   `block_full[:12]` (e.g., block `170310101001000` → tract `17031010100`, BG `170310101001`).
+122:### 2b. Two tract sets
+124:**A. Brief-literal method (`ward==44` tag): 30 tracts**
+135:area-overlap >1 m²): 23 tracts**
+144:**Difference = 7 tracts in A but not B (zero overlap with the 2023 ward — stale tag):**
+148:(No tract is in B but not A: every in-ward block is tagged 44 or 43.)
+150:**Recommended retrieval set = the 23-tract geometry set.** These are the tracts that
+151:actually cover the pinned Ward 44 polygon; the 7 excluded tracts contribute zero area and
+152:would apportion to zero. Fetching the 30-tract superset is harmless but unnecessary.
+154:Counts (MEASURED): literal 30 tracts / 367 blocks / 59 touching BGs; geometry 23 tracts /
+155:328 blocks / 51 touching BGs. Total BGs available inside the 23 tracts = 53 (retrieval rows).
+157:Note: four tracts are in the special **8xxx** Census range
+159:These are large/institutional/water-type tracts — sanity-check their ACS populations on
+170:  NHGIS extraction is account-gated and ZIP-based. **Note only, no download.**
+177:## TARGET 4 — Tract/block-group → precinct assignment feasibility
+196:- At tract level, **8 of 23** tracts need apportionment; two are mostly outside
+202:   are not published in M5, but dissolving its 2020 blocks by `bg`/`tract` reconstructs them
+203:   exactly (2020 blocks are the building blocks of 2020 BGs/tracts — same vintage as ACS
+204:   2020–2024, so **no tract-boundary bridging is needed**). This is exactly the Stage 1b
+209:3. **Ward-line straddling.** 9 BGs (and 8 tracts) span the M4 boundary; their ACS values must
+218:   tracts/block groups; M5 is 2020 blocks. No 2010→2020 tract crosswalk required.
+229:- M5 tract **8xxx special tracts** — institutional/water-type; verify population on retrieval.
+238:| 1 | Block-group URL syntax (state/county/tract) | **CONFIRMED** via official examples.json |
+242:| 2 | Ward 44 tract list | **CONFIRMED** — 23 geometry-correct (30 by stale tag; 7 zero-overlap) |
+246:| 4 | Ward-line straddling | **CONFIRMED** — 9/51 BGs, 8/23 tracts partial |
+=== stage-4 manifest tracts ===
+12:Syntax: get=<vars>&for=block%20group:*&in=state:17%20county:031%20tract:<6-digit>&key=$CENSUS_API_KEY
+24:Retrieval set: the 23 geometry-correct tracts (deliverables/S4-scout.md §2b set B):
+29:One request per tract (23 requests), saved as raw/stage-4/acs_<tract>.json.
+30: tract 8xxx specials: verify population; zero/small is a legitimate result — record, don't drop.
+33:- tables/acs_2024_blockgroups.csv: geoid, tract, block_group, + one column per variable
+38:- 53 expected BG rows (±2); every tract returns 200 or a documented GAP
+[0m
+[0m$ [0mecho "=== TIF count ==="; curl -s --max-time 25 "https://data.cityofchicago.org/resource/jkpc-3pjb.json?\$select=count(*)"; echo; echo "=== TIF raw metadata columns ==="; curl -s --max-time 25 "https://data.cityofchicago.org/api/views/jkpc-3pjb.json" | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+print('rowsUpdatedAt:',d.get('rowsUpdatedAt'))
+for c in d.get('columns',[]): print(c.get('fieldName'), '|', c.get('name'))
+" | head -40
+=== TIF count ===
+[{"count":"100"}]
+
+=== TIF raw metadata columns ===
+rowsUpdatedAt: 1790703343
+[0m
+[0m$ [0mecho "=== 2010 dec sf1 P1_001 ==="; curl -s --max-time 25 "https://api.census.gov/data/2010/dec/sf1?get=NAME,P1_001&for=tract:*&in=state:17&in=county:031" | head -c 200; echo; echo "=== 2010 dec sf1 P1_001N ==="; curl -s --max-time 25 "https://api.census.gov/data/2010/dec/sf1?get=NAME,P1_001N&for=tract:*&in=state:17&in=county:031" | head -c 200; echo; echo "=== 2020 dec pl P1_001N ==="; curl -s --max-time 25 "https://api.census.gov/data/2020/dec/pl?get=NAME,P1_001N&for=tract:*&in=state:17&in=county:031" | head -c 150; echo; echo "=== 2020 dec pl P3 (tenure?) ==="; curl -s --max-time 25 "https://api.census.gov/data/2020/dec/pl?get=NAME,P3_001N&for=tract:*&in=state:17&in=county:031" | head -c 150; echo; echo "=== 2020 dec dhc H3 ==="; curl -s --max-time 25 "https://api.census.gov/data/2020/dec/dhc?get=NAME,H3_001N&for=tract:*&in=state:17&in=county:031" | head -c 150; echo
+=== 2010 dec sf1 P1_001 ===
+
+=== 2010 dec sf1 P1_001N ===
+
+=== 2020 dec pl P1_001N ===
+
+=== 2020 dec pl P3 (tenure?) ===
+
+=== 2020 dec dhc H3 ===
+[0m
+[0m$ [0msed -n '120,170p' /home/greenknight/ward44-model/deliverables/S4-scout.md
+→ **Do not filter Ward 44 by the M5 `ward` column.** Intersect block geometry with M4.
+
+### 2b. Two tract sets
+
+**A. Brief-literal method (`ward==44` tag): 30 tracts**
+```
+17031060100, 17031060400, 17031060500, 17031060900, 17031061000,
+17031061100, 17031061200, 17031061500, 17031061800, 17031061901,
+17031061902, 17031062000, 17031062100, 17031062200, 17031062300,
+17031062400, 17031062700, 17031062800, 17031062900, 17031063000,
+17031063100, 17031063200, 17031063301, 17031063302, 17031063303,
+17031063400, 17031830700, 17031831900, 17031832000, 17031832100
+```
+
+**B. Geometry-correct (block centroid inside M4 2023; identical result using block
+area-overlap >1 m²): 23 tracts**
+```
+17031060400, 17031060500, 17031061000, 17031061100, 17031061200,
+17031061500, 17031061901, 17031061902, 17031062000, 17031062100,
+17031062200, 17031062300, 17031062400, 17031062900, 17031063000,
+17031063100, 17031063200, 17031063301, 17031063302, 17031063303,
+17031063400, 17031831900, 17031832000
+```
+
+**Difference = 7 tracts in A but not B (zero overlap with the 2023 ward — stale tag):**
+```
+17031060100, 17031060900, 17031061800, 17031062700, 17031062800, 17031830700, 17031832100
+```
+(No tract is in B but not A: every in-ward block is tagged 44 or 43.)
+
+**Recommended retrieval set = the 23-tract geometry set.** These are the tracts that
+actually cover the pinned Ward 44 polygon; the 7 excluded tracts contribute zero area and
+would apportion to zero. Fetching the 30-tract superset is harmless but unnecessary.
+
+Counts (MEASURED): literal 30 tracts / 367 blocks / 59 touching BGs; geometry 23 tracts /
+328 blocks / 51 touching BGs. Total BGs available inside the 23 tracts = 53 (retrieval rows).
+
+Note: four tracts are in the special **8xxx** Census range
+(`17031830700`, `17031831900`, `17031832000`, `17031832100`; two of them in the retained 23).
+These are large/institutional/water-type tracts — sanity-check their ACS populations on
+retrieval (they may be zero/small), but do not drop them without evidence.
+
+---
+
+## TARGET 3 — Fallbacks (note only, NOT fetched as data)
+
+- **Census Reporter.** Root `https://censusreporter.org/` → HTTP 200 (0.14 s), but the API
+  `https://api.censusreporter.org/1.0/data/show/latest?...` → **HTTP 000, timed out at 25 s,
+  0 bytes**, on two attempts. **Not usable from this host as-is** (network/firewall).
+- **NHGIS.** `https://www.nhgis.org/` → HTTP 200 (site reachable). No API probe attempted;
+  NHGIS extraction is account-gated and ZIP-based. **Note only, no download.**
+[0m
+[0m$ [0mfor url in "https://api.census.gov/data/2010/dec/sf1?get=NAME,P1_001&for=tract:*&in=state:17%20county:031" "https://api.census.gov/data/2020/dec/pl?get=NAME,P1_001N&for=tract:*&in=state:17%20county:031" "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25064_001E&for=tract:*&in=state:17%20county:031" "https://api.census.gov/data/2014/acs/acs5?get=NAME,B25064_001E&for=tract:*&in=state:17%20county:031"; do code=$(curl -s -o /tmp/c.body -w "%{http_code}" --max-time 30 "$url"); echo "HTTP $code :: $url"; head -c 200 /tmp/c.body; echo; done
+HTTP 302 :: https://api.census.gov/data/2010/dec/sf1?get=NAME,P1_001&for=tract:*&in=state:17%20county:031
+
+HTTP 302 :: https://api.census.gov/data/2020/dec/pl?get=NAME,P1_001N&for=tract:*&in=state:17%20county:031
+
+HTTP 302 :: https://api.census.gov/data/2024/acs/acs5?get=NAME,B25064_001E&for=tract:*&in=state:17%20county:031
+
+HTTP 302 :: https://api.census.gov/data/2014/acs/acs5?get=NAME,B25064_001E&for=tract:*&in=state:17%20county:031
+[0m
+[0m$ [0mfor u in "2010/dec/sf1?get=NAME,P1_001&for=tract:*&in=state:17%20county:031" "2020/dec/pl?get=NAME,P1_001N&for=tract:*&in=state:17%20county:031" "2020/dec/dhc?get=NAME,H3_001N&for=tract:*&in=state:17%20county:031" "2014/acs/acs5?get=NAME,B25064_001E,B19013_001E,B25003_002E,B25003_003E&for=tract:*&in=state:17%20county:031" "2024/acs/acs5?get=NAME,B25064_001E,B19013_001E,B25003_002E,B25003_003E&for=tract:*&in=state:17%20county:031"; do code=$(curl -L -s -o /tmp/c.body -w "%{http_code}" --max-time 35 "https://api.census.gov/data/$u"); echo "=== HTTP $code :: $u"; head -c 220 /tmp/c.body; echo; done
+=== HTTP 200 :: 2010/dec/sf1?get=NAME,P1_001&for=tract:*&in=state:17%20county:031
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="t
+=== HTTP 200 :: 2020/dec/pl?get=NAME,P1_001N&for=tract:*&in=state:17%20county:031
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="t
+=== HTTP 200 :: 2020/dec/dhc?get=NAME,H3_001N&for=tract:*&in=state:17%20county:031
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="t
+=== HTTP 200 :: 2014/acs/acs5?get=NAME,B25064_001E,B19013_001E,B25003_002E,B25003_003E&for=tract:*&in=state:17%20county:031
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="t
+=== HTTP 200 :: 2024/acs/acs5?get=NAME,B25064_001E,B19013_001E,B25003_002E,B25003_003E&for=tract:*&in=state:17%20county:031
+<html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="t
+[0m
+[0m$ [0mpython3 - <<'PY'
+import urllib.request, json
+def vars_(path):
+    url='https://api.census.gov/data/%s/variables.json'%path
+    try:
+        with urllib.request.urlopen(url, timeout=35) as r:
+            d=json.load(r)['variables']
+        return d
+    except Exception as e:
+        return {'__err':str(e)[:80]}
+for path in ['2010/dec/sf1','2020/dec/pl','2020/dec/dhc']:
+    d=vars_(path)
+    if '__err' in d: print(path,'ERR',d['__err']); continue
+    keys=list(d.keys())
+    print(path,'nvars',len(keys))
+    for want in ['P1_001','P1_001N','P3_001N','H3_001N','H3_001']:
+        print('  ',want,'->',want in d)
+    # show any P3/H3 named tables
+    print('   P3 sample:',[k for k in keys if k.startswith('P3_')][:3])
+    print('   H3 sample:',[k for k in keys if k.startswith('H3_')][:3])
+PY
+2010/dec/sf1 nvars 9000
+   P1_001 -> False
+   P1_001N -> False
+   P3_001N -> False
+   H3_001N -> False
+   H3_001 -> False
+   P3 sample: []
+   H3 sample: []
+2020/dec/pl nvars 338
+   P1_001 -> False
+   P1_001N -> True
+   P3_001N -> True
+   H3_001N -> False
+   H3_001 -> False
+   P3 sample: ['P3_043N', 'P3_055N', 'P3_067N']
+   H3 sample: []
+2020/dec/dhc nvars 9109
+   P1_001 -> False
+   P1_001N -> True
+   P3_001N -> True
+   H3_001N -> True
+   H3_001 -> False
+   P3 sample: ['P3_003N', 'P3_004N', 'P3_001N']
+   H3 sample: ['H3_001N', 'H3_002N', 'H3_003N']
+[0m
+[0m$ [0mpython3 - <<'PY'
+import urllib.request, json
+for path in ['2010/dec/sf1','2020/dec/pl']:
+    d=json.load(urllib.request.urlopen('https://api.census.gov/data/%s/variables.json'%path,timeout=35))['variables']
+    ks=list(d.keys())
+    print(path,'sample:',ks[:8])
+    for w in ['P001001','H003001','P003001','P1_001N','P3_001N']:
+        print('  ',w,'->',w in d)
+PY
+2010/dec/sf1 sample: ['for', 'in', 'ucgid', 'P029009', 'P029007', 'P029008', 'PCO008033', 'PCO008034']
+   P001001 -> True
+   H003001 -> True
+   P003001 -> True
+   P1_001N -> False
+   P3_001N -> False
+2020/dec/pl sample: ['for', 'in', 'ucgid', 'P4_003N', 'P4_015N', 'P4_027N', 'P4_039N', 'P3_043N']
+   P001001 -> False
+   H003001 -> False
+   P003001 -> False
+   P1_001N -> True
+   P3_001N -> True
+[0m
+[0m$ [0mecho "=== catalog search for Cook dataset ids ==="; for id in it54-y4c6 dwt7-rycp 6z8x-wfk4 7qie-z5gv; do r=$(curl -s --max-time 30 "https://api.us.socrata.com/api/catalog/v1?search_context=data.cookcountyil.gov&q=$id"); echo "$id -> $(python3 -c "
+import sys,json
+try:
+ d=json.loads('''$r'''); print(d.get('resultSetSize'), [x.get('resource',{}).get('name') for x in d.get('results',[])][:2])
+except Exception as e: print('ERR',str(e)[:80])
+")"; done
+echo "=== 4f2q-h3b7 full name ==="; curl -s --max-time 25 "https://datacatalog.cookcountyil.gov/api/views/4f2q-h3b7.json" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('name'));print('rowsUpdatedAt',d.get('rowsUpdatedAt'))"
+=== catalog search for Cook dataset ids ===
+it54-y4c6 -> 0 []
+dwt7-rycp -> 0 []
+6z8x-wfk4 -> 0 []
+7qie-z5gv -> 0 []
+=== 4f2q-h3b7 full name ===
+Cook County Recorder - Foreclosures, Mortgages, and Quit Claim Deeds - 2013 through March 27, 2015
+rowsUpdatedAt 1428443983
+[0m
+[0m$ [0mpython3 - <<'PY'
+import csv, subprocess, urllib.parse
+rows=list(csv.DictReader(open('/home/greenknight/ward44-model/tables/w44_parcels_stage8.csv')))
+p14=list(dict.fromkeys(r['pin14'] for r in rows if r['pin14']))[:500]
+p10=list(dict.fromkeys(r['pin10'] for r in rows if r['pin10']))[:500]
+base='https://datacatalog.cookcountyil.gov/resource/wvhk-k5uv.json'
+for label, clause in [('pin in (500x pin14)', "pin in (%s)"%','.join("'%s'"%v for v in p14)), ('substring(pin,1,10) in (500x pin10)', "substring(pin,1,10) in (%s)"%','.join("'%s'"%v for v in p10))]:
+    url=base+'?$limit=1&$where='+urllib.parse.quote(clause, safe='()')
+    print(label,'URL len:',len(url))
+    out=subprocess.run(['curl','-s','-o','/tmp/url.body','-w','%{http_code}','--max-time','40',url],capture_output=True,text=True).stdout
+    print('  HTTP',out,'body:',open('/tmp/url.body').read()[:200].replace('\n',' '))
+PY
+pin in (500x pin14) URL len: 11587
+  HTTP 200 body: [{"pin":"14213030050000","year":"2023","township_code":"73","nbhd":"73092","class":"212","sale_date":"2023-04-11T00:00:00.000","is_mydec_date":true,"sale_price":"1508000","doc_no":"2327008000","deed_t
+substring(pin,1,10) in (500x pin10) URL len: 9607
+  HTTP 200 body: [{"pin":"14281140641001","year":"2023","township_code":"73","nbhd":"73150","class":"599","sale_date":"2023-01-18T00:00:00.000","is_mydec_date":true,"sale_price":"225000","doc_no":"2303141133","deed_ty
+[0m
+[0m$ [0mpython3 - <<'PY'
+import urllib.request, json
+for path in ['2014/acs/acs5','2024/acs/acs5']:
+    d=json.load(urllib.request.urlopen('https://api.census.gov/data/%s/variables.json'%path,timeout=40))['variables']
+    print(path,'B25064_001E', 'B25064_001E' in d,'B19013_001E','B19013_001E' in d,'B25003_002E','B25003_002E' in d,'B25003_003E','B25003_003E' in d,'B25003_001E','B25003_001E' in d)
+PY
+2014/acs/acs5 B25064_001E True B19013_001E True B25003_002E True B25003_003E True B25003_001E True
+2024/acs/acs5 B25064_001E True B19013_001E True B25003_002E True B25003_003E True B25003_001E True
+[0m
+[0m$ [0mecho "=== bbox on disk ==="; grep -r -l -i "bbox\|bounding box" /home/greenknight/ward44-model --include=*.md 2>/dev/null | head -20; echo "=== bbox values ==="; grep -r -i -o "bbox[^.]\{0,160\}" /home/greenknight/ward44-model --include=*.md 2>/dev/null | head -15; echo "=== v3a3 rowsUpdatedAt ==="; curl -s --max-time 20 "https://data.cityofchicago.org/api/views/v3a3-hhqn.json" | python3 -c "import sys,json,datetime;d=json.load(sys.stdin);print(d.get('name'),datetime.datetime.utcfromtimestamp(d['rowsUpdatedAt']).date())"; echo "=== jkpc date ==="; python3 -c "import datetime;print(datetime.datetime.utcfromtimestamp(1790703343).date())"
+=== bbox on disk ===
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md
+/home/greenknight/ward44-model/ledger.md
+/home/greenknight/ward44-model/manifests/stage-8-manifest.md
+/home/greenknight/ward44-model/manifests/stage-5-manifest.md
+/home/greenknight/ward44-model/deliverables/S6-scout.md
+/home/greenknight/ward44-model/deliverables/S7c-census.md
+/home/greenknight/ward44-model/deliverables/S8-census.md
+/home/greenknight/ward44-model/deliverables/S5-scout.md
+/home/greenknight/ward44-model/deliverables/S8-scout.md
+/home/greenknight/ward44-model/deliverables/S-swing-census.md
+/home/greenknight/ward44-model/deliverables/S1-census.md
+/home/greenknight/ward44-model/deliverables/S5-census.md
+/home/greenknight/ward44-model/deliverables/S7-fold-census.md
+/home/greenknight/ward44-model/briefs/S8-scout-brief.md
+=== bbox values ===
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md:bbox
+/home/greenknight/ward44-model/dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md:bbox
+/home/greenknight/ward44-model/ledger.md:bbox at fold time
+/home/greenknight/ward44-model/ledger.md:bbox-wide), 118 in-ward flag=True; filter retained
+/home/greenknight/ward44-model/ledger.md:bbox (pb6d-zzuh SY2526) — both reproduce exactly
+/home/greenknight/ward44-model/manifests/stage-8-manifest.md:bbox); node[highway=crossing](bbox); out;
+/home/greenknight/ward44-model/manifests/stage-8-manifest.md:bbox -> 3 (clip to M4)
+/home/greenknight/ward44-model/manifests/stage-8-manifest.md:bbox envelope query -> 30
+/home/greenknight/ward44-model/manifests/stage-5-manifest.md:bbox)
+/home/greenknight/ward44-model/deliverables/S6-scout.md:bbox lon -87
+/home/greenknight/ward44-model/deliverables/S7c-census.md:bbox):
+/home/greenknight/ward44-model/deliverables/S7c-census.md:Bbox containment check: W44 M4 bounds lat 41
+/home/greenknight/ward44-model/deliverables/S7c-census.md:bbox (41
+/home/greenknight/ward44-model/deliverables/S7c-census.md:bbox clipping
+/home/greenknight/ward44-model/deliverables/S7c-census.md:bbox;
+=== v3a3 rowsUpdatedAt ===
+<string>:1: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+Tax Increment Financing (TIF) Projects - Map 2026-11-17
+=== jkpc date ===
+<string>:1: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+2026-09-29
+[0m

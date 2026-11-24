@@ -72,13 +72,13 @@ in the dossier itself, never silence (see A3, A6).
 - G3 IN-WARD PROPERTY CROSS-MATCH (BULK route, amended 2026-11-24 twice: bulk
   ward-scoped slices per principal direction; slices PRE-CAPTURED by
   CHARGE-2E-PARCEL-SLICES-v1 as frozen reference material):
-  REFERENCE MATERIAL (pre-staged, do NOT re-retrieve): dossier-2e/slices/ —
-  SLICE-A Parcel Sales (wvhk-k5uv: seller_name, buyer_name, sale_date,
-  sale_price, doc_no, deed_type), SLICE-B Parcel Addresses (3723-97qp:
-  owner_address_name, mail_address_name), SLICE-C PTAX-203 (it54-y4c6 +
-  dwt7-rycp: transfers incl. quit claims), optional SLICE-D historical
-  2011-2015 set — all sliced to the 5,230 in-ward pin10s, sha-pinned in
-  slices/source_manifest.csv. FIRST ACTION: verify every sha256 in the manifest
+  REFERENCE MATERIAL (pre-staged by the SPLIT slice charges, do NOT
+  re-retrieve): dossier-2e/slices/ — SLICE-A Parcel Sales (wvhk-k5uv),
+  SLICE-B Parcel Addresses (3723-97qp), SLICE-C PTAX-203 (it54-y4c6 +
+  dwt7-rycp), optional SLICE-D historical 2011-2015 set — all sliced to the
+  in-ward pin10 universe, sha-pinned in slices/source_manifest.csv
+  (CHARGE-2E-SLICES-DONOR-v1 outputs). Context layers live separately under
+  slices/context/ (CHARGE-2E-SLICES-CONTEXT-v1) and are NOT dossier inputs. FIRST ACTION: verify every sha256 in the manifest
   reproduces at disk; a mismatch is a STOP-and-report condition, never a silent
   re-retrieval. If slices/ is absent or unverified, STOP and report NOT-DONE
   with the named blocker — never substitute live retrieval without saying so.

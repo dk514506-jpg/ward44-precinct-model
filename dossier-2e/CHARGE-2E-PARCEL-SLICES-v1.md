@@ -1,5 +1,10 @@
 ---
 charge_id: CHARGE-2E-PARCEL-SLICES-v1
+SUPERSEDED: 2026-11-24 by principal direction (one charge too large for one
+  seat's turn budget) — SPLIT into CHARGE-2E-SLICES-DONOR-v1 (donor-relevant
+  captures) and CHARGE-2E-SLICES-CONTEXT-v1 (context layers + census leg).
+  NEVER DISPATCHED in this combined form; kept for provenance. Where this file
+  conflicts with the two successor charges, the successors govern.
 subject: Bulk ward-scoped property-data slices (pre-staging reference material for CHARGE-2E-DONOR-DOSSIER-v2)
 issued: 2026-11-24
 issued_by: Silvey (orchestrator)
