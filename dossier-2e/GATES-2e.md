@@ -229,3 +229,27 @@
 - Falsifier spot-checks (all PASS): 1420118044/2018 = 24 rows; 4 placeholder
   pins = 0 rows each; keys = rows = 407,797.
 - GATE VERDICT: PASS. D2 launched on this gate.
+
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D2 (G2) GATED PASS
+- Seat: tencent/hy4-flash, cmd -p --yolo --tools-all, cap 20 — exit 8 (turn
+  cap) AFTER both deliverables landed; truncated mid self-fix of one grep hit.
+- Deliverables: ownership_clusters.csv (1.27MB, 5,086 data rows / 18 columns)
+  + close-D2.md. Handoff sha 3828684ea4a04d4c... REPRODUCED by orchestrator.
+- G0: 12/12 frozen-input shas MATCH (second independent pass).
+- Clusters: 3,297 CLUSTER-BY-MAIL + 1,789 CLUSTER-BY-NAME = 5,086; 0
+  unlabeled (orchestrator re-read); member-list counts 0 mismatches (all
+  5,086 rows re-parsed). Inclusion thresholds declared (42,928 singleton mail
+  groups + 36,831 single-PIN name groups counted, not merged).
+- Street-artifact exclusion: 589 owner strings / 5,457 rows / 798 mail keys
+  excluded via declared lexicon rule; artifact-pattern falsifier 0 in output.
+- Assessed totals: 2026 certified-stage (R6 2026 board_tot blank on all
+  100,607 rows — declared, not averaged); 53 clusters uncovered, 133 partial,
+  recorded per row.
+- Facts-only grep: ownership_clusters.csv 0 hits; close-D2.md 1
+  SELF-REFERENTIAL hit (the word "captures" in §5 method prose — seat
+  self-caught, cap hit before the fix). ORCHESTRATOR RESCUE: reworded to
+  "matches", rescan 0/0. CSV untouched (sha verified).
+- Falsifier spot-check (orchestrator re-derivation): cluster M-000010 (ICM
+  PROPERTIES INC, CLUSTER-BY-MAIL) = 29 pins, member set byte-equal to the
+  D1-derived mail-key set.
+- GATE VERDICT: PASS. D3 launched on this gate.
