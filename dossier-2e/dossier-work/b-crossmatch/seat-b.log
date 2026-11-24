@@ -1,0 +1,35 @@
+Seat B complete. All 17 gate shas (11 reference + 6 Seat A) reproduced at disk before any work — no mismatch, nothing re-retrieved.
+
+## Results
+
+**G3 exact cross-match — DONE.** 269 field-occurrence matches collapsed to **137 hit rows**, **5 roster entities**, **14 distinct PINs**, all with precincts from parcel geography (21/21 precinct keys align with the precinct master).
+
+| entity | rows | PINs | precincts |
+|---|---:|---:|---|
+| Peak Properties (R0074/R0094) | 41 | 6 | 44002,09,10,16,19 |
+| DLG Management | 79 | 5 | 44021,05 |
+| GB Property Management | 12 | 1 | 44018 |
+| Jennifer Koehler | 3 | 1 | 44019 |
+| John Borovicka | 2 | 1 | 44011 |
+
+- **Peak = CONFIRMED** exact (`PEAK PROPERTIES`, 6 in-ward PINs). The near-miss `PEAK PROPERTIES LLC` (143 occurrences) was **quarantined, not joined**.
+- **JBJ = ABSENT** in property captures (0 exact, 0 near-miss; CRS also 0 docs). **BJB** likewise 0 exact / 0 near-miss.
+- John Borovicka's 2016 warranty sale ($557,500) is corroborated independently in SLICE-A and SLICE-C.
+- **SLICE-J executed** per principal ruling → 0 exact matches (true zero).
+- Tier-2: **45 near-miss rows** (SUPERSET 25, TOKEN-SET-EQUAL 14, SUBSET 6), label "NOT JOINED".
+
+**G3c CRS — DONE.** 93 polite per-entity queries (88 zero-hit + 5 confirmed), 3 s pacing, **no block**, free summaries only. Peak cross-check: 58 docs, 4 exact-grantor / 2 exact-grantee. 12 queries returned zero docs; 21 paginated (exact tallies page-1 only).
+
+## Declared gaps (named blockers, not backfilled)
+- **dwt7-rycp additional-buyer recovery is unperformable on frozen material**: no dwt7-rycp capture exists (slices seat declared it EMPTY), `slice-c-ptax203.csv` has no `declaration_id`, and the captured ay2h-5hx3 bridge has no buyer names.
+- CRS is county-wide full-text (verification tier only, never in the hits file); permit/applicant names remain unavailable (R3 has none).
+
+## Deliverables (workspace `b-crossmatch/`)
+- `donor_property_hits.csv` — 137 rows — `599bbeb3…989f60`
+- `donor_tier2_unverified.csv` — 45 rows — `806d8aa1…43f6163`
+- `source_manifest_b.csv` — 93 CRS captures — `aa28477e…e58a221`
+- `matched_pin_history_context.csv` — 25 PIN-keyed 2013–2015 rows (support)
+- `close-b.md` — per-goal status, verbatim join code, counts, 10 recorded ambiguities, handoff
+
+Both joins re-ran byte-identically; facts-only stem scan = 0 hits; no git, no deletions, no cost figures written.
+SEAT_EXIT=0

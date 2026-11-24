@@ -134,3 +134,18 @@
   literal-string JBJ ABSENT-DECLARED trail preserved as measured). BJB is
   already a roster entity with an exact donor string — Seat B's running join
   covers it; no re-dispatch needed.
+
+## DISPATCH-2E-DONOR-DOSSIER — PHASE B (CROSS-MATCH) GATED PASS (with GAP-1)
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, persisted, exit 0.
+- 137 exact-match hits, 5 entities: DLG Management 79, Peak Properties 41,
+  GB Property Management 12, Jennifer Koehler 3, John Borovicka 2.
+  BJB Properties: 0 in-ward hits in frozen captures. Join code printed verbatim
+  in close-b.md; both joins re-ran byte-identically (seat self-check, spot-check
+  pending at C gate). Tier-2: 45 near-miss rows quarantined.
+- G3c CRS tier: 93/93 entity queries HTTP 200, no blocks; raw HTML preserved +
+  sha-pinned; index counts used as verification only, never as hits.
+- GAP-1 (dwt7-rycp recovery): seat correctly declared NOT PERFORMABLE on frozen
+  material — the orchestrator's A-2 amendment asserted "present in both captured
+  files" falsely (dwt7-rycp was never captured; slice-c-ptax203 omitted
+  declaration_id in its field selection). Authoring error recorded. Closure
+  micro-continuation dispatched (bounded retrieval + deferred join).
