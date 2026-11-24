@@ -205,3 +205,27 @@
 - Seat-declared deviations: prefix-range chunking instead of IN-lists (85s->0.5s,
   honoring the shared-host courtesy rule vs the concurrent appeals seat); /tmp
   throwaway probe file (no project files touched).
+
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D1 (G0+G1) GATED PASS
+- Seat: tencent/hy4-flash, cmd -p --yolo --tools-all, cap 15 — exit 8 (turn cap)
+  AFTER both deliverables landed; response truncated mid self-check.
+- Deliverables: owner_year.csv (75.8MB, 407,797 data rows / 407,798 lines,
+  28 years 1999-2026, 5,133/5,137 universe pin10, 4 placeholder pins absent =
+  legitimate source absence) + close-D1.md. Handoff sha ba217009a0c985b2...
+  REPRODUCED by orchestrator; distinct-key count = row count = 407,797.
+- G0: 12/12 frozen-input shas MATCH (seat table + orchestrator hash of the
+  deliverable); no input skipped.
+- De-dup: (pin10, year, owner_name) per GRAIN RULE; 49,768 duplicate rows
+  collapsed; charge example 1420118044/2018 retains 24 owner rows
+  (ORCHESTRATOR-REPRODUCED = 24). HISTVAL owner-name absence stated with
+  measured headers (both files: no owner/party field) — excluded from
+  clustering, names from SLICE-B only.
+- Facts-only grep: owner_year.csv 0 hits; close-D1.md had 2 SELF-REFERENTIAL
+  hits (§8 quoted the grep list verbatim — Seat-B stem-enumeration class; the
+  seat flagged it in its final log line before cap). ORCHESTRATOR RESCUE:
+  list quotation removed, rescan 0/0. CSV untouched.
+- Boundary: writes confined to d-ownership/ (workspace holds only
+  owner_year.csv, close-D1.md, briefs/).
+- Falsifier spot-checks (all PASS): 1420118044/2018 = 24 rows; 4 placeholder
+  pins = 0 rows each; keys = rows = 407,797.
+- GATE VERDICT: PASS. D2 launched on this gate.
