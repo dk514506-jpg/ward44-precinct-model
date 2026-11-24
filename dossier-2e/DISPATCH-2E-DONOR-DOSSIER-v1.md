@@ -1,9 +1,10 @@
 ---
 dispatch_id: DISPATCH-2E-DONOR-DOSSIER-v1
 charge_contract: /home/greenknight/ward44-model/dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md
-  (sha c6377edf114585cbe2c03290b7eac1c6697e833708eb919ecea007718d633393 — THE
+  (sha 8295b4984875ee725757301f9b15fe3feb3d1ada99af8b39c73bfa63411b02b9 — THE
   CHARGE WINS; this dispatch binds seats and sequencing, it does not alter the
-  contract)
+  contract; sha updated 2026-11-24 after the G5 all-donors scope clarification,
+  principal-directed)
 issued: 2026-11-24
 issued_by: Silvey (orchestrator)
 authority: Dallas (principal) — assembly-line decomposition approved 2026-11-24
