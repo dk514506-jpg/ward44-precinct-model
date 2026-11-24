@@ -8,21 +8,24 @@ authority: Dallas (principal), directive 2026-11-24 Discord DM — authorize the
   curator and docent to review the project and identify polish/organizing needs
 addressee_seats:
   - name: CURATOR seat
-    definition: existing Hermes background system (hermes curator CLI;
-      skill/ledger maintenance role, estate-defined)
-    lane: hermes curator commands invoked by the orchestrator, or a cmd seat at
-      the curator's standing configuration
+    definition: FIRST-CLASS PROFILE (commissioned 2026-11-24 by principal
+      ruling — curator and docent are first-class profiles, same as the other
+      named roles): ~/.hermes/profiles/curator/ with SOUL.md role contract
+      (mechanical auditor; review-only; counts-not-adjectives; named questions
+      for locked decisions).
+    lane: hermes -p curator seat or `cmd -p --yolo --tools-all` under the
+      curator profile; session persisted; model live-resolved at dispatch.
   - name: DOCENT seat
-    definition: EXISTING estate role — seat-caster rubric, roles.json ("guided-
-      tour / explanation seat; lowest capability floor"; min_context 50K tokens,
-      min_tool_reliability 0.6, cost_tier_cap MICRO). Correction 2026-11-24:
-      an earlier draft of this charge wrongly called it newly-defined; the
-      principal corrected the record and roles.json governs.
-    lane: cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash, session
+    definition: FIRST-CLASS PROFILE (commissioned 2026-11-24 by principal
+      ruling): ~/.hermes/profiles/docent/ with SOUL.md role contract
+      (guided-tour navigability review; review-only; executed link-checks;
+      staleness findings quote the stale text). The seat-caster roles.json row
+      (guided-tour, lowest capability floor) remains the casting rubric.
+    lane: hermes -p docent seat or `cmd -p --yolo --tools-all -m
+      deepseek/deepseek-v4.1-flash` under the docent profile, session
       persisted, --max-turns 100. PRINCIPAL RULING 2026-11-24: flash tier
       assigned by Dallas directly — overrides the roles.json micro cap for
-      this dispatch (recorded as a dated lane ruling; the rubric row still
-      governs capability floor, not cost, for this seat).
+      this dispatch (dated lane ruling).
 status: STAGED — charge anatomy complete; dispatch awaits the principal's
   explicit order (standing law: authoring never launches)
 stage: /home/greenknight/ward44-model
