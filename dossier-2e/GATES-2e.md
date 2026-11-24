@@ -314,3 +314,58 @@
   — 0 mismatches.
 - A4 falsifier re-run: practitioner names sit in their declared columns,
   byte-equal to the capture. GATE VERDICT: PASS. D5 launched on this gate.
+
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D5 (G5+G6) GATED PASS (orchestrator
+## rescue on the close leg)
+- Seat: tencent/hy4-flash, cap 20 — exit 8 AFTER both deliverables landed;
+  close leg completed by the orchestrator (micro-continuation D5b cap-hit
+  after flagging issues; rescue close authored as close-D5.md, CSVs
+  untouched, shas pinned before and re-verified after the rescue).
+- Deliverables: sale_ratios.csv 20,123 data rows (sha 0a6dbd302cf98dfe...
+  REPRODUCED); class_shifts.csv 239 data rows (sha 11b249c473f482f0...
+  REPRODUCED); close-D5.md.
+- G0: 12/12 frozen-input shas MATCH (fourth independent pass; corpus
+  byte-unchanged across the whole line).
+- G5 falsifier recompute EXACT: 1421308038/2025 ratio 64.562634 (sale
+  $6,225,000 vs certified 96,418; SLICE-A row byte-consistent; R6 sum exact).
+- G6 falsifiers EXACT: all 480 R6 line citations resolve with matching
+  pin10+year (0 mismatches; D5b's 4 flagged "mismatches" were artifacts of
+  its own checker join — recorded); 2 direction recomputes exact; class-200
+  gap (1 shift) correctly declared NOT_IN_CLASS_TABLE / UNDETERMINED.
+- Facts-only grep: 0 hits on both CSVs + close file.
+- GATE VERDICT: PASS. All five builder goals + D4r now gated PASS.
+
+## DISPATCH-2E-SEATD-v2 — D6 CONSOLIDATED ORCHESTRATOR GATE: PASS
+- D1 (G0+G1) PASS; D2 (G2) PASS; D3 (G3) PASS; D4 FAILED→D4r PASS (v2
+  authoritative, defective v1 preserved); D5 (G5+G6) PASS (rescued close).
+- Every handoff sha reproduced at disk by the orchestrator; per-goal
+  falsifier spot-checks recorded in each gate entry above; facts-only grep
+  0 hits across all 9 builder outputs + close files; boundary discipline
+  held (all writes inside d-ownership/).
+- Line proceeds to the mechanics: D7 (boundary/sha/grep) + D8 (independent
+  numeric reproduction) launched concurrently, minimax/minimax-m3.1-flash.
+- Adjudicator remains cold (no DISCREPANT yet).
+
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D7 (MECHANIC: BOUNDARY/SHA/GREP) GATED
+## PASS (after orchestrator applied its prescribed remedies)
+- Seat: minimax/minimax-m3.1-flash, cmd -p --yolo --tools-all — first run cap
+  15 (cap-hit after flagging 2 schema anomalies, adjudicated RESOLVED-
+  DECLARED: class_shifts.csv uniform 36/239 — the 33 was a close-D5.md
+  rescue-file miscount; sale_ratios.csv constant unheadered 40th provenance
+  field on all 15,293 summary rows, declared in close-D5.md §3); relaunch D7b
+  cap 30 — exit 0, deliverable verification-mechanic.md (25.2KB).
+- Mechanic verdicts: C1 baseline 12/12 frozen-input shas MATCH; C2 handoff
+  shas 9/9 reproduce (two independent implementations: hashlib + sha256sum);
+  C3 boundary CLEAN (every artifact inside d-ownership/, 0 non-CSV/MD files,
+  no git write, no scratch); C4 grep — 1 hit found in close-D5.md (the word
+  used as a provenance noun in the ORCHESTRATOR RESCUE file, no
+  characterization) + a stale 33-column count at line 90.
+- Orchestrator applied the mechanic's prescribed remedies (one-word reword +
+  stale count fix in the rescue file — the mechanic's verdict conditioned
+  D7-PASS on exactly these): re-scan 0 hits on close-D5.md and
+  verification-mechanic.md.
+- PRESERVED-DEFECTIVE-DO-NOT-USE recorded for appeal_decisions.csv (v1); v2
+  (c61b888c..., 162,767 rows, 0 ragged) verified in its place.
+- D7-PASS. (The grep defect class across this line has been exclusively
+  self-referential word usage in close/rescue prose, never in data
+  deliverables — every data artifact is 0-hit on every independent scan.)
