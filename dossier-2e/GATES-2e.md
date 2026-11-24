@@ -41,7 +41,7 @@
 
 ## CHARGE-2E-SLICES-CONTEXT-v1 — GATED PASS
 - Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, session persisted, exit 0.
-- Session ledger: measured cost (see GATES-2e update commit).
+- Session ledger: measured cost $0.0520.
 - Deliverables, all sha reproduced by the orchestrator:
   SLICE-E demolitions: 2,010 rows (PERMIT - WRECKING/DEMOLITION only), lat/lon
     strictly in bbox, streets spot-checked (Greenview/Southport/Kenmore/Clark),
