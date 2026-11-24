@@ -177,3 +177,18 @@
 - ASSEMBLY LINE: A -> B (+GAP-1 closure) -> C all gated PASS. Total measured
   dossier cost: $0.1676 (A) + B + C (session ledgers; B/C amounts per their
   gate entries above).
+
+## CHARGE-2E-APPEALS-SCOUT-v1 — GATED PASS (CAPTURED)
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, persisted, exit 0.
+- Scout verdict: 11 candidates probed, all on-domain (federated check clean);
+  7pny-nedm (BOR decision history) CONFIRMED as the rich practitioner source;
+  y282-6ig3 (Assessor Appeals) CONFIRMED as the agent layer; 9 others excluded
+  with evidence (no PIN key / no practitioner fields).
+- Captures (both sha-reproduced by the orchestrator):
+  BOR 7pny-nedm: 120,697 rows, 16 contiguous years 2010-2025, 4,565 distinct
+    in-ward pin10s, 0 rows outside universe, 41-column full schema, all
+    practitioner fields in header (attorney_lastname fill 116,597; firm fill
+    116,594; 270 distinct firms in the ward slice).
+  Assessor y282-6ig3: 42,070 rows (agent layer), agent_name fill 33,662.
+- Facts-only discipline held: names captured verbatim, fill rates censused,
+  zero analysis/characterization.

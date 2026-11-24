@@ -1,0 +1,32 @@
+APPEALS-SCOUT seat log — CHARGE-2E-APPEALS-SCOUT-v1 — 2026-11-24
+
+BASELINE (re-derived, matches charge exactly):
+  tables/w44_parcels_stage8.csv sha256=24775f4d...07b3
+  data_rows=5230  distinct_pin10=5137  dup_rows=93  dup_pins=49  pin10_len=10 (all)
+  work/universe_pin10.txt sha256=4132a47e...5bae
+  NO DIFFERENCE from measured baseline.
+
+SCOUT (metadata-first, sample rows only for format):
+  catalog sweeps q=appeals|board of review|appeal decision -> 32 distinct datasets
+  y282-6ig3  Assessor - Appeals          official Cook Assessor; 25 cols; pin(14c); year 1999-2026; agent_code/agent_name
+  7pny-nedm  BOR Appeal Decision History official Cook BOR;      41 cols; pin10 native; tax_year 2010-2025; appellant+attorney
+  +9 family candidates probed (no practitioner layer / not scopable); see schema_evidence.csv
+  Federated-artifact check: clean (all provenance=official on cook host).
+
+CAPTURE (manifest locked first: sha cf8e3e7d... at 12:00:49, before captures at 12:05/12:06):
+  slice-appeals-bor-7pny-nedm.csv       120,697 rows  41 cols  sha256 6406ddea...ab7e5
+  slice-appeals-assessor-y282-6ig3.csv   42,070 rows  25 cols  sha256 a3fdfc76...cb44c
+  both row counts == pre-capture count probes exactly.
+
+INTEGRITY:
+  both: out_of_universe_rows=0 (subset_ok TRUE), dup_keys=0, ragged_rows=0
+  7pny: 4,565 distinct pin10 in slice (native pin10 key)
+  y282: 4,137 distinct pin10 in slice (pin substring 1,10)
+  y282 year gap 2001/2002/2014 = genuine zero-count in-ward (live probe = 0 each)
+
+ARTIFACTS: scout_appeals.md, source_manifest_appeals.csv, census_appeals.md,
+  close-report-appeals.md, work/captures/*.csv, work/views/* (probe evidence),
+  work/schema_evidence.csv, work/year_zero_verify.txt.
+
+No git. No writes outside i-appeals/. No cost figures. No analysis.
+SEAT_EXIT=0
