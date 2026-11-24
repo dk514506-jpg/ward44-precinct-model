@@ -29,24 +29,28 @@ without their per-year row census, fails this charge. An honest
 
 ## SECONDARY GOALS (dependency order)
 
-- G0 CATALOG SCOUT (DOMAIN-FILTERED): search the Cook County open-data catalog
-  (datacatalog.cookcountyil.gov) for historical assessed-value datasets.
-  CRITICAL METHOD RULE (campaign lesson, 2026-11-24): the catalog v1 endpoint
-  searches FEDERATED across portals unless restricted — filter results to
-  domain datacatalog.cookcountyil.gov (or verify each candidate's actual host
-  via /api/views/<id>.json before use). The ids it54-y4c6 / 7qie-z5gv /
-  6z8x-wfk4 fiascos were all federated-catalog artifacts. Candidates to probe
-  (scout verifies, orchestrator does not pre-guarantee): "Assessor - Parcel
-  Universe (Historical)" (referenced by the current Parcel Universe metadata
-  page for 1999+ analyses), any "Assessor - Assessed Values" historical
-  series, and the source dataset family the verified R6 was captured from
-  (check manifests/stage-5-manifest.md for its id — the same family may
-  expose earlier years). Probe each candidate with $limit=1 AND a year-coverage
-  probe (min/max year via a bounded aggregate query) BEFORE selecting.
-- G1 SOURCE MANIFEST: manifest-locked BEFORE any substantive capture —
-  columns: capture_id, dataset_id, host, endpoint, query_template, fields,
-  chunk_count, captured_at, file, sha256, row_count, year_coverage.
-  PRE-LOCK-PROBE rows allowed (<= 2 calls per dataset, fields/years only).
+- G0 CATALOG SCOUT (DOMAIN-FILTERED; LIVE-VERIFIED CANDIDATES from the judge
+  round of 2026-11-24 — verify at dispatch, then capture):
+  PRIMARY CANDIDATE (judge-live-verified): uzyt-m557 "Assessor - Assessed
+  Values" on datacatalog.cookcountyil.gov — single multi-year table, years
+  1999-2026, fields mailed_tot/certified_tot/board_tot (+ land/bldg splits),
+  pin = PLAIN 14-CHAR (not dashed); year field is `year` (NOT tax_year — a
+  min(tax_year) probe fails with "no such column"). Query form:
+  $where year < 2022 AND substring(pin,1,10) IN (...) — chunked <= 500.
+  VERIFIED-DEAD CANDIDATE: nj4t-kc8j "Assessor - Parcel Universe (Historical)"
+  carries pin/pin10/year/class/geography but NO assessed-value columns —
+  record it in the scout table as probed-and-excluded with that evidence;
+  do not spend capture budget on it.
+  Still scout the catalog domain-filtered for any ADDITIONAL historical
+  series the primary may not cover; verify each candidate's host via
+  /api/views/<id>.json. The ids it54-y4c6 / 7qie-z5gv / 6z8x-wfk4 fiascos
+  were all federated-catalog artifacts.
+- G1 SOURCE MANIFEST: h-histval/source_manifest_histval.csv — manifest-locked
+  BEFORE any substantive capture — columns: capture_id, dataset_id, host,
+  endpoint, query_template, fields, chunk_count, captured_at, file, sha256,
+  row_count, year_coverage. PRE-LOCK-PROBE rows allowed (<= 2 calls per
+  dataset, fields/years only). Capture file naming: histval-uzyt-m557.csv
+  (or histval-<dataset>-<yearspan>.csv if per-year captures prove necessary).
 - G2 CAPTURE: for the selected dataset(s), chunked slicing by pin
   (normalization per the observed format — dashed pin14 -> pin10 = first 10
   digits after dash-stripping; pin10-native datasets join directly), <= 500
@@ -68,6 +72,8 @@ without their per-year row census, fails this charge. An honest
 ## RULING CONTEXT (do not reopen)
 
 - Free public Socrata only; no login; no purchases; no scraping behind walls.
+- CONCURRENCY COURTESY (both concurrent seats): >= 2 seconds between endpoint
+  calls in BOTH this and the appeals-scout seat; no bulk; no parallel bursts.
 - Seat writes ONLY inside
   /home/greenknight/ward44-model/dossier-2e/dossier-work/h-histval/.
   The ward44-model inputs are read-only. The seat never runs git.
@@ -89,9 +95,12 @@ without their per-year row census, fails this charge. An honest
   ABSENT-FROM-SOURCE (with the probe evidence) / FAILED (with the error). No
   year may be silently unmentioned. FALSIFIER: any year in 1999-2021 absent
   from the table; an ABSENT claim without probe evidence.
-- A4 chunk unions cover the in-ward universe exactly once per captured year.
-  FALSIFIER: a pin10 missing from a year's chunk set; a pin10 in two chunks
-  with divergent results unexplained.
+- A4 chunk INPUT sets cover the in-ward universe exactly once per captured
+  year; ROWS PRESENT per year are recorded as the source states them — a
+  pin10-year legitimately absent from the source is a census FACT, not a
+  failure (distinguish chunk inputs from rows present). FALSIFIER: a pin10
+  missing from a year's chunk input set; a pin10 in two chunks with divergent
+  results unexplained.
 - A5 EMPTY slots stay EMPTY with named blockers; candidate datasets rejected
   at scout are listed with their probe evidence. FALSIFIER: any slot carrying
   a value the artifacts do not support.

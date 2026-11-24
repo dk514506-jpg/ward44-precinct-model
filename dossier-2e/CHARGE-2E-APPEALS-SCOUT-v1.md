@@ -26,22 +26,42 @@ probe trail. Either outcome is valid; fabricating neither is the point.
 
 ## SECONDARY GOALS (dependency order)
 
-- G0 CATALOG SCOUT (DOMAIN-FILTERED, campaign lesson): search
-  datacatalog.cookcountyil.gov for appeals datasets; verify each candidate's
-  actual host via /api/views/<id>.json; discard federated artifacts (recorded,
-  then discarded). Probe candidates with $limit=1 schema reads AND a year
-  coverage probe. Candidate name families to probe: "Assessor - Appeals",
-  "Assessor - Appeal Filings", "appeals" (domain-filtered), plus any
-  Board-of-Review appeals dataset the catalog exposes.
+- G0 CATALOG SCOUT (DOMAIN-FILTERED; LIVE-VERIFIED CANDIDATES from the judge
+  round of 2026-11-24 — verify at dispatch, then capture):
+  CANDIDATE 1: y282-6ig3 "Assessor - Appeals" (judge-verified on the Cook
+  domain; includes agent_code + agent_name; aggregate probe showed
+  1,601,772 agent_name rows county-wide).
+  CANDIDATE 2 (the rich practitioner source): 7pny-nedm "Board of Review
+  Appeal Decision History" (judge-verified; fields include appellant +
+  appellant_address/city/state/zip, attorneycode, attorney_firstname,
+  attorney_lastname, attorney_firmname; aggregate probe showed 5,907,146
+  Attorney_LastName rows county-wide).
+  BOTH must appear in the scout verdict table with evidence rows (a named
+  candidate family skipped without evidence fails A1).
+  SCHEMA RULE (BLOCKER-class, judge-measured): practitioner-field PRESENCE
+  verdicts come from /api/views/<id>.json metadata ONLY — never from a
+  $limit=1 sample row (Socrata omits all-null columns from sample rows; a
+  y282-6ig3 row-1 probe showed no agent_name despite 1.6M county-wide
+  agent_name rows). Use $limit=1 probes for format/date observations only.
+  Verify each candidate's host via /api/views/<id>.json; discard federated
+  artifacts (it54-y4c6 / 7qie-z5gv / 6z8x-wfk4 precedent).
 - G1 SCOUT VERDICT: for each candidate — dataset id, host, schema (full
-  column list), PIN field name/format, year coverage, practitioner fields
-  present (Y/N with field names), ward-scopable (Y/N, by what field). Written
-  to scout_appeals.md BEFORE any capture.
+  column list FROM /api/views METADATA, with the practitioner field
+  checklist explicitly answered: appellant fields Y/N; attorney fields Y/N;
+  agent fields Y/N — by field NAME, never by sample-row presence), PIN
+  field name/format, year coverage, ward-scopable (Y/N, by what field).
+  Written to scout_appeals.md BEFORE any capture.
+- G1b SOURCE MANIFEST: i-appeals/source_manifest_appeals.csv — manifest-locked
+  BEFORE any substantive capture (same schema as the donor manifest, scope=
+  APPEALS); A2 checks THIS artifact.
 - G2 CAPTURE (only if G1 confirms a scopable candidate): ward slice by the
   PIN field (pin10 normalization per observed format; chunked <= 500 values;
   retry once at 250), ALL available years, capturing the full field list
-  INCLUDING every practitioner/attorney/representative name field the schema
-  carries (verbatim names, never parsed or inferred). If the dataset is
+  INCLUDING every practitioner/attorney/representative name field the
+  metadata lists (captured as SEPARATE verbatim fields — attorney_firstname /
+  attorney_lastname / attorney_firmname / attorneycode / appellant /
+  appellant_address / agent_name / agent_code are never merged, parsed, or
+  normalized into each other). If the dataset is
   ward-scopable only by township or another coarser key, capture the coarse
   slice and record the deviation; if not scopable at all, declare EMPTY with
   the probe evidence.
@@ -68,16 +88,18 @@ probe trail. Either outcome is valid; fabricating neither is the point.
 
 ## ACCEPTANCE (each with falsifier)
 
-- A1 the scout verdict table covers every probed candidate with host +
-  schema + year coverage + scopability + practitioner-fields verdict.
-  FALSIFIER: a probed candidate absent from the table; a verdict without
-  probe evidence.
+- A1 the scout verdict table covers every probed candidate — INCLUDING both
+  named live-verified candidates (y282-6ig3, 7pny-nedm), each with an
+  evidence row: host + schema source (metadata, not sample row) + year
+  coverage + scopability + practitioner-field verdicts. FALSIFIER: a probed
+  candidate absent from the table; a verdict without probe evidence; a
+  named family skipped without an evidence row.
 - A2 if captured: sha256 reproduced by the orchestrator; pin10 (or declared
   coarse-key) set inside the in-ward universe (subset check printed);
-  practitioner fields present in the capture header and named in the
-  manifest's fields column. FALSIFIER: a sha that does not reproduce; an
-  out-of-universe row in a PIN-sliced capture; a practitioner field absent
-  from the capture header while claimed.
+  practitioner fields present in the capture header and named in
+  source_manifest_appeals.csv's fields column. FALSIFIER: a sha that does not
+  reproduce; an out-of-universe row in a PIN-sliced capture; a practitioner
+  field absent from the capture header while claimed.
 - A3 if NOT captured: the close declares the gap with the full probe trail
   (every candidate, every probe, every failure) and NOTHING is written beyond
   the scout artifacts + close report. FALSIFIER: a gap declaration with no
