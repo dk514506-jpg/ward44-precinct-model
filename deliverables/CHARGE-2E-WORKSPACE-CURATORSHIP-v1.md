@@ -13,15 +13,16 @@ addressee_seats:
     lane: hermes curator commands invoked by the orchestrator, or a cmd seat at
       the curator's standing configuration
   - name: DOCENT seat
-    definition: NEWLY DEFINED by this charge (no prior estate role exists —
-      flagged to the principal at authoring). The docent is a GUIDE role
-      modeled on a museum docent: it walks the project as a first-time visitor
-      would, evaluates whether the workspace explains itself, and proposes
-      organization. It writes PROPOSALS ONLY.
-    lane: cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash, session
-      persisted, --max-turns 100 (proposed — UNSIGNED until principal rules)
-status: STAGED — awaiting principal ratification of the docent role definition
-  and lane before dispatch
+    definition: EXISTING estate role — seat-caster rubric, roles.json ("guided-
+      tour / explanation seat; lowest capability floor"; min_context 50K tokens,
+      min_tool_reliability 0.6, cost_tier_cap MICRO). Correction 2026-11-24:
+      an earlier draft of this charge wrongly called it newly-defined; the
+      principal corrected the record and roles.json governs.
+    lane: cmd -p --yolo --tools-all, model cast per seat-caster rubric within
+      the MICRO cap (free-tier model); session persisted, --max-turns 100.
+      Model id live-resolved at dispatch per standing rule.
+status: STAGED — charge anatomy complete; dispatch awaits the principal's
+  explicit order (standing law: authoring never launches)
 stage: /home/greenknight/ward44-model
 scope: review-only across /home/greenknight/ward44-model (excluding
   dossier-2e/slices/ seat workspaces with LIVE dispatched seats)
@@ -118,8 +119,10 @@ claim, an unfindable deliverable) goes unnamed fails this charge.
 
 ## DEFECT LEDGER
 
-- D1: the DOCENT role is newly defined here (no prior estate role); its lane
-  is PROPOSED/UNSIGNED and requires principal ratification before dispatch.
+- D1: RESOLVED 2026-11-24: the DOCENT role exists in the estate (roof
+  seat-caster roles.json, guided-tour role, micro cost cap) — the earlier
+  "newly defined" claim was an authoring error, corrected by principal.
+  The lane model id is live-resolved at dispatch within the micro cap.
 - D2: the curator's consolidate mode is off by estate default; this charge
   uses the curator in status/audit mode only — no consolidation runs.
 - D3: live seat workspaces (dossier-2e/slices/*) are moving targets; findings
