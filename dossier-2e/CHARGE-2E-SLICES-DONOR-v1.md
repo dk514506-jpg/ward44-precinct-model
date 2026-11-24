@@ -1,9 +1,10 @@
 ---
 charge_id: CHARGE-2E-SLICES-DONOR-v1
 supersedes: CHARGE-2E-PARCEL-SLICES-v1 (combined charge SPLIT by principal
-  direction 2026-11-24: one charge was too large for one seat's turn budget;
-  this file carries the donor-relevant captures; context layers moved to
-  CHARGE-2E-SLICES-CONTEXT-v1)
+  direction 2026-11-24 into FOUR charges: donor-core [this file], historical
+  [CHARGE-2E-SLICES-HISTORICAL-v1], context, census); SLICE-D was moved OUT of
+  this charge to the historical charge by principal ruling 2026-11-24 (four-way
+  decomposition) so the optional set can never crowd out the mandatory captures
 subject: Bulk ward-scoped property slices — donor-relevant captures (pre-staging
   reference material for CHARGE-2E-DONOR-DOSSIER-v2)
 issued: 2026-11-24
@@ -11,8 +12,8 @@ issued_by: Silvey (orchestrator)
 authority: Dallas (principal), directives 2026-11-24 — bulk retrieval as
   reference material; split oversized charges into smaller pieces
 addressee_seat: retrieval seat, deepseek/deepseek-v4.1-flash, cmd -p --yolo lane,
-  session PERSISTED, --max-turns 120
-status: STAGED FOR DISPATCH (runs FIRST; context charge runs after its gate)
+  session PERSISTED, --max-turns 100
+status: STAGED FOR DISPATCH (runs FIRST of the four slice charges)
 stage: /home/greenknight/ward44-model/dossier-2e
 related_charge: /home/greenknight/ward44-model/dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md
 read_only_inputs:
@@ -64,9 +65,8 @@ universe fails this charge regardless of report quality.
     SLICE-A. If replace()/substring() composition is rejected by the endpoint,
     fall back to capturing Cook-county rows filtered by the dashed PIN list and
     normalize at load, recording the deviation in the manifest.
-  - SLICE-D (optional) Historical recorder set 4f2q-h3b7, same chunking; skip
-    with a declared gap if the row count/size makes it impractical, stating the
-    measured size.
+  (SLICE-D historical recorder set was MOVED to CHARGE-2E-SLICES-HISTORICAL-v1
+  by principal ruling 2026-11-24 — do not capture it here.)
 - G3 CENSUS + INTEGRITY: for each capture — total rows, distinct pin10s covered,
   rows whose pin10 is NOT in the in-ward universe (must be 0; if the source
   field is pin14, derive pin10 = first 10 digits and say so), duplicate row_id
@@ -131,9 +131,8 @@ universe fails this charge regardless of report quality.
   executes; a genuine unsliceable dataset is still a declared gap.
 - D3: Socrata rate limits or query-length caps may force smaller chunks; any
   deviation from the <= 500 chunk size is recorded in the manifest per chunk.
-- D4: SLICE-D's set covers 2013 through March 27, 2015 (not 2011-2015 —
-  correction per judge review); skip-with-measured-size is a valid disposition,
-  recorded as a declared gap with the measured size.
+  The historical recorder set lives in a separate charge and is out of scope
+  here (see the moved-SLICE-D note in G2).
 
 ## MEASURED BASELINE (re-derive at disk; do not tune to match)
 

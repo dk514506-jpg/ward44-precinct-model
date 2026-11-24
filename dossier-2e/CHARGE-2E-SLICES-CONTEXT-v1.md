@@ -3,17 +3,17 @@ charge_id: CHARGE-2E-SLICES-CONTEXT-v1
 supersedes: CHARGE-2E-PARCEL-SLICES-v1 (combined charge SPLIT by principal
   direction 2026-11-24; this file carries the context layers + census context
   leg; donor-relevant captures moved to CHARGE-2E-SLICES-DONOR-v1)
-subject: Context-layer captures — narrative enrichment (demolitions, evictions,
-  crashes, aldermanic-menu attempt, TIF, delinquent taxes, census change)
+subject: Context-layer captures — narrative enrichment (demolitions, crashes,
+  aldermanic-menu attempt, TIF, tax-sale buyers; evictions = declared gap)
 issued: 2026-11-24
 issued_by: Silvey (orchestrator)
 authority: Dallas (principal), directive 2026-11-24 — context layers approved;
   split oversized charges into smaller pieces
 addressee_seat: retrieval seat, deepseek/deepseek-v4.1-flash, cmd -p --yolo lane,
-  session PERSISTED, --max-turns 120
-env_inputs: CENSUS_API_KEY (env var only, never written to any file; redaction
-  gate at close)
-status: STAGED FOR DISPATCH (runs AFTER CHARGE-2E-SLICES-DONOR-v1 gates PASS)
+  session PERSISTED, --max-turns 100
+status: STAGED FOR DISPATCH (runs AFTER CHARGE-2E-SLICES-DONOR-v1 gates PASS;
+  the census leg was MOVED OUT to CHARGE-2E-SLICES-CENSUS-v1 by principal
+  ruling 2026-11-24 — four-way decomposition, key isolation)
 stage: /home/greenknight/ward44-model/dossier-2e
 read_only_inputs:
   - /home/greenknight/ward44-model/tables/w44_parcels_stage8.csv
@@ -22,12 +22,13 @@ read_only_inputs:
 
 Capture the principal-approved context layers into dossier-2e/slices/context/ as
 hash-pinned reference material for the campaign's narrative work: demolitions,
-evictions, traffic crashes, an aldermanic-menu location attempt, TIF boundaries
-+ projects, and property-tax delinquency, plus a Census-API tract-change leg.
-CONTEXT-ONLY: captured, hashed, censused — never joined to donors, never
-analyzed, never characterized. A context capture without a manifest entry and
-census line fails this charge; so does any context data appearing outside
-slices/context/.
+traffic crashes, an aldermanic-menu location attempt, TIF boundaries + projects,
+and tax-sale buyers (evictions is a pre-measured declared gap). CONTEXT-ONLY:
+captured, hashed, censused — never joined to donors, never analyzed, never
+characterized. No Census API calls (census leg lives in
+CHARGE-2E-SLICES-CENSUS-v1; this seat receives no key). A context capture
+without a manifest entry and census line fails this charge; so does any context
+data appearing outside slices/context/.
 
 ## SECONDARY GOALS (dependency order)
 
@@ -78,32 +79,15 @@ slices/context/.
     penalty_amount_offered, winning_bid_percent, buyer_name, location_1).
     Slice by pin (14-digit; pin10 = first 10 digits) to the ward universe,
     chunked like SLICE-A.
-- G3 CENSUS CONTEXT LEG: tract-level demographic + housing change, the 23
-  geometry-correct W44 tracts (per Stage 4 scout, M4-geometry derived):
-  (a) DECENNIAL, corrected variables per judge verification against
-  variables.json: population = 2010 SF1 P001001 and 2020 PL P1_001N;
-  tenure = 2010 SF1 H004001/H004002/H004003 (occupied/owned/rented) and 2020
-  DHC H3_001N family (total/owned/rented). "P3" is RACE in both vintages —
-  never captured as tenure.
-  (b) ACS 5-year, both vintages (2010-2014 and 2020-2024): B25064_001E
-  (median rent), B19013_001E (median household income), B25003_001E and
-  B25003_003E (total and renter-occupied units; renter share is DERIVED =
-  B25003_003E / B25003_001E, and the CSV carries both counts plus the derived
-  column, labeled derived).
-  Output: slices/context/w44_context_census.csv — columns: geoid, vintage,
-  variable, value, source_dataset (one row per tract-variable-vintage; long
-  format). A variable that does not exist for both vintages is a declared gap
-  row with value EMPTY and a reason, never silently substituted. The key
-  arrives as env CENSUS_API_KEY; read it INSIDE a script (never on a command
-  line, never echoed, never in a URL logged to a file); a response that is
-  HTTP 200 but HTML/"Missing Key" is a HARDWARE FAIL condition — stop, report
-  the blocker, write no data rows.
-- G4 CENSUS + INTEGRITY: for every capture (including each census-leg file) —
-  sha256, row count, distinct-key count where a PIN/tract key exists, blank
-  lat/lon count for SLICE-G. Write slices/context/census_context.md.
-- G5 CLOSE REPORT: dossier-2e/slices/context/close-report-context.md —
+- G3 CENSUS + INTEGRITY: for every capture — sha256, row count, distinct-key
+  count where a PIN key exists, blank lat/lon count for SLICE-G. Write
+  slices/context/census_context.md.
+- G4 CLOSE REPORT: dossier-2e/slices/context/close-report-context.md —
   per-goal DONE/NOT-DONE, census table, every declared gap with its named
   blocker, ambiguities encountered. The seat does NOT write cost.
+  (The census context leg was MOVED to CHARGE-2E-SLICES-CENSUS-v1 by principal
+  ruling 2026-11-24 — do not call the Census API in this seat; no API key is
+  provided to it.)
 
 ## RULING CONTEXT (do not reopen)
 
@@ -114,8 +98,9 @@ slices/context/.
   runs git.
 - CONTEXT-ONLY is binding: these layers feed later narrative work; they are
   never inputs to the donor dossier and carry none of its acceptance weight.
-- Donor-relevant slices are a SEPARATE charge (CHARGE-2E-SLICES-DONOR-v1) —
-  do not capture them, do not write outside slices/context/.
+- Donor-relevant slices are CHARGE-2E-SLICES-DONOR-v1; the historical recorder
+  set is CHARGE-2E-SLICES-HISTORICAL-v1; the census leg is
+  CHARGE-2E-SLICES-CENSUS-v1 — none of them belong to this seat.
 
 ## ACCEPTANCE (each with falsifier)
 
@@ -132,16 +117,11 @@ slices/context/.
   dataset. FALSIFIER: any context field or row outside slices/context/; a
   manifest row without scope=CONTEXT; a query_template naming wvhk-k5uv,
   3723-97qp, it54-y4c6, or 4f2q-h3b7.
-- A4 census leg: w44_context_census.csv covers exactly 23 distinct tract
-  GEOIDs — a count of anything other than 23 is a FAIL (STOP and report the
-  measured count and the difference; do not proceed and do not hand-tune the
-  tract list), every row carries a labeled vintage, and a FIXED-STRING grep of
-  slices/context/ (not the repo, not the ledger) for the literal Census key
-  string returns 0 hits. FALSIFIER: distinct-GEOID count != 23; an unlabeled
-  vintage; any key-string hit in slices/context/.
-- A5 no donor-relevant capture and no donor analysis in this charge. FALSIFIER:
-  any parcel-sales/address/PTAX capture under slices/context/, any roster-like
-  file.
+- A4 no donor-relevant capture and no donor analysis in this charge, and NO
+  Census API call (the key is not provided to this seat; the census leg lives
+  in CHARGE-2E-SLICES-CENSUS-v1). FALSIFIER: any parcel-sales/address/PTAX
+  capture under slices/context/, any roster-like file, any api.census.gov
+  request in the session ledger.
 
 ## NON-GOALS
 
@@ -155,12 +135,10 @@ slices/context/.
 - D5: crash lat/lon is frequently blank in the source; SLICE-G's row count is
   a measured fact, and blank-geometry rows are counted in census_context.md,
   never geocoded or dropped silently.
-- D6: decennial tenure variables differ across 2010/2020 vintages; a variable
-  absent from one vintage is a declared gap (A4), never substituted.
-- D7: the Census key is delivered as env var only, read inside a script; any
-  key string appearing in any file under slices/context/ is a gate FAIL (A4
-  fixed-string grep). A 200-with-HTML "Missing Key" response is the unset-key
-  signature — it is a FAIL, never data.
+- D6: RESOLVED BY SPLIT 2026-11-24: the census leg (including its variable
+  definitions and key handling) lives in CHARGE-2E-SLICES-CENSUS-v1; this seat
+  receives no API key and makes no census calls.
+- D7: REMOVED with the census leg (see D6).
 - D8: SLICE-H is expected to be a declared gap (machine-readable menu not
   located at the probed URL, 2026-11-24); the <= 3 bounded attempts exist to
   convert the gap into a lead if the City has moved the file, not to scrape.
