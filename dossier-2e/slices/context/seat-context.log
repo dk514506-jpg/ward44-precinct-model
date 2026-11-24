@@ -1,0 +1,103 @@
+Charge complete. All deliverables are in `dossier-2e/slices/context/` and every capture's sha256/row_count reproduces from disk.
+
+**Captures**
+- SLICE-E demolitions: 2,010 rows (bbox, `pin_list` verbatim; 2,001 blank)
+- SLICE-G crashes: 46,739 rows; dataset-wide null geometry 8,769/1,116,142 recorded per D5
+- SLICE-I TIF: 5 intersecting districts + 18 projects
+- SLICE-J tax sale: 209 rows, 194 PINs, 0 outside the 5,137-PIN universe (11 chunks)
+- SLICE-F evictions and SLICE-H aldermanic menu: **EMPTY** with named blockers (H trail: 404, 0 catalog hits, unrelated hit)
+
+**Flags for the orchestrator**
+- `jkpc-3pjb`/`v3a3-hhqn` are map *visualizations*, not data layers; I resolved each via `modifyingViewUid` to `eejr-xtfb` and `mex4-ppfc` and recorded it in the manifest. This representation substitution needs your accept/reject.
+- "Clip" implemented as `intersects` (5 districts); `within_box` (containment) returned only 1. Geometry captured whole.
+- 23-tract baseline re-derived and matches exactly.
+
+Artifacts: `source_manifest_context.csv`, `census_context.md`, `close-report-context.md`, `chunk-log-context.csv`, `slice-h-aldermanic-menu-attempts.txt`, and `work/` scripts. No git, no Census API, no writes outside the seat.
+ect', 'Montrose/Clarendon']
+SLICE-I TIF projects
+  SLICE-I-TIF-PROJECTS offset=0 rows=18 status=200
+SLICE-J tax sale (11 chunks)
+  SLICE-J chunk 1/11 cumulative=7
+  SLICE-J chunk 2/11 cumulative=16
+  SLICE-J chunk 3/11 cumulative=24
+  SLICE-J chunk 4/11 cumulative=43
+  SLICE-J chunk 5/11 cumulative=60
+  SLICE-J chunk 6/11 cumulative=75
+  SLICE-J chunk 7/11 cumulative=121
+  SLICE-J chunk 8/11 cumulative=156
+  SLICE-J chunk 9/11 cumulative=194
+  SLICE-J chunk 10/11 cumulative=205
+  SLICE-J chunk 11/11 cumulative=209
+SLICE-H A1: A1 HTTPError 404
+SLICE-H A2: A2 200 application/json;charset=utf-8 :: {   "results" : [],   "resultSetSize" : 0,   "timings" : { "serviceMillis" : 15, "searchMillis" : [ 2, 4 ] },   "warnin
+SLICE-H A3: A3 200 application/json;charset=utf-8 :: {   "results" :     [       {         "resource" :           {             "name" : "Life Safety Evaluations (Deprecate
+DONE
+# CENSUS + INTEGRITY — CHARGE-2E-SLICES-CONTEXT-v1
+
+Seat: retrieval (context leg), workspace `dossier-2e/slices/context/`
+Census run: 2026-11-24
+
+## Manifest ↔ disk reproduction
+
+| slice | rows | manifest row_count | sha256 reproduces | header == manifest fields |
+|---|---:|---:|:---:|:---:|
+| SLICE-E | 2,010 | 2,010 | YES | YES |
+| SLICE-G | 46,739 | 46,739 | YES | YES |
+| SLICE-I-TIF-BOUNDARIES | 5 | 5 | YES | YES |
+| SLICE-I-TIF-PROJECTS | 18 | 18 | YES | YES |
+| SLICE-J | 209 | 209 | YES | YES |
+
+All capture files are written verbatim from the Socrata CSV endpoint with an explicit
+`$select`; each file's header equals the manifest `fields` list in order.
+
+## Per-capture integrity
+
+| slice | dataset | sha256 | rows | key metric |
+|---|---|---|---:|---|
+| SLICE-E | ydr8-5enu | `d91cae594c5e3607…` | 2,010 | distinct id=2,010; distinct pin_list (verbatim, non-blank)=9; blank pin_list rows=2,001 |
+| SLICE-G | 85ca-t3if | `57661a9a82503a35…` | 46,739 | blank lat/lon rows in capture=0 (bbox filter excludes nulls); dataset-wide null-geometry rows=8,769 of 1,116,142 |
+| SLICE-I-TIF-BOUNDARIES | jkpc-3pjb | `abb89b94bee7a8b6…` | 5 | distinct ref=5; distinct name=5 |
+| SLICE-I-TIF-PROJECTS | v3a3-hhqn | `3ce7a1e78ef3b6fa…` | 18 | distinct id=18; distinct tif_district=5; districts outside boundary set=0 |
+| SLICE-J | 55ju-2fs9 | `c5e4d2652e69f911…` | 209 | distinct pin=194; distinct pin10=139; rows with pin10 outside ward universe=0; blank pin rows=0 |
+
+## SLICE-G blank-geometry measurement (defect D5)
+
+- Rows in the bbox-scoped capture with blank latitude or longitude: **0**.
+  (The bbox predicate `latitude > … AND longitude < …` necessarily excludes nulls, so
+  this is 0 by construction — measured, not assumed.)
+- Dataset-wide rows with null latitude or longitude: **8,769** of
+  **1,116,142** total crash rows. These rows carry no coordinates and
+  therefore cannot be attributed to any bbox or ward; they are reported here as a
+  measured fact and are **not** geocoded, imputed, or added to the capture (D5).
+
+## SLICE-J PIN-key integrity (defect D10: PIN-subset falsifier applies here)
+
+- 14-digit `pin` values: 209; distinct: 194.
+- Derived pin10 (`replace(pin,'-','')[:10]`): distinct 139.
+- Rows whose pin10 is **outside** the 5,137-PIN ward universe: **0**.
+
+## SLICE-E / SLICE-I notes
+
+- SLICE-E `pin_list` is captured verbatim and **never parsed** (multi-PIN, dash-separated).
+  2,001 of 2,010 demolition rows carry a blank `pin_list`;
+  those blanks are preserved, not filled.
+- SLICE-I geospatial captures are bbox-scoped, not PIN-scoped (D10). Their `wards`
+  values include wards other than 44 by design; no PIN-subset check applies.
+- TIF projects reference 5 district names; 0 are outside the intersecting-boundary set (none).
+
+## Measured baseline: Ward 44 tract universe
+
+- Re-derived from `tables/acs_2024_blockgroups.csv` (the 53 block-group retrieval
+  set inside the M4-geometry-correct tracts): **23 distinct tracts**.
+- This matches the Stage 4 scout's geometry-correct count of **23** exactly
+  (`deliverables/S4-scout.md` §2b), and the 53 block-group rows match its retrieval
+  row count. No difference to report.
+
+## Scope check
+
+- Every manifest row carries `scope=CONTEXT`.
+- No donor-slice dataset (`wvhk-k5uv`, `3723-97qp`, `it54-y4c6`, `4f2q-h3b7`) appears
+  in any `query_template`.
+- No Census API call was made in this seat.
+
+SEAT_EXIT=0

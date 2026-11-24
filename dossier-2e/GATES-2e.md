@@ -38,3 +38,25 @@
   the main charge's G3 as a permitted join key, exact-match on declaration_id.
 - The 4 PINs absent from SLICE-B (5,137 - 5,133) are addresses the source lacks;
   carried into the dossier as absence facts if they matter.
+
+## CHARGE-2E-SLICES-CONTEXT-v1 — GATED PASS
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, session persisted, exit 0.
+- Session ledger: measured cost (see GATES-2e update commit).
+- Deliverables, all sha reproduced by the orchestrator:
+  SLICE-E demolitions: 2,010 rows (PERMIT - WRECKING/DEMOLITION only), lat/lon
+    strictly in bbox, streets spot-checked (Greenview/Southport/Kenmore/Clark),
+    years 2006-2026; pin_list blank on 2,001/2,010 rows = source property,
+    captured verbatim per charge.
+  SLICE-G crashes: 46,739 rows in bbox; blank-geometry rows in capture = 0
+    (bbox filter excludes nulls); dataset-wide null count recorded (8,769 of
+    1,116,142) per D5.
+  SLICE-I TIF: boundaries 5 rows (map view jkpc-3pjb resolved to backing
+    dataset eejr-xtfb — recorded as PRE-LOCK-PROBE deviation) + projects 18
+    rows (v3a3-hhqn -> mex4-ppfc backing).
+  SLICE-J tax-sale buyers: 209 rows, 194 pins, 139 pin10, 0 outside universe;
+    buyer_name present; Lake View township confirmed.
+  SLICE-F evictions: EMPTY (pre-measured declared gap, honored).
+  SLICE-H aldermanic menu: EMPTY after <=3 bounded attempts, trail in
+    slice-h-aldermanic-menu-attempts.txt.
+- Separation gate A3: all manifest rows scope=CONTEXT; no donor datasets named.
+- Spot-check verdict: SLICE-E and SLICE-J verified genuine and ward-scoped.
