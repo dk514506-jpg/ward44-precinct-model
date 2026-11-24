@@ -71,7 +71,7 @@ in the dossier itself, never silence (see A3, A6).
   explicit rows with resolution status CONFIRMED / ABSENT-DECLARED.
 - G3 IN-WARD PROPERTY CROSS-MATCH (BULK route, amended 2026-11-24 twice: bulk
   ward-scoped slices per principal direction; slices PRE-CAPTURED by
-  CHARGE-2E-PARCEL-SLICES-v1 as frozen reference material):
+  CHARGE-2E-SLICES-DONOR-v1 as frozen reference material):
   REFERENCE MATERIAL (pre-staged by the SPLIT slice charges, do NOT
   re-retrieve): dossier-2e/slices/ — SLICE-A Parcel Sales (wvhk-k5uv),
   SLICE-B Parcel Addresses (3723-97qp), SLICE-C PTAX-203 (it54-y4c6 +
