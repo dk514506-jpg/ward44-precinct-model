@@ -50,9 +50,13 @@ S4. Targeted news record (Block Club Chicago, Pioneer Press) on named Lakeview
 S5. In-repo verified data (precinct master, institutions, parcels) for precinct
     keys and geography. Read-only. These files carry NO owner/applicant strings
     (verified at disk 2026-11-24), so they key geography, not attribution.
-S6. City of Chicago building-permits dataset queried WITH applicant/contact
-    fields selected (the verified R3 was trimmed to five columns and has none).
-    This is the primary property-attribution source for G3.
+S6. BULK ward-scoped property slices (amended 2026-11-24, principal direction):
+    Cook County open data, sliced to the 5,230 in-ward pin10s — Parcel Sales
+    wvhk-k5uv (buyer/seller names, price, date, deed type); Parcel Addresses
+    3723-97qp (owner + taxpayer names); PTAX-203 it54-y4c6 (transfers incl.
+    quit claims); optional historical recorder set 4f2q-h3b7 (2011-2015). All
+    free, machine-readable, joined locally. CRS recordings portal serves as
+    per-entity verification/fallback only.
 
 ## 3. Method (charter discipline: scout -> manifest lock -> retrieve -> gate -> commit)
 
@@ -72,13 +76,15 @@ G2. ROSTER (seat, gated): donor-entity roster — exact legal names + observed
     names/headers only, no bulk capture) is permitted to confirm the permit
     dataset's applicant/contact field names; the probe itself is recorded as a
     manifest row marked PRE-LOCK-PROBE. All substantive captures follow the lock.
-G3. CROSS-MATCH (seat, gated): exact-match join of the roster against
-    (a) building-permits applicant/contact fields freshly retrieved with those
-    fields selected (S6), and (b) any publicly reachable deed/recorder index
-    (optional; if unreachable, declared gap). The verified repo files join as
-    GEOGRAPHY (precinct keys, PINs), not as attribution. NO fuzzy matching: a
-    match requires an exact entity-string or roster-backed variant hit;
-    near-misses are recorded as TIER-2 UNVERIFIED, visibly separated.
+G3. CROSS-MATCH (seat, gated, BULK route): capture the ward-scoped S6a-S6c
+    slices (chunked pin10 IN queries over the 5,230 in-ward pin10s), then
+    exact-match join of the roster against buyer_name / seller_name /
+    owner_address_name / taxpayer names across the captured slices, locally.
+    CRS recordings portal = per-entity verification/fallback only (G3c). The
+    verified repo files join as GEOGRAPHY (precinct keys, PINs), not as
+    attribution. NO fuzzy matching: a match requires an exact entity-string or
+    roster-backed variant hit; near-misses are recorded as TIER-2 UNVERIFIED,
+    visibly separated.
 G4. NEWS TIE-IN (seat): for each confirmed donor-entity with in-ward property
     activity, targeted search for the named developments; verify each claimed
     tie with a dated, URL-cited source. Anything not independently confirmed

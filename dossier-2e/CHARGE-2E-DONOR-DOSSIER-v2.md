@@ -22,9 +22,15 @@ read_only_inputs:
 measured_constraints:
   - "VERIFIED 2026-11-24 at disk: no verified dataset in ward44-model carries owner
     or applicant name strings (R5/R6 headers = pin/class/township/ward/lat/lon;
-    R3 = issue_date/permit_type/ward/lat/lon). All person/entity attribution in
-    this charge therefore comes from NEW retrieval (G3 sources), never from the
-    verified files. The verified files contribute geometry/precinct keys only."
+    R3 = issue_date/permit_type/ward/lat/lon). The verified files contribute
+    geometry/precinct keys only."
+  - "AMENDED 2026-11-24 (principal direction: bulk over per-query): attribution
+    route is BULK ward-scoped slices of Cook County open data — wvhk-k5uv
+    (Parcel Sales: buyer_name/seller_name/sale_price/sale_date), 3723-97qp
+    (Parcel Addresses: owner_address_name), it54-y4c6 (+dwt7-rycp, PTAX-203
+    transfers incl. quit claims) — all sliced to the 5,230 in-ward pin10s and
+    joined locally. CRS recordings portal (probed 200) is the G3c
+    verification/fallback tier only: per-entity name queries, no bulk."
 ---
 
 ## PRIMARY OBJECTIVE
@@ -63,18 +69,30 @@ in the dossier itself, never silence (see A3, A6).
   This roster IS the canonical variant table — the join authority for G3 and the
   artifact the orchestrator's re-verification runs against. Peak and JBJ get
   explicit rows with resolution status CONFIRMED / ABSENT-DECLARED.
-- G3 IN-WARD PROPERTY CROSS-MATCH (NEW retrieval, since verified files carry no
-  owner strings): query the City of Chicago building-permits dataset with the
-  applicant/contact fields selected. Field names are confirmed by the ONE bounded
-  PRE-LOCK-PROBE defined in the plan (<= 2 calls, names/headers only), which is
-  itself recorded as a manifest row marked PRE-LOCK-PROBE; the manifest then
-  locks and all substantive captures follow it (A9).
-  clipped to the ward bbox; exact-match join of roster entity strings against
-  applicant/owner strings. If a public deed/recorder index is reachable without
-  login, it may be added as a source_manifest row; otherwise its absence is a
-  declared gap. Output: tables/donor_property_hits.csv. Near-miss strings go to
-  tables/donor_tier2_unverified.csv, visibly separated. NO fuzzy matching; no
-  field is "corrected" to force a match.
+- G3 IN-WARD PROPERTY CROSS-MATCH (BULK route, amended 2026-11-24 per principal
+  direction: bulk ward-scoped slices, not per-name portal queries):
+  S6a PARCEL SALES SLICE: dataset wvhk-k5uv (Assessor - Parcel Sales, updated
+  2026-11-15; carries seller_name, buyer_name, sale_date, sale_price, pin,
+  doc_no, deed_type). Chunked $where pin10 IN (...) over the 5,230 pin10s from
+  tables/w44_parcels_stage8.csv (chunk size <= 500 per query; chunking recorded
+  in the manifest). Captured to raw/ as the SALES capture.
+  S6b PARCEL ADDRESSES SLICE: dataset 3723-97qp (owner_address_name +
+  taxpayer/mailing name per PIN; owner names intermittently updated per the
+  dataset's own caveat - carried verbatim in the dossier). Same chunked slice.
+  S6c PTAX-203 SLICE: dataset it54-y4c6 (+ companion dwt7-rycp additional
+  buyers) filtered to the same PIN universe - covers transfers Parcel Sales
+  excludes (quit claims, sub-$10k).
+  S6d HISTORICAL RECORDER SETS (optional): 4f2q-h3b7 foreclosure/mortgage/
+  quit-claim set, 2011-2015 window, same PIN slice.
+  JOIN: exact-match roster entity strings against buyer_name / seller_name /
+  owner_address_name / taxpayer name across the captured slices. NO fuzzy
+  matching; no field corrected to force a match. Near-misses ->
+  tables/donor_tier2_unverified.csv.
+  G3c CRS VERIFICATION TIER (cookcountyclerkil.gov recordings system, probed
+  200 2026-11-24): per-entity name queries ONLY for (a) roster entities with
+  zero bulk hits, and (b) a sample of confirmed hits for cross-verification.
+  Manual-query cadence with courtesy delays; NO bulk attempt against CRS; free
+  index summaries only (document images are paid - never purchased).
 - G4 NEWS TIE-IN: for each entity with confirmed in-ward property activity,
   targeted search for named developments; each tie carries URL + publication
   date + verbatim supporting sentence. Unconfirmed claims stay in tier-2.
