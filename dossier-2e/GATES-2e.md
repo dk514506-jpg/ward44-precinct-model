@@ -162,3 +162,18 @@
 - Seat self-caught grep contamination (its own stem enumeration) and rewrote
   the report clean: facts-only grep 0 hits confirmed by the orchestrator.
 - GAP-1 CLOSED. Phase B complete — Seat C launched on this gate.
+
+## DISPATCH-2E-DONOR-DOSSIER — PHASE C + ASSEMBLY LINE CLOSE
+- Seat C: exit 8 (turn cap) AFTER deliverables landed — orchestrator rescue
+  close: the interrupted leg (5-fact traceability spot-check) completed by the
+  orchestrator; all 5 facts trace to source rows (Peak donation $500.00
+  12/15/2022 census row; DLG 79 hits e.g. pct 44021 pin10 1420426032; Peak hit
+  precincts 44002/44009/44010/44016/44019; BJB news tie Connect CRE 2025-02-21;
+  BJB roster evidence_ref M-A-D2-09:P1:row9).
+- Deliverables: donor-development-dossier.md (banner, 5 entity sections,
+  RESOLUTIONS incl. BJB ruling, TIER-2 appendix, 16 news ties all with
+  URL+date+verbatim sentence, 0 missing fields); facts-only grep: 1 hit =
+  exempt verbatim news quote (BJB/Astor House, verified quoted text).
+- ASSEMBLY LINE: A -> B (+GAP-1 closure) -> C all gated PASS. Total measured
+  dossier cost: $0.1676 (A) + B + C (session ledgers; B/C amounts per their
+  gate entries above).
