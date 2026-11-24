@@ -130,8 +130,12 @@ in the dossier itself, never silence (see A3, A6).
   date + verbatim supporting sentence. Unconfirmed claims stay in tier-2.
   Output: tables/donor_news_ties.csv.
 - G5 DOSSIER ASSEMBLY: deliverables/donor-development-dossier.md — one section
-  per confirmed entity: donations (amount/date/source), in-ward property
-  (permit number/address/PIN/precinct), news ties (URL/date), precinct geography.
+  per confirmed entity, WITHOUT EXCEPTION: every roster entity with confirmed
+  in-ward property activity gets its own section (donations (amount/date/source),
+  in-ward property (permit number/address/PIN/precinct), news ties (URL/date),
+  precinct geography) — the dossier covers ALL real-estate-signature donors with
+  confirmed hits, not only the principal's named entities; Peak and JBJ are
+  guaranteed by name, they are not the scope.
   Plus a RESOLUTIONS section covering every explicitly-named principal question
   entity (Peak, JBJ) and every ABSENT-DECLARED roster entity: one paragraph of
   facts + the search trail. Plus an UNVERIFIED TIER-2 appendix: every tier-2 row
