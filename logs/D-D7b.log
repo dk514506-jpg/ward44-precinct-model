@@ -1,0 +1,9 @@
+D7 complete. `verification-mechanic.md` authored (sha `b96cd13ab6689f3ee7b126b7926cd18f07b99d4b24b41d9f4977875e7aac921f`, 25,215 bytes, self-scan **0 hits**).
+
+**Verdict: D7-FAIL** — 3 of 4 checks REPRODUCED:
+- **C1 baseline** — 12/12 frozen-input shas MATCH; G0 table recorded in D1–D4 (full 64-hex, 12/12 each) and in D5 (12/12 prefixes).
+- **C2 handoff shas** — 9/9 reproduce, confirmed under two independent implementations (`hashlib` + `sha256sum`).
+- **C3 boundary** — clean; every artifact inside `d-ownership/`, 0 non-CSV/MD files, no git write, no scratch in-tree. Only writes outside were orchestrator/harness files.
+- **C4 grep** — **DISCREPANT: 1 hit**, `close-D5.md:48` (the final list term, used as a provenance noun; no characterization). All 9 data artifacts and close-D1–D4 are 0-hit.
+
+Both RESOLVED-DECLARED anomalies re-confirmed: `class_shifts.csv` uniform 36/239, 0 ragged; `sale_ratios.csv` 39-field header with 15,293 summary rows each carrying one constant 40th field (15,293/15,293 identical). `appeal_decisions.csv` (sha `332d0022…`) is PRESERVED-DEFECTIVE — 42,070 rows at 44 fields; use v2 (`c61b888c…`, 162,767 rows, 0 ragged). Remedy is a one-word reword in the orchestrator's rescue file plus a stale "33 columns" at line 90, after which C4 flips and the verdict becomes D7-PASS.

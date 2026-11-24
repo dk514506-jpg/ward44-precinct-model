@@ -402,6 +402,54 @@
   REPRODUCED on the current artifacts. Adjudicator discharged.
 - D8 GATE VERDICT: PASS (6 REPRODUCED + e′ DISCREPANT remedied and
   re-verified). D9 launched on this gate.
+
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D9 (AUTHOR) GATED PASS
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo --tools-all, cap 40 —
+  exit 8 (turn cap) DURING its final self-verification pass; both
+  deliverables landed complete (appendix sections 0-8 + close report with
+  full HANDOFF); the interrupted leg (guardrail re-scan + §7 re-confirmation)
+  completed by the orchestrator.
+- Deliverables: ownership-reduction-appendix.md (34.3KB, 9 sections, every
+  number quoted from mechanic-certified artifacts with source file named
+  inline; v1 artifacts excluded by name) + close-report-d.md (consolidated
+  D1-D8 statuses, declared gaps, 33 consolidated ambiguities, HANDOFF).
+- Facts-only grep: 2 SELF-REFERENTIAL hits found at D10 gate (the word
+  "captur-" as a verb participle in provenance prose — appendix §6 line 313,
+  close-report §3 line 104). ORCHESTRATOR RESCUE: reworded, rescan 0/0. No
+  figures touched; appendix sha re-measured e1796be58e0c533c... (close-report
+  HANDOFF updated with a predating-note).
+- GATE VERDICT: PASS. D10 final gate proceeds.
+
+## DISPATCH-2E-SEATD-v2 — D10 FINAL GATE: PASS — SEAT D CLOSED
+- A0 (G0 verification table every input): PASS (12/12, five independent
+  passes across the line).
+- A1 owner-year table + duplicate policy + HISTVAL owner-name statement: PASS
+  (close-D1 §3-§5; D8 (b) re-verified 407,797 keys).
+- A2 clusters mechanism-labeled, 0 street artifacts: PASS (D2 gate; D8 (c)).
+- A3 reduction table full union window, conflicts recorded: PASS (D3 gate;
+  D8 (a) cell-by-cell; HISTVAL/R6 measured disjoint).
+- A4 practitioner names verbatim on decision rows: PASS (D4r full-table
+  verification; D8 (d) spot-checks).
+- A5 ratios only with same-year assessment, exclusions counted: PASS (D5r
+  aligned artifact; D8 (e) full-table recompute + exclusion recount 0=0).
+- A6 class shifts cite R6 rows: PASS (480/480 citations verified; D8 (f)).
+- A7 appendix numbers trace + overlaps mechanism-labeled + grep 0: PASS
+  (orchestrator spot-checks: DLG cluster totals 1,382,902/1,310,827/53/99,934
+  EXACT; M-000145 summary payload EXACT under header-keyed parse; PAULA
+  RAILA 11 EXACT; roster uniform treatment per the 2026-11-24 AMENDMENT —
+  95 rows tested, 5 matched, 90 unmatched not named, 0 dual-roster clusters;
+  grep 0 hits on both files).
+- A8 close report complete (no EMPTY slot carrying a value): PASS.
+- PROMOTED: deliverables/ownership-reduction-appendix.md (sha
+  e1796be58e0c533c7a569f8cd772532e11f3848b8e13734aa9cdccb3de663ed9) +
+  deliverables/close-report-seat-d.md (sha
+  9421911bcb3587668782a77cd7ad5c13ccd2a423c7f1e3b820cb0be3602974c4).
+- DEFECTS ON RECORD (general form): Assessor serialization offset (D4,
+  remedied D4r); summary payload offset (D6, adjudicated, remedied D5r);
+  orchestrator adjudication-from-incomplete-census error (struck, amended);
+  orchestrator spec-coordinate error (D5r task text); grep self-reference
+  class (7 instances, all in close/rescue prose, never in data artifacts).
+- SEAT D LINE COMPLETE. Principal editorial pass is the next stage.
 - Seat: minimax/minimax-m3.1-flash, cmd -p --yolo --tools-all — first run cap
   15 (cap-hit after flagging 2 schema anomalies, adjudicated RESOLVED-
   DECLARED: class_shifts.csv uniform 36/239 — the 33 was a close-D5.md

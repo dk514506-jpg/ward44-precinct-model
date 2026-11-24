@@ -1,0 +1,11 @@
+Seat 2b done. Deliverable `deliverables/S2b-census.md` closes `S2B-OK`.
+
+**Key finding — critical for the orchestrator:** E5 is not a precinct tabulation. The pinned PDF (`Proc-2024-03-19_0.pdf`, 30 pages) is the *Summary Report — Official Results*: it contains the BCH question exactly once, citywide, with no per-precinct Yes/No rows anywhere (verified by full page map, grep, and `pdfdetach` showing zero attachments).
+
+What I produced:
+- **Citywide cross-check: exact PASS** — Yes 169,492 / No 184,890 / Total 354,382, 47.83% / 52.17%, 1291/1291. Arithmetic and percentages re-derived independently; zero delta.
+- **`tables/bch_2024_citywide.csv`** — measured E5 record (sha `3d7aa733…`).
+- **`tables/bch_2024_precincts.csv`** — 21 W44 rows, sha `0ae18f94…`. Registered/ballots measured from E3 and cross-verified: E3's W44 ballot sum = **11,562**, exactly equal to E5's 44th Ward total (delta 0); ballots ≤ registered in all 21. Yes/No columns left **empty** — declared gap, no synthetic values.
+- The manifest-vs-source discrepancy is reported verbatim in §7; nothing fetched.
+
+Closing the precinct-level BCH gap needs a different per-precinct canvass source, which is not in this manifest — flagged for principal ruling.
