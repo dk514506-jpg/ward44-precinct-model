@@ -1,0 +1,13 @@
+Done. The charge captured rather than skipped — the gate passed cleanly.
+
+**G2 size gate (measured first):**
+- County-wide count: **511,173**
+- PIN field: **`pin`**, 18-char dashed (`17-09-301-010-1088`) — PIN-compatible
+- Composed `replace(pin,'-','')` + `substring(...,1,10)` form accepted; first-500-PIN probe = 387 rows → ward estimate well under the 200k rule of thumb
+
+**Capture:** `slice-historical-4f2q-h3b7.csv`, **6,980 logical rows**, 11 chunks (500×10 + 137), zero retries, every chunk independently count-matched. Distinct pin10 = **2,009**; out-of-universe = **0**; header = manifest fields; vintage 2013-01-02 → 2015-03-27. sha256 `ef0936db…3d816c` reproduces.
+
+**Acceptance:** A1 PASS (numbers printed), A2 PASS (hash reproduces, non-empty, derivation printed before subset test, subset TRUE), A3 N/A (captured), A4 PASS (no donor overlap, no writes outside `slices/historical/`).
+
+**Files:** manifest (3 probe rows + capture row with `measured_size`), capture, chunk log, `census.md`, `close-report-historical.md`, and the `work/` scripts. Recorded ambiguities include the multi-line `location` field (logical vs. `wc -l` counts), the one 400 from ordering an aggregate count, and the 827 structural duplicate `document_number` rows.
+SEAT_EXIT=0

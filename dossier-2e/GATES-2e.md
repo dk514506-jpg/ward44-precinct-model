@@ -60,3 +60,15 @@
     slice-h-aldermanic-menu-attempts.txt.
 - Separation gate A3: all manifest rows scope=CONTEXT; no donor datasets named.
 - Spot-check verdict: SLICE-E and SLICE-J verified genuine and ward-scoped.
+
+## CHARGE-2E-SLICES-HISTORICAL-v1 — GATED PASS (CAPTURED)
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, session persisted, exit 0.
+- Size gate measured first: county-wide 511,173 rows; pin field 18-char dashed;
+  composed replace/substring form accepted (387 rows on first-500 probe).
+- Capture: 6,980 rows (2013-Mar 2015 recorder set), 2,009 distinct pin10
+  (5,351 distinct full 18-char pins), 0 rows outside the 5,137 universe;
+  11 chunks covering the universe exactly once; sha reproduced by orchestrator.
+- Declared ambiguities: multi-line location field vs wc -l counts; one 400 on
+  an aggregate-count ordering; 827 structural duplicate document_number rows
+  (same document recorded against multiple PINs — expected shape, census-counted).
+- Scope: writes confined to slices/historical/.
