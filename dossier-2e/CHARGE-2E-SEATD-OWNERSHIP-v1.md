@@ -180,7 +180,8 @@ inputs fails this charge.
 - A7 appendix: every number traces to an output CSV row (spot-check 5 facts);
   dossier-entity overlaps labeled by mechanism; facts-only grep 0 hits.
   FALSIFIER: an untraceable number; an overlap claimed without a mechanism
-  label; any grep hit.
+  label; any grep hit; a roster entity named or prioritized by the principal's
+  attention rather than by an exact match (per AMENDMENT 2026-11-24).
 - A8 close report: per-goal status, declared gaps, AMBIGUITIES, HANDOFF block
   (all output paths + shas + row counts). FALSIFIER: an EMPTY slot carrying a
   value.
