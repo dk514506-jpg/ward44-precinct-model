@@ -1,0 +1,1571 @@
+{
+  "id" : "nj4t-kc8j",
+  "name" : "Assessor - Parcel Universe (Historical)",
+  "assetType" : "dataset",
+  "attribution" : "Cook County Assessor's Office",
+  "averageRating" : 0,
+  "category" : "Property & Taxation",
+  "createdAt" : 1682952413,
+  "description" : "A complete, longitudinal universe of Cook County parcels with attached geographic, governmental, and spatial data starting in 1999. This dataset is useful for analysis of data from previous tax years.\n\n<b>Recommendation:</b> if your analysis question is \"Total current parcel counts in a municipality\", or a similar question relying only on <i>current</i> parcel locations, you might prefer the faster and easier <a href=\"https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Parcel-Universe-Current-Year-Only-/pabr-t5kh/about_data\">Parcel Universe (Current)</a> version of this dataset.\n\nWhen working with Parcel Index Numbers (PINs) make sure to zero-pad them to 14 digits. Some datasets may lose leading zeros for PINs when downloaded.\n\nAdditional notes:<ul><li>Non-taxing district data is attached via spatial join (st_contains) to each parcel's centroid.</li>\n<li>Tax district data (school district, park district, municipality, etc.) are attached by a parcel's assigned tax code.</li>\n<li>Centroids are based on <a href=\"https://datacatalog.cookcountyil.gov/Property-Taxation/ccgisdata-Parcel-2021/77tz-riq7\">Cook County parcel shapefiles</a>.</li>\n<li>Older properties may be missing coordinates and thus also missing attached spatial data (usually they are missing a parcel boundary in the shapefile).</li>\n<li>Newer properties may be missing a mailing or property address, as they need to be assigned one by the postal service.</li>\n<li>This dataset contains data for the current tax year, which may not yet be complete or final. Assessed values for any given year are subject to change until review and certification of values by the Cook County Board of Review, though there are a few rare circumstances where values may change for the current or past years after that.</li>\n<li>Rowcount for a given year is final once the Assessor <a href=\"https://www.cookcountyassessoril.gov/assessment-calendar-and-deadlines\">has certified the assessment roll</a> all townships.</li>\n<li>Data will be updated semi-monthly.</li>\n<li>Depending on the time of year, some third-party and internal data will be missing for the most recent year. Assessments mailed this year represent values from last year, so this isn't an issue. By the time the Data Department models values for this year, those data will have populated.</li>\n<li>Current property class codes, their levels of assessment, and descriptions can be found <a href=\"https://prodassets.cookcountyassessoril.gov/s3fs-public/form_documents/classcode.pdf\">on the Assessor's website (pdf)</a> and <a href=\"https://github.com/ccao-data/data-architecture/blob/master/dbt/seeds/ccao/ccao.class_dict.csv\">in this class code dictionary (csv)</a>. Note that class code details can change across time.</li>\n<li>Due to discrepancies between the systems used by the Assessor and Clerk's offices, <i>tax_district_code</i> is not currently up-to-date in this table.</li>\n<li>There are currently two different sources of parcel-level municipality available in this data set, and they will not always agree: tax and spatial records. Tax records from the Cook County Clerk indicate the municipality to which a parcel owner pays taxes, while spatial records, also from the Cook County Clerk, indicate the municipal boundaries within which a parcel lies.</li></ul>\nFor more information on the sourcing of attached data and the preparation of this dataset, see the <a href=\"https://github.com/ccao-data/wiki/blob/master/SOPs/Open-Data.md\">Assessor's Standard Operating Procedures for Open Data</a> on GitHub.\n\nSee additional datasets in the <a href=\"https://datacatalog.cookcountyil.gov/stories/s/gzdr-q7c4\">Assessor's Open Data Catalog.</a>",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 8302,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41551661,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1756451136,
+  "publicationGroup" : 19141699,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 616391133,
+  "rowsUpdatedAt" : 1794758349,
+  "rowsUpdatedBy" : "s6b5-uz7b",
+  "tableId" : 20033695,
+  "totalTimesRated" : 0,
+  "viewCount" : 32052,
+  "viewLastModified" : 1792516195,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1685569964,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 7057431,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1685569964,
+    "targetAudience" : "public",
+    "workflowId" : 2031,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1685569964,
+      "failureCount" : 0,
+      "startedAt" : 1685569964,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "s6b5-uz7b",
+      "displayName" : "Cook County Assessor's Office Data Department"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 616391013,
+    "name" : "pin",
+    "dataTypeName" : "text",
+    "description" : "Parcel Identification Number (PIN)",
+    "fieldName" : "pin",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773924,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391014,
+    "name" : "pin10",
+    "dataTypeName" : "text",
+    "description" : "Parcel Identification Number (10-digit)",
+    "fieldName" : "pin10",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773881,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391015,
+    "name" : "tax_year",
+    "dataTypeName" : "number",
+    "description" : "Tax year",
+    "fieldName" : "year",
+    "position" : 3,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773878,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391016,
+    "name" : "class",
+    "dataTypeName" : "text",
+    "description" : "Property class",
+    "fieldName" : "class",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773859,
+    "format" : { }
+  }, {
+    "id" : 616391017,
+    "name" : "triad_name",
+    "dataTypeName" : "text",
+    "description" : "Triad name. Reassessment of property in Cook County is done within a triennial cycle, meaning it occurs every three years. The Cook County Assessor's Office alternates reassessments between triads: the north and west suburbs, the south and west suburbs and the City of Chicago.",
+    "fieldName" : "triad_name",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773844,
+    "format" : { }
+  }, {
+    "id" : 616391018,
+    "name" : "triad_code",
+    "dataTypeName" : "text",
+    "description" : "Triad code. Reassessment of property in Cook County is done within a triennial cycle, meaning it occurs every three years. The Cook County Assessor's Office alternates reassessments between triads: the north and west suburbs, the south and west suburbs and the City of Chicago.",
+    "fieldName" : "triad_code",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773902,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391019,
+    "name" : "township_name",
+    "dataTypeName" : "text",
+    "description" : "Township name",
+    "fieldName" : "township_name",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773840,
+    "format" : { }
+  }, {
+    "id" : 616391020,
+    "name" : "township_code",
+    "dataTypeName" : "text",
+    "description" : "Township code",
+    "fieldName" : "township_code",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773884,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391021,
+    "name" : "neighborhood_code",
+    "dataTypeName" : "text",
+    "description" : "Assessor neighborhood code, first two digits are township, last three are neighborhood",
+    "fieldName" : "nbhd_code",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773873,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391022,
+    "name" : "tax_district_code",
+    "dataTypeName" : "text",
+    "description" : "Tax district code, as seen on individual property tax bills (Not currently up-to-date)",
+    "fieldName" : "tax_code",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773914,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391023,
+    "name" : "zip_code",
+    "dataTypeName" : "text",
+    "description" : "Property zip code",
+    "fieldName" : "zip_code",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773910,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391024,
+    "name" : "longitude",
+    "dataTypeName" : "number",
+    "description" : "Parcel centroid longitude",
+    "fieldName" : "lon",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773860,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391025,
+    "name" : "latitude",
+    "dataTypeName" : "number",
+    "description" : "Parcel centroid latitude",
+    "fieldName" : "lat",
+    "position" : 13,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773868,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391026,
+    "name" : "centroid_x_crs_3435",
+    "dataTypeName" : "number",
+    "description" : "Parcel centroid X coordinate (CRS 3435)",
+    "fieldName" : "x_3435",
+    "position" : 14,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773855,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391027,
+    "name" : "centroid_y_crs_3435",
+    "dataTypeName" : "number",
+    "description" : "Parcel centroid Y coordinate (CRS 3435)",
+    "fieldName" : "y_3435",
+    "position" : 15,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773866,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391028,
+    "name" : "census_block_group_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census block group GEOID",
+    "fieldName" : "census_block_group_geoid",
+    "position" : 16,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773867,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391029,
+    "name" : "census_block_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census block GEOID",
+    "fieldName" : "census_block_geoid",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773900,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391030,
+    "name" : "census_congressional_district_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census congressional district GEOID",
+    "fieldName" : "census_congressional_district_geoid",
+    "position" : 18,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773891,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391031,
+    "name" : "census_congressional_district_num",
+    "dataTypeName" : "text",
+    "description" : "Census congressional district number",
+    "fieldName" : "census_congressional_district_num",
+    "position" : 19,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155993289,
+    "format" : { }
+  }, {
+    "id" : 616391032,
+    "name" : "census_county_subdivision_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census county subdivision GEOID",
+    "fieldName" : "census_county_subdivision_geoid",
+    "position" : 20,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773890,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391033,
+    "name" : "census_place_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census place GEOID",
+    "fieldName" : "census_place_geoid",
+    "position" : 21,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773852,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391034,
+    "name" : "census_puma_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census PUMA GEOID",
+    "fieldName" : "census_puma_geoid",
+    "position" : 22,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773899,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391035,
+    "name" : "census_school_district_elementary_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census school district (elementary) GEOID",
+    "fieldName" : "census_school_district_elementary_geoid",
+    "position" : 23,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773865,
+    "format" : { }
+  }, {
+    "id" : 616391036,
+    "name" : "census_school_district_secondary_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census school district (secondary) GEOID",
+    "fieldName" : "census_school_district_secondary_geoid",
+    "position" : 24,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773935,
+    "format" : { }
+  }, {
+    "id" : 616391037,
+    "name" : "census_school_district_unified_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census school district (unified) GEOID",
+    "fieldName" : "census_school_district_unified_geoid",
+    "position" : 25,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773877,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391038,
+    "name" : "census_state_representative_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census state representative GEOID",
+    "fieldName" : "census_state_representative_geoid",
+    "position" : 26,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773828,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391039,
+    "name" : "census_state_representative_num",
+    "dataTypeName" : "text",
+    "description" : "Census state representative number",
+    "fieldName" : "census_state_representative_num",
+    "position" : 27,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155993288,
+    "format" : { }
+  }, {
+    "id" : 616391040,
+    "name" : "census_state_senate_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census state senate GEOID",
+    "fieldName" : "census_state_senate_geoid",
+    "position" : 28,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773895,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391041,
+    "name" : "census_state_senate_num",
+    "dataTypeName" : "text",
+    "description" : "Census state senate number",
+    "fieldName" : "census_state_senate_num",
+    "position" : 29,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155993287,
+    "format" : { }
+  }, {
+    "id" : 616391042,
+    "name" : "census_tract_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census tract GEOID",
+    "fieldName" : "census_tract_geoid",
+    "position" : 30,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773874,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391043,
+    "name" : "census_zcta_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ZCTA GEOID",
+    "fieldName" : "census_zcta_geoid",
+    "position" : 31,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773929,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391044,
+    "name" : "census_data_year",
+    "dataTypeName" : "number",
+    "description" : "Census data year",
+    "fieldName" : "census_data_year",
+    "position" : 32,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773934,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391045,
+    "name" : "census_acs5_congressional_district_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 congressional district GEOID",
+    "fieldName" : "census_acs5_congressional_district_geoid",
+    "position" : 33,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773888,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391046,
+    "name" : "census_acs5_congressional_district_num",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 congressional district number",
+    "fieldName" : "census_acs5_congressional_district_num",
+    "position" : 34,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155993286,
+    "format" : { }
+  }, {
+    "id" : 616391047,
+    "name" : "census_acs5_county_subdivision_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 county subdivision GEOID",
+    "fieldName" : "census_acs5_county_subdivision_geoid",
+    "position" : 35,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773826,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391048,
+    "name" : "census_acs5_place_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 place GEOID",
+    "fieldName" : "census_acs5_place_geoid",
+    "position" : 36,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773922,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391049,
+    "name" : "census_acs5_puma_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 PUMA GEOID",
+    "fieldName" : "census_acs5_puma_geoid",
+    "position" : 37,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773919,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391050,
+    "name" : "census_acs5_school_district_elementary_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 school district (elementary) GEOID",
+    "fieldName" : "census_acs5_school_district_elementary_geoid",
+    "position" : 38,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773825,
+    "format" : { }
+  }, {
+    "id" : 616391051,
+    "name" : "census_acs5_school_district_secondary_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 school district (secondary) GEOID",
+    "fieldName" : "census_acs5_school_district_secondary_geoid",
+    "position" : 39,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773889,
+    "format" : { }
+  }, {
+    "id" : 616391052,
+    "name" : "census_acs5_school_district_unified_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 school district (unified) GEOID",
+    "fieldName" : "census_acs5_school_district_unified_geoid",
+    "position" : 40,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773862,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391053,
+    "name" : "census_acs5_state_representative_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 state representative GEOID",
+    "fieldName" : "census_acs5_state_representative_geoid",
+    "position" : 41,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773905,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391054,
+    "name" : "census_acs5_state_representative_num",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 state representative number",
+    "fieldName" : "census_acs5_state_representative_num",
+    "position" : 42,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155993285,
+    "format" : { }
+  }, {
+    "id" : 616391055,
+    "name" : "census_acs5_state_senate_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 state senate GEOID",
+    "fieldName" : "census_acs5_state_senate_geoid",
+    "position" : 43,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773936,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391056,
+    "name" : "census_acs5_state_senate_num",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 state senate number",
+    "fieldName" : "census_acs5_state_senate_num",
+    "position" : 44,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155993284,
+    "format" : { }
+  }, {
+    "id" : 616391057,
+    "name" : "census_acs5_tract_geoid",
+    "dataTypeName" : "text",
+    "description" : "Census ACS5 tract GEOID",
+    "fieldName" : "census_acs5_tract_geoid",
+    "position" : 45,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773894,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391058,
+    "name" : "census_acs5_data_year",
+    "dataTypeName" : "number",
+    "description" : "Census ACS5 data year",
+    "fieldName" : "census_acs5_data_year",
+    "position" : 46,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773937,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391059,
+    "name" : "board_of_review_district_num",
+    "dataTypeName" : "text",
+    "description" : "Board of Review district number",
+    "fieldName" : "cook_board_of_review_district_num",
+    "position" : 47,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773918,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391060,
+    "name" : "board_of_review_district_data_year",
+    "dataTypeName" : "number",
+    "description" : "Board of Review district data year",
+    "fieldName" : "cook_board_of_review_district_data_year",
+    "position" : 48,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773887,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391061,
+    "name" : "commissioner_district_num",
+    "dataTypeName" : "text",
+    "description" : "Commissioner district number",
+    "fieldName" : "cook_commissioner_district_num",
+    "position" : 49,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773864,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391062,
+    "name" : "commissioner_district_data_year",
+    "dataTypeName" : "number",
+    "description" : "Commissioner district data year",
+    "fieldName" : "cook_commissioner_district_data_year",
+    "position" : 50,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773857,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391063,
+    "name" : "judicial_district_num",
+    "dataTypeName" : "text",
+    "description" : "Judicial district number",
+    "fieldName" : "cook_judicial_district_num",
+    "position" : 51,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773871,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391064,
+    "name" : "judicial_district_data_year",
+    "dataTypeName" : "number",
+    "description" : "Judicial district data year",
+    "fieldName" : "cook_judicial_district_data_year",
+    "position" : 52,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773876,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391136,
+    "name" : "municipality_num",
+    "dataTypeName" : "text",
+    "description" : "Municipality number per Cook County spatial records",
+    "fieldName" : "cook_municipality_num",
+    "position" : 53,
+    "renderTypeName" : "text",
+    "tableColumnId" : 161113275,
+    "format" : { }
+  }, {
+    "id" : 616391135,
+    "name" : "municipality_name",
+    "dataTypeName" : "text",
+    "description" : "Municipality name per Cook County spatial records",
+    "fieldName" : "cook_municipality_name",
+    "position" : 54,
+    "renderTypeName" : "text",
+    "tableColumnId" : 161113274,
+    "format" : { }
+  }, {
+    "id" : 616391134,
+    "name" : "municipality_data_year",
+    "dataTypeName" : "number",
+    "description" : "Municipality data year per Cook County spatial records",
+    "fieldName" : "cook_municipality_data_year",
+    "position" : 55,
+    "renderTypeName" : "number",
+    "tableColumnId" : 161113273,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391065,
+    "name" : "ward_num",
+    "dataTypeName" : "text",
+    "description" : "Ward number",
+    "fieldName" : "ward_num",
+    "position" : 56,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773886,
+    "format" : { }
+  }, {
+    "id" : 616391066,
+    "name" : "ward_chicago_data_year",
+    "dataTypeName" : "number",
+    "description" : "Chicago ward data year",
+    "fieldName" : "ward_chicago_data_year",
+    "position" : 57,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773931,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391067,
+    "name" : "ward_evanston_data_year",
+    "dataTypeName" : "number",
+    "description" : "Evanston ward data year",
+    "fieldName" : "ward_evanston_data_year",
+    "position" : 58,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773831,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391068,
+    "name" : "chicago_community_area_num",
+    "dataTypeName" : "text",
+    "description" : "Chicago community area number",
+    "fieldName" : "chicago_community_area_num",
+    "position" : 59,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773912,
+    "format" : { }
+  }, {
+    "id" : 616391069,
+    "name" : "chicago_community_area_name",
+    "dataTypeName" : "text",
+    "description" : "Chicago community area name",
+    "fieldName" : "chicago_community_area_name",
+    "position" : 60,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773923,
+    "format" : { }
+  }, {
+    "id" : 616391070,
+    "name" : "chicago_community_area_data_year",
+    "dataTypeName" : "number",
+    "description" : "Chicago community area data year",
+    "fieldName" : "chicago_community_area_data_year",
+    "position" : 61,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773856,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391071,
+    "name" : "chicago_industrial_corridor_num",
+    "dataTypeName" : "text",
+    "description" : "Chicago industrial corridor number",
+    "fieldName" : "chicago_industrial_corridor_num",
+    "position" : 62,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773879,
+    "format" : { }
+  }, {
+    "id" : 616391072,
+    "name" : "chicago_industrial_corridor_name",
+    "dataTypeName" : "text",
+    "description" : "Chicago industrial corridor name",
+    "fieldName" : "chicago_industrial_corridor_name",
+    "position" : 63,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773921,
+    "format" : { }
+  }, {
+    "id" : 616391073,
+    "name" : "chicago_industrial_corridor_data_year",
+    "dataTypeName" : "number",
+    "description" : "Chicago industrial corridor data year",
+    "fieldName" : "chicago_industrial_corridor_data_year",
+    "position" : 64,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773837,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391074,
+    "name" : "chicago_police_district_num",
+    "dataTypeName" : "text",
+    "description" : "Chicago police district number",
+    "fieldName" : "chicago_police_district_num",
+    "position" : 65,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773845,
+    "format" : { }
+  }, {
+    "id" : 616391075,
+    "name" : "chicago_police_district_data_year",
+    "dataTypeName" : "number",
+    "description" : "Chicago police district data year",
+    "fieldName" : "chicago_police_district_data_year",
+    "position" : 66,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773909,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391076,
+    "name" : "coordinated_care_area_num",
+    "dataTypeName" : "text",
+    "description" : "Coordinated Care Area number",
+    "fieldName" : "econ_coordinated_care_area_num",
+    "position" : 67,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773843,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391077,
+    "name" : "coordinated_care_area_data_year",
+    "dataTypeName" : "number",
+    "description" : "Coordinated Care Area data year",
+    "fieldName" : "econ_coordinated_care_area_data_year",
+    "position" : 68,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773850,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391078,
+    "name" : "enterprise_zone_num",
+    "dataTypeName" : "text",
+    "description" : "Enterprise Zone number",
+    "fieldName" : "econ_enterprise_zone_num",
+    "position" : 69,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773829,
+    "format" : { }
+  }, {
+    "id" : 616391079,
+    "name" : "enterprise_zone_data_year",
+    "dataTypeName" : "number",
+    "description" : "Enterprise Zone data year",
+    "fieldName" : "econ_enterprise_zone_data_year",
+    "position" : 70,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773861,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391080,
+    "name" : "industrial_growth_zone_num",
+    "dataTypeName" : "text",
+    "description" : "Industrial Growth Zone number",
+    "fieldName" : "econ_industrial_growth_zone_num",
+    "position" : 71,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773870,
+    "format" : { }
+  }, {
+    "id" : 616391081,
+    "name" : "industrial_growth_zone_data_year",
+    "dataTypeName" : "number",
+    "description" : "Industrial Growth Zone data year",
+    "fieldName" : "econ_industrial_growth_zone_data_year",
+    "position" : 72,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773830,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391082,
+    "name" : "qualified_opportunity_zone_num",
+    "dataTypeName" : "text",
+    "description" : "Qualified Opportunity Zone number",
+    "fieldName" : "econ_qualified_opportunity_zone_num",
+    "position" : 73,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773833,
+    "format" : { }
+  }, {
+    "id" : 616391083,
+    "name" : "qualified_opportunity_zone_data_year",
+    "dataTypeName" : "number",
+    "description" : "Qualified Opportunity Zone data year",
+    "fieldName" : "econ_qualified_opportunity_zone_data_year",
+    "position" : 74,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773836,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391084,
+    "name" : "central_business_district_num",
+    "dataTypeName" : "text",
+    "description" : "Chicago central business district number",
+    "fieldName" : "econ_central_business_district_num",
+    "position" : 75,
+    "renderTypeName" : "text",
+    "tableColumnId" : 152589274,
+    "format" : { }
+  }, {
+    "id" : 616391085,
+    "name" : "central_business_district_data_year",
+    "dataTypeName" : "number",
+    "description" : "Chicago central business district data year",
+    "fieldName" : "econ_central_business_district_data_year",
+    "position" : 76,
+    "renderTypeName" : "number",
+    "tableColumnId" : 152589273,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391086,
+    "name" : "flood_fema_sfha",
+    "dataTypeName" : "checkbox",
+    "description" : "FEMA Special Flood Hazard Area (SFHA) indicator",
+    "fieldName" : "env_flood_fema_sfha",
+    "position" : 77,
+    "renderTypeName" : "checkbox",
+    "tableColumnId" : 146773903,
+    "format" : { }
+  }, {
+    "id" : 616391087,
+    "name" : "flood_fema_data_year",
+    "dataTypeName" : "number",
+    "description" : "FEMA Special Flood Hazard Area (SFHA) data year",
+    "fieldName" : "env_flood_fema_data_year",
+    "position" : 78,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773847,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391088,
+    "name" : "flood_fs_factor",
+    "dataTypeName" : "number",
+    "description" : "First Street Flood Factor",
+    "fieldName" : "env_flood_fs_factor",
+    "position" : 79,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773846,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391089,
+    "name" : "flood_fs_risk_direction",
+    "dataTypeName" : "number",
+    "description" : "First Street flood risk direction",
+    "fieldName" : "env_flood_fs_risk_direction",
+    "position" : 80,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773915,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391090,
+    "name" : "flood_fs_data_year",
+    "dataTypeName" : "number",
+    "description" : "First Street data year",
+    "fieldName" : "env_flood_fs_data_year",
+    "position" : 81,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773880,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391091,
+    "name" : "ohare_noise_contour_no_buffer_bool",
+    "dataTypeName" : "checkbox",
+    "description" : "O'Hare noise contour indicator (no buffer). Indicates whether or not a parcel's centroid is within O'Hare's 65 DNL noise contour",
+    "fieldName" : "env_ohare_noise_contour_no_buffer_bool",
+    "position" : 82,
+    "renderTypeName" : "checkbox",
+    "tableColumnId" : 146773898,
+    "format" : { }
+  }, {
+    "id" : 616391092,
+    "name" : "ohare_noise_contour_half_mile_buffer_bool",
+    "dataTypeName" : "checkbox",
+    "description" : "O'Hare noise contour indicator (1/2 mile buffer). Indicates whether or not a parcel's centroid is within O'Hare's 65 DNL noise contour, buffered by 1/2 mile",
+    "fieldName" : "env_ohare_noise_contour_half_mile_buffer_bool",
+    "position" : 83,
+    "renderTypeName" : "checkbox",
+    "tableColumnId" : 146773882,
+    "format" : { }
+  }, {
+    "id" : 616391093,
+    "name" : "ohare_noise_contour_data_year",
+    "dataTypeName" : "number",
+    "description" : "O'Hare noise contour data year. The \"omp\" value corresponds to the projected noise contour upon completion of the O'Hare Modernization Project",
+    "fieldName" : "env_ohare_noise_contour_data_year",
+    "position" : 84,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773835,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391094,
+    "name" : "airport_noise_dnl",
+    "dataTypeName" : "number",
+    "description" : "Airport continuous noise surface estimated DNL",
+    "fieldName" : "env_airport_noise_dnl",
+    "position" : 85,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773849,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391095,
+    "name" : "airport_noise_data_year",
+    "dataTypeName" : "text",
+    "description" : "Airport continuous noise surface estimated data year",
+    "fieldName" : "env_airport_noise_data_year",
+    "position" : 86,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773901,
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 616391096,
+    "name" : "school_elementary_district_geoid",
+    "dataTypeName" : "text",
+    "description" : "School district (elementary) GEOID, derived from Cook County and City of Chicago shapefiles. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "school_elementary_district_geoid",
+    "position" : 87,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773926,
+    "format" : { }
+  }, {
+    "id" : 616391097,
+    "name" : "school_elementary_district_name",
+    "dataTypeName" : "text",
+    "description" : "School district (elementary) name, derived from Cook County and City of Chicago shapefiles. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "school_elementary_district_name",
+    "position" : 88,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773904,
+    "format" : { }
+  }, {
+    "id" : 616391098,
+    "name" : "school_secondary_district_geoid",
+    "dataTypeName" : "text",
+    "description" : "School district (secondary) GEOID, derived from Cook County and City of Chicago shapefiles. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "school_secondary_district_geoid",
+    "position" : 89,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773913,
+    "format" : { }
+  }, {
+    "id" : 616391099,
+    "name" : "school_secondary_district_name",
+    "dataTypeName" : "text",
+    "description" : "School district (secondary) name, derived from Cook County and City of Chicago shapefiles. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "school_secondary_district_name",
+    "position" : 90,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773853,
+    "format" : { }
+  }, {
+    "id" : 616391100,
+    "name" : "school_unified_district_geoid",
+    "dataTypeName" : "text",
+    "description" : "School district (unified) GEOID, derived from Cook County and City of Chicago shapefiles. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "school_unified_district_geoid",
+    "position" : 91,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773892,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391101,
+    "name" : "school_unified_district_name",
+    "dataTypeName" : "text",
+    "description" : "School district (unified) name, derived from Cook County and City of Chicago shapefiles. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "school_unified_district_name",
+    "position" : 92,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773869,
+    "format" : { }
+  }, {
+    "id" : 616391102,
+    "name" : "school_year",
+    "dataTypeName" : "text",
+    "description" : "School year",
+    "fieldName" : "school_school_year",
+    "position" : 93,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773925,
+    "format" : { }
+  }, {
+    "id" : 616391103,
+    "name" : "school_data_year",
+    "dataTypeName" : "number",
+    "description" : "School data year",
+    "fieldName" : "school_data_year",
+    "position" : 94,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773928,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391104,
+    "name" : "tax_municipality_num",
+    "dataTypeName" : "text",
+    "description" : "Municipality number per Cook County tax records",
+    "fieldName" : "tax_municipality_num",
+    "position" : 95,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147031024,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391105,
+    "name" : "tax_municipality_name",
+    "dataTypeName" : "text",
+    "description" : "Municipality name per Cook County tax records",
+    "fieldName" : "tax_municipality_name",
+    "position" : 96,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773838,
+    "format" : { }
+  }, {
+    "id" : 616391106,
+    "name" : "tax_school_elementary_district_num",
+    "dataTypeName" : "text",
+    "description" : "School district (elementary) number, derived from tax district. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "tax_school_elementary_district_num",
+    "position" : 97,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147087647,
+    "format" : { }
+  }, {
+    "id" : 616391107,
+    "name" : "tax_school_elementary_district_name",
+    "dataTypeName" : "text",
+    "description" : "School district (elementary) name, derived from tax district. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "tax_school_elementary_district_name",
+    "position" : 98,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147087648,
+    "format" : { }
+  }, {
+    "id" : 616391108,
+    "name" : "tax_school_secondary_district_num",
+    "dataTypeName" : "text",
+    "description" : "School district (secondary) number, derived from tax district. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "tax_school_secondary_district_num",
+    "position" : 99,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147087649,
+    "format" : { }
+  }, {
+    "id" : 616391109,
+    "name" : "tax_school_secondary_district_name",
+    "dataTypeName" : "text",
+    "description" : "School district (secondary) name, derived from tax district. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "tax_school_secondary_district_name",
+    "position" : 100,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147087650,
+    "format" : { }
+  }, {
+    "id" : 616391110,
+    "name" : "tax_school_unified_district_num",
+    "dataTypeName" : "text",
+    "description" : "School district (unified) number, derived from tax district. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "tax_school_unified_district_num",
+    "position" : 101,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147087651,
+    "format" : { }
+  }, {
+    "id" : 616391111,
+    "name" : "tax_school_unified_district_name",
+    "dataTypeName" : "text",
+    "description" : "School district (unified) name, derived from tax district. Chicago Public Schools are associated with attendance areas where suburban schools are associated with districts.",
+    "fieldName" : "tax_school_unified_district_name",
+    "position" : 102,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147087646,
+    "format" : { }
+  }, {
+    "id" : 616391112,
+    "name" : "tax_community_college_district_num",
+    "dataTypeName" : "text",
+    "description" : "Community college district number",
+    "fieldName" : "tax_community_college_district_num",
+    "position" : 103,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773858,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391113,
+    "name" : "tax_community_college_district_name",
+    "dataTypeName" : "text",
+    "description" : "Community college district name",
+    "fieldName" : "tax_community_college_district_name",
+    "position" : 104,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773916,
+    "format" : { }
+  }, {
+    "id" : 616391114,
+    "name" : "tax_fire_protection_district_num",
+    "dataTypeName" : "text",
+    "description" : "Fire protection district number",
+    "fieldName" : "tax_fire_protection_district_num",
+    "position" : 105,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773848,
+    "format" : { }
+  }, {
+    "id" : 616391115,
+    "name" : "tax_fire_protection_district_name",
+    "dataTypeName" : "text",
+    "description" : "Fire protection district name",
+    "fieldName" : "tax_fire_protection_district_name",
+    "position" : 106,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773911,
+    "format" : { }
+  }, {
+    "id" : 616391116,
+    "name" : "tax_library_district_num",
+    "dataTypeName" : "text",
+    "description" : "Library district number",
+    "fieldName" : "tax_library_district_num",
+    "position" : 107,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773897,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391117,
+    "name" : "tax_library_district_name",
+    "dataTypeName" : "text",
+    "description" : "Library district name",
+    "fieldName" : "tax_library_district_name",
+    "position" : 108,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773883,
+    "format" : { }
+  }, {
+    "id" : 616391118,
+    "name" : "tax_park_district_num",
+    "dataTypeName" : "text",
+    "description" : "Park district number",
+    "fieldName" : "tax_park_district_num",
+    "position" : 109,
+    "renderTypeName" : "text",
+    "tableColumnId" : 147031025,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391119,
+    "name" : "tax_park_district_name",
+    "dataTypeName" : "text",
+    "description" : "Park district name",
+    "fieldName" : "tax_park_district_name",
+    "position" : 110,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773896,
+    "format" : { }
+  }, {
+    "id" : 616391120,
+    "name" : "tax_sanitation_district_num",
+    "dataTypeName" : "text",
+    "description" : "Sanitation district number",
+    "fieldName" : "tax_sanitation_district_num",
+    "position" : 111,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773906,
+    "format" : { }
+  }, {
+    "id" : 616391121,
+    "name" : "tax_sanitation_district_name",
+    "dataTypeName" : "text",
+    "description" : "Sanitation district name",
+    "fieldName" : "tax_sanitation_district_name",
+    "position" : 112,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773842,
+    "format" : { }
+  }, {
+    "id" : 616391122,
+    "name" : "tax_special_service_area_num",
+    "dataTypeName" : "text",
+    "description" : "Special Service Area number",
+    "fieldName" : "tax_special_service_area_num",
+    "position" : 113,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773920,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391123,
+    "name" : "tax_special_service_area_name",
+    "dataTypeName" : "text",
+    "description" : "Special Service Area name",
+    "fieldName" : "tax_special_service_area_name",
+    "position" : 114,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773834,
+    "format" : { }
+  }, {
+    "id" : 616391124,
+    "name" : "tax_tif_district_num",
+    "dataTypeName" : "text",
+    "description" : "TIF district number",
+    "fieldName" : "tax_tif_district_num",
+    "position" : 115,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773872,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391125,
+    "name" : "tax_tif_district_name",
+    "dataTypeName" : "text",
+    "description" : "TIF district name",
+    "fieldName" : "tax_tif_district_name",
+    "position" : 116,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773885,
+    "format" : { }
+  }, {
+    "id" : 616391126,
+    "name" : "tax_districts_data_year",
+    "dataTypeName" : "number",
+    "description" : "Data year for municipality, school, community college, fire, library, park, sanitary, special service area, and tax increment financing tax districts.",
+    "fieldName" : "tax_data_year",
+    "position" : 117,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773927,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391127,
+    "name" : "cmap_walkability_grid_id",
+    "dataTypeName" : "text",
+    "description" : "CMAP walkability grid ID. From CMAP's ON TO 2050 spatial data files",
+    "fieldName" : "access_cmap_walk_id",
+    "position" : 118,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773908,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391128,
+    "name" : "cmap_walkability_no_transit_score",
+    "dataTypeName" : "number",
+    "description" : "CMAP walkability score (no transit). From CMAP's ON TO 2050 spatial data files",
+    "fieldName" : "access_cmap_walk_nta_score",
+    "position" : 119,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773930,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391129,
+    "name" : "cmap_walkability_total_score",
+    "dataTypeName" : "number",
+    "description" : "CMAP walkability total score. From CMAP's ON TO 2050 spatial data files",
+    "fieldName" : "access_cmap_walk_total_score",
+    "position" : 120,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773851,
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391130,
+    "name" : "cmap_walkability_data_year",
+    "dataTypeName" : "number",
+    "description" : "CMAP walkability data year",
+    "fieldName" : "access_cmap_walk_data_year",
+    "position" : 121,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773875,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391131,
+    "name" : "subdivision_id",
+    "dataTypeName" : "text",
+    "description" : "Subdivision ID",
+    "fieldName" : "misc_subdivision_id",
+    "position" : 122,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146773841,
+    "format" : { }
+  }, {
+    "id" : 616391132,
+    "name" : "subdivision_data_year",
+    "dataTypeName" : "number",
+    "description" : "Subdivision data year",
+    "fieldName" : "misc_subdivision_data_year",
+    "position" : 123,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146773932,
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 616391133,
+    "name" : "row_id",
+    "dataTypeName" : "text",
+    "description" : "Unique row key for API",
+    "fieldName" : "row_id",
+    "position" : 124,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155340562,
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "custom_fields" : {
+      "Department" : {
+        "Publishing Department" : "Data Department"
+      },
+      "Source Details" : {
+        "Source System" : "iasWorld, Various County and 3rd-Party Data"
+      },
+      "Detailed Descriptive" : {
+        "Temporal coverage" : "1999-Present",
+        "Geographic coverage" : "Countywide",
+        "Geographic unit" : "Parcel"
+      },
+      "Publishing Details" : {
+        "Data change frequency" : "Bi-weekly",
+        "Publishing frequency" : "Bi-weekly"
+      }
+    },
+    "rowIdentifier" : 616391133,
+    "rowLabel" : "Parcel",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "s6b5-uz7b",
+    "displayName" : "Cook County Assessor's Office Data Department",
+    "profileImageUrlLarge" : "/api/users/s6b5-uz7b/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/s6b5-uz7b/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/s6b5-uz7b/profile_images/TINY",
+    "screenName" : "Cook County Assessor's Office Data Department",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "s6b5-uz7b",
+    "displayName" : "Cook County Assessor's Office Data Department",
+    "profileImageUrlLarge" : "/api/users/s6b5-uz7b/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/s6b5-uz7b/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/s6b5-uz7b/profile_images/TINY",
+    "screenName" : "Cook County Assessor's Office Data Department",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "cook county assessor", "property tax" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

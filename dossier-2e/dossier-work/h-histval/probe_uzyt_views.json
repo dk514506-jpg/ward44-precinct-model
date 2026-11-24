@@ -1,0 +1,1652 @@
+{
+  "id" : "uzyt-m557",
+  "name" : "Assessor - Assessed Values",
+  "assetType" : "dataset",
+  "attribution" : "Cook County Assessor's Office",
+  "averageRating" : 0,
+  "category" : "Property & Taxation",
+  "createdAt" : 1651255429,
+  "description" : "Land, building, and total assessed values for all Cook County parcels, from 1999 to present. The Assessor's Office uses these values for reporting, evaluating assessment performance over time, and research.\n\nWhen working with Parcel Index Numbers (PINs) make sure to zero-pad them to 14 digits. Some datasets may lose leading zeros for PINs when downloaded.\n\nThis data is parcel-level. Each row contains the assessed values for a single PIN for a single year. Important notes:<ul><li>Assessed values are available in three stages: 1) mailed, these are the initial values estimated by the Assessor's Office and mailed to taxpayers. 2) certified, these are values after the Assessor's Office closes appeals. 3) Board of Review certified, these are values after the Board of Review closes appeals.</li>\n<li>The values in this data are assessed values, NOT market values. Assessed values must be adjusted by their <a href=\"https://prodassets.cookcountyassessoril.gov/s3fs-public/form_documents/classcode.pdf\">level of assessment</a> to arrive at market value. Note that levels of assessment have changed throughout the time period covered by this data set.</li>\n<li>This data set will be updated semi-monthly. Note that the refresh may or may not correspond to the Assessor's <a href=\"https://www.cookcountyassessoril.gov/assessment-calendar-and-deadlines\">schedule</a> of mailing and certifying assessments.</li>\n<li>This dataset contains data for the current tax year, which may not yet be complete or final. Assessed values for any given year are subject to change until review and certification of values by the Cook County Board of Review, though there are a few rare circumstances where values may change for the current or past years after that.</li>\n<li>Rowcount for a given year is final once the Assessor <a href=\"https://www.cookcountyassessoril.gov/assessment-calendar-and-deadlines\">has certified the assessment roll</a> all townships.</li>\n<li>Current property class codes, their levels of assessment, and descriptions can be found <a href=\"https://prodassets.cookcountyassessoril.gov/s3fs-public/form_documents/classcode.pdf\">on the Assessor's website (pdf)</a> and <a href=\"https://github.com/ccao-data/data-architecture/blob/master/dbt/seeds/ccao/ccao.class_dict.csv\">in this class code dictionary (csv)</a>. Note that class code details can change across time.</li></ul>\n\nFor more information on the sourcing of attached data and the preparation of this dataset, see the <a href=\"https://github.com/ccao-data/wiki/blob/master/SOPs/Open-Data.md\">Assessor's Standard Operating Procedures for Open Data</a> on GitHub.\n\nSee additional datasets in the <a href=\"https://datacatalog.cookcountyil.gov/stories/s/gzdr-q7c4\">Assessor's Open Data Catalog.</a>",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 18254,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41615382,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1757609725,
+  "publicationGroup" : 18685499,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 617167438,
+  "rowsUpdatedAt" : 1794744007,
+  "rowsUpdatedBy" : "s6b5-uz7b",
+  "tableId" : 20089485,
+  "totalTimesRated" : 0,
+  "viewCount" : 159905,
+  "viewLastModified" : 1792515961,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1660063118,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 7117038,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1660063118,
+    "targetAudience" : "public",
+    "workflowId" : 2031,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1660063118,
+      "failureCount" : 0,
+      "startedAt" : 1660063118,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "s6b5-uz7b",
+      "displayName" : "Cook County Assessor's Office Data Department"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 617167423,
+    "name" : "pin",
+    "dataTypeName" : "text",
+    "description" : "Parcel Identification Number (PIN)",
+    "fieldName" : "pin",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 141996922,
+    "cachedContents" : {
+      "non_null" : "50671458",
+      "largest" : "33324000010000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "01011000440000",
+        "count" : "28"
+      }, {
+        "item" : "01011000040000",
+        "count" : "28"
+      }, {
+        "item" : "01011000430000",
+        "count" : "28"
+      }, {
+        "item" : "01011000410000",
+        "count" : "28"
+      }, {
+        "item" : "01011000080000",
+        "count" : "28"
+      }, {
+        "item" : "01011000090000",
+        "count" : "28"
+      }, {
+        "item" : "01011000050000",
+        "count" : "28"
+      }, {
+        "item" : "01011000420000",
+        "count" : "28"
+      }, {
+        "item" : "01011000060000",
+        "count" : "28"
+      }, {
+        "item" : "01011000170000",
+        "count" : "28"
+      }, {
+        "item" : "01011000180000",
+        "count" : "28"
+      }, {
+        "item" : "01011000190000",
+        "count" : "28"
+      }, {
+        "item" : "01011000200000",
+        "count" : "28"
+      }, {
+        "item" : "01011000230000",
+        "count" : "28"
+      }, {
+        "item" : "01011000240000",
+        "count" : "28"
+      }, {
+        "item" : "01011000250000",
+        "count" : "28"
+      }, {
+        "item" : "01011000030000",
+        "count" : "28"
+      }, {
+        "item" : "01011000020000",
+        "count" : "28"
+      }, {
+        "item" : "01011000120000",
+        "count" : "28"
+      }, {
+        "item" : "01011000450000",
+        "count" : "28"
+      } ],
+      "smallest" : "01011000020000",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : { }
+  }, {
+    "id" : 617167424,
+    "name" : "tax_year",
+    "dataTypeName" : "number",
+    "description" : "Tax year",
+    "fieldName" : "year",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996921,
+    "cachedContents" : {
+      "non_null" : "50671458",
+      "largest" : "2026",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2022",
+        "count" : "1865013"
+      }, {
+        "item" : "2017",
+        "count" : "1864621"
+      }, {
+        "item" : "2021",
+        "count" : "1864589"
+      }, {
+        "item" : "2018",
+        "count" : "1864588"
+      }, {
+        "item" : "2026",
+        "count" : "1864469"
+      }, {
+        "item" : "2023",
+        "count" : "1864161"
+      }, {
+        "item" : "2024",
+        "count" : "1864107"
+      }, {
+        "item" : "2019",
+        "count" : "1864102"
+      }, {
+        "item" : "2020",
+        "count" : "1864035"
+      }, {
+        "item" : "2016",
+        "count" : "1863996"
+      }, {
+        "item" : "2025",
+        "count" : "1863801"
+      }, {
+        "item" : "2015",
+        "count" : "1862756"
+      }, {
+        "item" : "2012",
+        "count" : "1862181"
+      }, {
+        "item" : "2014",
+        "count" : "1862170"
+      }, {
+        "item" : "2013",
+        "count" : "1861929"
+      }, {
+        "item" : "2011",
+        "count" : "1861008"
+      }, {
+        "item" : "2010",
+        "count" : "1859244"
+      }, {
+        "item" : "2009",
+        "count" : "1849650"
+      }, {
+        "item" : "2008",
+        "count" : "1832617"
+      }, {
+        "item" : "2007",
+        "count" : "1804217"
+      } ],
+      "smallest" : "1999",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 617167425,
+    "name" : "class",
+    "dataTypeName" : "text",
+    "description" : "Property class",
+    "fieldName" : "class",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 141996917,
+    "cachedContents" : {
+      "non_null" : "50671458",
+      "largest" : "RR",
+      "null" : "0",
+      "top" : [ {
+        "item" : "299",
+        "count" : "11353615"
+      }, {
+        "item" : "203",
+        "count" : "9827965"
+      }, {
+        "item" : "211",
+        "count" : "4225587"
+      }, {
+        "item" : "202",
+        "count" : "3568580"
+      }, {
+        "item" : "234",
+        "count" : "2738633"
+      }, {
+        "item" : "EX",
+        "count" : "2472753"
+      }, {
+        "item" : "278",
+        "count" : "2398626"
+      }, {
+        "item" : "100",
+        "count" : "1870072"
+      }, {
+        "item" : "205",
+        "count" : "1651024"
+      }, {
+        "item" : "295",
+        "count" : "1577063"
+      }, {
+        "item" : "204",
+        "count" : "1347580"
+      }, {
+        "item" : "207",
+        "count" : "1094009"
+      }, {
+        "item" : "206",
+        "count" : "777296"
+      }, {
+        "item" : "517",
+        "count" : "667935"
+      }, {
+        "item" : "241",
+        "count" : "659037"
+      }, {
+        "item" : "590",
+        "count" : "513897"
+      }, {
+        "item" : "593",
+        "count" : "487754"
+      }, {
+        "item" : "212",
+        "count" : "455969"
+      }, {
+        "item" : "210",
+        "count" : "268129"
+      }, {
+        "item" : "208",
+        "count" : "263119"
+      } ],
+      "smallest" : "000",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : { }
+  }, {
+    "id" : 617167426,
+    "name" : "township_code",
+    "dataTypeName" : "text",
+    "description" : "Township code",
+    "fieldName" : "township_code",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 141996939,
+    "cachedContents" : {
+      "non_null" : "50671110",
+      "largest" : "77",
+      "null" : "348",
+      "top" : [ {
+        "item" : "72",
+        "count" : "5369497"
+      }, {
+        "item" : "71",
+        "count" : "4262821"
+      }, {
+        "item" : "77",
+        "count" : "3973985"
+      }, {
+        "item" : "70",
+        "count" : "3000490"
+      }, {
+        "item" : "73",
+        "count" : "2647864"
+      }, {
+        "item" : "37",
+        "count" : "2210141"
+      }, {
+        "item" : "74",
+        "count" : "1982507"
+      }, {
+        "item" : "39",
+        "count" : "1800503"
+      }, {
+        "item" : "76",
+        "count" : "1726651"
+      }, {
+        "item" : "38",
+        "count" : "1664121"
+      }, {
+        "item" : "31",
+        "count" : "1578806"
+      }, {
+        "item" : "13",
+        "count" : "1469252"
+      }, {
+        "item" : "22",
+        "count" : "1464121"
+      }, {
+        "item" : "35",
+        "count" : "1308351"
+      }, {
+        "item" : "24",
+        "count" : "1280013"
+      }, {
+        "item" : "21",
+        "count" : "1228699"
+      }, {
+        "item" : "29",
+        "count" : "1179756"
+      }, {
+        "item" : "12",
+        "count" : "1142450"
+      }, {
+        "item" : "28",
+        "count" : "1115074"
+      }, {
+        "item" : "25",
+        "count" : "984580"
+      } ],
+      "smallest" : "10",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : { }
+  }, {
+    "id" : 617167427,
+    "name" : "township_name",
+    "dataTypeName" : "text",
+    "description" : "Township name",
+    "fieldName" : "township_name",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 141997446,
+    "cachedContents" : {
+      "non_null" : "50671110",
+      "largest" : "Worth",
+      "null" : "348",
+      "top" : [ {
+        "item" : "Lake",
+        "count" : "5369497"
+      }, {
+        "item" : "Jefferson",
+        "count" : "4262821"
+      }, {
+        "item" : "West Chicago",
+        "count" : "3973985"
+      }, {
+        "item" : "Hyde Park",
+        "count" : "3000490"
+      }, {
+        "item" : "Lake View",
+        "count" : "2647864"
+      }, {
+        "item" : "Thornton",
+        "count" : "2210141"
+      }, {
+        "item" : "North Chicago",
+        "count" : "1982507"
+      }, {
+        "item" : "Worth",
+        "count" : "1800503"
+      }, {
+        "item" : "South Chicago",
+        "count" : "1726651"
+      }, {
+        "item" : "Wheeling",
+        "count" : "1664121"
+      }, {
+        "item" : "Proviso",
+        "count" : "1578806"
+      }, {
+        "item" : "Bremen",
+        "count" : "1469252"
+      }, {
+        "item" : "Maine",
+        "count" : "1464121"
+      }, {
+        "item" : "Schaumburg",
+        "count" : "1308351"
+      }, {
+        "item" : "Niles",
+        "count" : "1280013"
+      }, {
+        "item" : "Lyons",
+        "count" : "1228699"
+      }, {
+        "item" : "Palatine",
+        "count" : "1179756"
+      }, {
+        "item" : "Bloom",
+        "count" : "1142450"
+      }, {
+        "item" : "Orland",
+        "count" : "1115074"
+      }, {
+        "item" : "Northfield",
+        "count" : "984580"
+      } ],
+      "smallest" : "Barrington",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : { }
+  }, {
+    "id" : 617167428,
+    "name" : "neighborhood_code",
+    "dataTypeName" : "text",
+    "description" : "Assessor neighborhood code, first two digits are township, last three are neighborhood",
+    "fieldName" : "nbhd",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 152544813,
+    "cachedContents" : {
+      "non_null" : "50671458",
+      "largest" : "99999",
+      "null" : "0",
+      "top" : [ {
+        "item" : "74030",
+        "count" : "750869"
+      }, {
+        "item" : "77131",
+        "count" : "605287"
+      }, {
+        "item" : "74022",
+        "count" : "591455"
+      }, {
+        "item" : "76010",
+        "count" : "488537"
+      }, {
+        "item" : "24031",
+        "count" : "434597"
+      }, {
+        "item" : "72030",
+        "count" : "380437"
+      }, {
+        "item" : "76011",
+        "count" : "372891"
+      }, {
+        "item" : "72380",
+        "count" : "368354"
+      }, {
+        "item" : "77102",
+        "count" : "367451"
+      }, {
+        "item" : "73031",
+        "count" : "359081"
+      }, {
+        "item" : "74012",
+        "count" : "348316"
+      }, {
+        "item" : "70080",
+        "count" : "337697"
+      }, {
+        "item" : "70010",
+        "count" : "336091"
+      }, {
+        "item" : "24081",
+        "count" : "327631"
+      }, {
+        "item" : "77120",
+        "count" : "326798"
+      }, {
+        "item" : "73060",
+        "count" : "322059"
+      }, {
+        "item" : "77115",
+        "count" : "283730"
+      }, {
+        "item" : "77030",
+        "count" : "262175"
+      }, {
+        "item" : "71150",
+        "count" : "261415"
+      }, {
+        "item" : "71070",
+        "count" : "257252"
+      } ],
+      "smallest" : "10000",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : { }
+  }, {
+    "id" : 617167429,
+    "name" : "mailed_bldg",
+    "dataTypeName" : "number",
+    "description" : "Assessor mailed building value",
+    "fieldName" : "mailed_bldg",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996931,
+    "cachedContents" : {
+      "non_null" : "50671148",
+      "largest" : "294543681",
+      "null" : "310",
+      "top" : [ {
+        "item" : "0",
+        "count" : "5169642"
+      }, {
+        "item" : "1",
+        "count" : "77217"
+      }, {
+        "item" : "2",
+        "count" : "13091"
+      }, {
+        "item" : "15000",
+        "count" : "9813"
+      }, {
+        "item" : "16000",
+        "count" : "9727"
+      }, {
+        "item" : "21000",
+        "count" : "9234"
+      }, {
+        "item" : "18000",
+        "count" : "8878"
+      }, {
+        "item" : "17000",
+        "count" : "8717"
+      }, {
+        "item" : "19000",
+        "count" : "8537"
+      }, {
+        "item" : "20000",
+        "count" : "8482"
+      }, {
+        "item" : "22000",
+        "count" : "8255"
+      }, {
+        "item" : "23000",
+        "count" : "8184"
+      }, {
+        "item" : "16500",
+        "count" : "8083"
+      }, {
+        "item" : "500",
+        "count" : "8009"
+      }, {
+        "item" : "18500",
+        "count" : "7899"
+      }, {
+        "item" : "12000",
+        "count" : "7726"
+      }, {
+        "item" : "20500",
+        "count" : "7447"
+      }, {
+        "item" : "14500",
+        "count" : "7251"
+      }, {
+        "item" : "14000",
+        "count" : "7117"
+      }, {
+        "item" : "17500",
+        "count" : "7113"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167430,
+    "name" : "mailed_land",
+    "dataTypeName" : "number",
+    "description" : "Assessor mailed land value",
+    "fieldName" : "mailed_land",
+    "position" : 8,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996923,
+    "cachedContents" : {
+      "non_null" : "50671148",
+      "largest" : "686195532",
+      "null" : "310",
+      "top" : [ {
+        "item" : "0",
+        "count" : "2634141"
+      }, {
+        "item" : "3000",
+        "count" : "165778"
+      }, {
+        "item" : "1",
+        "count" : "154221"
+      }, {
+        "item" : "3750",
+        "count" : "133648"
+      }, {
+        "item" : "1875",
+        "count" : "127597"
+      }, {
+        "item" : "4500",
+        "count" : "111387"
+      }, {
+        "item" : "3780",
+        "count" : "107978"
+      }, {
+        "item" : "3125",
+        "count" : "90897"
+      }, {
+        "item" : "2625",
+        "count" : "90105"
+      }, {
+        "item" : "6000",
+        "count" : "84883"
+      }, {
+        "item" : "2812",
+        "count" : "83778"
+      }, {
+        "item" : "2031",
+        "count" : "82012"
+      }, {
+        "item" : "4125",
+        "count" : "80135"
+      }, {
+        "item" : "3600",
+        "count" : "77674"
+      }, {
+        "item" : "3375",
+        "count" : "75621"
+      }, {
+        "item" : "1800",
+        "count" : "75258"
+      }, {
+        "item" : "3500",
+        "count" : "74446"
+      }, {
+        "item" : "2500",
+        "count" : "71162"
+      }, {
+        "item" : "2250",
+        "count" : "70129"
+      }, {
+        "item" : "2400",
+        "count" : "66443"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167431,
+    "name" : "mailed_tot",
+    "dataTypeName" : "number",
+    "description" : "Assessor mailed total value",
+    "fieldName" : "mailed_tot",
+    "position" : 9,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996944,
+    "cachedContents" : {
+      "non_null" : "50671148",
+      "largest" : "686195532",
+      "null" : "310",
+      "top" : [ {
+        "item" : "0",
+        "count" : "2597455"
+      }, {
+        "item" : "22000",
+        "count" : "121714"
+      }, {
+        "item" : "23000",
+        "count" : "115095"
+      }, {
+        "item" : "21000",
+        "count" : "114515"
+      }, {
+        "item" : "25000",
+        "count" : "112712"
+      }, {
+        "item" : "24000",
+        "count" : "111814"
+      }, {
+        "item" : "20000",
+        "count" : "107636"
+      }, {
+        "item" : "19000",
+        "count" : "103870"
+      }, {
+        "item" : "1",
+        "count" : "103531"
+      }, {
+        "item" : "27000.0",
+        "count" : "102139"
+      }, {
+        "item" : "26000.0",
+        "count" : "100664"
+      }, {
+        "item" : "32000.0",
+        "count" : "100203"
+      }, {
+        "item" : "28000",
+        "count" : "100067"
+      }, {
+        "item" : "29000.0",
+        "count" : "98658"
+      }, {
+        "item" : "30000.0",
+        "count" : "98534"
+      }, {
+        "item" : "18000",
+        "count" : "96164"
+      }, {
+        "item" : "31000",
+        "count" : "95526"
+      }, {
+        "item" : "33000.0",
+        "count" : "94358"
+      }, {
+        "item" : "34000",
+        "count" : "87275"
+      }, {
+        "item" : "17000",
+        "count" : "81654"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167441,
+    "name" : "mailed_hie",
+    "dataTypeName" : "number",
+    "description" : "Assessor mailed home improvement exemption value",
+    "fieldName" : "mailed_hie",
+    "position" : 10,
+    "renderTypeName" : "number",
+    "tableColumnId" : 161636783,
+    "cachedContents" : {
+      "non_null" : "13049865",
+      "largest" : "91367236",
+      "null" : "37621593",
+      "top" : [ {
+        "item" : "0",
+        "count" : "12965872"
+      }, {
+        "item" : "7500",
+        "count" : "14021"
+      }, {
+        "item" : "848",
+        "count" : "8414"
+      }, {
+        "item" : "773",
+        "count" : "4458"
+      }, {
+        "item" : "2400",
+        "count" : "3753"
+      }, {
+        "item" : "2266",
+        "count" : "3438"
+      }, {
+        "item" : "2385",
+        "count" : "2245"
+      }, {
+        "item" : "252",
+        "count" : "1745"
+      }, {
+        "item" : "2272.0",
+        "count" : "1146"
+      }, {
+        "item" : "2928",
+        "count" : "842"
+      }, {
+        "item" : "924",
+        "count" : "789"
+      }, {
+        "item" : "319",
+        "count" : "686"
+      }, {
+        "item" : "462",
+        "count" : "657"
+      }, {
+        "item" : "1075",
+        "count" : "559"
+      }, {
+        "item" : "460",
+        "count" : "533"
+      }, {
+        "item" : "302",
+        "count" : "520"
+      }, {
+        "item" : "1320",
+        "count" : "506"
+      }, {
+        "item" : "277",
+        "count" : "482"
+      }, {
+        "item" : "2772",
+        "count" : "465"
+      }, {
+        "item" : "1000",
+        "count" : "442"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167432,
+    "name" : "certified_bldg",
+    "dataTypeName" : "number",
+    "description" : "Assessor certified building value",
+    "fieldName" : "certified_bldg",
+    "position" : 11,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996943,
+    "cachedContents" : {
+      "non_null" : "49753908",
+      "largest" : "293313850",
+      "null" : "917550",
+      "top" : [ {
+        "item" : "0",
+        "count" : "5089276"
+      }, {
+        "item" : "1",
+        "count" : "77605"
+      }, {
+        "item" : "2.0",
+        "count" : "12263"
+      }, {
+        "item" : "15000",
+        "count" : "9393"
+      }, {
+        "item" : "16000",
+        "count" : "9211"
+      }, {
+        "item" : "17000",
+        "count" : "8175"
+      }, {
+        "item" : "18000",
+        "count" : "8100"
+      }, {
+        "item" : "21000",
+        "count" : "8066"
+      }, {
+        "item" : "16500",
+        "count" : "7787"
+      }, {
+        "item" : "19000",
+        "count" : "7624"
+      }, {
+        "item" : "23000",
+        "count" : "7587"
+      }, {
+        "item" : "20000",
+        "count" : "7532"
+      }, {
+        "item" : "18500",
+        "count" : "7517"
+      }, {
+        "item" : "500",
+        "count" : "7503"
+      }, {
+        "item" : "22000",
+        "count" : "7391"
+      }, {
+        "item" : "12000",
+        "count" : "7346"
+      }, {
+        "item" : "20500",
+        "count" : "7093"
+      }, {
+        "item" : "14500",
+        "count" : "6955"
+      }, {
+        "item" : "17500",
+        "count" : "6833"
+      }, {
+        "item" : "14000",
+        "count" : "6781"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167433,
+    "name" : "certified_land",
+    "dataTypeName" : "number",
+    "description" : "Assessor certified land value",
+    "fieldName" : "certified_land",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996942,
+    "cachedContents" : {
+      "non_null" : "49753908",
+      "largest" : "31327478",
+      "null" : "917550",
+      "top" : [ {
+        "item" : "0",
+        "count" : "2601788"
+      }, {
+        "item" : "3000",
+        "count" : "160048"
+      }, {
+        "item" : "1",
+        "count" : "154784"
+      }, {
+        "item" : "3750",
+        "count" : "131884"
+      }, {
+        "item" : "1875",
+        "count" : "116972"
+      }, {
+        "item" : "4500",
+        "count" : "110442"
+      }, {
+        "item" : "3780",
+        "count" : "107165"
+      }, {
+        "item" : "3125.0",
+        "count" : "89864"
+      }, {
+        "item" : "2625",
+        "count" : "88755"
+      }, {
+        "item" : "6000",
+        "count" : "84022"
+      }, {
+        "item" : "2812",
+        "count" : "83031"
+      }, {
+        "item" : "2031",
+        "count" : "81770"
+      }, {
+        "item" : "4125",
+        "count" : "79636"
+      }, {
+        "item" : "3600",
+        "count" : "76584"
+      }, {
+        "item" : "3375",
+        "count" : "75228"
+      }, {
+        "item" : "3500",
+        "count" : "73908"
+      }, {
+        "item" : "1800",
+        "count" : "73412"
+      }, {
+        "item" : "2500",
+        "count" : "68863"
+      }, {
+        "item" : "2250",
+        "count" : "66904"
+      }, {
+        "item" : "2400",
+        "count" : "65824"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167434,
+    "name" : "certified_tot",
+    "dataTypeName" : "number",
+    "description" : "Assessor certified total value",
+    "fieldName" : "certified_tot",
+    "position" : 13,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996938,
+    "cachedContents" : {
+      "non_null" : "49753908",
+      "largest" : "306762250",
+      "null" : "917550",
+      "top" : [ {
+        "item" : "0",
+        "count" : "2565942"
+      }, {
+        "item" : "22000",
+        "count" : "108611"
+      }, {
+        "item" : "1",
+        "count" : "103774"
+      }, {
+        "item" : "23000",
+        "count" : "103496"
+      }, {
+        "item" : "21000",
+        "count" : "102560"
+      }, {
+        "item" : "24000",
+        "count" : "99341"
+      }, {
+        "item" : "25000",
+        "count" : "97951"
+      }, {
+        "item" : "20000",
+        "count" : "96448"
+      }, {
+        "item" : "19000",
+        "count" : "92301"
+      }, {
+        "item" : "26000",
+        "count" : "89441"
+      }, {
+        "item" : "27000.0",
+        "count" : "87846"
+      }, {
+        "item" : "28000",
+        "count" : "87346"
+      }, {
+        "item" : "30000.0",
+        "count" : "86721"
+      }, {
+        "item" : "32000",
+        "count" : "86580"
+      }, {
+        "item" : "29000",
+        "count" : "86193"
+      }, {
+        "item" : "18000",
+        "count" : "84247"
+      }, {
+        "item" : "31000",
+        "count" : "83893"
+      }, {
+        "item" : "33000",
+        "count" : "81733"
+      }, {
+        "item" : "34000",
+        "count" : "76024"
+      }, {
+        "item" : "17000",
+        "count" : "71313"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167440,
+    "name" : "certified_hie",
+    "dataTypeName" : "number",
+    "description" : "Assessor certified home improvement exemption value",
+    "fieldName" : "certified_hie",
+    "position" : 14,
+    "renderTypeName" : "number",
+    "tableColumnId" : 161636782,
+    "cachedContents" : {
+      "non_null" : "12132625",
+      "largest" : "75000.0",
+      "null" : "38538833",
+      "top" : [ {
+        "item" : "0",
+        "count" : "12052665"
+      }, {
+        "item" : "7500",
+        "count" : "13225"
+      }, {
+        "item" : "848",
+        "count" : "8419"
+      }, {
+        "item" : "773",
+        "count" : "4461"
+      }, {
+        "item" : "2266",
+        "count" : "3385"
+      }, {
+        "item" : "2400",
+        "count" : "2998"
+      }, {
+        "item" : "2385",
+        "count" : "2239"
+      }, {
+        "item" : "252",
+        "count" : "1749"
+      }, {
+        "item" : "2272",
+        "count" : "891"
+      }, {
+        "item" : "2928",
+        "count" : "829"
+      }, {
+        "item" : "924",
+        "count" : "792"
+      }, {
+        "item" : "319",
+        "count" : "688"
+      }, {
+        "item" : "462",
+        "count" : "661"
+      }, {
+        "item" : "1075",
+        "count" : "560"
+      }, {
+        "item" : "302",
+        "count" : "522"
+      }, {
+        "item" : "1320",
+        "count" : "505"
+      }, {
+        "item" : "277",
+        "count" : "483"
+      }, {
+        "item" : "460",
+        "count" : "473"
+      }, {
+        "item" : "2772",
+        "count" : "459"
+      }, {
+        "item" : "1000",
+        "count" : "442"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167435,
+    "name" : "board_bldg",
+    "dataTypeName" : "number",
+    "description" : "Board of Review certified building value",
+    "fieldName" : "board_bldg",
+    "position" : 15,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996945,
+    "cachedContents" : {
+      "non_null" : "48805746",
+      "largest" : "237590366",
+      "null" : "1865712",
+      "top" : [ {
+        "item" : "0",
+        "count" : "4999062"
+      }, {
+        "item" : "1",
+        "count" : "79215"
+      }, {
+        "item" : "2",
+        "count" : "13081"
+      }, {
+        "item" : "15000",
+        "count" : "8890"
+      }, {
+        "item" : "16000",
+        "count" : "8841"
+      }, {
+        "item" : "17000",
+        "count" : "7737"
+      }, {
+        "item" : "18000",
+        "count" : "7707"
+      }, {
+        "item" : "21000",
+        "count" : "7630"
+      }, {
+        "item" : "16500",
+        "count" : "7485"
+      }, {
+        "item" : "500",
+        "count" : "7431"
+      }, {
+        "item" : "19000",
+        "count" : "7248"
+      }, {
+        "item" : "12000",
+        "count" : "7119"
+      }, {
+        "item" : "20000",
+        "count" : "7063"
+      }, {
+        "item" : "18500",
+        "count" : "7033"
+      }, {
+        "item" : "23000",
+        "count" : "6926"
+      }, {
+        "item" : "14500",
+        "count" : "6752"
+      }, {
+        "item" : "22000",
+        "count" : "6698"
+      }, {
+        "item" : "14000",
+        "count" : "6601"
+      }, {
+        "item" : "17500",
+        "count" : "6590"
+      }, {
+        "item" : "20500",
+        "count" : "6571"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167436,
+    "name" : "board_land",
+    "dataTypeName" : "number",
+    "description" : "Board of Review certified land value",
+    "fieldName" : "board_land",
+    "position" : 16,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996940,
+    "cachedContents" : {
+      "non_null" : "48805746",
+      "largest" : "21799251",
+      "null" : "1865712",
+      "top" : [ {
+        "item" : "0",
+        "count" : "2549165"
+      }, {
+        "item" : "3000",
+        "count" : "158731"
+      }, {
+        "item" : "1",
+        "count" : "155945"
+      }, {
+        "item" : "3750",
+        "count" : "129852"
+      }, {
+        "item" : "1875",
+        "count" : "115625"
+      }, {
+        "item" : "4500",
+        "count" : "109241"
+      }, {
+        "item" : "3780",
+        "count" : "105561"
+      }, {
+        "item" : "3125",
+        "count" : "88544"
+      }, {
+        "item" : "2625",
+        "count" : "87971"
+      }, {
+        "item" : "2812",
+        "count" : "82608"
+      }, {
+        "item" : "6000",
+        "count" : "82068"
+      }, {
+        "item" : "2031",
+        "count" : "81724"
+      }, {
+        "item" : "4125",
+        "count" : "78652"
+      }, {
+        "item" : "3600",
+        "count" : "75354"
+      }, {
+        "item" : "3375",
+        "count" : "74559"
+      }, {
+        "item" : "1800",
+        "count" : "73231"
+      }, {
+        "item" : "3500",
+        "count" : "73079"
+      }, {
+        "item" : "2500",
+        "count" : "67848"
+      }, {
+        "item" : "2400",
+        "count" : "65700"
+      }, {
+        "item" : "2250",
+        "count" : "65049"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167437,
+    "name" : "board_tot",
+    "dataTypeName" : "number",
+    "description" : "Board of Review certified total value",
+    "fieldName" : "board_tot",
+    "position" : 17,
+    "renderTypeName" : "number",
+    "tableColumnId" : 141996941,
+    "cachedContents" : {
+      "non_null" : "48805746",
+      "largest" : "252799866",
+      "null" : "1865712",
+      "top" : [ {
+        "item" : "0",
+        "count" : "2513755"
+      }, {
+        "item" : "1",
+        "count" : "103424"
+      }, {
+        "item" : "22000",
+        "count" : "97969"
+      }, {
+        "item" : "21000",
+        "count" : "93175"
+      }, {
+        "item" : "23000",
+        "count" : "91805"
+      }, {
+        "item" : "20000",
+        "count" : "89313"
+      }, {
+        "item" : "19000",
+        "count" : "86236"
+      }, {
+        "item" : "24000",
+        "count" : "86079"
+      }, {
+        "item" : "25000",
+        "count" : "83780"
+      }, {
+        "item" : "18000",
+        "count" : "79577"
+      }, {
+        "item" : "26000",
+        "count" : "76244"
+      }, {
+        "item" : "27000.0",
+        "count" : "74729"
+      }, {
+        "item" : "30000",
+        "count" : "72722"
+      }, {
+        "item" : "28000",
+        "count" : "71790"
+      }, {
+        "item" : "29000",
+        "count" : "71774"
+      }, {
+        "item" : "32000",
+        "count" : "70825"
+      }, {
+        "item" : "31000",
+        "count" : "68953"
+      }, {
+        "item" : "15000",
+        "count" : "67173"
+      }, {
+        "item" : "17000",
+        "count" : "67028"
+      }, {
+        "item" : "33000",
+        "count" : "66507"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167439,
+    "name" : "board_hie",
+    "dataTypeName" : "number",
+    "description" : "Board of Review certified home improvement exemption value",
+    "fieldName" : "board_hie",
+    "position" : 18,
+    "renderTypeName" : "number",
+    "tableColumnId" : 161636781,
+    "cachedContents" : {
+      "non_null" : "11184463",
+      "largest" : "15948102",
+      "null" : "39486995",
+      "top" : [ {
+        "item" : "0",
+        "count" : "11089424"
+      }, {
+        "item" : "7500",
+        "count" : "14412"
+      }, {
+        "item" : "848",
+        "count" : "11257"
+      }, {
+        "item" : "773",
+        "count" : "6230"
+      }, {
+        "item" : "2266",
+        "count" : "3387"
+      }, {
+        "item" : "2400",
+        "count" : "2544"
+      }, {
+        "item" : "252",
+        "count" : "2259"
+      }, {
+        "item" : "2385",
+        "count" : "2121"
+      }, {
+        "item" : "758",
+        "count" : "1422"
+      }, {
+        "item" : "690",
+        "count" : "1397"
+      }, {
+        "item" : "924",
+        "count" : "1142"
+      }, {
+        "item" : "319",
+        "count" : "902"
+      }, {
+        "item" : "462",
+        "count" : "867"
+      }, {
+        "item" : "2928",
+        "count" : "812"
+      }, {
+        "item" : "1075",
+        "count" : "742"
+      }, {
+        "item" : "302",
+        "count" : "686"
+      }, {
+        "item" : "1000",
+        "count" : "622"
+      }, {
+        "item" : "277",
+        "count" : "616"
+      }, {
+        "item" : "2272",
+        "count" : "564"
+      }, {
+        "item" : "806",
+        "count" : "515"
+      } ],
+      "smallest" : "0.0",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "precision" : "0"
+    }
+  }, {
+    "id" : 617167438,
+    "name" : "row_id",
+    "dataTypeName" : "text",
+    "description" : "Unique row key for API",
+    "fieldName" : "row_id",
+    "position" : 19,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155813641,
+    "cachedContents" : {
+      "non_null" : "50671458",
+      "largest" : "333240000100002026",
+      "null" : "0",
+      "top" : [ {
+        "item" : "010110000200002000",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002001",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002002",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002003",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002004",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002005",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002006",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002007",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002008",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002009",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002010",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002011",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002012",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002013",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002014",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002015",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002016",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002017",
+        "count" : "1"
+      }, {
+        "item" : "010110000200002018",
+        "count" : "1"
+      }, {
+        "item" : "010110000200001999",
+        "count" : "1"
+      } ],
+      "smallest" : "010110000200001999",
+      "count" : "50671458",
+      "cardinality" : "50671458"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "custom_fields" : {
+      "Department" : {
+        "Publishing Department" : "Data Department"
+      },
+      "Source Details" : {
+        "Source System" : "iasWorld"
+      },
+      "Detailed Descriptive" : {
+        "Temporal coverage" : "1999-Present",
+        "Data notes" : "Values are assessed, not market.",
+        "Geographic coverage" : "Countywide",
+        "Geographic unit" : "Parcel"
+      },
+      "Publishing Details" : {
+        "Data change frequency" : "Bi-weekly",
+        "Publishing frequency" : "Bi-weekly"
+      }
+    },
+    "rowIdentifier" : 617167438,
+    "rowLabel" : "Parcel",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "s6b5-uz7b",
+    "displayName" : "Cook County Assessor's Office Data Department",
+    "profileImageUrlLarge" : "/api/users/s6b5-uz7b/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/s6b5-uz7b/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/s6b5-uz7b/profile_images/TINY",
+    "screenName" : "Cook County Assessor's Office Data Department",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "s6b5-uz7b",
+    "displayName" : "Cook County Assessor's Office Data Department",
+    "profileImageUrlLarge" : "/api/users/s6b5-uz7b/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/s6b5-uz7b/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/s6b5-uz7b/profile_images/TINY",
+    "screenName" : "Cook County Assessor's Office Data Department",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "cook county assessor", "property tax" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

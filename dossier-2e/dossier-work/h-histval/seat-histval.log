@@ -1,0 +1,17 @@
+All acceptance criteria verified. CHARGE-2E-HISTVAL-v1 is complete.
+
+## Summary
+
+**Baseline (first action):** re-derived 5,230 data rows → **5,137 distinct pin10**, 93 duplicate rows across 49 PINs — reproduces the measured baseline exactly. Saved to `universe_pin10.csv`.
+
+**Captures (both host-verified via `/api/views/*.json`):**
+- **Primary `uzyt-m557` "Assessor - Assessed Values"** — 367,868 in-ward rows, **1999-2021 (all 23 years)**, with `mailed_tot/certified_tot/board_tot` (+ bldg/land/hie splits). Plain 14-char pin.
+- **Secondary `tnes-dgyi` (Archived Property Assessments)** — 195,723 in-ward rows, 2010-2020, carrying the explicit appeal-stage columns the primary lacks (`first_pass/ccao_certified/bor_result` + appeal flags/counts).
+- **Excluded `nj4t-kc8j`** — probed, no assessed-value columns, recorded with evidence.
+
+**Integrity:** every fetch reconciled to a server-side `count(*)` (34/34 dataset-years exact, no cap truncation); zero rows outside the universe; the two independent datasets agree on the **identical in-ward pin10 set** for all 11 overlapping years. Every chunk call succeeded (0 FAIL, 0 SATURATED).
+
+**Deliverables in `h-histval/`:** `MANIFEST-LOCK.md`, `source_manifest_histval.csv` (shas reproduce), `histval-uzyt-m557.csv`, `histval-tnes-dgyi.csv`, `census_histval.md` (full 1999-2021 table — zero ABSENT, zero FAILED), `scout_histval.csv`, `close-report-histval.md`, `capture-call-log.tsv`, plus 68 raw chunk files.
+
+Six AMBIGUITIES are recorded rather than silently resolved — the notable ones: I used **index-friendly prefix-range chunks** instead of 500-pin `IN`-lists (85s vs 0.5s per call, to honor the shared-host courtesy rule), `tnes` carries **584 upstream duplicate pin14+year rows** captured as-is, and one throwaway `/tmp` probe file during timing (no project files touched).
+SEAT_EXIT=0

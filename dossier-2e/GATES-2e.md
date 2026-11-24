@@ -192,3 +192,16 @@
   Assessor y282-6ig3: 42,070 rows (agent layer), agent_name fill 33,662.
 - Facts-only discipline held: names captured verbatim, fill rates censused,
   zero analysis/characterization.
+
+## CHARGE-2E-HISTVAL-v1 — GATED PASS (CAPTURED, all 23 years 1999-2021)
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, persisted, exit 0. Cost $0.0533.
+- Captures (both sha-reproduced by the orchestrator):
+  H1 uzyt-m557: 367,868 rows, 5,133 distinct pin10, YEARS 1999-2021 ALL CAPTURED
+    (mailed/certified/board stage columns — the long appeal-reduction window).
+  H2 tnes-dgyi (cross-check series): 195,723 rows, 5,121 distinct pin10, 2010-2020
+    (584 upstream duplicate pin14+year rows captured as-is, declared).
+- Universe subset: 0 rows outside 5,137 in both. Manifest-locked, per-chunk
+  server-side count(*) reconciliation (68 chunk evidence files preserved).
+- Seat-declared deviations: prefix-range chunking instead of IN-lists (85s->0.5s,
+  honoring the shared-host courtesy rule vs the concurrent appeals seat); /tmp
+  throwaway probe file (no project files touched).
