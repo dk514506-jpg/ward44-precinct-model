@@ -275,3 +275,26 @@
 - Non-additivity of owner/cluster headline totals declared (co-owner and
   dual-cluster membership); tnes declared not a value source.
 - GATE VERDICT: PASS. D4 launched on this gate.
+
+## DISPATCH-2E-SEATD-v2 — MICRO-SEAT D4 (G4) FAILED — REVISED ITEM D4r ADDED
+- Seat: tencent/hy4-flash, cmd -p --yolo --tools-all, cap 20 — wrote
+  appeal_decisions.csv (162,767 rows; BOR 120,697 + Assessor 42,070) but hit
+  its turn limit before authoring close-D4.md; micro-continuation D4b (cap 12)
+  also cap-hit. Orchestrator completed the interrupted verification leg.
+- Orchestrator verification verdict: BOR leg CLEAN (appellant/attorney fields
+  byte-equal to capture; value_before_field=ASSESSOR_TOTALVALUE,
+  value_after_field=BOR_TOTALVALUE with values in the _as_filed columns —
+  correct semantics). Assessor leg DEFECTIVE, two systematic column errors:
+  (1) value block shifted one column left — value_before_field empty,
+  value_before_as_filed holds the FIELD NAME (MAILED_TOT), value_after_field
+  holds the MAILED VALUE, value_after_as_filed holds CERTIFIED_TOT (field
+  name), and the certified (after) VALUE is ABSENT from the row;
+  (2) agent_name_as_filed holds the agent CODE on all 33,662 filled rows
+  (0 alpha, 8,408 blank = source blank count) while the agent NAME sits in
+  practitioner_layer_label — a name/code misattribution risk downstream.
+- A4 falsifier tripped: a spot-check name (agent) does not sit in its
+  declared column. Per dispatch law the line STOPS; D4 cancelled; revised
+  item D4r dispatched: deterministic remap of the Assessor block from the
+  frozen source capture (no re-retrieval), BOR rows carried verbatim, output
+  to appeal_decisions-v2.csv (original preserved for audit).
+- appeal_decisions.csv sha 332d00228b7888fe... (unchanged, preserved).
