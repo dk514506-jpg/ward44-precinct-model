@@ -1,0 +1,56 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m→ [0mRead dossier-2e/reviews/judge-verdict-v1.md
+[0m→ [0mRead dossier-2e/reviews/v1-fix-map.md
+[0m→ [0mRead dossier-2e/PLAN-stage-2e-donor-dossier.md
+[0m→ [0mRead dossier-2e/CHARGE-2E-DONOR-DOSSIER-v2.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && for p in verified/stage-5 verified/stage-8 tables/w44_parcels_stage8.csv tables/w44_precinct_master.csv tables/w44_institutions.csv tables/R3-permits.csv dossier-2e/raw dossier-2e/tables dossier-2e/deliverables dossier-2e/source_manifest.csv dossier-2e/close-report-2e.md /home/greenknight/ward44-dossier; do if [ -e "$p" ]; then echo "EXISTS $p"; else echo "MISSING $p"; fi; done
+EXISTS verified/stage-5
+MISSING verified/stage-8
+EXISTS tables/w44_parcels_stage8.csv
+EXISTS tables/w44_precinct_master.csv
+EXISTS tables/w44_institutions.csv
+MISSING tables/R3-permits.csv
+MISSING dossier-2e/raw
+MISSING dossier-2e/tables
+MISSING dossier-2e/deliverables
+MISSING dossier-2e/source_manifest.csv
+MISSING dossier-2e/close-report-2e.md
+MISSING /home/greenknight/ward44-dossier
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ls -la verified/stage-5/ && echo "---glob R3---" && find . -name 'R3*' -o -name '*parcels_stage8*' | sort
+total 37184
+drwxrwxr-x 2 greenknight greenknight     4096 Nov 23 10:22 .
+drwxrwxr-x 6 greenknight greenknight     4096 Nov 23 10:22 ..
+-rw-rw-r-- 1 greenknight greenknight  3019523 Nov 23 10:22 R1-311.csv
+-rw-rw-r-- 1 greenknight greenknight   740962 Nov 23 10:22 R2-crimes.csv
+-rw-rw-r-- 1 greenknight greenknight   136179 Nov 23 10:22 R3-permits.csv
+-rw-rw-r-- 1 greenknight greenknight    13422 Nov 23 10:22 R4-bike-routes.geojson
+-rw-rw-r-- 1 greenknight greenknight  1652234 Nov 23 10:22 R5-parcel-universe.csv
+-rw-rw-r-- 1 greenknight greenknight 32431610 Nov 23 10:22 R6-assessed-values.csv
+-rw-rw-r-- 1 greenknight greenknight     2655 Nov 23 10:22 R7-affordable-housing.csv
+---glob R3---
+./raw/stage-5/R3-permits.csv
+./tables/w44_parcels_stage8.csv
+./verified/stage-5/R3-permits.csv
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && wc -l tables/w44_precinct_master.csv tables/w44_institutions.csv tables/w44_parcels_stage8.csv verified/stage-5/R3-permits.csv
+22 tables/w44_precinct_master.csv
+    43 tables/w44_institutions.csv
+  5231 tables/w44_parcels_stage8.csv
+  1311 verified/stage-5/R3-permits.csv
+  6607 total
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && for f in verified/stage-5/R3-permits.csv verified/stage-5/R5-parcel-universe.csv verified/stage-5/R6-assessed-values.csv tables/w44_parcels_stage8.csv; do echo "== $f"; sed -n '1p' "$f"; done
+== verified/stage-5/R3-permits.csv
+"issue_date","permit_type","ward","latitude","longitude"
+== verified/stage-5/R5-parcel-universe.csv
+"pin","year","class","township_code","township_name","ward_num","ward_chicago_data_year","lat","lon"
+== verified/stage-5/R6-assessed-values.csv
+"pin","year","class","township_code","township_name","nbhd","mailed_tot","certified_tot","board_tot"
+== tables/w44_parcels_stage8.csv
+pid,pin14,pin10,ward_precinct,parceltype,property_class,assessed_value,unit_count,r6_class,lot_area_m2,pin_lot_area_m2,value_per_m2
+[0m
+JUDGE_EXIT=0

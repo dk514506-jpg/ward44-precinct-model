@@ -2,9 +2,11 @@
 
 Written: 2026-11-24. Orchestrator: Silvey. Principal: Dallas (Discord "DallyBob").
 Status: STAGED — pending judge QA review, then principal ratification before dispatch.
-Staging note: this dossier stage is staged SEPARATELY from the ward44-model repo
-(workspace: ~/ward44-dossier, own git). The main repo's stage sequence and ledger
-are untouched; the dossier reads the repo's VERIFIED data read-only.
+Staging note: this dossier stage is a self-contained subtree of the ward44-model
+repo at dossier-2e/ — separate from the numbered stage sequence. The seat writes
+only inside it and never runs git; the orchestrator commits at close. The main
+repo's ledger sequence is untouched; the dossier reads the repo's VERIFIED data
+read-only.
 
 ## 0. Principal's question (verbatim intent)
 
@@ -21,7 +23,9 @@ backed and every miss honestly declared.
   gated by the stage-8 gate). NOTE verified 2026-11-24: this table carries
   pin/class/value/geometry attributes only — NO owner-name field, and neither do
   R5/R6/R3. Person/entity attribution requires NEW retrieval (see S6).
-- Stage 6: 41 institutions with verbatim boundaries.
+- Stage 6: 42 institutions with verbatim boundaries (measured 2026-11-24:
+  w44_institutions.csv = 42 data rows; the ledger's "41 orgs" was the
+  institutions-scout stage count, superseded by the fold-era table).
 - Stage 7 fold: w44_precinct_master.csv 21x92 — the precinct key every dossier
   row can be attached to.
 
@@ -52,6 +56,10 @@ S6. City of Chicago building-permits dataset queried WITH applicant/contact
 
 ## 3. Method (charter discipline: scout -> manifest lock -> retrieve -> gate -> commit)
 
+G0. MANIFEST LOCK (seat, FIRST action, before any other goal): write
+    source_manifest.csv — endpoint, query, fields, timestamp, capture sha256 —
+    covering every capture; every later capture must appear in it (charge A9).
+    One bounded PRE-LOCK-PROBE is permitted before the lock (see below).
 G1. SCOUT (seat): pull Lawson's full D-2 history since 2019; enumerate all
     itemized donors; flag real-estate/developer/property-manager/lobbyist
     signatures (employer string patterns + Socrata lobbyist rows). Output:
@@ -60,9 +68,10 @@ G2. ROSTER (seat, gated): donor-entity roster — exact legal names + observed
     variants per entity, each entry carrying the filing line(s) it derives from.
     Peak and JBJ specifically resolved: every plausible legal string checked at
     SOS and ISBE; absence recorded as a declared gap, never assumed.
-G0. MANIFEST LOCK (seat, first action): write source_manifest.csv — endpoint,
-    query, fields, timestamp, capture sha256 — BEFORE any retrieval; every later
-    capture must appear in it (charge A9).
+    PRE-LOCK-PROBE: before the lock, ONE bounded probe (<= 2 calls, field
+    names/headers only, no bulk capture) is permitted to confirm the permit
+    dataset's applicant/contact field names; the probe itself is recorded as a
+    manifest row marked PRE-LOCK-PROBE. All substantive captures follow the lock.
 G3. CROSS-MATCH (seat, gated): exact-match join of the roster against
     (a) building-permits applicant/contact fields freshly retrieved with those
     fields selected (S6), and (b) any publicly reachable deed/recorder index
@@ -78,9 +87,10 @@ G5. DOSSIER (seat, gated): the deliverable — per-entity dossier rows keyed to
     precincts (via master table): donations (amount/date/source), in-ward
     property (parcel/PIN/address), permits (number/type/date), news ties (URL/
     date), and the precinct geography of each development.
-G6. TARGET-SHEET FEED (deferred): precincts with donor-linked development feed
-    the persuadability model as a grievance-relevance signal. Not built in 2e;
-    this plan records the dependency.
+G7. TARGET-SHEET FEED (deferred; charge G6 is the CLOSE REPORT — this item is a
+    later stage, not part of charge 2e): precincts with donor-linked development
+    feed the persuadability model as a grievance-relevance signal. Not built in
+    2e; this plan records the dependency.
 
 ## 4. Guardrails (binding)
 

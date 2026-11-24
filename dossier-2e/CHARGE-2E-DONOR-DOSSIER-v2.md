@@ -65,8 +65,10 @@ in the dossier itself, never silence (see A3, A6).
   explicit rows with resolution status CONFIRMED / ABSENT-DECLARED.
 - G3 IN-WARD PROPERTY CROSS-MATCH (NEW retrieval, since verified files carry no
   owner strings): query the City of Chicago building-permits dataset with the
-  applicant/contact fields selected (source_manifest row; scout confirms the exact
-  field names, commonly contact/applicant name fields, BEFORE the manifest locks),
+  applicant/contact fields selected. Field names are confirmed by the ONE bounded
+  PRE-LOCK-PROBE defined in the plan (<= 2 calls, names/headers only), which is
+  itself recorded as a manifest row marked PRE-LOCK-PROBE; the manifest then
+  locks and all substantive captures follow it (A9).
   clipped to the ward bbox; exact-match join of roster entity strings against
   applicant/owner strings. If a public deed/recorder index is reachable without
   login, it may be added as a source_manifest row; otherwise its absence is a
@@ -146,19 +148,23 @@ in the dossier itself, never silence (see A3, A6).
   fact; any grep hit outside quoted material; a missing RESOLUTIONS or tier-2
   section.
 - A7 provenance gate: raw/ holds every source capture with per-file sha256 in
-  source_manifest.csv (G0). Every donor/property/news row in tables/ and the
-  dossier carries a source ref resolvable to a manifest row or a dated URL.
-  Unrelated third-party donor data from the filings is NOT copied into any
-  committed artifact beyond what the dossier cites. FALSIFIER: any row whose
-  source ref does not resolve; any manifest capture missing its sha; bulk
-  non-cited donor rows in any committed file.
+  source_manifest.csv (G0). "Cited," for this gate, means: the row carries a
+  source ref resolvable to a source_manifest row or a dated URL. Every donor,
+  property, and news row in tables/ and the dossier MUST be cited in this sense
+  (the census is row-level sourced, so it contains no uncited rows by
+  construction). What is forbidden is committed content with NO resolvable
+  source: uncited donor rows, uncited property claims, or bulk third-party
+  donor data copied beyond the sourced rows. FALSIFIER: any row whose source
+  ref does not resolve; any manifest capture missing its sha; any committed
+  donor-related row lacking a resolvable source ref.
 - A8 every declared gap carries the named blocker in the close report. EMPTY
   slots stay EMPTY with reasons, never filled with plausible values. FALSIFIER:
   any measured-format slot carrying a value the artifacts do not support.
 - A9 manifest-lock gate: source_manifest.csv exists BEFORE any raw/ capture
-  (file timestamps ordered), covers every capture, and no capture lies outside
-  it. FALSIFIER: a raw/ file absent from the manifest; a manifest row with no
-  capture.
+  (file timestamps ordered), covers every capture including the PRE-LOCK-PROBE
+  row (marked as such), and no capture lies outside it. FALSIFIER: a raw/ file
+  absent from the manifest; a manifest row with no capture; an unmarked probe
+  row or a probe that captured bulk data.
 
 ## NON-GOALS
 
