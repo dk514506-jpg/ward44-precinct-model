@@ -54,9 +54,14 @@ PTAX-203 transfers incl. quit claims, tax-sale lien purchases) and historical
 recorder activity on matched PINs — to (c) independently confirmed news coverage
 of the named developments, keyed to the precinct each development sits in. A
 deliverable that reports donations without the property join, or property without
-the precinct key, fails this charge regardless of prose quality. Peak and JBJ
-Properties MUST receive explicit resolution — confirmed hits or declared absence —
-in the dossier itself, never silence (see A3, A6).
+the precinct key, fails this charge regardless of prose quality. Peak and
+BJB Properties MUST receive explicit resolution — confirmed hits or declared
+absence — in the dossier itself, never silence (see A3, A6). PRINCIPAL RULING
+2026-11-24: the entity the principal referred to as "JBJ Properties" is BJB
+Properties, Inc. (the filings' exact string; "JBJ" is a transposition) — all
+references to JBJ in this charge and its deliverables read as BJB; the
+ABSENT-DECLARED trail for the literal string "JBJ" remains on record as
+measured.
 
 ## SECONDARY GOALS (dependency order)
 
@@ -134,10 +139,11 @@ in the dossier itself, never silence (see A3, A6).
   in-ward property activity gets its own section (donations (amount/date/source),
   in-ward property (permit number/address/PIN/precinct), news ties (URL/date),
   precinct geography) — the dossier covers ALL real-estate-signature donors with
-  confirmed hits, not only the principal's named entities; Peak and JBJ are
+  confirmed hits, not only the principal's named entities; Peak and BJB are
   guaranteed by name, they are not the scope.
   Plus a RESOLUTIONS section covering every explicitly-named principal question
-  entity (Peak, JBJ) and every ABSENT-DECLARED roster entity: one paragraph of
+  entity (Peak; BJB Properties — principal-ruled 2026-11-24 as the entity
+  intended by "JBJ") and every ABSENT-DECLARED roster entity: one paragraph of
   facts + the search trail. Plus an UNVERIFIED TIER-2 appendix: every tier-2 row
   rendered as a one-line entry labeled UNVERIFIED — the dossier must never state
   a tier-2 item as fact. Top-of-file banner: FACTS ONLY — EDITORIAL LAYER BELONGS

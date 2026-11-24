@@ -127,3 +127,10 @@
   work/sos-attempts.md) — roster evidence is ISBE filing lines (permitted basis).
 - Handoff shas reproduced by orchestrator, 0 mismatches. Facts-only grep 0 hits.
 - Seat B launched on this gate.
+
+## PRINCIPAL RULING 2026-11-24 — "JBJ Properties" = BJB Properties, Inc.
+- The entity the principal intended by "JBJ" is the filings' exact string
+  "BJB Properties, Inc." (transposition). Charge v2 amended (Peak/BJB named;
+  literal-string JBJ ABSENT-DECLARED trail preserved as measured). BJB is
+  already a roster entity with an exact donor string — Seat B's running join
+  covers it; no re-dispatch needed.
