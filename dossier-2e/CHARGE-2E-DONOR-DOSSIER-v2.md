@@ -33,13 +33,25 @@ measured_constraints:
     verification/fallback tier only: per-entity name queries, no bulk."
 ---
 
+## AMENDMENT RECORD (2026-11-24, post-freeze review; all four approved by the principal)
+- A-1: PRIMARY OBJECTIVE (b) rewritten — "permits with named applicant/owner"
+  (v1 residue; no such fields exist in the verified data) replaced by parcel
+  transactions + historical recorder activity on matched PINs.
+- A-2: JOIN clause gains the declaration_id recovery for dwt7-rycp Additional
+  Buyers (both files carry the key; no new retrieval).
+- A-3: JOIN clause gains the roster x SLICE-J tax-sale buyer_name join
+  (PRINCIPAL RULING 2026-11-24: permitted; hits labeled by true provenance).
+- A-4: JOIN ROLE RULE added — HISTORICAL and CONTEXT objects are never
+  name-joined; SLICE-HISTORICAL serves as activity context on matched PINs only.
+
 ## PRIMARY OBJECTIVE
 
 Produce a donor-development dossier: for every real-estate-signature donor to
 "Friends of Bennett Lawson" since 2019, a dossier row linking (a) the donation
 record from public campaign-finance filings, to (b) that donor entity's property
-activity inside Ward 44 (permits with named applicant/owner, deed-recorded parcel
-interests where publicly retrievable), to (c) independently confirmed news coverage
+activity inside Ward 44 — parcel transactions (sales, assessed-owner addresses,
+PTAX-203 transfers incl. quit claims, tax-sale lien purchases) and historical
+recorder activity on matched PINs — to (c) independently confirmed news coverage
 of the named developments, keyed to the precinct each development sits in. A
 deliverable that reports donations without the property join, or property without
 the precinct key, fails this charge regardless of prose quality. Peak and JBJ
@@ -87,9 +99,25 @@ in the dossier itself, never silence (see A3, A6).
   reproduces at disk; a mismatch is a STOP-and-report condition, never a
   silent re-retrieval. If absent or unverified, STOP and report NOT-DONE
   with the named blocker — never substitute live retrieval.
+  JOIN ROLE RULE: the donor property join runs against DONOR-role captures
+  (SLICE-A/B/C/ADDL-PINS) plus the two named exceptions above (dwt7-rycp via
+  declaration_id; SLICE-J per principal ruling). HISTORICAL and CONTEXT-role
+  objects are never name-joined; the census leg, demolitions, crashes and TIF
+  remain ward-context layers outside the dossier's donor join entirely.
   JOIN: exact-match roster entity strings against buyer_name / seller_name /
   owner_address_name / mail_address_name / PTAX buyer-seller names across the
-  frozen captures. NO fuzzy matching; no field corrected to force a match.
+  frozen DONOR-role captures, PLUS: (i) SLICE-C-ADDL-BUYERS recovery — join
+  dwt7-rycp buyer names to the main PTAX capture via declaration_id (present in
+  both captured files; no new retrieval); (ii) SLICE-J tax-sale buyers —
+  exact-match roster entity strings against buyer_name (PRINCIPAL RULING
+  2026-11-24: the roster x J join is PERMITTED; hits are labeled by their true
+  provenance — tax-sale lien purchases, with year and PIN — and reported in the
+  dossier's property section with that label). The historical slice
+  (SLICE-HISTORICAL) is NOT a name-join surface — it carries no person/entity
+  names; it is used only as ACTIVITY CONTEXT on already-matched PINs
+  (document_type, dates, consideration for foreclosures/mortgages/quit claims
+  2013-2015), cited in matched entities' sections as labeled history.
+  NO fuzzy matching; no field corrected to force a match.
   Near-misses -> tables/donor_tier2_unverified.csv.
   G3c CRS VERIFICATION TIER (cookcountyclerkil.gov recordings system, probed
   200 2026-11-24): per-entity name queries ONLY for (a) roster entities with
