@@ -1,0 +1,10 @@
+Charge complete. All four goals delivered under `dossier-2e/slices/`:
+
+- **Universe re-derived:** 5,230 rows → **5,137 distinct pin10** (93 dup rows / 49 PINs) — matches baseline, not tuned.
+- **Captures (hash-pinned, manifest written pre-capture):** SLICE-A 35,985 rows / 3,816 PINs; SLICE-B 457,565 / 5,133; SLICE-C 19,765 / 3,102; SLICE-C-ADDL-PINS 5,213 / 441. Every chunk (11 × 500/137) matched an independent `count(*)`; zero rows outside the universe; headers equal manifest fields; all SHA-256s reproduce.
+- **Census/chunk log/close report:** `census.md`, `chunk-log.csv`, `close-report-slices.md`.
+- **Declared EMPTY:** `dwt7-rycp` Additional Buyers — no PIN field, PIN-slicing would need an out-of-scope join (named blocker recorded).
+- **Ambiguities recorded:** dispatch-vs-charge conflict on SLICE-C's PIN field (followed charge; confirmed `line_1_primary_pin`), companion-dataset scope, surrogate IDs where `row_id` is absent, and pre-lock diagnostic calls beyond the nominal probe count.
+
+No git, no analysis, no context-layer captures; `slices/context/` untouched.
+SEAT_EXIT=0

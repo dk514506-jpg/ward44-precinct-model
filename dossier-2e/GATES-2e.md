@@ -1,0 +1,40 @@
+# Stage 2e gate record — slice charges (orchestrator-gated 2026-11-24)
+
+## CHARGE-2E-SLICES-CENSUS-v1 — GATED PASS
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, session persisted, exit 0.
+- Session ledger: 3db925de-bcf9-4db2-8dcf-32eec709da64.jsonl — measured cost $0.0189.
+- Deliverables: w44_context_census.csv (460 rows, 23 distinct GEOIDs, 4 labeled
+  vintages), 5 manifest rows all sha-reproduced by the orchestrator, 1 declared-gap
+  row (B25064 2020-2024 annotation -666666666 for one tract — EMPTY + reason, not
+  substituted), key fixed-string grep 0 hits (seat scan + orchestrator re-run agree),
+  boundary clean (no writes outside slices/census/).
+- Sanity: tract 17031060400 pop 3,370 (2010); renter-occ 883->874 (2010->2020);
+  median rent 1,360->1,991 (2014->2024).
+
+## CHARGE-2E-SLICES-DONOR-v1 — GATED PASS
+- Seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo, session persisted, exit 0.
+- Session ledger: 8c646ace-7528-4827-a7ef-d3e027813033.jsonl — measured cost $0.0353.
+  (Correction: an earlier interim note mislabeled this ledger as the census seat's;
+  the mtime close times settle attribution — donor 09:10, census 08:55.)
+- Deliverables (all sha256 reproduced by the orchestrator from source_manifest.csv):
+  SLICE-A parcel sales: 35,985 rows, 3,816 distinct pin10 (universe 5,137),
+    0 rows outside universe, 11 chunks, chunk-union exact, year span 1999-2026.
+  SLICE-B parcel addresses: 457,565 rows, 5,133 distinct pin10 (4 PINs have no
+    address rows), 0 outside universe, 11 chunks.
+  SLICE-C PTAX-203: 19,765 rows, 3,102 distinct pin10, 0 outside universe.
+  SLICE-C-ADDL-PINS (ay2h-5hx3): 5,213 rows, 441 distinct pin10; duplicate
+    declaration_id values declared (multiple PINs per declaration — expected shape).
+  SLICE-C-ADDL-BUYERS (dwt7-rycp): EMPTY per manifest — resource schema is
+    declaration_id + buyer_name only (orchestrator re-verified the schema live),
+    no PIN field; named blocker recorded.
+- PIN universe: 5,137 distinct (5,230 rows / 93 dup rows / 49 dup PINs) — matches
+  the corrected baseline; chunk partition covers the universe exactly once.
+- A6 boundary: no context-layer captures; slices/context/ untouched.
+
+## ORCHESTRATOR NOTE (for the dossier charge's G3)
+- dwt7-rycp is joinable to the main PTAX capture via declaration_id (both sides
+  carry it) — the additional buyer names are recoverable at join time without new
+  retrieval. NOT a gap-backfill: the key exists in both captured files. Routed to
+  the main charge's G3 as a permitted join key, exact-match on declaration_id.
+- The 4 PINs absent from SLICE-B (5,137 - 5,133) are addresses the source lacks;
+  carried into the dossier as absence facts if they matter.

@@ -1,0 +1,21 @@
+Charge closed as a live DONE close. All five acceptance items pass with machine-verified evidence.
+
+**What I produced** (all in `dossier-2e/slices/census/`):
+
+- `w44_context_census.csv` — 460 rows = 23 tracts × 20 tract-vintage-variable cells; vintages `2010`, `2020`, `2010-2014`, `2020-2024`; `renter_share` labeled `derived`
+- `source_manifest_census.csv` — 5 requests, written before the first HTTP call, sha256 re-verified after normalization (0 mismatches)
+- `artifacts/` — all 5 raw response bodies, 1319/1332 records each
+- `close-report-census.md`
+
+**Key discipline:** `CENSUS_API_KEY` read only via `os.environ` inside the scripts. Never argv, never echoed, never in a persisted URL. Fixed-string scan over all 14 seat files: 0 hits. No near-miss to log.
+
+**Evidence the labels are right, not just present:**
+- 2010: `H004001 = H004002 + H004003 + H004004` for all 23 tracts — confirms H4 is the tenure block (P3/race never touched)
+- 2020: `H4_001N = H4_002N + H4_003N + H4_004N` for all 23 — confirms DHC H4, H3 occupancy correctly excluded
+- 2024 ACS tract `B25003_001E` equals the sum of its blockgroups for all 23 — tract universe and geocode join self-consistent
+- All 23 GEOIDs resolved in every call, so the D2 2014-vintage geography risk did not fire
+
+**One declared gap:** `17031060500` / `2020-2024` / `B25064_001E` came back as `-666666666` (Census "no data"). Written EMPTY with the reason, raw value preserved in the artifact. Not substituted.
+
+The 23-count was derived and printed (53 blockgroup rows → 23 tract prefixes) before any request — no tuning.
+SEAT_EXIT=0
