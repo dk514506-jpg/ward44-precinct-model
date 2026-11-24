@@ -4,8 +4,10 @@ supersedes: DISPATCH-2E-SEATD-v1 (phase shape decomposed per principal: 90-120
   turn phases broken into micro-seats of one goal each, 15-40 turns, tracked
   in the campaign todo list D1-D10)
 charge_contract: /home/greenknight/ward44-model/dossier-2e/CHARGE-2E-SEATD-OWNERSHIP-v1.md
-  (sha ec304c9cef85e6209b7d28b98615b7fb508e432dc9a8dd702a596df6dc99ffbe — THE
-  CHARGE WINS)
+  (sha a4d9de18e9b8b31a89f48ea5e54f52a2b3fcae1e20d1005d79bc44583dc8ea0a — THE
+  CHARGE WINS. Amendment 2026-11-24, principal directive: G7 overlap section
+  covers the FULL 95-entity roster uniformly; no entity named/prioritized by
+  the principal's attention; supersedes sha ec304c9c... .)
 issued: 2026-11-24
 issued_by: Silvey (orchestrator)
 authority: Dallas (principal) — decompose further; todo lists + criteria of

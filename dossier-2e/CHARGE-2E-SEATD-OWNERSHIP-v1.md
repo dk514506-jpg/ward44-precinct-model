@@ -124,10 +124,12 @@ inputs fails this charge.
   class_shifts.csv.
 - G7 APPENDIX (A8): ownership-reduction-appendix.md — facts-only: cluster
   summaries, per-cluster reduction/ratio/class-shift tables, and the overlap
-  section with the donor dossier's 5 confirmed entities + BJB (exact
-  roster-string or cluster-member matches only; a cluster containing a donor
-  entity's owner string is a FACT of co-mailing, labeled as such). Plus
-  close-report-d.md with this schema: (1) per-goal DONE/NOT-DONE with artifact
+  section with the donor roster (ALL 95 roster entities treated uniformly —
+  AMENDMENT 2026-11-24, principal directive: no entity is named or prioritized
+  by virtue of the principal's attention; Peak/BJB appear only as ordinary
+  matches; exact roster-string or cluster-member matches only; a cluster
+  containing a donor entity's owner string is a FACT of co-mailing, labeled as
+  such). Plus close-report-d.md with this schema: (1) per-goal DONE/NOT-DONE with artifact
   paths; (2) declared gaps with named blockers; (3) AMBIGUITIES (both readings
   + reading taken); (4) HANDOFF block — every output path + sha256 + row
   counts. No cost figures from the seat.
