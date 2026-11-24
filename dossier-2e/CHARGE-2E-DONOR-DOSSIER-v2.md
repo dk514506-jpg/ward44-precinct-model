@@ -74,7 +74,7 @@ in the dossier itself, never silence (see A3, A6).
   CHARGE-2E-SLICES-DONOR-v1 as frozen reference material):
   REFERENCE MATERIAL (FROZEN 2026-11-24; do NOT re-retrieve): the consolidated
   reference manifest is dossier-2e/slices/REFERENCE-MANIFEST-2e.csv (sha256
-  recorded below at dispatch) — 11 objects, roles DONOR/HISTORICAL/CONTEXT:
+  5feb92118ffd49c000ff2d78c7a30af4dcf0065577688d48d2c5cf12c2f64dbe at freeze, re-verified at dispatch) — 11 objects, roles DONOR/HISTORICAL/CONTEXT:
   SLICE-A slice-a-parcel-sales.csv (35,985 rows), SLICE-B
   slice-b-parcel-addresses.csv (457,565), SLICE-C slice-c-ptax203.csv
   (19,765), SLICE-C-ADDL-PINS slice-c-additional-pins.csv (5,213;
@@ -86,10 +86,7 @@ in the dossier itself, never silence (see A3, A6).
   tracts). FIRST ACTION: verify every sha256 in REFERENCE-MANIFEST-2e.csv
   reproduces at disk; a mismatch is a STOP-and-report condition, never a
   silent re-retrieval. If absent or unverified, STOP and report NOT-DONE
-  with the named blocker — never substitute live retrieval. FIRST ACTION: verify every sha256 in the manifest
-  reproduces at disk; a mismatch is a STOP-and-report condition, never a silent
-  re-retrieval. If slices/ is absent or unverified, STOP and report NOT-DONE
-  with the named blocker — never substitute live retrieval without saying so.
+  with the named blocker — never substitute live retrieval.
   JOIN: exact-match roster entity strings against buyer_name / seller_name /
   owner_address_name / mail_address_name / PTAX buyer-seller names across the
   frozen captures. NO fuzzy matching; no field corrected to force a match.
