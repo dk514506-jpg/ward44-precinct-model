@@ -31,14 +31,45 @@ side by side — same-string-different-role is REPORTED, never resolved.
 - `~/miniconda/bin/python`
 
 ## Scope rules
+- BUILD GUARD (AMENDMENT-1 A): count-then-build — FIRST deliverable action is
+  emitting per-role distinct-name counts (register-counts.csv); then build in
+  pinned role order OWNER -> PRACTITIONER -> DONOR -> LOBBYIST-CLIENT ->
+  LOBBYIST -> RESPONDENT -> TRUSTEE -> CONTACT-APPLICANT with checkpoint appends after each role; resume
+  surface = next unbuilt role. Worst-case volume ~950k rows (judge-census);
+  any per-role count > 500k = COUNT-STOP, report, build nothing further.
 - INCLUDED role classes: OWNER (E1/owner_year), PRACTITIONER (attorney/agent
-  as filed), DONOR (D-2), LOBBYIST-CLIENT (lob-clients), RESPONDENT (E15 —
-  public ordinance-court records), TRUSTEE (bank trust strings only).
-- EXCLUDED (never named): E5 contact-name and permit-applicant fields (W-1
-  person-name wall extends here — expediters/contacts are working
-  professionals named incidentally, not record principals); any
-  beneficial-owner, trust-beneficiary, or behind-the-trust inference (R-B3);
-  any cross-source identity merge not performed by an existing gated gate.
+  as filed), DONOR (D-2), LOBBYIST-CLIENT (lob-clients), LOBBYIST (E2),
+  RESPONDENT (E15 — public ordinance-court records), TRUSTEE (bank trust
+  strings only), CONTACT-APPLICANT (E5).
+- INCLUDED role classes (per principal correction 2026-11-25): E5
+  contact-name and permit-applicant fields ARE named — role class
+  CONTACT-APPLICANT, sourced from `attribution/captures/e5-permits-ward44.csv`
+  (18,336 rows), verbatim with permit-row citation. The W-1 wall governs the
+  GRAPH (no person-name nodes as graph structure), not this register; the
+  principal has authorized naming here.
+- R-B3 CLARIFIED (what is barred and why): the barred act is INFERENCE, not
+  naming. Trustee names (e.g., AMALGAMATED T&S BK of Illinois as trustee on
+  deed records) are INCLUDED verbatim — the records name them. What is
+  barred: claiming or implying WHO is behind a land trust — e.g., "trust X
+  beneficially belongs to person Y" or linking a trustee string to a person
+  via address/donor/lobbyist coincidences. The gated records do not name
+  trust beneficiaries; producing a register row that supplies one would be
+  manufacturing a fact the records do not contain. Same-string-different-role
+  rows stay side-by-side and unmerged, per the prime directive.
+- EXCLUDED (never named): nothing further beyond R-B3's inference bar; any
+  cross-source identity merge not performed by an existing gated gate.
+- INPUT-TO-ROLE MAP (AMENDMENT-1 B, pinned): owner_year.csv -> OWNER rows;
+  practitioner_by_owner.csv -> PRACTITIONER; isbe-d2 donors -> DONOR;
+  lob-clients-full.csv -> LOBBYIST-CLIENT; e15 -> RESPONDENT;
+  crs-topclusters-summary -> TRUSTEE (bank trust strings only);
+  appeal_reductions.csv -> OWNER-role appeal-event rows ONLY via the
+  owner_year (pin10,year) join (no new name source); e2-lobbyist-
+  contributions.csv -> LOBBYIST role class ADDED to INCLUDED (lobbyist names
+  are record principals of their own gifts); RECIPIENT strings: EXCLUDED with
+  reason — recipient-side identity is already gated in LAWSON-RECORD D2 and
+  re-emitting it here adds no new record; e20-matched-detail.csv ->
+  citation-only bridge CONTEXT, not a name source (its donor strings are
+  already emitted by the DONOR class).
 - Two-Lawson separation (38699 vs 18257) applies verbatim.
 - Every register row: name_verbatim, role_class, source_file, source_sha,
   source_row_ref, the record's own fields verbatim (dates, amounts, pins).
@@ -48,7 +79,10 @@ side by side — same-string-different-role is REPORTED, never resolved.
 - `register.csv` — one row per (name_verbatim, role_class, source_row_ref)
 - `register-index.csv` — per distinct name: role classes present, record
   counts per role, source list (NO aggregation across roles)
-- `register-close.md` (A0 first; scope rules restated verbatim; the
+- `register-close.md` (A0 first; scope rules restated verbatim; adjacent to
+  the RESPONDENT census the no-characterization wall is RESTATED VERBATIM
+  (E17/E18 lineage: a compiled record index is not a finding of culpability);
+  the
   prime directive; census per role class; the 10 largest registers by
   record count listed; determinism note)
 - wave-manifest row `NAMES-REGISTER`.
