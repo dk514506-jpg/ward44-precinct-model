@@ -1,0 +1,11 @@
+Continuation verdict written to `attribution/reviews/judge-verdict-ana-suite-continuation.md`. Results:
+
+**Fold verification** — all scoped folds verified verbatim and mutually consistent: A1→E19 ✓, A2→E16+E21 ✓, A3→E16+E21 ✓, A4→E21 ✓, A5→all seven ✓ (one path, one schema source, create-if-absent confirmed), A6→E19 n-per-cell + PINS-NO-EVENTS ✓ / E22 BLANK-bucket ✓.
+
+**Amended shas at disk: 6/7 MATCH. E16 FAILS** — disk hashes `fe0fe90d01ef…` vs pinned `18c5493e2e2b`; neither prefix is recorded anywhere on disk, the file re-hashes stably (batch-written 13:37:29 with E17, whose pin matches), and the disk E16 is textually fold-complete. The pin corresponds to a state that doesn't exist on disk — a gate fail on the charge-file integrity pin, not a content defect.
+
+**Two OPEN items recorded, both non-blocking**: E20×A3 leg (not folded — waived by your final-state lock, disk sha `448fc260a1e3` matches, pointers resolvable per SV5) and E22×statsmodels (presence not noted → OPEN-nonmaterial; A0 probe self-resolves).
+
+**Final lines**: E16 **NOT-DISPATCH-READY** (solely the sha re-pin — remedy: re-pin `fe0fe90d01efa3a7…` or restore+re-verify; no analysis rework) | E17 DISPATCH-READY | E18 DISPATCH-READY | E19 DISPATCH-READY | E20 DISPATCH-READY | E21 DISPATCH-READY | E22 DISPATCH-READY.
+
+Since E16 heads the locked dispatch sequence, the sequence is blocked at its head until the E16 re-pin lands. Spot-verify ledger: 0/5 used (SV1–SV5 cited, never re-run); no data measurements, no commits.
