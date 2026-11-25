@@ -198,3 +198,25 @@ named for the map-pipeline follow-on (E5 not an input here).
 R-4: the close file documents node_id construction and NAME-EXACT-WEAK
 orientation: lexicographic by (node_type, entity_string).
 R-5: llc_suffix_flag is case-insensitive (stated explicitly).
+
+
+## AMENDMENT-2 (totality posture, judge 2026-11-25 — CITE-AS-GATED + EXCLUDE-WITH-REASON)
+The post-authoring gated estate is REPRESENTED by citation and explicit exclusion, NOT by ingestion.
+The charge's 10-input universe is UNCHANGED. No new node type, no new edge type, no new deliverable.
+(a) CITED-AS-GATED (figures may be cited by evidence_row_id / gated-close reference in the close census
+and node source_datasets; never recomputed, never re-emitted as graph rows): LAWSON D3 gift windows
+(3,586 +/-90d / 13,218 +/-365d); E20 bridge census (150 donors: 121 NEITHER / 25 OWNER-ONLY /
+4 LOBBYIST-CLIENT-ONLY / 0 BOTH); E21 practitioner_geography practitioner-to-precinct spreads;
+E19 permit-timing finding (73.5% within 1yr); E16 concentration/gradient figures; pip_audit assignment
+counts (2,345 ASSIGNED / 939 APPROX-BOUNDARY / 758 NOT-ASSIGNED); E17/E18 disposition ledgers (counts
+only). (b) OPTIONAL SAFE INGEST (no schema change): geocache coordinates joined on existing
+address_key for R4 rows; unmatched/Tie counted, never guessed; bbox-filter before any render per gate
+observation c0e2ec7. (c) EXCLUDED-WITH-REASON (MUST NOT node-ify, extends R6): W-1 — E15 `respondents`
+and E5 contact-name fields are person names under E17/E18 exclusion walls: no RESPONDENT/APPLICANT
+nodes, no edges keyed on them (E15 address triples may inform R4 co-location ONLY via the existing
+ADDR-EXACT shape, unattributed to respondents); W-2 — D2 donor strings are not graph nodes (E20
+exact-string R1-R4 + LAWSON D3 already gate donor identity and gift timing; NAME-EXACT-WEAK MUST NOT
+re-emit fenced matches); W-3 — no edge/node annotation with E22 block-group/pin rates or appeal-success
+associations (ECOLOGICAL-ASSOCIATION ONLY; the controlled null t=-0.015, p=0.988 MUST NOT be
+re-interpreted as entity signal). (d) Census: close file carries a TOTALITY table — per excluded
+artifact: gated row count, gate commit, one-line reason (CITE / WALL / DUPLICATE / DERIVED-SIBLING).
