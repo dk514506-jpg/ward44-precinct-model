@@ -195,3 +195,19 @@ folds land before first launch. LINKAGE-GRAPH staged ac097b4... cap 40.
   T1 record-direct / T2 record-indirect / T3 coincidence framework for any
   future beneficial-ownership naming; deferred work item, recommends-not-
   authorizes.
+
+## 2026-11-25 (night) — PROGRAM COMPLETE
+- NAMES-REGISTER GATE PASS (3c4dabf→e9c77a0): 1,863,421 rows, census exact,
+  0 defects; register.csv 1,037MB DISK-ONLY (GitHub 100MB limit; sha in
+  register.csv.sha256); index 67,538 names in git; 1,413 same-string-diff-role
+  unmerged.
+- LINKAGE-GRAPH 2nd spin GATE PASS (d4fd0be): chunked rebuild peak RSS 316MB
+  (vs 4.1GB OOM death) — mechanism fix confirmed; 43,767 nodes / 100,985
+  edges, byte-identical determinism, all walls PASS.
+- GRAPH-AUDIT (cap 12): WALL-FAIL-STOP → ORCHESTRATOR OVERTURN (7d20956):
+  all 3 FAILs were audit-method artifacts (grep vs provenance; wrong column;
+  wrong denominator); W-3 PASS; PRACTITIONER-DYAD blank source_ref accepted
+  as observation. See linkage-graph-audit/GATE-ADJUDICATION.md.
+- FULL PROGRAM: 7 analysis suites + linkage graph + names register + audit,
+  all gated. Pending principal: nightly suspend cron sudo paste + rtcwake -s 60
+  hardware confirm; Termius phone test; deferred: evidence-standards note.
