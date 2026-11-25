@@ -14,7 +14,7 @@ stage: /home/greenknight/ward44-model/attribution/analysis/targeted-clark/
 model: moonshotai/kimi-k2.7-code (session/cookie-jar work; NOT the
   deepseek flash tier — fragile-browser-session lanes separate from
   API-pattern seats per the access-mode split)
-cap: 25 turns (amendment A2 added Lane 3; budget raised accordingly)
+cap: 40 turns (principal-ordered 2026-11-25; was 25 post-AMENDMENT-1)
 scope: ATTR-TARGETED-CLARK
 discovery_basis: scout manifests B (E8 CRS recipe, sha
   03e5f847..., full sha in close-scout-B.md) and C (E9(b) OpenCorporates,
