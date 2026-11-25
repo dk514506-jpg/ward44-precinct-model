@@ -1,0 +1,459 @@
+[0m
+> build · meta/muse-spark-1.3-contributor
+[0m
+Your three-body review is queued — verifying the charge hash and mapping the evidence.
+[0m$ [0msha256sum /home/greenknight/ward44-model/charges/CHARGE-W44-SITE-v1.md; ls -R /home/greenknight/ward44-model/charges/_reviews/site-v1 2>&1; echo "---"; ls /home/greenknight/ward44-model/charges/ | head -n 50
+e27d09c72f43156378a335c22da82ff2ff68e20e64f48e87f716fb0aacd7340f  /home/greenknight/ward44-model/charges/CHARGE-W44-SITE-v1.md
+/home/greenknight/ward44-model/charges/_reviews/site-v1:
+brief-architect.md
+brief-engineer.md
+brief-judge.md
+frozen-inputs.sha256
+log-architect.txt
+log-engineer.txt
+log-judge.txt
+---
+CHARGE-W44-SITE-v1.md
+_reviews
+[0m
+[0m→ [0mRead brief-architect.md
+[0m→ [0mRead brief-engineer.md
+[0m→ [0mRead brief-judge.md
+[0m→ [0mRead frozen-inputs.sha256
+[0m→ [0mRead /home/greenknight/ward44-model/charges/CHARGE-W44-SITE-v1.md
+[0m→ [0mRead log-architect.txt
+[0m→ [0mRead log-engineer.txt
+[0m→ [0mRead log-judge.txt
+[0m
+[0m$ [0msha256sum maps/render_stage8b_interactive.py tables/w44_precinct_master.csv attribution/analysis/linkage-graph/nodes.csv attribution/analysis/linkage-graph/edges.csv tables/w44_signals_precincts.csv tables/w44_acs_precincts.csv tables/w44_factions.csv tables/w44_institutions.csv tables/w44_transit_points.csv 2>&1; echo "==="; wc -l attribution/analysis/linkage-graph/nodes.csv attribution/analysis/linkage-graph/edges.csv tables/w44_precinct_master.csv 2>&1; echo "==="; ls -la maps/prototype_interactive.html maps/README.md attribution/analysis/linkage-graph/ 2>&1
+5c9590bdf401a9fb416f213224e8fe5b52b53607ca7f915b08e421b40ed6c6e8  maps/render_stage8b_interactive.py
+56bf77016501732aba70ebbc5c921cc43713d8d575724baceb6827ff101e5778  tables/w44_precinct_master.csv
+94bd5c3188a821bf2ded657acc823f186a678f61a45ac7d167916a0882f54b13  attribution/analysis/linkage-graph/nodes.csv
+ba4f00fe8026c1b8bf56a5fb80d0688fb5868f1d22c718d7dfedbbfa15c8e398  attribution/analysis/linkage-graph/edges.csv
+6e5f133fcb25e213a9cbcb915b7f18afa8ba89d66d17d1db03d69a38ea32c180  tables/w44_signals_precincts.csv
+2b0836ce72ab3c9ac8f4dbbd70502e571b4020ae30506de6eb9b7e26527cf3fb  tables/w44_acs_precincts.csv
+365b7b13fcc728203c3298ea55df857adc302e97964dd2bddec74abfe87e9af3  tables/w44_factions.csv
+a89ca175cfee844c9101cbaa0028f52e563c4e664540672f069bf41a7055b37c  tables/w44_institutions.csv
+9232082a64470c42acef695e13eab10a66ee315bf6da028e753d384437de0af3  tables/w44_transit_points.csv
+===
+   43768 attribution/analysis/linkage-graph/nodes.csv
+  100986 attribution/analysis/linkage-graph/edges.csv
+      22 tables/w44_precinct_master.csv
+  144776 total
+===
+-rw-rw-r-- 1 greenknight greenknight 3334069 Nov 23 15:25 maps/prototype_interactive.html
+-rw-rw-r-- 1 greenknight greenknight    5087 Nov 23 13:47 maps/README.md
+
+attribution/analysis/linkage-graph/:
+total 13896
+drwxrwxr-x  2 greenknight greenknight     4096 Nov 25 15:56 .
+drwxrwxr-x 20 greenknight greenknight     4096 Nov 25 15:58 ..
+-rw-rw-r--  1 greenknight greenknight    21110 Nov 25 15:55 build_linkage_graph.py
+-rw-rw-r--  1 greenknight greenknight    19241 Nov 25 15:56 close-linkage-graph.md
+-rw-rw-r--  1 greenknight greenknight   787360 Nov 25 15:57 cluster_geography.csv
+-rw-rw-r--  1 greenknight greenknight 11020390 Nov 25 15:57 edges.csv
+-rw-rw-r--  1 greenknight greenknight    10499 Nov 25 15:57 entity_events_dated.csv
+-rw-rw-r--  1 greenknight greenknight    77456 Nov 25 15:57 entity_events_yearly.csv
+-rw-rw-r--  1 greenknight greenknight   322380 Nov 25 15:57 indicator_flags.csv
+-rw-rw-r--  1 greenknight greenknight  1881308 Nov 25 15:57 nodes.csv
+[0m
+Charge hash matches. I'm proceeding as JUDGE to verify the evidence and write the verdict.
+[0m$ [0msha256sum verified/stage-1/M1-precincts-2023-2024.zip verified/stage-1/M4-ward44-boundary.geojson attribution/analysis/linkage-graph/cluster_geography.csv attribution/analysis/linkage-graph/entity_events_yearly.csv attribution/analysis/top20-reductions-v2/top20_cluster_collapsed_v2.csv 2>&1; echo "==="; head -3 tables/w44_precinct_master.csv; echo "==="; head -2 attribution/analysis/linkage-graph/nodes.csv; echo "==="; head -2 attribution/analysis/linkage-graph/edges.csv
+989f6930ae4fed30e51b2eae6401be35dcdb15d0485f00e40f090b969ec4b873  verified/stage-1/M1-precincts-2023-2024.zip
+cccea265973d05b54563200fbeb7984d1c1810e1effccdbc26bab8356029ff56  verified/stage-1/M4-ward44-boundary.geojson
+303f741a9a5cc11063bcf3871f7bade94ca1c3f5554b3fe7a9bddd4a2c5debe6  attribution/analysis/linkage-graph/cluster_geography.csv
+9e53d207d5461a84de76f9b2aade4d9f52577f59221e86b2bd373fa341b2dde6  attribution/analysis/linkage-graph/entity_events_yearly.csv
+67b2c9f936113ed58ee6e698fbb9329120011d5f7e88ceceab2ee8f12de0cb5c  attribution/analysis/top20-reductions-v2/top20_cluster_collapsed_v2.csv
+===
+ward_precinct,ward,precinct,geom_gen_2023_24,geom_gen_2026,legacy_flag_2019,reg_2024_primary,ballots_2024_primary,reg_2024_general,ballots_2024_general,reg_2026,ballots_2026,ald_2023_ballots,runoff_2023_ballots,ald_2023_lawson_votes,ald_2023_lawson_pct,runoff_2023_johnson,runoff_2023_vallas,runoff_2023_johnson_pct,runoff_2023_vallas_pct,ge_2024_president_harris,ge_2024_president_trump,ge_2024_president_harris_pct,ge_2024_president_trump_pct,ge_2024_usrep_quigley,ge_2024_usrep_hanson,ge_2024_usrep_quigley_pct,ge_2024_usrep_hanson_pct,ge_2024_state_rep_contest,ge_2024_state_rep_winner,ge_2024_state_rep_winner_pct,bch_2024_yes,bch_2024_no,bch_2024_yes_pct,bch_2024_no_pct,m203_yes,m203_no,m203_yes_pct,m203_no_pct,m204_yes,m204_no,m204_yes_pct,m204_no_pct,m205_yes,m205_no,m205_yes_pct,m205_no_pct,m206_yes,m206_no,m206_yes_pct,m206_no_pct,m207_yes,m207_no,m207_yes_pct,m207_no_pct,m208_yes,m208_no,m208_yes_pct,m208_no_pct,sbp_2026_dominguez,sbp_2026_dominguez_pct,sbp_2026_biggs,sbp_2026_biggs_pct,sbp_2026_revuluri,sbp_2026_revuluri_pct,sbp_2026_henderson,sbp_2026_henderson_pct,sbp_2026_total_candidate_votes,legacy_2019_ald_total_est,legacy_2019_ald_tunney_pct_est,legacy_2019_ald_baidas_pct_est,legacy_2019_ald_shydlowski_pct_est,legacy_2019_mayor_total_est,legacy_2019_mayor_joyce_pct_est,legacy_2019_mayor_vallas_pct_est,legacy_2019_mayor_wilson_pct_est,legacy_2019_mayor_preckwinkle_pct_est,legacy_2019_mayor_daley_pct_est,legacy_2019_mayor_mccarthy_pct_est,legacy_2019_mayor_chico_pct_est,legacy_2019_mayor_mendoza_pct_est,legacy_2019_mayor_enyia_pct_est,legacy_2019_mayor_ford_pct_est,legacy_2019_mayor_sales_griffin_pct_est,legacy_2019_mayor_lightfoot_pct_est,legacy_2019_mayor_fioretti_pct_est,legacy_2019_mayor_kozl_pct_est,flag_recut_2025,flag_44008_reg_ballots_anomaly,flag_2026_ballots_gt_registered,flag_2024ge_ballots_gt_registered,flag_2024primary_ballots_gt_registered
+44001,44,1,M1,M2,Y,1575,515,1488,1485,1590,1178,561,815,561,100.00,457,358,56.07,43.93,1281,161,88.83,11.17,1276,148,89.61,10.39,1490,Margaret Croke,100.00,299,177,62.82,37.18,921,220,80.72,19.28,738,381,65.95,34.05,717,397,64.36,35.64,1044,105,90.86,9.14,931,202,82.17,17.83,923,202,82.04,17.96,274,27.93,574,58.51,20,2.04,113,11.52,981,564.38,62.65,28.99,8.36,577.72,2.59,6.08,2.32,14.86,19.87,1.31,4.24,9.11,9.21,0.24,0.76,28.33,0.62,0.45,N,N,N,N,N
+44002,44,2,M1,M2,Y,1226,426,1221,1145,1204,874,451,673,451,100.00,254,419,37.74,62.26,935,158,85.54,14.46,912,184,83.21,16.79,1480,Ann M. Williams,100.00,140,262,34.83,65.17,565,274,67.34,32.66,544,277,66.26,33.74,467,351,57.09,42.91,723,114,86.38,13.62,580,251,69.80,30.20,640,192,76.92,23.08,189,25.78,457,62.35,13,1.77,74,10.10,733,475.29,62.36,25.37,12.27,477.56,4.11,6.59,0.97,11.80,25.37,2.99,3.62,8.34,6.61,0.64,0.31,28.02,0.31,0.31,N,N,N,N,N
+===
+node_id,entity_string,node_type,source_datasets
+N0000001,Amended and restated redevelopment agreement with Roosevelt/Clark Partners LLC,E6-TITLE-ENTITY,e6
+===
+edge_type,source_ref,target_ref,evidence_row_id
+CLUSTER-CO-ADDRESS,1 CHAUCER PLACE|PETALUMA|94954,"837 WEST NEWPORT, LLC|BRANDON L PALM|JAMES HYDE|JAMES M MCLEMORE|MARC E SAMSON|NICOLE M COOKLIN|RAJIV SUD|SUD & GUPTA",1 CHAUCER PLACE|PETALUMA|94954
+[0m
+Frozen-input hashes match disk so far. Now stress-testing the acceptance falsifiers for gaming vectors.
+[0m$ [0mpython3 -c "
+import csv
+from collections import Counter
+# node census
+with open('attribution/analysis/linkage-graph/nodes.csv') as f:
+    r = csv.DictReader(f)
+    print('node cols:', r.fieldnames)
+    nt = Counter(); n=0
+    for row in r:
+        nt[row['node_type']]+=1; n+=1
+    print('nodes:',n,dict(nt))
+with open('attribution/analysis/linkage-graph/edges.csv') as f:
+    r = csv.DictReader(f)
+    print('edge cols:', r.fieldnames)
+    et = Counter(); m=0
+    for row in r:
+        et[row['edge_type']]+=1; m+=1
+    print('edges:',m,dict(et))
+"
+node cols: ['node_id', 'entity_string', 'node_type', 'source_datasets']
+nodes: 43767 {'E6-TITLE-ENTITY': 42, 'LICENSE-NAME': 1683, 'LOBBYIST': 515, 'OWNER': 39209, 'RECIPIENT': 2318}
+edge cols: ['edge_type', 'source_ref', 'target_ref', 'evidence_row_id']
+edges: 100985 {'CLUSTER-CO-ADDRESS': 4042, 'NAME-EXACT-WEAK': 42, 'PRACTITIONER-DYAD': 96901}
+[0m
+[0m$ [0mpython3 -c "
+import csv
+# FRIENDS OF BENNETT LAWSON probe
+with open('attribution/analysis/linkage-graph/nodes.csv') as f:
+    r=list(csv.DictReader(f))
+ids=[x for x in r if x['entity_string'].strip().upper().startswith('FRIENDS OF BENNETT')]
+print('match rows:',len(ids))
+for x in ids[:10]: print(x)
+"; echo "==="; python3 -c "
+import csv
+with open('attribution/analysis/top20-reductions-v2/top20_cluster_collapsed_v2.csv') as f:
+    r=csv.DictReader(f); print(r.fieldnames)
+    rows=list(r)
+    print('rows:',len(rows))
+    for x in rows[:3]: print({k:x[k] for k in list(x)[:10]})
+"
+match rows: 2
+{'node_id': 'N0042767', 'entity_string': 'FRIENDS OF BENNETT LAWSON', 'node_type': 'RECIPIENT', 'source_datasets': 'e2'}
+{'node_id': 'N0042768', 'entity_string': 'FRIENDS OF BENNETT LAWSON (MADE BY COMMITTEE TO EXPAND THE MIDDLE CLASS CANDIDATE COMMITTEE SPONSORED BY AIRBNB, INC.)', 'node_type': 'RECIPIENT', 'source_datasets': 'e2'}
+===
+['rank', 'owner_name', 'reduction_mailed_to_certified_dollars', 'pin10_count', 'reduction_events_total', 'largest_single_reduction_dollars', 'first_year', 'last_year', 'collapsed_member_count', 'collapsed_other_members', 'street_pattern_flag', 'stage_note']
+rows: 20
+{'rank': '1', 'owner_name': 'TAXPAYER OF', 'reduction_mailed_to_certified_dollars': '25393802', 'pin10_count': '236', 'reduction_events_total': '40024', 'largest_single_reduction_dollars': '223639', 'first_year': '1999', 'last_year': '2026', 'collapsed_member_count': '1', 'collapsed_other_members': ''}
+{'rank': '2', 'owner_name': 'BROADWAY AND HARBOR LL', 'reduction_mailed_to_certified_dollars': '15804555', 'pin10_count': '3', 'reduction_events_total': '13', 'largest_single_reduction_dollars': '9507351', 'first_year': '2019', 'last_year': '2026', 'collapsed_member_count': '1', 'collapsed_other_members': ''}
+{'rank': '3', 'owner_name': 'ANDREA N VASATA', 'reduction_mailed_to_certified_dollars': '11928157', 'pin10_count': '1', 'reduction_events_total': '2406', 'largest_single_reduction_dollars': '55838', 'first_year': '2008', 'last_year': '2026', 'collapsed_member_count': '18', 'collapsed_other_members': 'ANDREW LAU; ANDREW MCQUILLAN; ANTHONY KOKOCINSKI; APARNA R PATEW; DANA BONKOWSKI 1911; DAVID WANG; DEAN CAMPER; DEANNA CHAN; GREGORY J THOMPSON; JENNIFER D LEBIN; JOHN HURLEY; JUSTIN SIKORSKI; MICHAEL G PACZOLT; NASHMEEN MOSLEHUDDIN; SEEMA HALANI; STACEY EFSTATHIOU; YONG CHEN'}
+[0m
+[0m$ [0mhead -2 tables/w44_signals_precincts.csv; echo "==="; head -2 tables/w44_acs_precincts.csv; echo "==="; head -3 tables/w44_factions.csv; echo "==="; head -2 tables/w44_institutions.csv; echo "==="; head -2 tables/w44_transit_points.csv; echo "==="; ls maps/site/ 2>&1; echo "==="; grep -n -i "precinct\|ward_precinct\|440\|join\|key" maps/render_stage8b_interactive.py | head -30
+ward_precinct,geom_generation,population_est,s311_count_M1,s311_count_M2,s311_count_total,crime_count_M1,crime_count_M2,crime_count_total,permit_count_M1,permit_count_M2,permit_count_total,bike_route_m,s311_rate_per_1000,crime_rate_per_1000,permit_rate_per_1000
+44001,date-split M1 <2025-01-01 / M2 >=2025-01-01,2580.311,13,639,652,6,132,138,4,30,34,0.0,252.682719,53.481925,13.176706
+===
+ward_precinct,geom_gen,acs_bg_count,population_est,households_est,owner_households_est,renter_households_est,renter_share_est,edu_25plus_est,bachelor_plus_est,bachelor_plus_share_est,median_hh_income_est,median_gross_rent_est,units_total_est,unit_share_1detached_est,unit_share_1attached_est,unit_share_2units_est,unit_share_3to4_est,unit_share_5to9_est,unit_share_10to19_est,unit_share_20to49_est,unit_share_50plus_est,unit_share_mobile_est,unit_share_boat_rv_other_est
+44001,M1,8,2580.311,1924.133,544.855,1379.278,0.716831,2242.439,1582.947,0.705904,74003.0,1796.0,2038.927,0.024155,0.0,0.0,1.1e-05,0.099142,0.025347,0.080883,0.770463,0.0,0.0
+===
+ward_precinct,faction_id,faction_label
+44003,A,Lakefront high-rise shore
+44004,A,Lakefront high-rise shore
+===
+org,category,status,url,boundary_description_verbatim,mapped_precincts,mapping_method,mapping_note
+Lake View Citizens' Council (LVCC),Residential,C,https://www.lakeviewcitizens.org/,"""The LVCC boundaries (roughly Lake Michigan on the east, the north branch of the Chicago River on the west, Diversey Parkway on the south, going south on Lakewood Avenue until it meets the Chicago River, and Irving Park Road on the north) are approximately those of the original township of Lake View.""",44001;44002;44003;44004;44005;44006;44007;44008;44009;44010;44011;44012;44013;44014;44015;44016;44017;44018;44019;44020;44021,ESTIMATE(street-grid polygon; M1 precinct centroid-in-polygon),umbrella extends beyond Ward 44; mapped list is ward-clipped
+===
+osm_id,type,name,lines_served,lat,lon,in_ward
+2975990736,bus,3930 N Clark,,41.9534173,-87.6616166,False
+===
+ls: cannot access 'maps/site/': No such file or directory
+===
+7:the precinct click-highlight behave as in Stage 8.
+19:M1 = f'zip://{ROOT}/verified/stage-1/M1-precincts-2023-2024.zip'
+20:PROTO = {44003: 'A', 44017: 'B', 44019: 'E', 44002: 'F'}
+46:    'NO-R5': 'No class record (join gap)',
+103:            d = ('No R5 class record joined for this PIN10 — a declared join gap, '
+118:            'precinct': int(r.ward_precinct) if pd.notna(r.ward_precinct) else -1,
+229:        name='precinct boundaries (click to highlight)',
+244:    items = ''.join(
+262:      No polling overlay (ruled out 2026-11-23). Prototypes: A=44003, B=44017,
+263:      E=44019, F=44002; click a boundary to highlight.
+267:      <b>Ward 44 parcel-detail prototype</b> — 5,230 parcels / 21 precincts,
+306:                sub.bindTooltip('Precinct ' + p.wp +
+324:          f'transit={len(tr_pts)} precincts={len(pfeats)} buckets={len(BUCKET_ORDER)}')
+[0m
+[0m← [0mWrite verdict-judge.md
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 -c "
+import csv
+with open('attribution/analysis/linkage-graph/edges.csv') as f:
+    r=list(csv.DictReader(f))
+# count edges touching FRIENDS OF BENNETT LAWSON string
+c=sum(1 for x in r if 'FRIENDS OF BENNETT LAWSON' in (x['source_ref']+x['target_ref']))
+print('edges mentioning FoTL:',c)
+# check source_ref/target_ref format: node_ids or strings?
+print(r[0]); print(r[100])
+"; echo "==="; grep -rn "19.8\|198\|44019\|44-019" tables/w44_precinct_master.csv attribution/analysis/top20-reductions-v2/top20_cluster_collapsed_v2.csv 2>&1 | head; echo "==="; head -1 tables/w44_precinct_master.csv | tr ',' '\n' | head -100 | tail -5; python3 -c "
+import csv
+with open('tables/w44_precinct_master.csv') as f:
+    r=csv.DictReader(f); rows={x['ward_precinct']:x for x in r}
+    print('has 44019:', '44019' in rows)
+    print('num rows:',len(rows))
+"
+edges mentioning FoTL: 0
+{'edge_type': 'CLUSTER-CO-ADDRESS', 'source_ref': '1 CHAUCER PLACE|PETALUMA|94954', 'target_ref': '837 WEST NEWPORT, LLC|BRANDON L PALM|JAMES HYDE|JAMES M MCLEMORE|MARC E SAMSON|NICOLE M COOKLIN|RAJIV SUD|SUD & GUPTA', 'evidence_row_id': '1 CHAUCER PLACE|PETALUMA|94954'}
+{'edge_type': 'CLUSTER-CO-ADDRESS', 'source_ref': '1028 W NEWPORT AVE#1|CHICAGO|60657', 'target_ref': '1028 W. NEWPORT, LLC|BRENT L BARTON|DEAN JOHNSEN|EDWARD TILLY|IRA DYM|M & P ZDONEK|MICHELLE G FROESCHLE|MICHELLE GRECO|RILEY & FLATH|WILLIAM MCFARLANE', 'evidence_row_id': '1028 W NEWPORT AVE#1|CHICAGO|60657'}
+===
+tables/w44_precinct_master.csv:2:44001,44,1,M1,M2,Y,1575,515,1488,1485,1590,1178,561,815,561,100.00,457,358,56.07,43.93,1281,161,88.83,11.17,1276,148,89.61,10.39,1490,Margaret Croke,100.00,299,177,62.82,37.18,921,220,80.72,19.28,738,381,65.95,34.05,717,397,64.36,35.64,1044,105,90.86,9.14,931,202,82.17,17.83,923,202,82.04,17.96,274,27.93,574,58.51,20,2.04,113,11.52,981,564.38,62.65,28.99,8.36,577.72,2.59,6.08,2.32,14.86,19.87,1.31,4.24,9.11,9.21,0.24,0.76,28.33,0.62,0.45,N,N,N,N,N
+tables/w44_precinct_master.csv:14:44013,44,13,M1,M2,Y,1617,535,1605,1591,1642,1228,640,898,640,100.00,524,374,58.35,41.65,1354,177,88.44,11.56,1336,198,87.09,12.91,1480,Ann M. Williams,100.00,284,211,57.37,42.63,988,206,82.75,17.25,696,481,59.13,40.87,726,446,61.95,38.05,1079,108,90.90,9.10,980,203,82.84,17.16,989,194,83.60,16.40,350,33.75,566,54.58,25,2.41,96,9.26,1037,738.61,58.64,32.10,9.26,756.44,2.76,5.44,2.15,11.48,16.28,2.99,3.95,9.18,10.82,0.37,0.42,33.18,0.50,0.48,N,N,N,N,N
+tables/w44_precinct_master.csv:15:44014,44,14,M1,M2,Y,1535,502,1626,1665,1645,1210,599,866,599,100.00,489,377,56.47,43.53,1386,205,87.12,12.88,1337,250,84.25,15.75,1480,Ann M. Williams,100.00,252,218,53.62,46.38,915,246,78.81,21.19,704,437,61.70,38.30,731,414,63.84,36.16,1049,111,90.43,9.57,938,213,81.49,18.51,956,198,82.84,17.16,316,31.16,569,56.11,29,2.86,100,9.86,1014,660.78,63.78,24.26,11.96,670.36,3.05,6.01,2.13,13.21,19.13,1.39,3.40,10.95,8.71,0.78,0.58,29.62,0.85,0.19,N,N,N,Y,N
+tables/w44_precinct_master.csv:20:44019,44,19,M1,M2,Y,1770,566,1820,1678,1871,1245,666,978,666,100.00,528,450,53.99,46.01,1378,222,86.12,13.88,1334,273,83.01,16.99,1500,Hoan Huynh,80.48,261,269,49.25,50.75,894,323,73.46,26.54,723,481,60.05,39.95,724,472,60.54,39.46,1054,162,86.68,13.32,907,303,74.96,25.04,947,261,78.39,21.61,325,31.25,561,53.94,28,2.69,126,12.12,1040,641.04,63.61,23.94,12.45,653.64,3.47,6.45,1.28,13.32,20.89,2.88,5.22,8.98,7.80,0.61,0.00,27.75,0.76,0.58,N,N,N,N,N
+attribution/analysis/top20-reductions-v2/top20_cluster_collapsed_v2.csv:4:3,ANDREA N VASATA,11928157,1,2406,55838,2008,2026,18,ANDREW LAU; ANDREW MCQUILLAN; ANTHONY KOKOCINSKI; APARNA R PATEW; DANA BONKOWSKI 1911; DAVID WANG; DEAN CAMPER; DEANNA CHAN; GREGORY J THOMPSON; JENNIFER D LEBIN; JOHN HURLEY; JUSTIN SIKORSKI; MICHAEL G PACZOLT; NASHMEEN MOSLEHUDDIN; SEEMA HALANI; STACEY EFSTATHIOU; YONG CHEN,NONE,certified-stage = mailed-minus-certified; R0-sanitized (artifact pin10-years excluded; NOT board-final)
+===
+flag_recut_2025
+flag_44008_reg_ballots_anomaly
+flag_2026_ballots_gt_registered
+flag_2024ge_ballots_gt_registered
+flag_2024primary_ballots_gt_registered
+has 44019: True
+num rows: 21
+[0m
+[0m$ [0mgrep -rn -i "UNOFFICIAL\|vintage\|provenance\|4B\|4A\|outside Subdistrict" tables/w44_precinct_master.csv tables/w44_signals_precincts.csv tables/w44_acs_precincts.csv 2>&1 | head -10; echo "===HDR-SIGNALS==="; head -1 tables/w44_signals_precincts.csv; echo "===HDR-ACS==="; head -1 tables/w44_acs_precincts.csv; echo "===factions==="; cat tables/w44_factions.csv; echo "===cluster_geog head==="; head -2 attribution/analysis/linkage-graph/cluster_geography.csv; echo "===entity_events head==="; head -2 attribution/analysis/linkage-graph/entity_events_yearly.csv
+===HDR-SIGNALS===
+ward_precinct,geom_generation,population_est,s311_count_M1,s311_count_M2,s311_count_total,crime_count_M1,crime_count_M2,crime_count_total,permit_count_M1,permit_count_M2,permit_count_total,bike_route_m,s311_rate_per_1000,crime_rate_per_1000,permit_rate_per_1000
+===HDR-ACS===
+ward_precinct,geom_gen,acs_bg_count,population_est,households_est,owner_households_est,renter_households_est,renter_share_est,edu_25plus_est,bachelor_plus_est,bachelor_plus_share_est,median_hh_income_est,median_gross_rent_est,units_total_est,unit_share_1detached_est,unit_share_1attached_est,unit_share_2units_est,unit_share_3to4_est,unit_share_5to9_est,unit_share_10to19_est,unit_share_20to49_est,unit_share_50plus_est,unit_share_mobile_est,unit_share_boat_rv_other_est
+===factions===
+ward_precinct,faction_id,faction_label
+44003,A,Lakefront high-rise shore
+44004,A,Lakefront high-rise shore
+44001,B,East Lakeview dense-renter core
+44007,B,East Lakeview dense-renter core
+44008,B,East Lakeview dense-renter core
+44012,B,East Lakeview dense-renter core
+44015,B,East Lakeview dense-renter core
+44017,B,East Lakeview dense-renter core
+44005,C,Northalsted / central renter corridor
+44006,C,Northalsted / central renter corridor
+44014,C,Northalsted / central renter corridor
+44018,C,Northalsted / central renter corridor
+44020,C,Northalsted / central renter corridor
+44021,C,Northalsted / central renter corridor
+44013,D,Wrigleyville entertainment-adjacent
+44009,E,Low-density residential belt
+44010,E,Low-density residential belt
+44011,E,Low-density residential belt
+44016,E,Low-density residential belt
+44019,E,Low-density residential belt
+44002,F,Southport/Roscoe detached-home enclave
+===cluster_geog head===
+cluster_id,address_key,pin10_count,pin10_list,property_street_names,e6_title_address_match_count,e6_title_address_recordnumbers,e3_license_address_match_count,e3_license_address_ids,e3_latlon_missing_count,e3_latlon_pairs
+1 CHAUCER PLACE|PETALUMA|94954,1 CHAUCER PLACE|PETALUMA|94954,1,1420413105,837 W NEWPORT AVE 1(18)|837 W NEWPORT AVE 2(18)|837 W NEWPORT AVE 3(18),0,,0,,0,
+===entity_events head===
+entity_string,dataset,event_date,granularity,event_row_id,interval_days
+BIJAN ZANUBI,appeal_reductions,1999,YEAR,1420418020|1999|BOARD,
+[0m
+Skeleton verdict filed. Running the remaining adversarial probes — the 44-019 figure, privacy enforcement, and determinism wording.
+[0m$ [0mpython3 -c "
+import csv
+with open('attribution/analysis/linkage-graph/edges.csv') as f:
+    r=list(csv.DictReader(f))
+# evidence_row_id vs node linkage: can we find edges for N0042767?
+hits=[x for x in r if 'N0042767' in x['source_ref']+x['target_ref']+x['evidence_row_id']]
+print('edges referencing N0042767:',len(hits))
+# entity_string match?
+with open('attribution/analysis/linkage-graph/nodes.csv') as f:
+    n={x['node_id']:x for x in csv.DictReader(f)}
+print(n['N0042767'])
+"
+edges referencing N0042767: 0
+{'node_id': 'N0042767', 'entity_string': 'FRIENDS OF BENNETT LAWSON', 'node_type': 'RECIPIENT', 'source_datasets': 'e2'}
+[0m
+[0m$ [0mgrep -rn "19.8\|19800000\|19,8" tables/ attribution/analysis/top20-reductions-v2/ 2>&1 | head; echo "===4A==="; grep -rln "4A\|4B\|Subdistrict" tables/ attribution/analysis/ verified/ 2>/dev/null | head; echo "===UNOFFICIAL==="; grep -rln "UNOFFICIAL\|ESTIMATE\|APPORTIONED\|vintage\|provenance" tables/*.csv 2>/dev/null | head; echo "===edge refs are node_ids?==="; python3 -c "
+import csv
+with open('attribution/analysis/linkage-graph/nodes.csv') as f:
+    ids=set(x['node_id'] for x in csv.DictReader(f))
+with open('attribution/analysis/linkage-graph/edges.csv') as f:
+    r=list(csv.DictReader(f))
+hit=sum(1 for x in r if x['source_ref'] in ids or x['target_ref'] in ids)
+print('edges w/ node_id ref:',hit,'/',len(r))
+print('sample PRACTITIONER-DYAD:', [x for x in r if x['edge_type']=='PRACTITIONER-DYAD'][0])
+print('sample WEAK:', [x for x in r if x['edge_type']=='NAME-EXACT-WEAK'][0])
+"
+tables/referenda_2026_wide.csv:65:3,12,3012,709,91,626,174,600,194,731,67,719,86,600,204
+tables/referenda_2026_wide.csv:105:4,25,4025,922,319,838,394,705,517,1110,139,923,304,951,283
+tables/referenda_2026_wide.csv:181:7,21,7021,273,33,270,37,231,75,293,15,287,21,219,81
+tables/referenda_2026_wide.csv:210:8,19,8019,654,78,599,138,550,170,672,61,671,62,543,188
+tables/referenda_2026_wide.csv:251:9,30,9030,528,72,519,83,431,156,521,71,532,61,448,147
+tables/referenda_2026_wide.csv:366:14,5,14005,447,58,419,86,373,124,469,37,463,41,382,115
+tables/referenda_2026_wide.csv:374:14,13,14013,526,81,494,110,442,155,526,81,519,86,442,159
+tables/referenda_2026_wide.csv:484:19,8,19008,566,62,529,102,488,132,565,65,563,65,447,178
+tables/referenda_2026_wide.csv:635:24,19,24019,872,170,571,478,858,185,852,184,917,136,711,322
+tables/referenda_2026_wide.csv:644:25,8,25008,701,99,494,301,592,210,717,81,719,86,600,197
+===4A===
+tables/w44_schoolboard_4a_precincts.csv
+tables/schoolboard_2026_precincts.csv
+tables/w44_support_map3.csv
+attribution/analysis/owner-donor-bridge/e20-matched-detail.csv
+attribution/analysis/portfolio-geography/maxspread_owner_list.txt
+attribution/analysis/portfolio-geography/precinct_choropleth_owner_count.png
+attribution/analysis/portfolio-geography/pip_audit.csv
+attribution/analysis/portfolio-geography/precinct_choropleth_reduction.png
+attribution/analysis/names-register/register.csv
+attribution/analysis/names-register/register-index.csv
+===UNOFFICIAL===
+tables/referenda_2026_precincts.csv
+tables/referenda_2026_wide.csv
+tables/schoolboard_2026_precincts.csv
+tables/turnout_2026_precincts.csv
+tables/w44_institutions.csv
+tables/w44_schoolboard_4a_precincts.csv
+tables/w44_support_map3.csv
+===edge refs are node_ids?===
+edges w/ node_id ref: 96943 / 100985
+sample PRACTITIONER-DYAD: {'edge_type': 'PRACTITIONER-DYAD', 'source_ref': '', 'target_ref': 'N0002242', 'evidence_row_id': '1000 W DIVERSEY LLC|ASSESSOR_APPEALS|'}
+sample WEAK: {'edge_type': 'NAME-EXACT-WEAK', 'source_ref': 'N0000243', 'target_ref': 'N0006708', 'evidence_row_id': 'e3:2542024-20260416|owner_year:142041802000001999'}
+[0m
+[0m$ [0mpython3 -c "
+import csv
+with open('attribution/analysis/linkage-graph/edges.csv') as f:
+    r=list(csv.DictReader(f))
+# any edge with entity string match?
+hits=[x for x in r if 'FRIENDS OF BENNETT LAWSON' in x['source_ref'] or 'FRIENDS OF BENNETT LAWSON' in x['target_ref'] or 'FRIENDS OF BENNETT LAWSON' in x['evidence_row_id']]
+print('entity-string edges:',len(hits))
+# how do RECIPIENT nodes connect at all? sample dyad target ids
+with open('attribution/analysis/linkage-graph/nodes.csv') as f:
+    n={x['node_id']:x for x in csv.DictReader(f)}
+from collections import Counter
+t=Counter()
+for x in r:
+    for k in ('source_ref','target_ref'):
+        v=x[k]
+        if v in n: t[n[v]['node_type']]+=1
+print('edge-endpoint node types:',dict(t))
+# recipient nodes with any edge?
+import collections
+refd=set()
+for x in r:
+    for k in ('source_ref','target_ref'):
+        if x[k] in n: refd.add(x[k])
+rec=[i for i,v in n.items() if v['node_type']=='RECIPIENT']
+print('recipients:',len(rec),'with edges:',sum(1 for i in rec if i in refd))
+print('N0042767 in refd:', 'N0042767' in refd)
+"
+entity-string edges: 0
+edge-endpoint node types: {'LICENSE-NAME': 16, 'OWNER': 96932, 'RECIPIENT': 14, 'LOBBYIST': 23}
+recipients: 2318 with edges: 14
+N0042767 in refd: False
+[0m
+[0m$ [0mgrep -rn "19.8\|19800000\|1979\|19,80" tables/w44_*.csv attribution/analysis/portfolio-geography/*.csv attribution/analysis/top20-reductions-v2/*.csv 2>/dev/null | grep -i "44019\|19.8" | head; echo "==="; python3 -c "
+import csv
+with open('tables/w44_schoolboard_4a_precincts.csv') as f:
+    r=csv.DictReader(f); print(r.fieldnames); rows=list(r); print(len(rows))
+"; echo "==="; grep -rn -i "4B\|outside\|not data" tables/w44_schoolboard_4a_precincts.csv 2>/dev/null | head -5; echo "=== UNOFFICIAL in master? ==="; grep -c "UNOFFICIAL" tables/w44_precinct_master.csv; echo "=== vintage/provenance cols in master ==="; head -1 tables/w44_precinct_master.csv | tr ',' '\n' | grep -in "vintage\|provenance\|source\|year\|unofficial" | head
+tables/w44_acs_precincts.csv:15:44014,M1,8,2791.435,1617.271,485.448,1131.823,0.699835,2298.953,1833.555,0.797561,123456.0,1908.0,1835.097,0.041407,0.014171,0.032987,0.238006,0.249256,0.108301,0.112055,0.203815,0.0,0.0
+tables/w44_parcels_stage8.csv:19:17,14213110050000,1421311005,44021,1,517,191837.0,0.0,517,792.909,792.909,241.9407
+tables/w44_parcels_stage8.csv:90:88,14213080390000,1421308039,44005,1,315,193883.0,0.0,315,618.1,618.1,313.6759
+tables/w44_parcels_stage8.csv:302:300,14281000370000,1428100037,44021,3,299,479146.0,10.0,299,566.719,566.719,845.4742
+tables/w44_parcels_stage8.csv:413:411,14213070300000,1421307030,44012,1,391,698641.0,0.0,391,846.619,846.619,825.2131
+tables/w44_parcels_stage8.csv:729:727,14281080270000,1428108027,44006,1,211,195853.0,0.0,211,490.743,490.743,399.0952
+tables/w44_parcels_stage8.csv:963:961,14281150870000,1428115087,44018,3,299,193815.0,8.0,299,401.849,401.849,482.3075
+tables/w44_parcels_stage8.csv:1278:1276,14204190880000,1420419088,44020,1,295,65356.0,0.0,295,123.117,123.117,530.8464
+tables/w44_parcels_stage8.csv:1280:1278,14204190870000,1420419087,44020,1,295,61000.0,0.0,295,71.358,71.358,854.8432
+tables/w44_parcels_stage8.csv:1282:1280,14204190860000,1420419086,44020,1,295,61001.0,0.0,295,71.458,71.458,853.6644
+===
+['# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)']
+22
+===
+4:#   are outside 4A (Subdistrict 4B only) and are absent, not imputed.
+=== UNOFFICIAL in master? ===
+0
+=== vintage/provenance cols in master ===
+[0m
+[0m$ [0mgrep -rn -i "4A-scoped\|4B-only\|precincts (3" /home/greenknight/ward44-model/tables/*.csv 2>/dev/null | head -5; echo "==="; ls /home/greenknight/ward44-model/tables/ | head -40; echo "==="; grep -rn "44003\|44009\|44012" /home/greenknight/ward44-model/tables/w44_schoolboard_4a_precincts.csv 2>/dev/null | head -5
+/home/greenknight/ward44-model/tables/w44_schoolboard_4a_precincts.csv:3:# ESTIMATE(vote-share arithmetic on precinct 4A ballots); 3 W44 precincts (3, 9, 12)
+===
+acs_2024_blockgroups.csv
+bch_2024_citywide.csv
+bch_2024_precincts.csv
+bch_2024_w44_post.csv
+class_translation.csv
+crosswalk_legacy_to_2023.csv
+referenda_2026_precincts.csv
+referenda_2026_wide.csv
+schoolboard_2026_precincts.csv
+swing_bch_to_surcharge.csv
+turnout_2026_precincts.csv
+w44_acs_precincts.csv
+w44_factions.csv
+w44_institutions.csv
+w44_parcels_stage8.csv
+w44_precinct_master.csv
+w44_schoolboard_4a_precincts.csv
+w44_signals_precincts.csv
+w44_support_map3.csv
+w44_transit_points.csv
+===
+[0m
+Found the flagship gaming vector — the charge's own example name has zero edges. Running final probes on the dollar figure and privacy enforcement.
+[0m$ [0mhead -20 tables/w44_schoolboard_4a_precincts.csv; echo "==="; grep -rn "top-20\|top20\|reduction" /home/greenknight/ward44-model/tables/*.csv 2>/dev/null | head -8; echo "===precinct-assignable reductions table?==="; ls /home/greenknight/ward44-model/attribution/analysis/portfolio-geography/ 2>/dev/null | head -20
+# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)
+# Source: tables/schoolboard_2026_precincts.csv (UNOFFICIAL until proclamation)
+# ESTIMATE(vote-share arithmetic on precinct 4A ballots); 3 W44 precincts (3, 9, 12)
+#   are outside 4A (Subdistrict 4B only) and are absent, not imputed.
+ward_precinct,precinct,contest_id,contest_label,total_4a_votes,leader,leader_share_pct,runner_up,runner_up_share_pct,gap_pp,alvarez_votes,sherratt_votes,zaccor_votes,alvarez_share_pct,sherratt_share_pct,zaccor_share_pct
+44001,1,128,"Member, Board of Education, Subdistrict 4A",1027,Ellen Sherratt,45.4722,Karen Zaccor,36.7089,8.7634,183,467,377,17.8189,45.4722,36.7089
+44002,2,128,"Member, Board of Education, Subdistrict 4A",362,Ellen Sherratt,48.6188,Karen Zaccor,39.2265,9.3923,44,176,142,12.1547,48.6188,39.2265
+44004,4,128,"Member, Board of Education, Subdistrict 4A",692,Karen Zaccor,40.7514,Ellen Sherratt,40.3179,0.4335,131,279,282,18.9306,40.3179,40.7514
+44005,5,128,"Member, Board of Education, Subdistrict 4A",946,Karen Zaccor,45.5603,Ellen Sherratt,41.5433,4.0169,122,393,431,12.8964,41.5433,45.5603
+44006,6,128,"Member, Board of Education, Subdistrict 4A",832,Ellen Sherratt,46.9952,Karen Zaccor,36.7788,10.2163,135,391,306,16.226,46.9952,36.7788
+44007,7,128,"Member, Board of Education, Subdistrict 4A",890,Karen Zaccor,44.0449,Ellen Sherratt,38.6517,5.3933,154,344,392,17.3034,38.6517,44.0449
+44008,8,128,"Member, Board of Education, Subdistrict 4A",209,Karen Zaccor,44.9761,Ellen Sherratt,37.799,7.177,36,79,94,17.2249,37.799,44.9761
+44010,10,128,"Member, Board of Education, Subdistrict 4A",707,Ellen Sherratt,45.8274,Karen Zaccor,39.1796,6.6478,106,324,277,14.9929,45.8274,39.1796
+44011,11,128,"Member, Board of Education, Subdistrict 4A",815,Ellen Sherratt,46.8712,Karen Zaccor,37.9141,8.9571,124,382,309,15.2147,46.8712,37.9141
+44013,13,128,"Member, Board of Education, Subdistrict 4A",1064,Karen Zaccor,45.9586,Ellen Sherratt,37.594,8.3647,175,400,489,16.4474,37.594,45.9586
+44014,14,128,"Member, Board of Education, Subdistrict 4A",1035,Karen Zaccor,46.57,Ellen Sherratt,38.6473,7.9227,153,400,482,14.7826,38.6473,46.57
+44015,15,128,"Member, Board of Education, Subdistrict 4A",1089,Ellen Sherratt,47.0156,Karen Zaccor,38.6593,8.3563,156,512,421,14.3251,47.0156,38.6593
+44016,16,128,"Member, Board of Education, Subdistrict 4A",1094,Ellen Sherratt,50.0914,Karen Zaccor,38.0256,12.0658,130,548,416,11.883,50.0914,38.0256
+44017,17,128,"Member, Board of Education, Subdistrict 4A",1238,Ellen Sherratt,47.7383,Karen Zaccor,37.4798,10.2585,183,591,464,14.7819,47.7383,37.4798
+44018,18,128,"Member, Board of Education, Subdistrict 4A",769,Karen Zaccor,44.9935,Ellen Sherratt,39.0117,5.9818,123,300,346,15.9948,39.0117,44.9935
+===
+===precinct-assignable reductions table?===
+build_geography.py
+close-portfolio-geography.md
+maxspread_owner_list.txt
+pip_audit.csv
+practitioner_geography.csv
+precinct_choropleth_owner_count.png
+precinct_choropleth_reduction.png
+precinct_rollup.csv
+[0m
+Two last probes — the 44-019 dollar figure and whether vintage labels actually exist in the frozen inputs — then I'll write the verdict.
+[0m$ [0mpython3 -c "
+import csv
+with open('attribution/analysis/portfolio-geography/precinct_rollup.csv') as f:
+    r=csv.DictReader(f); print(r.fieldnames)
+    for x in r:
+        if '44019' in x.get('ward_precinct',x.get('precinct','')): print(x)
+" 2>&1 | head -8; echo "==="; head -1 tables/w44_precinct_master.csv | tr ',' '\n' | wc -l; python3 -c "
+import csv
+cols={}
+for p in ['tables/w44_precinct_master.csv','tables/w44_signals_precincts.csv','tables/w44_acs_precincts.csv']:
+    with open(p) as f: cols[p]=next(csv.reader(f))
+import re
+prov=[c for cs in cols.values() for c in cs if re.search('vintage|provenance|source|unofficial|estimate|label',c,re.I)]
+print('provenance-like columns in frozen precinct tables:',prov)
+"
+['precinct_id', 'pin10_count', 'cluster_count', 'reduction_certified_dollars', 'owner_string_count', 'in_ward44', 'data_status']
+===
+92
+provenance-like columns in frozen precinct tables: []
+[0m
+[0m← [0mWrite verdict-judge.md
+Wrote file successfully.
+[0m
+[0m← [0mEdit verdict-judge.md
+Index: /home/greenknight/ward44-model/charges/_reviews/site-v1/verdict-judge.md
+===================================================================
+--- /home/greenknight/ward44-model/charges/_reviews/site-v1/verdict-judge.md
++++ /home/greenknight/ward44-model/charges/_reviews/site-v1/verdict-judge.md
+@@ -22,9 +22,9 @@
+ 
+ 1. **P-J1 (fixes F-J1): replace the worked graph example with a positive-degree node + assert non-emptiness.** Proposed replacement text for the G4 acceptance bullet: 'Graph explorer resolves a known name (e.g. node N0000243 — a NAME-EXACT-WEAK participant with ≥1 edge at disk) to node ids whose edge count reconciles with edges.csv; FALSIFIER: `awk -F, -v id=N0000243 \'$2==id||$3==id\' attribution/analysis/linkage-graph/edges.csv | wc -l` differs from the explorer neighborhood count, or the worked example resolves to zero edges.' (Orchestrator to confirm a stable high-value example; any pinned node_id with degree ≥ 1 suffices. Do NOT use FRIENDS OF BENNETT LAWSON as the reconciliation example — retain it only as the required empty-state demonstration: searching it must render "0 graph edges — recipient appears only in entity_events_yearly" rather than an error.)
+ 2. **P-J2 (fixes F-J2): make the dossier dollar check reproducible — either freeze the rollup or drop the dollar.** Option A (preferred): add `attribution/analysis/portfolio-geography/precinct_rollup.csv` (sha pinned) to FROZEN INPUTS and restate the parenthetical with the measured 44019 row (re-derive at disk; do not carry $19.8M forward unverified). Option B: replace parenthetical with a frozen-computable cell, e.g. "(check precinct 44019: ballots_2026 == 1245 per w44_precinct_master.csv row ward_precinct=44019)". Either way the phrase "same row of the source CSV" must name the source file.
+ 3. **P-J3 (fixes F-J3): pin the vintage-label source.** Add one sentence to G2: "Vintage strings are taken verbatim from: w44_schoolboard_4a_precincts.csv header comments (UNOFFICIAL until proclamation / ESTIMATE...), and [named source for each other panel]; where no frozen source carries a vintage, the panel label reads 'vintage: not stated in frozen inputs' — inventing a vintage FAILS." Falsifier arm becomes: `grep -ri unofficial` over the shipped bundle must hit every panel G2 names.
+-4. **P-J4 (fixes F-J4/F-J5): add a coverage floor + conjoin census with determinism.** Proposed falsifier addition: "Column-level non-null census must show every joined column ≥95% non-null across 21 precincts except the enumerated 4A-scoped columns (which must be non-null in exactly the 18 in-4A precincts and absent-null in 44003/44009/44012); the byte-identical sha 일괄 must be of the same bundle whose census is asserted." (Correct the struck text — must read "bundle".)
++4. **P-J4 (fixes F-J4/F-J5): add a coverage floor + conjoin census with determinism.** Proposed falsifier addition: "Column-level non-null census must show every joined column ≥95% non-null across 21 precincts except the enumerated 4A-scoped columns (which must be non-null in exactly the 18 in-4A precincts and absent-null in 44003/44009/44012); the byte-identical bundle whose census is asserted."
+ 5. **P-J5 (fixes F-J6): pin the canonical edge-recompute one-liner in the charge.** E.g.: "Recompute = `python3 -c` counting rows where source_ref==node_id or target_ref==node_id (string equality, all three edge_types in scope); CLUSTER-CO-ADDRESS string-key edges are out of scope for node-id reconciliation and must be labeled as such in node detail." This removes the awk-vs-python ambiguity and names the heterogeneous-key hazard explicitly.
+ 6. **P-J6 (fixes F-J7): extend the defect ledger by two entries.** "6. RECIPIENT isolation (2,304/2,318 recipient nodes edgeless at disk): KNOWN-DATA-LIMIT; explorer must render an explicit empty-state naming entity_events_yearly as the fallback, not a blank canvas. 7. Dossier example corrected: [outcome of P-J2]; the $19.8M/rank-1 parenthetical in v1-draft is superseded."
+ 7. **P-J7 (fixes F-J8 — no intent change): add a privacy-tripwire acceptance bullet.** "Site chrome displays an INTERNAL-ONLY banner; README-SITE.md carries a do-not-distribute warning naming owner/donor PII; no export/share-link control ships. FALSIFIER: banner string absent from index.html, or any button/link whose label contains share/export/download-attribution." If the principal rejects even this, record the rejection as NAMED QUESTION J-Q1 (below) rather than silently dropping it.
+ 8. **P-J8 (fixes F-J9/F-J10): harden the two mechanical falsifiers.** Map: add "AND `python3 -c` counting features in maps/site/data/precincts.geojson == 21." Offline: change "any http(s) reference" to "any fetched http(s) resource reference in script/link/img/fetch/XHR (display-text URLs excluded)."
+
+[0m
+JUDGE verdict filed at `charges/_reviews/site-v1/verdict-judge.md`: **CONFORMANT-WITH-CONDITIONS**.
+
+Load-bearing adversarial findings (all verified at disk):
+
+- **BLOCKER — graph worked example has zero edges.** "FRIENDS OF BENNETT LAWSON" (N0042767, RECIPIENT) has 0 edges in edges.csv; only 14/2,318 recipients have any edge. The falsifier ("differs by more than 0") certifies the degenerate empty neighborhood as correct. Fix: pin a positive-degree node example; keep FoTL only as the required empty-state demo.
+- **BLOCKER — $19.8M / rank-1 dossier check is unfalsifiable.** No frozen input contains it; frozen top-20 rank 1 is TAXPAYER OF $25.4M (owner-scoped), and no frozen precinct table has a reduction column. Fix: freeze `precinct_rollup.csv` with measured 44019 value, or swap to a frozen-computable cell.
+- **MAJORs:** vintage "verbatim" labels point at provenance columns that don't exist in any frozen precinct table; 21/21 join passes with null-only columns (no coverage floor); determinism passes on an empty bundle (not conjoined with census); edge-recompute underspecified against heterogeneous key spaces (node_ids vs pipe-delimited strings vs empty source_ref); ledger misses recipient-isolation UX behavior and the dossier-example error; privacy ruling has zero mechanical enforcement (proposed banner + no-export falsifier, no intent change).
+
+Also filed two NAMED QUESTIONS (PII control beyond procedure; whether recipient isolation is acceptable v1 scope). Charge sha verified first action; all listed input shas re-verified at disk; `maps/site/` confirmed absent.

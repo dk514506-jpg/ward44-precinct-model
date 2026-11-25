@@ -1,0 +1,9 @@
+Wrote `charges/_reviews/site-v1/verdict-engineer.md` (192 lines, ends `REVIEW-COMPLETE`). Charge sha `e27d09c7…` verified; all 14 frozen inputs re-hashed and match.
+
+**Verdict: CONFORMANT-WITH-CONDITIONS** — not dispatchable until C1–C7 are applied. Three blockers, all measured at disk:
+
+- **B1 — five required sources are unfrozen:** `precinct_rollup.csv` (the $19.8M @ 44019), `pip_audit.csv` (2,345+939 pins), `w44_schoolboard_4a_precincts.csv`, `swing_bch_to_surcharge.csv`, `w44_parcels_stage8.csv` (only `value_per_m2` source). G1 says "reads the FROZEN INPUTS," so G2/G3 features can't be built without violating G1.
+- **B2 — the graph has no single edge schema:** 96,901 PRACTITIONER-DYAD edges have `source_ref` empty/`' | '`/text and only a `target_ref` node id (0.20% name-join); 4,042 CLUSTER edges are cluster→pipe-list (41,443 members, 100% name-resolvable); only 42 NAME-EXACT-WEAK edges are node↔node. A `node_id→edge list` adjacency isn't constructible as specified.
+- **B3 — partition/`fetch` fails under `file://`** (opaque-origin CORS in Chrome 158/Firefox 161); the 15 MB budget is actually comfortable (~9.1 MB with interned evidence, ~3.7 MB without).
+
+Also flagged: the acceptance's `FRIENDS OF BENNETT LAWSON` node (`N0042767`) has **0** edges; "top-20 rank 1" is `TAXPAYER OF $25.39M`, not 44019; ~115 numeric toggles but no provenance source for "UNOFFICIAL/ESTIMATE"; 35-turn cap is ~40–50 realistic as written. Amendments include exact frozen-input shas, an endpoint-resolution table, a live replacement example (`N0014818`, 10/3/1 with a verbatim command), and `file://`-safe bundle loading.
