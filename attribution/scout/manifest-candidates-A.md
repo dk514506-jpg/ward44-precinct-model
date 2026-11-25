@@ -108,3 +108,90 @@ Field presence from `/api/views/<id>.json` metadata only; counts from one
 - Capture-size estimate: 52,998 rows × ~12 selected text/number fields at
   ~120 B/row ≈ 6.4 MB for the active view; full source will be larger in
   proportion to its unmeasured count. Ward=44 subset is a small fraction.
+
+## E4 — ZONING DOCKETS — DECLARED-GAP
+- Scope: Zoning Board of Appeals cases AND zoning change requests on
+  `data.cityofchicago.org`, per the charge. All catalog queries were
+  domain-restricted with `domains=data.cityofchicago.org`; federated hits on
+  other portals would prove nothing and none were used.
+- Bounded attempt trail (3 rounds, then stop):
+  1. `q=zoning board of appeals` → `resultSetSize 0` (no dataset);
+     `q=zoning change requests` → `resultSetSize 12`, but the dataset hits
+     were unrelated (speed-camera, building permits, vaccination, etc.), no
+     docket dataset.
+  2. `q=zoning` → 97; `q=appeals` → 3; `q=zoning change` → 12;
+     `q=zoning docket` → 0. Dataset hits were `nifi-zqag` (Zoning),
+     `dj47-wfun` (Boundaries - Zoning Districts current), `u9xt-hiju`
+     (Parking Permit Zones) and similar; no appeal case / change-request
+     dataset appeared.
+  3. `q=board of appeals` → 0; `q=ZBA` → 0; `q=zoning case` → 11
+     (Micro-Market Recovery Program cases and other unrelated datasets);
+     `q=petitioner` → 0; `q=zoning hearing` → 1 (Micro-Market cases). Stop.
+- Candidate verified on the named host: GET
+  `https://data.cityofchicago.org/api/views/nifi-zqag.json` → HTTP 200,
+  name `Zoning`, rowsUpdatedAt `1412275333`; description says OUTDATED and
+  points to `7cve-jgbp` for current zoning districts. Its 10 fields are
+  `the_geom` (multipolygon), `zone_type`, `zone_class`, `edit_statu`,
+  `edit_date`, `pd_prefix`, `pd_num`, `ordinance_`, `shape_leng`, `shape_area`:
+  a boundary layer, with NO petitioner/applicant field, NO PIN/address key,
+  NO status/outcome field. It cannot serve the docket item.
+- Measured reason for gap: after three domain-filtered catalog rounds, the
+  host exposes zoning BOUNDARY datasets only; no dataset on this domain
+  serves ZBA cases or zoning change requests. No count(*), PIN key or ward
+  filter is applicable because no serving dataset exists; this is a source
+  incapacity (DECLARED-GAP), not a probe failure. No principal-named queries
+  were issued.
+
+## E5 — BUILDING PERMITS (full) — PROBED
+- Candidate discovery: catalog `q=building permits`, restricted to
+  `domains=data.cityofchicago.org`, returned dataset `ydr8-5enu` (Building
+  Permits); story `dmcg-xwb8` ignored. Host verification: HTTP 200 on
+  `https://data.cityofchicago.org/api/views/ydr8-5enu.json`, name
+  `Building Permits`, rowsUpdatedAt `1795525761`.
+- Metadata field list: 123 fields = 117 native + 6 computed region fields.
+  Core: `id`, `permit_`, `permit_status`, `permit_milestone`, `permit_type`,
+  `review_type`, `application_start_date`, `issue_date`, `processing_time`;
+  address/work: `street_number`, `street_direction`, `street_name`,
+  `work_type`, `work_description`, `permit_condition`,
+  `residential_unit_change`; 16 fee columns (`building_fee_paid` …
+  `total_fee`); 15 contact slots each with `contact_N_type`,
+  `contact_N_name`, `contact_N_city`, `contact_N_state`,
+  `contact_N_zipcode` for N=1..15; location/key: `reported_cost`,
+  `pin_list`, `community_area`, `census_tract`, `ward`, `xcoordinate`,
+  `ycoordinate`, `latitude`, `longitude`, `location` (point); computed:
+  `:@computed_region_rpca_8um6` (ZIP Codes), `:@computed_region_vrxf_vc4k`
+  (Community Areas), `:@computed_region_6mkv_f3dw` (Zip Codes),
+  `:@computed_region_bdys_3d7i` (Census Tracts),
+  `:@computed_region_43wa_7qmu` (Wards),
+  `:@computed_region_awaf_s7ux` (Historical Wards 2003-2015).
+- Permittee/applicant/owner name check (measured from metadata): there are
+  NO columns literally named permittee, applicant or owner. Name-bearing
+  columns are `contact_N_name` (N=1..15), each paired with a `contact_N_type`
+  role column; a later capture must fetch the type columns to know which
+  contact is owner/applicant/permittee.
+- Hard count (single successful aggregate, no row fetch):
+  `count(*) = 853,832`; `count(permit_) = 853,832`;
+  `count(contact_1_name) = 851,747`; `count(contact_2_name) = 805,083`;
+  `count(contact_1_type) = 851,747`; `count(pin_list) = 387,265`;
+  `count(ward) = 781,420`; `count(street_name) = 853,781`.
+- PIN/address key fields: `pin_list` (text, sparse: 387,265 non-null);
+  `street_number` (number) + `street_direction` + `street_name`;
+  `latitude`/`longitude`/`location` for bbox scoping.
+- Ward-scope filter path: `$where=ward = 44` (`ward` is a number field,
+  781,420 non-null rows). On-disk SLICE-E template (cited from
+  `dossier-2e/CHARGE-2E-PARCEL-SLICES-v1.md` lines 65–66) uses
+  `permit_type` = DEMOLITION plus a lat/lon ward bbox; both paths are
+  available, but `pin_list` is too sparse to be the primary join key.
+- Size gate anchored on the stored slice: `dossier-2e/slices/context/
+  slice-e-demolitions.csv`, 2,010 rows / 580,243 B ≈ 289 B/row for its
+  16 columns (sha256 `d91cae594c5e3607326ed3786937c1c3d25408a1a9df4cc04ebea10685e592e5`,
+  recorded in `dossier-2e/dossier-work/judge-seatd-stderr.log` line 290 and
+  2,010 rows in `dossier-2e/GATES-2e.md` line 46). County-wide full permits
+  corpus = 853,832 rows; a comparable 16-column select ≈ 247 MB, a
+  name-bearing select with three contact name/type pairs ≈ 0.3–0.4 GB.
+  Recommend ward-scoped or permit_type-scoped chunking, not a full capture.
+- Bounded attempt trail: (1) domain-filtered catalog search found the id;
+  (2) metadata GET succeeded; (3) aggregate attempt 1 failed with
+  `query.soql.no-such-column: address` (invalid column in my query — no
+  rows fetched), aggregate attempt 2 succeeded with the counts above.
+  Stop at 3.
