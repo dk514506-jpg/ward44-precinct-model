@@ -1,0 +1,61 @@
+# PROGRESS-2026-11-25-ATTRIBUTION-WAVE
+
+AS-OF: 2026-11-25T00:50Z (America/Chicago). Program: Ward 44 dossier 2e →
+attribution wave. Repo: ~/ward44-model (master, pushed at b8cb510). This is
+the first PROGRESS-* in this repo; subsequent phase closes overwrite this
+fixed path. History lives in ledger.md, dated HANDOFFs, gate records, and
+JOURNAL entries — not here.
+
+## Where the program is
+The attribution wave's discovery layer is COMPLETE and the first analysis
+line is GATED PASS. Nothing in flight. Every next step below needs the
+principal's explicit dispatch order (standing launch law).
+
+## Built and verified at disk (both sides of every count)
+| artifact | state | evidence pointer |
+|---|---|---|
+| owner_appeal_behavior.csv (27,818 owner strings; 6,775 systematic PASS; 2,395 near-threshold) | VERIFIED | behavior close-report sha 194eaef8…, all checkpoints independently reverified |
+| practitioner_by_owner.csv (96,901 pairs; 12,511 UNATTRIBUTED decision rows carried) | VERIFIED | sha 51239c05…, G3 delta 0 vs G1 |
+| practitioner_overlap.csv (401 entities ≥3 owners; 125 below, max 2) | VERIFIED | sha e18dcfb9…, entity set 0-diff vs independent recompute |
+| ownership reference workbook (8 sheets) | DELIVERED | attribution/ward44-ownership-reference.xlsx sha a9846a81… |
+| Seat D ownership line (D1-D10) | CLOSED + PROMOTED | deliverables/ownership-reduction-appendix.md + close-report-seat-d.md |
+| Scout wave (11/11 items verdicted, none silent) | GATED COMPLETE | attribution/scout/MANIFEST-CANDIDATES.md (assembled from 3 seat manifests, shas pinned inside) |
+| Judge reviews (behavior: 36 edits folded into v2; scout: 12 amendments folded) | COMPLETE | attribution/reviews/judge-verdict-attr-{behavior-v1,scout-v1}.md |
+
+## Specified but not built / owed (in dependency order)
+1. CAPTURE LEG 1 — E1 mailing-address supplement (unlocks ADDRESS-level
+   clustering; select-list already named). Awaiting order.
+2. CAPTURE LEG 2 — E2 lobbyist + E11 news feeds (small). Awaiting order.
+3. CAPTURE LEG 3 — E3 licenses + E6 TIF agreements + E7 official record
+   (access paths documented in manifest-B). Awaiting order.
+4. CAPTURE LEG 4 — E5 permits full (853,832 rows; size-gated ~0.3-0.4GB;
+   ward-filter/column-slice spec required BEFORE capture). Awaiting order.
+5. TARGETED LANES — E8 CRS per-PIN (cluster disambiguation), E9(b)
+   OpenCorporates (200 req/mo; named shell entities only). Post-capture.
+6. Cluster-collapsed portfolio table (compute-only; enriched by E1).
+7. Firm-level win-share profiles (compute-only over frozen artifacts).
+8. PRINCIPAL'S OWN: editorial pass on the dossier; three curatorship
+   ratifications; L3/L4 render gaps (owed from handoff).
+
+## Awaiting the principal's signature
+- Dispatch order for capture legs 1-4 (order of tiers in
+  MANIFEST-CANDIDATES.md; each leg gets its own staged charge + judge pass).
+- Editorial pass timing; ratifications.
+
+## Lessons / incidents (class + falsifier, no play-by-play)
+- Launcher: a seat prompt beginning with YAML `---` is eaten by the cmd arg
+  parser ($0 cost, no session). FALSIFIER: usage error in the log, not a
+  seat log. Fix: text prefix or alphanumeric-first brief.
+- Cap economics: checkpoint blocks convert cap-hits into append-only
+  continuations (behavior G5 lost to cap + SIGKILL, rescued at zero data
+  cost). FALSIFIER: close report with checkpoint blocks but missing
+  sections = continuation expected, not a failed run.
+- Judge value: caught an UNPERFORMABLE outcome mapping pre-dispatch (the
+  Assessor `change` value is not carried in the v2 capture), an unnamed
+  reduction column with a 12,205-row ambiguity, a dropped todo item (E6),
+  and an unprovenanced hostname. FALSIFIER for the author's own checks:
+  judge claims are verified at disk before folding (one partial
+  falsification of the author's census wording caught).
+- Orchestrator verification error class: role-blind blank checks in a quick
+  recompute produced a false 529/403 vs the true 526/401. FALSIFIER:
+  per-role component checks + set-difference both ways.
