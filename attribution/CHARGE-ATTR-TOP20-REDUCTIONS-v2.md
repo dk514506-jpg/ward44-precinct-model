@@ -75,8 +75,9 @@ per-pin10-year-source-stage grain; literal headers include `pin10`, `year`,
 - R6 UNIVERSE: all 39,209 owner strings of reduction_by_owner.csv remain
   the universe frame; owners whose ENTIRE reduction came from
   artifact-excluded rows drop out with `artifact_rows_excluded` >= 1 and
-  sanitized sum 0 — they are counted, not hidden (expect CLARK APTS LLC
-  here; print its sanitized value explicitly).
+  sanitized sum 0 — counted, not hidden (AMENDMENT-1: the earlier
+  "expect CLARK APTS LLC" expectation was falsified; Clark's sanitized
+  sum is 720,218 and exits by rank, per A2).
 - R7 DELTA RECORD: v1 rank/owner/value vs v2 for every owner appearing in
   either top-20; each moved row states WHY (artifact exclusion of named
   pin10-years).
@@ -104,11 +105,12 @@ per-pin10-year-source-stage grain; literal headers include `pin10`, `year`,
 - A1: R0 reproduces exactly 7 ARTIFACT-EXCLUDED rows, one of which is
   pin10 1420104007 year 2023; falsifier — count differs or a named row
   missing.
-- A2: CLARK APTS LLC's sanitized certified-stage sum is 0 with
-  artifact_rows_excluded >= 2 (its only 2023 reductions are the excluded
-  rows; its 2019-era $8,310 board-leg decrease is BOARD stage, not
-  certified — verified at disk); falsifier — any nonzero sanitized Clark
-  certified-stage sum without a printed derivation.
+- A2: CLARK APTS LLC's sanitized certified-stage sum is 720,218
+  (judge-corrected; author-verified at disk: 2016 HISTVAL 2,868 + 2022
+  363,665 + 2022 353,685 — the 2022 corrections pass R0 at 5.4x/7.2x, and
+  720,218 + 243,247,907 (the two excluded artifact rows) reconciles
+  exactly to v1's 243,968,125); falsifier — recomputed sanitized sum
+  differs from 720,218 or the reconciliation fails.
 - A3: v2 #1 row's value equals the max of the sanitized owner sums,
   independently recomputed at the gate; falsifier — mismatch.
 - A4: every secondary column byte-matches a recomputation from the frozen
@@ -121,6 +123,16 @@ per-pin10-year-source-stage grain; literal headers include `pin10`, `year`,
   falsifier — any hit.
 - A7: close marker "TOP20-V2 COMPLETE" last line; falsifier — absent
   (cap-killed seat: orchestrator completes as LABELED RESCUE).
+
+AMENDMENT RECORD: AMENDMENT-1 (2026-11-25, judge glm-5.3-flash verdict
+DISPATCH-READY-WITH-AMENDMENTS, verdict at
+attribution/reviews/judge-verdict-top20-v2.md): A2/R6 corrected — the
+charge's original claim that Clark's sanitized sum would be 0 was
+FALSIFIED at disk (the 2022 corrections pass the 10x screen); Clark exits
+the top-20 BY RANK (sanitized 720,218), not by zeroing. R6's "expect
+CLARK APTS LLC here" drop-out expectation is struck; R6 now reads: owners
+whose ENTIRE reduction came from artifact-excluded rows drop out with
+artifact_rows_excluded >= 1 and sanitized sum 0 — count, not hide.
 
 ## NON-GOALS
 - No re-run of the behavior line's full pipeline (R8 is a note, not a
