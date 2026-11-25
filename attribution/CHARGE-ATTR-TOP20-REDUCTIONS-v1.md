@@ -30,7 +30,6 @@ that make the ranking auditable. Facts only; the juxtaposition speaks.
 | input | path | sha256 |
 |---|---|---|
 | reduction by owner | dossier-2e/dossier-work/d-ownership/reduction_by_owner.csv | da18bda6cabcf70d2e81bca6e37ff8ea3357a7454ddc4b19bd65df525973f948 |
-| owner-year table (cluster material) | dossier-2e/dossier-work/d-ownership/owner_year.csv | ba217009a0c985b264b0768db628c3af87f636c20f7bd58d17f2966fc11c3392 |
 
 Orchestrator-measured at disk 2026-11-25: reduction_by_owner.csv = 39,209
 rows; literal headers include `owner_name`, `pin10_count`,
@@ -50,9 +49,13 @@ these headers verbatim; no other columns exist.
   `first_year`, `last_year` — verbatim from the frozen row, never recomputed.
 - R3 CLUSTER FLAG: a ranked owner string is flagged CLUSTER-MEMBER if any
   OTHER owner_name string in the same table carries byte-identical values
-  across ALL of {`pin10_count`, `pin10_year_count`, `mailed_value_sum`,
+  across ALL FIVE of {`pin10_count`, `pin10_year_count`, `mailed_value_sum`,
   `reduction_mailed_to_certified_dollars`, `reduction_events_total`} (the
-  co-owner-cluster-in-disguise signature from close-report-attr-behavior.md).
+  co-owner-cluster-in-disguise signature recorded in
+  PROGRESS-2026-11-25-ATTRIBUTION-WAVE.md and
+  JOURNAL-2026-11-25-ATTRIBUTION-WAVE.md at the repo root — AMENDMENT A1
+  per judge-verdict-attr-top20-v1.md: the original citation to
+  close-report-attr-behavior.md was verified WRONG at disk, 0 grep hits).
   Each flagged row names its byte-identical siblings verbatim.
 - R4 CLUSTER-COLLAPSED COMPANION VIEW: collapse flagged siblings to one row
   (keep the lexicographically-first owner_name, list the others), re-rank,
