@@ -36,11 +36,11 @@ over the full universe.
 ## Scout-charge sizing sketch (for the authoring step, NOT yet a charge)
 - Socrata probes (E1-E5): one seat, ~20-25 turns — /api/views metadata only,
   per the field-presence-from-metadata rule (never $limit=1 samples).
-- Session probes (E7, E8, E10): browser-tool work, ~25-30 turns — these need
+- Session probes (E6, E7, E8, E10): browser-tool work, ~25-36 turns — these need
   the blocked-page-recovery skill loaded.
 - E9, E11: ~10-15 turns.
 - OUT: manifest candidates with verified ids-on-own-domain, expected schema,
-  count(*) hard values, and a per-item CAPTURED / SCOUT-BLOCKED / DECLARED-GAP
+  count(*) hard values, and a per-item PROBED / SCOUT-BLOCKED / DECLARED-GAP
   verdict. Missing an item is fine if declared; silent skips are not.
 - Skip rules: any probe whose source cannot be verified on its own domain is
   recorded federated-catalog-suspect and excluded from manifest candidacy.

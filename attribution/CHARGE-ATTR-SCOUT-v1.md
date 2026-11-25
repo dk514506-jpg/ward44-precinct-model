@@ -48,20 +48,36 @@ Each item ends in exactly one of:
 ## ACCEPTANCE (each with falsifier)
 - S-A1: all 11 items carry a three-way verdict across the three seats, no
   item silent. FALSIFIER: any item without a verdict.
-- S-A2: every PROBED Socrata item shows the id verified on its own domain
-  plus a metadata field list. FALSIFIER: a field list from sample rows; an
-  id verified only via catalog search.
+- S-A2: every PROBED Socrata item shows the id verified on the domain that
+  serves the id (for E4/E5 the id is discovered during the probe; for E1
+  the serving domain is datacatalog.cookcountyil.gov) plus a metadata field
+  list. FALSIFIER: a field list from sample rows; an id verified only via
+  catalog search.
 - S-A3: every SCOUT-BLOCKED item carries an attempt trail <= 3 bounded
   attempts. FALSIFIER: a blocker with no trail; a hammering pattern.
 - S-A4: session probes record the working access path step-by-step (URL
   forms, tokens/session handling) sufficient for a capture seat to follow
   without rediscovery. FALSIFIER: "it works" without the path.
-- S-A5: boundary — writes confined to attribution/scout/. FALSIFIER: any
-  file outside it.
+- S-A5: boundary — seat writes confined to attribution/scout/ (each seat's
+  own two files) with /tmp intermediates exempt and the orchestrator's log
+  redirection to logs/ATTR-SCOUT-{A,B,C}.log explicitly NOT a seat
+  violation. FALSIFIER: any file outside attribution/scout/ and /tmp
+  created or modified BY A SEAT.
 
 ## DISPATCH NOTE
-Staged. Judge review recommended before dispatch (retrieval-adjacent). On
-dispatch: the three seats launch CONCURRENTLY per the validated pattern
-(one cmd call per seat, background, logs/ATTR-SCOUT-{A,B,C}.log), and the
-orchestrator gates at disk, then assembles
-attribution/scout/MANIFEST-CANDIDATES.md.
+Staged. Judge review COMPLETE: DISPATCH-READY-WITH-AMENDMENTS; all 12
+amendments (A1-A9, A13-A15) applied to the briefs/charge/todo in the same
+editing pass, A10/A11 applied to the todo (verdict file:
+attribution/reviews/judge-verdict-attr-scout-v1.md, sha pinned below). The
+prompt IS the brief file for each seat — the exact per-seat invocations,
+all three launched CONCURRENTLY in background before any is gated:
+
+  cd ~/ward44-model && cmd -p --yolo --tools-all --max-turns 25 -m tencent/hy4-flash "$(cat attribution/scout/briefs/SCOUT-A-brief.md)" > logs/ATTR-SCOUT-A.log 2>&1
+  cmd -p --yolo --tools-all --max-turns 36 -m deepseek/deepseek-v4.1-flash "$(cat attribution/scout/briefs/SCOUT-B-brief.md)" > logs/ATTR-SCOUT-B.log 2>&1
+  cmd -p --yolo --tools-all --max-turns 15 -m tencent/hy4-flash "$(cat attribution/scout/briefs/SCOUT-C-brief.md)" > logs/ATTR-SCOUT-C.log 2>&1
+
+The orchestrator then gates at disk — the named checks: 11 verdicts present
+(one per item, no silent skip), each seat's two output files present and
+non-empty, no stray files inside attribution/scout/, no seat write outside
+its stage — and only then assembles attribution/scout/MANIFEST-CANDIDATES.md.
+Judge verdict sha: pinned at attribution/reviews/ at dispatch time.

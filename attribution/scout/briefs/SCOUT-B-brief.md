@@ -1,7 +1,33 @@
 DISPATCH — SCOUT-B (session-driven browser probes; deepseek-v4.1-flash, cap
-36). Load discipline: these are fragile session sources — bounded attempts,
-trail recorded for every step; if a page blocks, follow
-blocked-page-recovery patterns (alternate paths/UA), never hammering.
+36). Load discipline: these are fragile session sources — if a page blocks,
+follow blocked-page-recovery patterns (alternate paths/UA), never hammering.
+
+SHARED RULES (verbatim):
+- You are a READ-ONLY SCOUT: no downloads, no captures, no API writes. Your
+  only writable files are attribution/scout/manifest-candidates-B.md and
+  attribution/scout/close-scout-B.md (relative to /home/greenknight/
+  ward44-model). Never git write; never rm/delete; no dollar spend figures;
+  intermediates in /tmp only.
+- Every item ends in a three-way verdict — vocabulary fixed by the charge:
+  PROBED / SCOUT-BLOCKED / DECLARED-GAP. A silent skip is a gate FAIL.
+  SCOUT-BLOCKED = named blocker + attempt trail (<= 3 bounded attempts per
+  item, then stop). DECLARED-GAP = the source cannot serve the item; the
+  reason is measured, not assumed.
+- Access-path discipline (acceptance S-A4): every PROBED session item
+  records the working access path step-by-step (exact URL forms, form
+  fields, session/token handling) sufficient for a later capture seat to
+  follow WITHOUT rediscovery. "It works" without the path is a gate FAIL.
+- MIRROR RULE: no principal-named entity sampling; no entity-name queries
+  beyond what an item requires. Facts-only outputs; no characterization.
+- On-disk context you must CITE, never re-derive
+  (attribution/RETRIEVAL-SCOUT-TODO.md): ward universe 5,137 distinct pin10
+  (5,230 rows); the stored owner-year / parcel-address source covers 5,133
+  of those (4 absent); sales 35,985 rows (buyer_name/seller_name); BOR
+  120,697 + Assessor 42,070 decision rows; TIF 5 boundaries + 18 projects;
+  5,086 clusters.
+- Close file: close-scout-B.md with per-item verdicts, AMBIGUITIES, HANDOFF
+  (paths + shas + item census). Incremental writes: append each item's
+  verdict as it completes. Never stall; record and move on.
 
 YOUR ITEMS:
 - E6 TIF REDEVELOPMENT AGREEMENTS — City Clerk document search and/or the
@@ -27,7 +53,7 @@ YOUR ITEMS:
   case-type filters, any bot protection). Assess name-search feasibility
   for entity strings and whether results expose party names without
   payment.
-Output: attribution/scout/manifest-candidates-B.md (per-item verdict +
+Output files: attribution/scout/manifest-candidates-B.md (per-item verdict +
 step-by-step access path — S-A4 requires a path a capture seat can follow
 without rediscovery) then attribution/scout/close-scout-B.md (per-item
 status, AMBIGUITIES, HANDOFF). Incremental writes per item.
