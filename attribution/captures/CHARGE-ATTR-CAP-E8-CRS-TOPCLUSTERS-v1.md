@@ -86,3 +86,17 @@ findings REPORTED, never acted on; checkpoints are the resume surface.
 
 ## Cost gate
 GOAT-billed cmd lane, session persisted (--no-session prohibited). Turn cap: 40.
+
+## AMENDMENT-2 (continuation, 2026-11-25)
+- Turn cap raised 40 → 80. First seat cap-killed at 40 with 35/90 pins
+  captured (0 FAILED); write-first cadence preserved everything.
+- RESUME CONTRACT: resume surface = attribution/captures/crs-topclusters/
+  (70 HTML pages) + crs-topclusters-summary.csv (40 rows). FIRST ACTION after
+  A0: enumerate pins already present in the summary CSV and verify each by
+  its page_sha256 — verified pins are DONE, never re-queried. Continue at
+  pin 36 of the selected universe; trust follow-ups only for trust numbers
+  not already resolved. All original terms (3s spacing, no images, verbatim
+  grantee strings, per-lane FAILED semantics) verbatim.
+- Note pinned for the gate: /usr/bin/pdftotext EXISTS on this host (a
+  sibling seat's "absent" claim was wrong); irrelevant here (no PDFs on this
+  lane) but recorded to stop the myth propagating.
