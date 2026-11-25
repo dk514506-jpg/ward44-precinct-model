@@ -1,0 +1,16 @@
+All four deliverables are in place. Charge executed verbatim.
+
+**Precondition:** `dealings_map.csv` exists, sha256 `dfe432…ba5f4` matches the gated close (line 13) → SATISFIED.
+
+**Selection (mechanically printed, derivation-first):**
+- 367 dealings rows → 18 `address_parse_ok=1` → **1** Stage-1 cluster-triple match (`O2024-0009328`, 1050 W Waveland, ↔ cluster `1050 W WAVELAND AVE|CHICAGO|60613`) → **0** of the 18 appear in `e6-attachment-links.csv` (the one match has no attachment rows) → **0 PDF targets**.
+
+**Capture:** 0 downloads issued (nothing selected), 0 BADRESPONSE/FAILED, `%PDF` verification n/a, PIN census empty. `pdftotext`/`pypdf` both absent, but gates nothing at 0 files (flagged for any future run that selects PDFs).
+
+**Deliverables written (all under `attribution/captures/`):**
+- `tif-pdfs-close.md` — A0 baseline (HEAD `0554b18`, full `git status --short`, precondition) + derivation-first selection + census
+- `tifpdfs-source-manifest.csv` — one row `TIFPDF-CAP`, scope `ELMS-ATTACHMENTS`
+- `tif-pdfs-pins.csv` — header only, sha `0b0374…0018`, 0 rows
+- `tif-pdfs/` + `tif-pdfs-text/` — both empty (0 files)
+
+**Verdict: DECLARED-GAP.** The machinery ran clean over an empty target set, but the pinned expectation (downloadable blob PDFs for Lawson-address-matched records) is unmet: the mechanical selection yields no `(recordNumber, e6 attachment)` pairs — the same structural non-overlap the LAWSON-RECORD gate recorded (E6∩Lawson-sponsored = 0), now measured on the attachment side. No commits, no deletions.
