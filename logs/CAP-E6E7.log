@@ -1,0 +1,21 @@
+Everything validates. The charge is complete.
+
+## CHARGE-ATTR-CAP-E6E7-ELMS-v1 — **CAPTURE-CLEAN**
+
+Every expected count matched exactly, all requests returned 200 on attempt 1, and no retries were consumed.
+
+**E6 — TIF redevelopment agreements**
+- List: **318 / 318** (page sums 100+100+100+18, meta.count 318, delta 0)
+- Details: **318 / 318** files in `e6-details/`, 0 missing, 318/318 carry `attachments[]`
+- Attachment links enumerated: **1,006** into `e6-attachment-links.csv` — links only, zero bytes fetched
+
+**E7 — official record (all exact, delta 0)**
+- Filed 130 · Sponsored 367 · Zoning 1,035 (500+500+35) · Persons 123 · Bodies 140
+
+**Integrity**
+- 329 total HTTP requests, all 200 on attempt 1, retries 0, endpoints failed 0
+- SHA-256 recorded for every deliverable + aggregate sha over the 318-file details dir (2,616,067 bytes, `2d1005d8…`)
+- 7-row source manifest, 0 blank cells, scope ELMS / dataset `api.chicityclerkelms.chicago.gov`
+- All CSVs carry the spec'd headers; 318 listed recordNumbers == 318 unique detail files
+
+Close file `attribution/captures/e6e7-close.md` holds the A0 baseline, all checkpoints with resume points, the full census, and the 318-entry per-file sha list. No files touched outside `attribution/captures/`; no commits, no deletions. Off-manifest findings: none.
