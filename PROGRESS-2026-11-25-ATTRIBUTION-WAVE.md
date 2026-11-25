@@ -6,6 +6,39 @@ the first PROGRESS-* in this repo; subsequent phase closes overwrite this
 fixed path. History lives in ledger.md, dated HANDOFFs, gate records, and
 JOURNAL entries — not here.
 
+## 2026-11-25 session: GEOGRAPHY GATED PASS + DONOR TABLE + CHARACTERISTICS SUITE
+- PORTFOLIO-GEOGRAPHY gated (1691f89): pip_audit 4,042 (2,345 ASSIGNED / 939
+  APPROX-BOUNDARY EPSG:26916 10m / 758 NOT-ASSIGNED); W44 DATA precincts 36 —
+  top reductions 44-019 $19.8M, 44-016 $17.8M, 44-004 $17.3M; $461.9M total
+  assigned; practitioner_geography 528 (401 overlap + 127 by-owner-only),
+  MORAN max spread 100 precincts/1,078 pins; both PNGs vision-checked;
+  determinism byte-identical incl. PNGs. (D3 target-sheet WITHDRAWN by
+  principal pending math brainstorm — judge findings recorded: legacy
+  crosswalk EXISTS tables/crosswalk_legacy_to_2023.csv sha eb4a1f00…,
+  ballot-measure returns EXIST tables/bch_2024_w44_post.csv.)
+- D2-EXTRACT gated (8e85610): 38699 donor table 187 rows / 150 donors Q2+Q3
+  2026, parsed $148,600 == PDF-printed totals delta $0.00 (gate-recomputed);
+  18257 = different Lawson, 0 Schedule-A rows, never mixed. DONOR TABLE
+  JOINABLE.
+- TIF-PDFS gated (b66ced0): DECLARED-GAP, 0 targets (structural non-overlap);
+  pdftotext EXISTS at /usr/bin/pdftotext (seat "absent" claim disproven).
+- MEV estate: posture ARMED live via gateway systemd drop-in
+  (MEV_DEPLOYMENT_POSTURE=live; restart done 2026-11-25 10:36 CST);
+  live_grant deleted per R-B2 — bridges use standing_stamp().
+- STAGED, judge-cleared, awaiting dispatch orders: LINKAGE-GRAPH (ac097b4…,
+  cap 40); E13E14-CHAR capture (4d40a132…, cap 35) — IN FLIGHT
+  proc_6c639e719c70 tencent/hy4-flash; SCOUT-VIOL (3692143c…, cap 20) —
+  IN FLIGHT proc_123b5de1699d tencent/hy4-flash. Model note: "hy4-flash" now
+  resolves literally to tencent/hy4-flash on cmd (earlier seats ran
+  deepseek-v4.1-flash).
+- Known 311 baseline: R1-311 gated stage-5 carries 652 ward-44 Building
+  Violation rows (rank 11) — disinvestment-leg analysis can start pre-scout.
+- Rent-tax hypothesis ruling (principal): testable ONLY as ECOLOGICAL
+  block-group/precinct association (ACS median gross rent vs appeal-success/
+  effective-rate) with building-value/age/class controls; per-landlord rent
+  behavior NOT provable from public data; assessments positively track value
+  — the confound lives in the post-appeal effective rate.
+
 ## 2026-11-25 session: LAWSON-RECORD GATED PASS (9c7578a) + AUGMENT SUITE STAGED
 - LAWSON-RECORD v1 gated (RECORD-ANALYSIS-CLEAN, labeled-rescue close — seat
   cap-killed at turn 35 mid sha-collection, all 12 deliverables survived):
