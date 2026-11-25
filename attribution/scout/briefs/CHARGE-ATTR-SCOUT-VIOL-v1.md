@@ -4,8 +4,12 @@ STATUS: STAGED — dispatch awaits the principal's explicit order naming this
 launch. Seat prompt body; begins with a non-`---` text character.
 
 ## Purpose
-The estate has NO pinned building-violations source (verified: no violation
-artifact, no pinned dataset id anywhere in the repo or skill record). Per the
+The estate has NO pinned building-violations source (verified: no pinned
+dataset id anywhere). AMENDMENT-1 A-311BASE correction of the justification:
+the gated R1-311 DOES contain a Building Violation SR class — 652 ward-44
+rows over 24 months (rank 11). This is a KNOWN BASELINE, not a discovery:
+the scout ranks Buildings-department candidates AGAINST it. The Purpose
+still holds — no pinned retrieval source exists. Per the
 staging pipeline, discovery is SEPARATED from retrieval — this scout picks
 nothing to retrieve; it PROBES candidate sources and produces a manifest the
 orchestrator locks before any retrieval charge is authored.
@@ -46,7 +50,8 @@ VERIFIED / REJECTED; no unverified id entered) | SCOUT-EMPTY (a probe family
 yields nothing — a measured result, reported) | CAP-BREACH-STOP.
 
 ## SHARED RULES (verbatim)
-Read-only (count/limit-1 probes only); no exploration beyond the portal
+Read-only (AMENDMENT-1 A-READONLY: count/limit-1 probes, group-by counts,
+and catalog metadata reads — all read-only); no exploration beyond the portal
 catalog and named artifacts; do not tidy anything; no git commits; no
 deletions; off-manifest findings REPORTED, never acted on; checkpoints are
 the resume surface.

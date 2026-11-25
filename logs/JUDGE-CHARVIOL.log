@@ -1,0 +1,12 @@
+Judge executed. Verdict written incrementally to `attribution/reviews/judge-verdict-char-viol.md` (268 lines, L1–L5 plus author-fact results and eight amendments); both charge hashes re-verified byte-identical at close (`fa591d0c…`, `85323461…` — the launcher log itself was absent from disk, so the judge-time hashes are pinned as the dispatch reference). Five spot-verifies used, no network.
+
+Key findings behind the verdict:
+
+- **A-KEYPIN (required)** — the E14 composed filter in the capture spec uses column `pin`, but csik-bsws's actual pin field is `keypin` (verified in `meta-csik-bsws.json`; the working dashed query in `query_census.txt` confirms). As written, the first E14 count query errors on an unknown column.
+- **A-T1 / A-SIZEGATE (required)** — all 11 sibling capture charges carry T1 usage metering; E13E14 (the largest expected capture) has none and no SIZE-GATE-STOP. Bands proposed from structural maxima (E13 chunk >20k, E14 >5k = filter not binding).
+- **A-311BASE (required correction)** — the author-fact "top SR types carry NO building violation class" is false: `Building Violation` = 652 rows in `verified/stage-5/R1-311.csv` (rank 11 of 29,470). The scout stays justified (no *pinned* violations source exists), but its framing must acknowledge the 311 baseline.
+- Universe figure conflation (5,137 distinct pin10 vs the 5,133 E1 source-observed count), a misattributed `char_*` field description, and a dangling skill-record citation (traps are independently evidenced on disk in `attribution/analysis/clark-characteristics/`) round out the cosmetic amendments.
+
+Everything else passed: chunk mechanics precedent-proven, per-chunk EXPECTED sums with count-before-capture, chunk-0-is-a-result and year-coverage rules present, probes-first sequencing, scout REJECTED-with-evidence discipline, disjoint outputs, matching gates, and non-`---` first bytes on both prompts.
+
+DISPATCH-READY-WITH-AMENDMENTS

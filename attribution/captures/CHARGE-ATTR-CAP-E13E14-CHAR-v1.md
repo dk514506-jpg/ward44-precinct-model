@@ -4,12 +4,16 @@ STATUS: STAGED — dispatch awaits the principal's explicit order naming this
 launch. Seat prompt body; begins with a non-`---` text character.
 
 ## Discovery basis (pinned)
-- Skill record `references/chicago-assessment-ownership-data.md` (lines ~342-352):
+- Skill record (AMENDMENT-1 A-SKILREF: citation anchored to on-disk evidence
+  in attribution/analysis/clark-characteristics/ metas + query_census.txt,
+  which carry both dataset ids, field names, and the pin-format trap):
   - `x54s-btds` — Assessor Residential Single & Multi-Family Improvement
-    Characteristics (<7 units), 1999-present, `pin` PLAIN 14-char, fields
-    `char_*` (char_bldg_sf, char_apts, char_yrblt, condition/desirability,
-    construction quality, renovation flags, vacancy-on-pin flags, garage,
-    heating/AC, basement, exterior/roof/windows). One SNAPSHOT per year;
+    Characteristics (<7 units), 1999-present, `pin` PLAIN 14-char, fields (AMENDMENT-1 A-SCHEMA: the authoritative column list is
+    meta-x54s-btds.json in attribution/analysis/clark-characteristics/ —
+    capture $select=* and record the header verbatim as the field record;
+    includes char_bldg_sf, char_apts, char_yrblt and the
+    condition/desirability, construction quality, renovation and
+    vacancy-on-pin classes). One SNAPSHOT per year;
     coverage per parcel ENDS when it leaves residential classes — that
     absence is STRUCTURAL and ships as a year-coverage table, never a gap.
   - `csik-bsws` — Assessor Commercial Valuation Data, 2021-present,
@@ -18,8 +22,7 @@ launch. Seat prompt body; begins with a non-`---` text character.
     tot_units, bldgsf, gross_building_area, yearbuilt, property_type_use,
     finalmarketvalue, occupancy/revenue. Probe the format with a $limit=1
     row before writing any filter.
-- Universe: the gated pin10 universe (5,133 distinct pin10s, chunked 500/chunk
-  = 11 chunks — the E1 precedent), from `dossier-2e/slices/work/universe.json`
+- Universe: the gated pin10 universe (5,137 distinct pin10s, 5,230 rows, chunked = 10\u00d7500 + 137 = 11 chunks; AMENDMENT-1 A-UNIV: 5,133 was the E1/SLICE-B source-observed count — E13/E14 observed counts will differ and carry verbatim), from `dossier-2e/slices/work/universe.json`
   and `dossier-2e/slices/source_manifest.csv` (SLICE-B row, sha-pinned there).
 
 ## Working directory
@@ -31,7 +34,9 @@ Every action runs from `/home/greenknight/ward44-model`.
    verbatim in the close file. Format mismatch = STOP-and-report.
 2. Composed SOQL filters (skill-derived, never naive):
    - E13: `substring(pin,1,10) IN (<chunk of 500 pin10s>)`
-   - E14: `substring(replace(pin,'-',''),1,10) IN (<chunk of 500 pin10s>)`
+   - E14: `substring(replace(keypin,'-',''),1,10) IN (<chunk of 500 pin10s>)`
+   (AMENDMENT-1 A-KEYPIN: the column is `keypin`, not `pin` — as written the
+   first E14 count query errors on an unknown column)
    Full-field capture (`$select=*`), `$order=:id&$limit=50000&$offset={n}`
    per chunk; paginate until short page; chunk log + resume surface as in
    the E1 charge.
@@ -57,6 +62,17 @@ Every action runs from `/home/greenknight/ward44-model`.
 - Census per file: sha256; row counts vs EXPECTED (delta verbatim); page sum;
   distinct pins; year-coverage table (E13); empty-field census; header
   verbatim as the field record.
+
+## Checkpoint blocks (AMENDMENT-1 A-T1)
+After every chunk: chunks done, cumulative rows, HTTP statuses, retries,
+target line count, T1 lines (`usage-turns:`, `usage-estimate:`) appended to
+e13e14-close.md, plus the burn-rate CAP-BREACH-STOP rule against cap 35.
+
+## SIZE-GATE-STOP (AMENDMENT-1 A-SIZEGATE)
+Any per-chunk count > 20,000 (E13) or > 5,000 (E14) means the pin filter is
+not binding: STOP at the count stage, report both figures verbatim, capture
+nothing. ROW-DELTA-STOP trigger defined: pagination total != recorded
+per-chunk count -> STOP, both figures verbatim, deliver nothing else, end.
 
 ## Acceptance (verdict vocabulary)
 CAPTURE-CLEAN (counts == per-chunk EXPECTED sums exactly; format probes
