@@ -40,7 +40,10 @@ name ships with its verbatim source line.
 
 ## FROZEN CONTEXT (author-measured at disk 2026-11-25; cite, don't re-derive)
 - Parcels: 1420104006 / 1420104007 (pin10), full forms 14201040060000 /
-  14201040070000, addresses 3839 / 3841 N CLARK ST.
+  14201040070000. ADDRESS MAPPING (author-corrected per judge F5; slice-b
+  measured): pin 1420104007 = 3839 N CLARK ST; pin 1420104006 = 3841 N
+  CLARK ST. (A 2021 prop-address flip on 006 is visible in the roll;
+  record whatever the documents say, never assume.)
 - Sale: 2016-06-01, $675,000, doc_no 1616219145, deed_type Warranty,
   seller CONSUELO O. BALAIS (slice-a-parcel-sales.csv, both PIN rows,
   buyer_name BLANK in that capture).
@@ -50,9 +53,14 @@ name ships with its verbatim source line.
   supplement-additional-buyers.csv row for it carries NO additional buyers.
 - Prior chain: JUANA BALAIS / JUANA S BENITO BALAIS (1999-2004) ->
   ANTONIO FS BALAIS (2005-2014) -> CLARK APTS LLC (2015+ roll years).
-- Entity strings: CLARK APTS LLC and CLARK APARTMENTS LLC both appear on the
-  same two pins in owner_year.csv (treat as VARIANTS to resolve, not two
-  entities, unless records say otherwise).
+- Entity strings: CLARK APTS LLC is the roll owner of pins 006/007
+  (2015-2026). CLARK APARTMENTS LLC does NOT appear in owner_year.csv
+  (judge F4 as corrected by author verification — the judge's "pins
+  008/009" claim was falsified at disk); it appears as the PTAX-203 buyer
+  on the 2016 deed and as a separate owner string in
+  reduction_by_owner.csv (pin10_count=2, 2018-2026). Treat CLARK
+  APARTMENTS LLC as the SAME HOLDING as CLARK APTS LLC as a WORKING
+  HYPOTHESIS ONLY — the deed/PTAX documents decide, not the name.
 
 ## LANE 1 — CRS DEED/TRUST (unauthenticated; recipe from manifest-B, E8)
 - Session flow verbatim: GET / -> 302 /Search (mint cookie jar + fresh
@@ -149,16 +157,21 @@ name ships with its verbatim source line.
   appears with grantee vesting verbatim; falsifier — the resolution file
   asserts grantee identity without the doc-1616219145 detail capture or an
   explicit per-attempt blocker trail.
-- A3: OpenCorporates lane verdict is one of the four defined outcomes, and
+- A3: OpenCorporates lane verdict is one of the THREE defined outcomes
+  (OPENCORP-RESOLVED / OPENCORP-NO-KEY / OPENCORP-COVERAGE-EMPTY — judge
+  F1 corrected count; expected: NO-KEY), and
   if RESOLVED, every field cites the retained JSON; falsifier — an
   officers/UBO claim with no retained JSON, or a usage count exceeding 3
   data requests (from the account_status delta).
 - A4: RESOLUTIONS section covers both entity strings with declared trails;
   falsifier — either variant missing.
-- A5: zero characterization language: the 14-term charge-inline grep list
-  (inherited from CHARGE-ATTR-APPEAL-BEHAVIOR-v2) runs over ALL
-  deliverables INCLUDING raw captures; falsifier — any hit (raw-capture
-  hits on page chrome are adjudicated at the gate, not auto-FAIL).
+- A5: zero characterization language: the CHARGE-INLINE grep list (judge
+  F2: inlined, not inherited): gentrif, corrupt, pay-to-play, kickback,
+  upscale, displac, speculat, patronage, shady, scheme, "tied to",
+  "linked to", "bought the". The list runs
+  over ALL deliverables INCLUDING raw captures; falsifier — any hit
+  (raw-capture hits on page chrome are adjudicated at the gate, not
+  auto-FAIL).
 - A6: no API token value appears in any deliverable or log; falsifier —
   grep for the token's first 8 chars in the stage directory.
 - A7: close marker "TARGETED-CLARK COMPLETE" last line of the resolution
