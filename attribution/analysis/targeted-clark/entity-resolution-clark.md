@@ -124,4 +124,29 @@ names institutions only.
 - Quarantine: seat scratch scripts (run_crs.py, fetch_crs_details.sh, jar
   cookie file) moved to ../targeted-clark-quarantine/.
 
+## ADDENDUM (2026-11-25, post-close principal lead — lobbyist-client filings)
+Evidence file: lobbyist-clients-mangan-clark.csv (Socrata g8p5-y4m5
+"Lobbyist Data - Clients", query URL in query_census.txt, sha16 4ab44bf5dc676de8).
+Ten client registrations, all at 1607 W WAVELAND AVE (Mangan Builders at
+1606 W Waveland), naming care-of individuals on a family of development
+entities:
+- CLARK APARTMENTS LLC C/O ROBERT & JOHN MANGAN (2018) — the probe subject.
+- WELLINGTON DEVELOPMENT LLC C/O BOB MANGAN (2017).
+- WRIGLEY FLATS LLC C/O JOHN & BOB MANGAN (2023).
+- PAULINA FLATS LLC C/O JOHN & ROBERT MANGAN (2020).
+- BOB & JOHN MANGAN C/O 4646 DAMEN LLC (2019); C/O 3720 ASHLAND LLC (2017).
+- MANGAN BUILDERS (2022/2024/2025; -BRIAN DOHMEN 2024) — the GC named on
+  every Clark Apartments permit (permits-contacts.csv).
+Cross-references: Northside Properties, LLC (leasing agent on the 3839 N
+Clark units, MLS listings by John Mangan; ARO dataset wyrz-5mk7 lists
+Northside Properties Inc. at 773-883-1200) — same address, same principal.
+MECHANISM LABELS: OFFICIAL-FILING-CARE-OF (lobbyist registrations are city
+filings naming the individuals the entity operates through — the strongest
+public attribution tier below the state registry); MANAGEMENT-OPERATION
+(Northside = leasing/management arm). NOT a registry member/manager
+record: beneficial ownership remains formally unconfirmed — but the
+"family shell" hypothesis is now FALSIFIED IN THE OTHER DIRECTION: if any
+party is behind the LLC, the documentary weight says the Mangans, not the
+Balais family (who last appear at the 2016 sale, as sellers).
+
 TARGETED-CLARK COMPLETE
