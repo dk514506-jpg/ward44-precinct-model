@@ -39,7 +39,7 @@ fired and both source verbatims.
 ## Deliverables
 `attribution/analysis/owner-donor-bridge/`: `e20-match-census.csv`,
 `e20-matched-detail.csv`, `e20-close.md` (A0 first; ALL match rules
-verbatim; determinism note), manifest row E20-BRIDGE appended.
+verbatim; determinism note), appended row to `attribution/analysis/wave-manifest.csv` (AMENDMENT-1 A5: pinned wave-manifest path; create with the dossier-2e/slices/source_manifest.csv column schema if absent) id E20-BRIDGE appended.
 
 ## Acceptance
 ANALYSIS-CLEAN (all outputs; determinism byte-identical re-run) |

@@ -33,8 +33,7 @@ monetary outcome for ward 44, all-time, cross-cut by building attributes.
 ## Deliverables
 `attribution/analysis/enforcement-outcomes/`: `e17-outcome-ledger.csv`,
 `e17-by-year.csv`, `e17-by-code.csv`, `e17-joined-attributes.csv`,
-`e17-close.md` (A0 first; join-rule notes; determinism note), manifest row
-E17-ENFORCE appended.
+`e17-close.md` (A0 first; join-rule notes; determinism note), `attribution/analysis/wave-manifest.csv` row appended (AMENDMENT-1 A5: pinned wave-manifest path; create with the dossier-2e/slices/source_manifest.csv column schema if absent) id E17-ENFORCE.
 
 ## Acceptance
 ANALYSIS-CLEAN (all CSVs reproducible; determinism re-run byte-identical) |

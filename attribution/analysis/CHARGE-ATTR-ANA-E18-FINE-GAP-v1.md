@@ -26,8 +26,7 @@ and year. Pure arithmetic on gated data.
 ## Deliverables
 `attribution/analysis/fine-gap/`: `e18-fine-distribution.csv`,
 `e18-by-code.csv`, `e18-by-year.csv`, `e18-liable-vs-rest.csv`,
-`e18-close.md` (A0 first; determinism note), manifest row E18-FINEGAP
-appended.
+`e18-close.md` (A0 first; determinism note), `attribution/analysis/wave-manifest.csv` row appended (AMENDMENT-1 A5: pinned wave-manifest path; create with the dossier-2e/slices/source_manifest.csv column schema if absent) id E18-FINEGAP.
 
 ## Acceptance
 ANALYSIS-CLEAN (all CSVs; determinism byte-identical re-run) |

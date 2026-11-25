@@ -10,11 +10,14 @@ concentration, client-form gradients, repeat relationships. Facts only.
 ## Inputs (A0 sha-verify each; absent input = STOP-and-report, never hunt)
 - `attribution/analysis/portfolio-geography/practitioner_geography.csv`
   (528 practitioners, 27,818 owner-string joins)
-- The gated appeal outcome rows used by the LINKAGE-GRAPH charge
-  (`attribution/analysis/CHARGE-ATTR-LINKAGE-GRAPH-v1.md` INPUTS section
-  names the appeal_reductions source and its sha — use that exact table)
-- The gated owner/cluster tables named in that charge's INPUTS section
-  (owner strings, pin10 keys)
+- The gated appeal outcome rows: `dossier-2e/dossier-work/d-ownership/
+  appeal_reductions.csv` (405,582 rows, sha `525c5ef3…` per the
+  LINKAGE-GRAPH INPUTS table — use that exact table)
+- Owner strings: `dossier-2e/dossier-work/d-ownership/owner_year.csv`
+  (407,797 rows, sha `ba217009…`) and
+  `attribution/behavior/practitioner_by_owner.csv` (96,901 rows, sha
+  `51239c05…`) — AMENDMENT-1 A3: named explicitly; practitioner_geography
+  is a rollup and cannot serve specs 1/3
 - `~/miniconda/bin/python` (numpy available; default python3 is NOT)
 
 ## Analysis spec (compute verbatim; no interpretation prose)
@@ -24,7 +27,11 @@ concentration, client-form gradients, repeat relationships. Facts only.
 2. **Client-form gradient**: per client form (trust / LLC-family /
    individual / other — classification by verbatim owner-string pattern
    ONLY, rules stated in the close), the count of appeal events, mean and
-   median certified reduction dollars, win/flat/loss counts.
+   median certified reduction dollars, win/flat/loss counts. AMENDMENT-1
+   A2: win/flat/loss derivation is pinned — per appeal event, certified
+   value vs mailed value within the same unit: certified < mailed = WIN,
+   equal = FLAT, greater = LOSS; no external outcome-label column exists
+   (appeal_reductions has none).
 3. **Repeat relationships**: distinct practitioner-client pairs with >=2
    distinct years and >=2 distinct pins; top 20 pairs with counts.
 4. Every figure carries its n. Empty cells print as 0/EMPTY, never implied.
@@ -34,8 +41,7 @@ concentration, client-form gradients, repeat relationships. Facts only.
 `e16-client-form-gradient.csv`, `e16-repeat-pairs.csv`,
 `e16-close.md` (A0 first: git HEAD + status; then method-notes: exact
 classification rules, join keys, determinism note), one
-`attribution/analysis/reduction-market/e16-source-manifest.csv` row appended
-to the wave manifest (schema as dossier-2e/slices/source_manifest.csv).
+`attribution/analysis/wave-manifest.csv` row appended (AMENDMENT-1 A5: pinned wave-manifest path; create with the dossier-2e/slices/source_manifest.csv column schema if absent).
 
 ## Acceptance
 ANALYSIS-CLEAN (all four CSVs; every figure reproducible from the named

@@ -36,7 +36,10 @@ must carry that wall verbatim.
    appeal-success (and the effective-rate variant); coefficients, SEs, n,
    R^2 printed verbatim.
 4. Sensitivity: repeat 2-3 with APPROX-BOUNDARY parcels excluded vs
-   included — both printed.
+   included — both printed. AMENDMENT-1 A6: any parcel with blank
+   certified/mailed/rent values counts in an explicit BLANK bucket per
+   column and is excluded from that column's statistics (never zero-filled,
+   never silently dropped; the close prints each BLANK count).
 5. Ward-44-only and citywide-in-universe variants both printed.
 
 ## Deliverables
@@ -45,8 +48,7 @@ must carry that wall verbatim.
 (A0 first; the ECOLOGICAL-ASSOCIATION wall VERBATIM: "a block-group
 correlation is not evidence about any individual landlord"; confound
 statement: assessments positively track value — the confound lives in the
-post-appeal effective rate; determinism note), manifest row E22-RENTTAX
-appended.
+post-appeal effective rate; determinism note), `attribution/analysis/wave-manifest.csv` row appended (AMENDMENT-1 A5: pinned wave-manifest path; create with the dossier-2e/slices/source_manifest.csv column schema if absent) id E22-RENTTAX.
 
 ## Acceptance
 ANALYSIS-CLEAN (all CSVs; determinism byte-identical re-run) |
