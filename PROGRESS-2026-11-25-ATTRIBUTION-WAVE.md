@@ -143,3 +143,11 @@ principal's explicit dispatch order (standing launch law).
 - Orchestrator verification error class: role-blind blank checks in a quick
   recompute produced a false 529/403 vs the true 526/401. FALSIFIER:
   per-role component checks + set-difference both ways.
+
+## ANALYSIS SUITE DISPATCH SEQUENCE (principal-approved 2026-11-25)
+E16 reduction-market -> E17 enforcement-outcomes -> E18 fine-gap ->
+E19 condition-transitions -> E20 owner-donor-bridge -> E21 machine-scorecard
+-> E22 renttax-ecological -> LINKAGE-GRAPH (LAST, principal-ordered).
+Sequential dispatch; each gates at disk before the next launches. All seven
+analysis charges staged ea87b45; combined judge proc_e3040c184eab in flight;
+folds land before first launch. LINKAGE-GRAPH staged ac097b4... cap 40.
