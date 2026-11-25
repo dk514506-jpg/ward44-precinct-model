@@ -95,3 +95,13 @@ prohibited). Turn cap: 40.
 (a) YEAR-COVERAGE fourth state OUTSIDE-WINDOW added above.
 (b) Cost-gate lane wording: REAL-BROWSER seat lane (fragile-session lane per
 the fan-out rule), not the generic cmd lane.
+
+## AMENDMENT-2 (continuation, 2026-11-25)
+- Turn cap raised 40 → 80: the first seat exhausted 40 turns establishing the
+  session mechanics without reaching Phase A. Its finding is pre-pinned here:
+  committee detail pages are reachable; per-report D-2 PDFs come through
+  CDPDFViewer session links that trigger a download — do NOT re-derive this;
+  drive the browser session directly to the download and verify PDF bytes
+  (%PDF header) per file. Turn budget: Phase A bounded discovery <= 15 turns,
+  Phase B capture the remainder.
+- All other terms verbatim. Session persisted; judge-cleared shas unchanged.
