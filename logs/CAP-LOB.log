@@ -1,0 +1,267 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m# [0mTodos
+[•] A0 baseline: record git HEAD full sha + full git status --short in close file FIRST
+[ ] Read named reference files (source manifest schema, close file) for conventions
+[ ] FIRST DATA ACTION: $select=count(*) -> record EXPECTED-COUNT + magnitude guard
+[ ] FULL capture with pagination, write-first checkpoints after every page
+[ ] Census: sha256, row count, header, distinct names, C/O rows, empty fields, page sum
+[ ] Append source manifest row to lob-clients-source-manifest.csv
+[ ] Emit acceptance verdict
+[0m
+I'll capture the A0 baseline first (git HEAD + status), then locate the named files.
+[0m$ [0mgit rev-parse HEAD && printf '%s\n' '---STATUS---' && git status --short
+1187dc2baeedef59eb092c975ab49bf34fd071c3
+---STATUS---
+?? attribution/captures/.e6-recordnumbers.json
+?? attribution/captures/.e6e7-census.json
+?? attribution/captures/.manifest-check.json
+?? attribution/captures/crs-topclusters-close.md
+?? attribution/captures/crs-topclusters-summary.csv
+?? attribution/captures/crs-topclusters/
+?? attribution/captures/isbe-close.md
+?? attribution/reviews/judge-prompt-cap-e1.md
+?? attribution/reviews/judge-verdict-cap-e1.md
+?? logs/ATTR-JUDGE.log
+?? logs/ATTR-JUDGEb.log
+?? logs/ATTR-JUDGEc.log
+?? logs/ATTR-JUDGEc2.log
+?? logs/ATTR-PACK.log
+?? logs/ATTR-SCOUT-A.log
+?? logs/ATTR-SCOUT-Ac.log
+?? logs/ATTR-SCOUT-B.log
+?? logs/ATTR-SCOUT-Bc.log
+?? logs/ATTR-SCOUT-C.log
+?? logs/ATTR-SCOUT-JUDGE.log
+?? logs/CAP-E8.log
+?? logs/CAP-GEO.log
+?? logs/CAP-ISBE.log
+?? logs/CAP-ISBEb.log
+?? logs/CAP-LOB.log
+?? logs/JUDGE-CAP-E1.log
+?? logs/JUDGE-CAP-E1b.log
+[0m
+[0m✱ [0mGlob "**/lob-clients-close.md"[90m in . · 0 matches[0m
+[0m✱ [0mGlob "**/source_manifest.csv"[90m in . · 1 match[0m
+[0m✱ [0mGlob "attribution/captures/*.csv"[90m in . · 20 matches[0m
+[0m→ [0mRead dossier-2e/slices/source_manifest.csv
+The close file doesn't exist yet; I'll create it. Let me read the authoritative schema reference and check existing manifest conventions.
+[0m
+[0m← [0mWrite attribution/captures/lob-clients-close.md
+Wrote file successfully.
+[0m
+Now I'll create the close file recording the A0 baseline FIRST, before any data action.
+A0 baseline recorded. Now the FIRST DATA ACTION: the `count(*)` query. I'll save body and HTTP status to files.
+[0m$ [0mcurl -sS -o /tmp/lob-count-body -w 'HTTP_STATUS:%{http_code}\nTIME_TOTAL:%{time_total}\n' 'https://data.cityofchicago.org/resource/g8p5-y4m5.csv?$select=count(*)'
+HTTP_STATUS:200
+TIME_TOTAL:0.970396
+[0m
+[0m→ [0mRead /tmp/lob-count-body
+EXPECTED-COUNT = 22467 (HTTP 200), within the magnitude guard. Recording it in the close file now.
+[0m
+[0m← [0mEdit attribution/captures/lob-clients-close.md
+Index: /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
+===================================================================
+--- /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
++++ /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
+@@ -33,4 +33,19 @@
+ ?? logs/CAP-LOB.log
+ ?? logs/JUDGE-CAP-E1.log
+ ?? logs/JUDGE-CAP-E1b.log
+ ```
++
++## FIRST DATA ACTION — count-before-capture (EXPECTED-COUNT)
++
++- Query URL: `https://data.cityofchicago.org/resource/g8p5-y4m5.csv?$select=count(*)`
++- HTTP status: 200 (attempt 1, no retries)
++- Response (verbatim):
++
++```
++"count"
++"22467"
++```
++
++- EXPECTED-COUNT: **22467**
++- Magnitude guard `0 < EXPECTED-COUNT <= 1000000`: **PASS**
++- 500,000-row SIZE-GATE projection: 22467 < 500000 → full capture expected to fit in one 50,000-row page (no size-gate stop anticipated).
+
+[0m
+[0m# [0mTodos
+[✓] A0 baseline: record git HEAD full sha + full git status --short in close file FIRST
+[✓] Read named reference files (source manifest schema, close file) for conventions
+[✓] FIRST DATA ACTION: $select=count(*) -> record EXPECTED-COUNT + magnitude guard
+[•] FULL capture with pagination, write-first checkpoints after every page
+[ ] Census: sha256, row count, header, distinct names, C/O rows, empty fields, page sum
+[ ] Append source manifest row to lob-clients-source-manifest.csv
+[ ] Emit acceptance verdict
+[0m
+Now the full capture page 0, to a temp file with the specified retry policy on 5xx.
+[0m$ [0mURL='https://data.cityofchicago.org/resource/g8p5-y4m5.csv?$select=*&$order=:id&$limit=50000&$offset=0'; for attempt in 1 2 3; do curl -sS -o /tmp/lob-page-0.csv -w '%{http_code}' "$URL" > /tmp/lob-page-0.status; code=$(< /tmp/lob-page-0.status); printf 'attempt=%s http_status=%s\n' "$attempt" "$code"; if [ "$code" = '200' ]; then break; fi; case "$code" in 5*) if [ "$attempt" -eq 1 ]; then sleep 15; elif [ "$attempt" -eq 2 ]; then sleep 60; fi ;; *) break ;; esac; done; printf 'FINAL_STATUS=%s\n' "$(< /tmp/lob-page-0.status)"; wc -l < /tmp/lob-page-0.csv
+attempt=1 http_status=200
+FINAL_STATUS=200
+22468
+[0m
+Page 0 returned 22468 lines (22467 rows + header), a short page — pagination complete in one page. Moving to target and recording the write-first checkpoint.
+[0m$ [0mcp /tmp/lob-page-0.csv attribution/captures/lob-clients-full.csv && printf 'target_lines=%s\n' "$(wc -l < attribution/captures/lob-clients-full.csv)" && printf 'target_bytes=%s\n' "$(wc -c < attribution/captures/lob-clients-full.csv)" && printf 'first_line:\n' && read -r hdr < attribution/captures/lob-clients-full.csv && printf '%s\n' "$hdr"
+target_lines=22468
+target_bytes=3175144
+first_line:
+"year","client_id","name","address_1","address_2","city","state","zip","country","created_date","active"
+[0m
+[0m← [0mEdit attribution/captures/lob-clients-close.md
+Index: /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
+===================================================================
+--- /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
++++ /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
+@@ -48,4 +48,17 @@
+ 
+ - EXPECTED-COUNT: **22467**
+ - Magnitude guard `0 < EXPECTED-COUNT <= 1000000`: **PASS**
+ - 500,000-row SIZE-GATE projection: 22467 < 500000 → full capture expected to fit in one 50,000-row page (no size-gate stop anticipated).
++
++## CHECKPOINT — page 0 (write-first)
++
++- Query URL: `https://data.cityofchicago.org/resource/g8p5-y4m5.csv?$select=*&$order=:id&$limit=50000&$offset=0`
++- pages done: 1 (offset 0)
++- cumulative rows: 22467
++- HTTP statuses: page 0 = 200
++- retries: 0 (no 5xx encountered)
++- line count (target file): 22468 (22467 data rows + 1 header)
++- page length 22467 < 50000 → short page → pagination complete (no offset 50000 page needed)
++- usage-turns: 11/20
++- usage-estimate: ~11k tokens (approximate, session-persisted cmd lane)
++- burn-rate CAP-BREACH-STOP rule: CAP-BREACH-STOP if projected turns exceed the 20-turn cap; current projection (11/20, capture effectively complete) is within cap → continue.
+
+[0m
+[0m$ [0mpython3 - <<'PY'
+import csv, hashlib
+p='attribution/captures/lob-clients-full.csv'
+h=hashlib.sha256()
+with open(p,'rb') as f:
+    for chunk in iter(lambda: f.read(1<<20), b''):
+        h.update(chunk)
+print('sha256='+h.hexdigest())
+with open(p, newline='', encoding='utf-8') as f:
+    reader=csv.reader(f)
+    header=next(reader)
+    print('header='+repr(header))
+    print('field_count='+str(len(header)))
+    rows=0; co_exact=0; co_ci=0; bad=0
+    distinct=set()
+    empty=[0]*len(header)
+    ni=header.index('name')
+    for row in reader:
+        rows+=1
+        if len(row)!=len(header):
+            bad+=1
+            continue
+        if any('C/O' in c for c in row): co_exact+=1
+        if any('c/o' in c.lower() for c in row): co_ci+=1
+        distinct.add(row[ni])
+        for i,c in enumerate(row):
+            if c=='': empty[i]+=1
+    print('total_rows='+str(rows))
+    print('bad_width_rows='+str(bad))
+    print('distinct_name_values='+str(len(distinct)))
+    print('c_o_exact_rows='+str(co_exact))
+    print('c_o_case_insensitive_rows='+str(co_ci))
+    print('empty_by_column='+repr(dict(zip(header,empty))))
+PY
+sha256=af82e50042039afd9f377c12c7c7d61eb6283167e792d3563854a56b9ddadb0e
+header=['year', 'client_id', 'name', 'address_1', 'address_2', 'city', 'state', 'zip', 'country', 'created_date', 'active']
+field_count=11
+total_rows=22467
+bad_width_rows=0
+distinct_name_values=8367
+c_o_exact_rows=928
+c_o_case_insensitive_rows=928
+empty_by_column={'year': 0, 'client_id': 0, 'name': 0, 'address_1': 0, 'address_2': 14810, 'city': 0, 'state': 0, 'zip': 0, 'country': 0, 'created_date': 1902, 'active': 0}
+[0m
+Now the census. I'll use Python's streaming CSV reader (no full in-memory load) plus sha256.
+Census computed. Now the gate's independent count re-run (two-source verification).
+[0m$ [0mcurl -sS -o /tmp/lob-count-gate -w 'HTTP_STATUS:%{http_code}\n' 'https://data.cityofchicago.org/resource/g8p5-y4m5.csv?$select=count(*)' && printf '%s\n' '---gate count body---' && read -r a b < /tmp/lob-count-gate && printf 'key=%s value=%s\n' "$a" "$b"
+HTTP_STATUS:200
+---gate count body---
+key="count" value=
+[0m
+[0m→ [0mRead /tmp/lob-count-gate
+[0m
+[0m$ [0mdate -u +%Y-%m-%dT%H:%M:%SZ
+2026-11-25T16:56:25Z
+[0m
+[0m← [0mWrite attribution/captures/lob-clients-source-manifest.csv
+Wrote file successfully.
+[0m
+Recording the census and appending the source manifest row.
+[0m← [0mEdit attribution/captures/lob-clients-close.md
+Index: /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
+===================================================================
+--- /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
++++ /home/greenknight/ward44-model/attribution/captures/lob-clients-close.md
+@@ -61,4 +61,23 @@
+ - page length 22467 < 50000 → short page → pagination complete (no offset 50000 page needed)
+ - usage-turns: 11/20
+ - usage-estimate: ~11k tokens (approximate, session-persisted cmd lane)
+ - burn-rate CAP-BREACH-STOP rule: CAP-BREACH-STOP if projected turns exceed the 20-turn cap; current projection (11/20, capture effectively complete) is within cap → continue.
++
++## CENSUS
++
++- sha256(target file): `af82e50042039afd9f377c12c7c7d61eb6283167e792d3563854a56b9ddadb0e`
++- total rows: 22467; EXPECTED-COUNT: 22467; delta: `0` (verbatim: `total == EXPECTED-COUNT`)
++- Header verbatim (full field list / schema record): `"year","client_id","name","address_1","address_2","city","state","zip","country","created_date","active"`
++- field count: 11; bad-width rows: 0
++- Distinct client/entity-name (`name`) values: 8367 (informational)
++- Rows carrying a 'C/O' pattern in any field: 928 (case-sensitive `C/O` and case-insensitive `c/o` both = 928)
++- Empty-field census per column: `year=0, client_id=0, name=0, address_1=0, address_2=14810, city=0, state=0, zip=0, country=0, created_date=1902, active=0`
++- Page sum: 22467 (page 0) == total 22467
++- Gate independent count re-run: HTTP 200, count = 22467 → matches EXPECTED-COUNT (two-source at gate: PASS)
++- Source manifest row appended: `attribution/captures/lob-clients-source-manifest.csv`, row id `LOB-CLIENTS-CAP`, scope `DONOR`, dataset `g8p5-y4m5`, pages 1, captured_at `2026-11-25T16:56:25Z`, file `lob-clients-full.csv`, sha256 above, row_count 22467.
++
++## VERDICT
++
++CAPTURE-CLEAN
++
++Rationale: count-before-capture EXPECTED-COUNT = 22467 within magnitude guard; full capture returned 22467 rows in one short page; header byte-match; total rows == EXPECTED-COUNT exactly (delta 0); page sum == total; gate independent count re-run agrees (two-source at gate). No join/filter/interpretation/dedup applied. No retries needed. No size-gate, chunk-failure, or cap-breach condition triggered.
+
+[0m
+Verdict recorded. Final verification of the created files and git state.
+[0m$ [0mprintf 'target_lines=%s\n' "$(wc -l < attribution/captures/lob-clients-full.csv)"; printf '--- manifest ---\n'; cat attribution/captures/lob-clients-source-manifest.csv; printf '--- new files in captures ---\n'; git status --short -- attribution/captures/
+target_lines=22468
+slice_id,scope,dataset_id,endpoint,query_template,fields,chunk_count,captured_at,file,sha256,row_count
+LOB-CLIENTS-CAP,DONOR,g8p5-y4m5,https://data.cityofchicago.org/resource/g8p5-y4m5.csv,$select=*&$order=:id&$limit=50000&$offset={offset},"year,client_id,name,address_1,address_2,city,state,zip,country,created_date,active",1,2026-11-25T16:56:25Z,lob-clients-full.csv,af82e50042039afd9f377c12c7c7d61eb6283167e792d3563854a56b9ddadb0e,22467
+?? attribution/captures/.e6-recordnumbers.json
+?? attribution/captures/.e6e7-census.json
+?? attribution/captures/.manifest-check.json
+?? attribution/captures/crs-topclusters-close.md
+?? attribution/captures/crs-topclusters-summary.csv
+?? attribution/captures/crs-topclusters/
+?? attribution/captures/geocache-close.md
+?? attribution/captures/isbe-close.md
+?? attribution/captures/isbe-committee-roster.csv
+?? attribution/captures/lob-clients-close.md
+?? attribution/captures/lob-clients-full.csv
+?? attribution/captures/lob-clients-source-manifest.csv
+/bin/bash: line 1: printf: --: invalid option
+printf: usage: printf [-v var] format [arguments]
+/bin/bash: line 1: printf: --: invalid option
+printf: usage: printf [-v var] format [arguments]
+[0m
+[0m# [0mTodos
+[✓] A0 baseline: record git HEAD full sha + full git status --short in close file FIRST
+[✓] Read named reference files (source manifest schema, close file) for conventions
+[✓] FIRST DATA ACTION: $select=count(*) -> record EXPECTED-COUNT + magnitude guard
+[✓] FULL capture with pagination, write-first checkpoints after every page
+[✓] Census: sha256, row count, header, distinct names, C/O rows, empty fields, page sum
+[✓] Append source manifest row to lob-clients-source-manifest.csv
+[✓] Emit acceptance verdict
+[0m
+**VERDICT: CAPTURE-CLEAN**
+
+- A0 baseline recorded first (HEAD `1187dc2b…c3`, full status) in `attribution/captures/lob-clients-close.md`.
+- EXPECTED-COUNT = **22467** via `?$select=count(*)` (HTTP 200; guard `0<n<=1e6` PASS).
+- Full capture: 1 page (`offset=0`), HTTP 200, 0 retries, 22467 rows + header; short page ended pagination.
+- Census: sha256 `af82e500…db0e`; total 22467 == EXPECTED-COUNT (delta 0); page sum 22467; gate re-count 22467 (two-source PASS); distinct `name` 8367; `C/O` rows 928; header byte-match (11 fields).
+- Manifest row `LOB-CLIENTS-CAP` appended to `attribution/captures/lob-clients-source-manifest.csv`. No commits, deletions, joins, filters, or dedup.
+
+Off-manifest finding (REPORTED, not acted on): `attribution/captures/geocache-close.md` and `attribution/captures/isbe-committee-roster.csv` appeared in `git status` during the session but were absent at A0 baseline.
