@@ -6,6 +6,20 @@ the first PROGRESS-* in this repo; subsequent phase closes overwrite this
 fixed path. History lives in ledger.md, dated HANDOFFs, gate records, and
 JOURNAL entries — not here.
 
+## 2026-11-25 session: CAPTURE LEGS 2–3 GATED PASS — capture program COMPLETE
+- Leg 2 (two seats, mimo-v2.6-flash): E2 lobbyist gifts 9,315 rows == scout
+  hard value (data-quality artifact flagged: 31 rows pre-2000, min date
+  0020-08-11); E11 3/3 feed snapshots + 75-entry inventory (Crain's
+  DECLARED-GAP carried).
+- Leg 3 (two seats, deepseek-v4.1-flash): E3 ward-44 licenses 1,419 rows with
+  TWO-SOURCE count (seat == gate live re-query == rows); E6E7 eLMS — E6
+  318/318 + all 318 details + 1,006 links (zero PDF bytes), E7
+  130/367/1,035/123/140 all exact. Costs: E3 $0.0059, E6E7 $0.0241,
+  E2+E11 ≈ $0.012, E1 $0.0419. All committed/pushed (aace65f, 9d43338).
+- NEXT: compute line — cluster-collapsed portfolio table (E1-enriched) and
+  firm-level win-share profiles, both over frozen artifacts. Awaiting
+  staged charges + dispatch orders.
+
 ## 2026-11-25 session: E1 CAPTURE LEG 1 GATED PASS (aa64bbf)
 CHARGE-ATTR-CAP-E1-MAILING-v2 (STAGED → principal dispatch order → judge
 DISPATCH-READY 5/5 folds → single cmd GOAT seat, glm-5.3-flash) captured
