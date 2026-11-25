@@ -162,3 +162,39 @@ deliverable boundary.
 ## Cost gate
 Compute-only, GOAT-billed cmd lane, session persisted (--no-session
 prohibited). Turn cap: 40.
+
+## AMENDMENT-1 (judge folds A1–A4 + R-1..R-5, 2026-11-25)
+A1 (R2 ADDR-EXACT triple derivation pinned): E6 titles parse via
+LAWSON-RECORD R2's amended regex (case-insensitive, suffix-normalization
+map); E3 `address` and owner_year `property_address` parse to the SAME
+(number, direction, street-name-token-excluding-type-suffix) shape,
+case-insensitive. Per-row parse_ok flag; per-source failure counts in the
+census; failures counted, never guessed.
+A2 (R2 CLUSTER-CO-ADDRESS row shape pinned): one row per cluster for ALL
+clusters (singletons included); source_ref = cluster_id; target_ref =
+member owner-string set (non-BLANK owner_year strings of member pins),
+deduped, sorted ascending, '|'-joined (cluster-portfolio R4 convention);
+evidence_row_id = cluster_id.
+A3 (R3 event keying + R5 sequences pinned): (a) an E2 row emits an event
+for its LOBBYIST string AND its RECIPIENT string; (b) E6 events attach to
+the row's own extracted title entity (introductionDate; split-failed rows
+counted, no event); (c) E7 events attach to node strings exactly matching
+`filingSponsor` (case-insensitive; non-matching rows counted, no events
+invented); (d) appeal_reductions events reach entity strings ONLY via the
+owner_year (pin10, year) join — one event per (owner string, reduction row)
+incidence, multiplicity carried, never resolved; event_row_id = composite
+(pin10, year, stage); (e) R5 owner_sequence_change: per pin10,
+year-ascending sequence of NON-BLANK owner strings (BLANK rows excluded),
+counting adjacent-row string changes.
+A4 (Census): parse-failure accounting added — E6 title split-failure count
+(judge basis: 276/318 titles match neither split marker) + ADDR-EXACT
+parse-failure counts for E3 and owner_year.
+R-1: split tie-break = earliest occurrence of either marker (moot here:
+0 both-marker titles measured).
+R-2: e1's role in the input table is provenance/source_datasets only — no
+deliverable consumes an e1 column.
+R-3: R4's "E3/E5 lat/lon" wording is scope-only: E3 in this charge; E5
+named for the map-pipeline follow-on (E5 not an input here).
+R-4: the close file documents node_id construction and NAME-EXACT-WEAK
+orientation: lexicographic by (node_type, entity_string).
+R-5: llc_suffix_flag is case-insensitive (stated explicitly).
