@@ -76,3 +76,15 @@ on; checkpoints are the resume surface.
 
 ## Cost gate
 GOAT-billed cmd lane, session persisted (--no-session prohibited). Turn cap: 15.
+
+## AMENDMENT-1 (continuation, 2026-11-25)
+- Turn cap raised 15 → 30. First seat completed the EXTRACTION leg only:
+  all four PDFs text-extracted to `attribution/captures/isbe-d2-text/`
+  (`pdftotext` v24.02.0 verified at A0). RESUME CONTRACT: FIRST ACTION after
+  A0 = sha256-verify the four text files (re-extract only on mismatch);
+  extraction leg is DONE, never re-run. The discovered block-structure fact
+  is pre-pinned: D-2 blocks never split across pages — parse per-page blocks
+  directly, do not re-derive. Remaining budget: parse-spec quote from the
+  PDFs' own headers → parser → per-PDF reconciliation vs printed totals
+  (both figures verbatim + delta) → census → committee-separated CSVs →
+  close. All other terms verbatim.
