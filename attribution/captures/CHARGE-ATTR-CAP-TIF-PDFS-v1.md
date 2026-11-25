@@ -36,7 +36,10 @@ Every action runs from `/home/greenknight/ward44-model`.
    never kept as a PDF).
 2. Retry: one @15s, one @60s; third failure = kind=FAILED with the blocker.
 3. Text extraction: `pdftotext` (poppler) if available, else python
-   pypdf; extracted text to `attribution/captures/tif-pdfs-text/<recordNumber>.txt`.
+   pypdf; extracted text to `attribution/captures/tif-pdfs-text/<recordNumber>.txt`
+   (RECOMMENDED-3 append semantics: a recordNumber with multiple attachments
+   appends per file, each append preceded by a `=== <fileName> ===` marker
+   line, so multi-attachment records stay attributable).
 4. PIN census: scan each text for PIN patterns — `\d{2}-\d{2}-\d{3}-\d{3}`
    and bare `\d{14}` — output `attribution/captures/tif-pdfs-pins.csv`:
    `recordNumber,file,match_verbatim,normalized_pin14` (normalized = digits

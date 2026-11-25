@@ -51,8 +51,11 @@ Every action runs from `/home/greenknight/ward44-model`.
 
 ## First action (A0 baseline)
 Close file (`attribution/captures/crs-topclusters-close.md`): git HEAD +
-full `git status --short` + cluster_portfolio sha verification + the
-selected-cluster list (with its derivation printed) FIRST.
+full `git status --short` + cluster_portfolio sha verification AND
+pin10_cluster_map.csv sha verification (RECOMMENDED-1: both inputs sha-
+verified at A0 against the gated close) + the selected-cluster list (with
+its derivation printed) FIRST. The summary CSV also records which CRS
+view/sort each latest-doc field came from (RECOMMENDED-2).
 
 ## Checkpoint blocks (after every 10 PINs)
 PINs done/total, FAILED count, T1 lines (`usage-turns:`, `usage-estimate:`),

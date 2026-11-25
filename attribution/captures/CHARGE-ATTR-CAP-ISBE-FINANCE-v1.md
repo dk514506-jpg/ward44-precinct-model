@@ -63,7 +63,10 @@ Committees done/selected, PDFs saved/failed, T1 lines (`usage-turns:`,
 ## Census
 - sha256 of roster + index CSVs; committee counts per search term; selected
   count; PDFs saved/failed by committee; periods covered per committee
-  (a YEAR-COVERAGE table: every period CAPTURED / NOT-SAVED / NOT-OFFERED).
+  (a YEAR-COVERAGE table: every period CAPTURED / NOT-SAVED / NOT-OFFERED /
+   OUTSIDE-WINDOW — AMENDMENT-1(a): a fourth state for periods the site
+   offers but that fall outside the current-plus-two-prior window, so
+   site-side offering is never read as absence).
 - Source manifest row appended to
   `attribution/captures/isbe-source-manifest.csv` (schema as
   `dossier-2e/slices/source_manifest.csv`): row id ISBE-CAP, scope
@@ -84,5 +87,11 @@ files; do not tidy anything outside attribution/captures/ (except the
 source-manifest append); no git commits; no deletions; off-manifest
 findings REPORTED, never acted on; checkpoints are the resume surface.
 
-## Cost gate
-GOAT-billed cmd lane, session persisted (--no-session prohibited). Turn cap: 40.
+## Cost gate (AMENDMENT-1(b))
+GOAT-billed REAL-BROWSER seat lane, session persisted (--no-session
+prohibited). Turn cap: 40.
+
+## AMENDMENT-1 (judge folds, 2026-11-25)
+(a) YEAR-COVERAGE fourth state OUTSIDE-WINDOW added above.
+(b) Cost-gate lane wording: REAL-BROWSER seat lane (fragile-session lane per
+the fan-out rule), not the generic cmd lane.

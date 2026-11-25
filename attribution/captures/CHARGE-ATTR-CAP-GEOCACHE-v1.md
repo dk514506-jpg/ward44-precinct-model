@@ -54,6 +54,8 @@ Submitted/matched/unmatched counts so far, HTTP statuses, T1 lines
 (`usage-turns:`, `usage-estimate:`), burn-rate CAP-BREACH-STOP rule.
 
 ## Census
+- RAW FIRST BATCH RESPONSE HEADER printed verbatim in the close file
+  (RECOMMENDED-1, judge L3 note) before any parsing is trusted.
 - sha256 of cache + unmatched files.
 - Submitted (expected == computed input count, printed with its derivation);
   matched (any Match tier); No_Match final counts.
