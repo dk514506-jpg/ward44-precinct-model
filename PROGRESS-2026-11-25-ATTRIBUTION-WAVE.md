@@ -1,10 +1,19 @@
 # PROGRESS-2026-11-25-ATTRIBUTION-WAVE
 
-AS-OF: 2026-11-25T00:50Z (America/Chicago). Program: Ward 44 dossier 2e →
-attribution wave. Repo: ~/ward44-model (master, pushed at b8cb510). This is
+AS-OF: 2026-11-25T06:00Z (America/Chicago). Program: Ward 44 dossier 2e →
+attribution wave. Repo: ~/ward44-model (master). This is
 the first PROGRESS-* in this repo; subsequent phase closes overwrite this
 fixed path. History lives in ledger.md, dated HANDOFFs, gate records, and
 JOURNAL entries — not here.
+
+## 2026-11-25 session: CHARGE-ATTR-TOP20-REDUCTIONS-v2 GATED PASS
+Seat cap-killed on its close leg after the build landed; orchestrator
+completed the close as a LABELED RESCUE (b91fedc). Amendment-1 invariants
+all verified at disk: Clark sanitized 720,218 reproduced exactly (exits
+top-20 by rank — rank-20 threshold 11.93M, not zeroed); 7-row R0 artifact
+register carried; deterministic re-run byte-identical; R6 expectation
+struck. Top-20 over the sanitized certified-stage reduction series is
+committed at attribution/analysis/top20-reductions-v2/.
 
 ## Where the program is
 The attribution wave's discovery layer is COMPLETE and the first analysis
