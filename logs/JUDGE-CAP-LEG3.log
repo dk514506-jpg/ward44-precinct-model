@@ -1,0 +1,11 @@
+Judge verdict written to `attribution/reviews/judge-verdict-cap-leg3.md` (189 lines, incrementally appended). Disk-only; no seat launched, no network probe; 5/5 spot-checks used.
+
+**Spot-checks (all MATCH):** both charge sha256 pins (SC1 a6ba1675…, SC2 194664d0…); scout manifest A 34de97b0… (SC3); scout manifest B full sha 03e5f847006337… via close-scout-B (SC4); pinned 11-column schema `dossier-2e/slices/source_manifest.csv` (SC5). Also confirmed HEAD `2796338f…` and that no `e3-/e6-/e7-` outputs exist yet.
+
+**Results:**
+- **E3 LICENSES — DISPATCH-READY-WITH-AMENDMENTS.** L1/L3/L4/L5 PASS. L2 PASS on mechanics, but its only magnitude check (the self-count) has two MINOR defects:
+  - `A-E3-COUNT-KEY` — expected is `count(license_id)` while the comparator is a row count (`count(*)`); a null `license_id` would false-trigger ROW-DELTA-STOP.
+  - `A-E3-MAGNITUDE-GUARD` — count-then-capture is self-referential; a wrong/empty `ward = 44` result would be self-consistent and pass on an empty file (the gate's "independent" re-run is the same query). Recommend a non-empty/plausibility band vs `count(ward)=48,888`.
+- **E6E7 ELMS — DISPATCH-READY.** All five lenses PASS; residuals only (directory-sha wording, per-stream `query_template` cell, CSV title-quoting, cap-70 tightness). Cap sizing holds (~43 fetch turns, burn-rate valve for the rest); checkpoint/resume surface names the resume point; E7 values 130/367/1035/123/140 all pinned and checkable; attachment checks correctly non-gated with zero-bytes gated.
+
+Overall: **DISPATCH-READY-WITH-AMENDMENTS**

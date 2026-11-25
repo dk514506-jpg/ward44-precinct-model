@@ -39,11 +39,20 @@ Every action runs from `/home/greenknight/ward44-model`.
 3. Select list (exactly):
    `id,license_id,account_number,site_number,legal_name,doing_business_as_name,address,city,state,zip_code,ward,precinct,license_code,license_description,license_number,application_type,license_start_date,expiration_date,date_issued,license_status,latitude,longitude`
 4. FIRST ACTION after the A0 baseline: run
-   `$select=count(license_id)&$where=ward = 44` and record the result in
-   e3-close.md as EXPECTED-WARD44-COUNT. Then pagination must reproduce it
-   exactly. (The scout did not measure the ward-44 subset; this two-step
+   `$select=count(*)&$where=ward = 44` (AMENDMENT-1 A-E3-COUNT-KEY: the
+   comparator is the CSV row count, so the expected value is count(*) —
+   ALSO record count(license_id) for the null census, but count(*) is the
+   acceptance comparator) and record the result in e3-close.md as
+   EXPECTED-WARD44-COUNT. Then pagination must reproduce it exactly.
+   MAGNITUDE GUARD (AMENDMENT-1 A-E3-MAGNITUDE-GUARD): the recorded count
+   must satisfy 0 < EXPECTED-WARD44-COUNT <= 48,888 (the scout's pinned
+   count(ward)); a count outside that band, including 0, is STOP-and-report
+   with both figures verbatim — an empty or implausible filter result is
+   NOT-DONE, never a self-consistent CAPTURE-CLEAN on an empty file.
+   (The scout did not measure the ward-44 subset; this two-step
    count-then-capture is the integrity check, and the gate re-runs the count
-   query independently.)
+   query independently and asserts the deliverable is non-empty with its row
+   count inside the band and equal to the recorded count.)
 5. Full template per page:
    `$where=ward = 44&$select=<the 22 columns above>&$order=:id&$limit=50000&$offset={offset}`
    (`$order=:id` is load-bearing). Increment offset by 50000 until a short
@@ -104,3 +113,10 @@ projection exceeds your turn cap, STOP at the next page boundary, append
 
 ## Cost gate
 GOAT-billed cmd lane, session persisted (--no-session prohibited). Turn cap: 20.
+
+## AMENDMENT-1 (judge folds, 2026-11-25)
+- A-E3-COUNT-KEY: acceptance comparator is `$select=count(*)&$where=ward = 44`
+  (row-count aligned); count(license_id) recorded alongside for the null census.
+- A-E3-MAGNITUDE-GUARD: 0 < EXPECTED-WARD44-COUNT <= 48,888 required; the
+  gate asserts non-empty deliverable, row count inside the band, and equal
+  to the recorded count. An empty result is STOP-and-report, never a pass.
