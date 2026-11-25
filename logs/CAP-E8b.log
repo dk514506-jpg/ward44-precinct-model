@@ -1,0 +1,18 @@
+Charge complete. **Verdict: CRS-CAPTURE-CLEAN.**
+
+The most important thing I found: at my A0 a **concurrent sibling sweep** (`python3 -u sweep.py`, PID 271182, different session scratchpad, writing `logs/CAP-E8.log`) was mid-capture on this exact lane. It had already pushed past AMENDMENT-2's stated resume point (70 pages / 40 rows) and ran to completion during my first few turns. I did not race it — duplicating requests would have broken the 3s sequential rule and double-hit the host. Instead I verified its output and finished the missing deliverables.
+
+Results:
+
+- **90/90 PINs** captured (0 FAILED), 105 summary rows, **192 HTML pages** (90 ResultByPin + 87 Detail + 15 TrustNum), 13.28 MB, **zero PDF/image bytes**.
+- **All 105 `page_sha256` and all 87 `detail_page_sha256` byte-match disk** — 0 mismatches. Nothing was re-queried.
+- Both gated inputs sha-verified against the gated close at A0-B → no PRECONDITION-FAIL-STOP.
+- Trust follow-ups: 15 rows over 10 distinct trust numbers, every one matched to its PIN.
+
+I didn't stop at sha equality, because a matching hash can still describe the wrong page. Three integrity findings worth naming:
+
+1. The three blank rows (`1429217004/05`, `1429217015`) are genuine 14,922-byte `No Document(s) found.` re-renders of `/Search` — real zero-document results, not silent failures.
+2. **17 identical 07632 detail pages** are one portfolio SPECIAL WARRANTY DEED (docid 1035731058, 12/23/2010) whose legal description enumerates all 19 PINs. I row-parsed the result pages to confirm it truly is each PIN's max-recorded DEED, so the shared page is correct, not a duplication bug.
+3. The **"Documents Indexed Through" marker is absent from all 192 pages**, contrary to the first seat's note. I recorded it as measured-absent rather than inheriting the claim.
+
+Close file (`attribution/captures/crs-topclusters-close.md`) now carries A0-B baseline, resume reconciliation, checks, census, and verdict; `crs-source-manifest.csv` has the E8-TOPCLUSTERS row with the summary sha (`5d7f2305…`). No commits, no deletions, no writes outside `attribution/captures/`.
