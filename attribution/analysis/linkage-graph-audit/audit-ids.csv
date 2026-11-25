@@ -1,0 +1,19 @@
+check_id,scope,key_type,observed,result,evidence
+ID-NODE-ID,nodes,duplicate_node_id_count,0,PASS,Counter(node_id)
+ID-NODE-KEY,nodes,"duplicate_(type,entity_string)_count",0,PASS,"Counter(node_type,entity_string)"
+ID-CROSS-TYPE,nodes,strings_in_multiple_types,40,REPORT,cross-type names are two nodes by R1
+ID-EDGE-KEY,edges,"duplicate_(src,dst,type)_count",1732,FAIL,"Counter(edge_type,source_ref,target_ref)"
+ID-EVIDENCE,edges,blank_evidence_row_id,0,PASS,empty evidence_row_id
+ID-SELFLOOP,edges,self_loop_count,0,PASS,source_ref == target_ref by edge type
+ID-DANGLING,edges,unknown_node_id_refs,0,PASS,node-id-shaped refs absent from nodes.csv
+ID-BLANK-SRC,edges,blank_source_ref_by_type,"{""PRACTITIONER-DYAD"": 11414}",REPORT,practitioner string is not a node type under R1/R2
+ID-ORPHANS,nodes,nodes_with_no_incident_edge,4505,REPORT,no edge endpoint by source/target ref or cluster member set
+ID-COMPONENTS,graph,weak_components_including_isolates,7091,REPORT,union-find over all edge endpoints + isolates
+ID-LARGEST,graph,largest_component_size,27526,REPORT,union-find component sizes
+WALL-E15,wall,node_key_matches,215 / distinct_barred=4325,FAIL,"exact string membership, no strings emitted"
+WALL-EDGE-E15,wall,edge_key_matches,215 / distinct_barred=4325,FAIL,"exact string membership, no strings emitted"
+WALL-E5,wall,node_key_matches,1018 / distinct_barred=16718,FAIL,"exact string membership, no strings emitted"
+WALL-EDGE-E5,wall,edge_key_matches,970 / distinct_barred=16718,FAIL,"exact string membership, no strings emitted"
+WALL-D2,wall,node_key_matches,2 / distinct_barred=150,FAIL,"exact string membership, no strings emitted"
+WALL-EDGE-D2,wall,edge_key_matches,0 / distinct_barred=150,PASS,"exact string membership, no strings emitted"
+WALL-W3,wall,e22_rate_or_appeal_success_annotations,0,PASS,header token regex + value regex over six CSVs

@@ -1,0 +1,28 @@
+check_id,deliverable,check,expected,observed,result,evidence
+SCHEMA-nodes.csv,nodes.csv,header_equals_spec,node_id|entity_string|node_type|source_datasets,node_id|entity_string|node_type|source_datasets,PASS,csv.reader header line
+COLS-nodes.csv,nodes.csv,no_undeclared_columns,0,0,PASS,set(header)-set(spec fields)
+ROWS-nodes.csv,nodes.csv,data_rows_vs_close,43767,43767,PASS,close census table
+SCHEMA-edges.csv,edges.csv,header_equals_spec,edge_type|source_ref|target_ref|evidence_row_id,edge_type|source_ref|target_ref|evidence_row_id,PASS,csv.reader header line
+COLS-edges.csv,edges.csv,no_undeclared_columns,0,0,PASS,set(header)-set(spec fields)
+ROWS-edges.csv,edges.csv,data_rows_vs_close,100985,100985,PASS,close census table
+SCHEMA-entity_events_dated.csv,entity_events_dated.csv,header_equals_spec,entity_string|dataset|event_date|granularity|event_row_id|interval_days,entity_string|dataset|event_date|granularity|event_row_id|interval_days,PASS,csv.reader header line
+COLS-entity_events_dated.csv,entity_events_dated.csv,no_undeclared_columns,0,0,PASS,set(header)-set(spec fields)
+ROWS-entity_events_dated.csv,entity_events_dated.csv,data_rows_vs_close,214,214,PASS,close census table
+SCHEMA-entity_events_yearly.csv,entity_events_yearly.csv,header_equals_spec,entity_string|dataset|event_date|granularity|event_row_id|interval_days,entity_string|dataset|event_date|granularity|event_row_id|interval_days,PASS,csv.reader header line
+COLS-entity_events_yearly.csv,entity_events_yearly.csv,no_undeclared_columns,0,0,PASS,set(header)-set(spec fields)
+ROWS-entity_events_yearly.csv,entity_events_yearly.csv,data_rows_vs_close,1146,1146,PASS,close census table
+SCHEMA-cluster_geography.csv,cluster_geography.csv,header_equals_spec,cluster_id|address_key|pin10_count|pin10_list|property_street_names|e6_title_address_match_count|e6_title_address_recordnumbers|e3_license_address_match_count|e3_license_address_ids|e3_latlon_missing_count|e3_latlon_pairs,cluster_id|address_key|pin10_count|pin10_list|property_street_names|e6_title_address_match_count|e6_title_address_recordnumbers|e3_license_address_match_count|e3_license_address_ids|e3_latlon_missing_count|e3_latlon_pairs,PASS,csv.reader header line
+COLS-cluster_geography.csv,cluster_geography.csv,no_undeclared_columns,0,0,PASS,set(header)-set(spec fields)
+ROWS-cluster_geography.csv,cluster_geography.csv,data_rows_vs_close,4042,4042,PASS,close census table
+SCHEMA-indicator_flags.csv,indicator_flags.csv,header_equals_spec,scope|ref|node_type|single_address_cluster|first_appearance_year|owner_sequence_change_count|trust_flag|street_pattern_flag|llc_suffix_flag,scope|ref|node_type|single_address_cluster|first_appearance_year|owner_sequence_change_count|trust_flag|street_pattern_flag|llc_suffix_flag,PASS,csv.reader header line
+COLS-indicator_flags.csv,indicator_flags.csv,no_undeclared_columns,0,0,PASS,set(header)-set(spec fields)
+ROWS-indicator_flags.csv,indicator_flags.csv,data_rows_vs_close,6473,6473,PASS,close census table
+TYPES-nodes,nodes.csv,node_type_census,"E6-TITLE-ENTITY,LICENSE-NAME,LOBBYIST,OWNER,RECIPIENT","E6-TITLE-ENTITY:42,LICENSE-NAME:1683,LOBBYIST:515,OWNER:39209,RECIPIENT:2318",PASS,DictReader node_type
+TYPES-edges,edges.csv,edge_type_census,"ADDR-EXACT,CLUSTER-CO-ADDRESS,NAME-EXACT-WEAK,PRACTITIONER-DYAD","CLUSTER-CO-ADDRESS:4042,NAME-EXACT-WEAK:42,PRACTITIONER-DYAD:96901",REPORT,ADDR-EXACT is declared in spec but measured 0 rows per close census
+TYPES-entity_events_dated.csv,entity_events_dated.csv,dataset_census,"appeal_reductions,e2,e3,e6,e7","e2:180,e3:34",PASS,DictReader dataset
+GRAN-entity_events_dated.csv,entity_events_dated.csv,granularity_census,DATE,DATE:214,PASS,DictReader granularity
+TYPES-entity_events_yearly.csv,entity_events_yearly.csv,dataset_census,"appeal_reductions,e2,e3,e6,e7",appeal_reductions:1146,PASS,DictReader dataset
+GRAN-entity_events_yearly.csv,entity_events_yearly.csv,granularity_census,YEAR,YEAR:1146,PASS,DictReader granularity
+TYPES-flags,indicator_flags.csv,scope_census,"CLUSTER,NODE","CLUSTER:4042,NODE:2431",PASS,DictReader scope
+UNIQUE-geography,cluster_geography.csv,distinct_cluster_ids,4042,4042,PASS,distinct cluster_id
+TOTALITY,close-linkage-graph.md,totality_table_rows,12,12,PASS,AMENDMENT-2 artifact checklist
