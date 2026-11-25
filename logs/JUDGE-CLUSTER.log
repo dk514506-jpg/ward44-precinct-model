@@ -1,0 +1,14 @@
+Verdict written to `attribution/reviews/judge-verdict-cluster-portfolio.md` (81 lines, final line is the bare token). Disk-only, no network.
+
+**Data-access table: fully verified.** All four shas match the pins (`e1269fca…`, `ba217009…`, `525c5ef3…`, `f355e8b9…`), all row counts match (457,565 / 407,797 / 405,582 / 7 after header subtraction), every needed column present. (Note: fields are quoted CSV — naive `-F,` misparses; proper parse reconciles.)
+
+**Lens results:**
+- **L1 Executability** — PASS w/ amendment. Cap 35 is fine for the real ~1.27M rows (not "~800k"), but E1 has up to 656 rows per pin10-year and **1,034 pins carry ≥2 distinct address keys within their own latest year** — R1's singular "latest-year row" is genuinely undefined → needs a pinned tiebreak.
+- **L2 Acceptance** — PASS. Census sums to 5,133 (all three tables share the identical 5,133-pin set) and is robust; reconciliation target is 661,124,417.00 (`914,693,536.00 − 253,569,119.00`) and is **invariant to clustering**; byte-identical re-run is well-defined per precedent.
+- **L3 Data safety** — PASS w/ flag. All shas pinned/verified; CERTIFIED-uniqueness enforced as a runtime STOP (0 dups verified); BLANK semantics hold. One false structural assumption: "one latest-year row" doesn't exist in the data.
+- **L4 Boundary** — PASS w/ gap. R7 wall sound, R6 control correct (4,423 rows), A0 baseline present; empty-key (`'||'`) pins need explicit "reported as empty, not a real address cluster."
+- **L5 Coordination** — PASS. Single seat, GOAT lane, session persisted, output dir doesn't pre-exist (no collision), first byte `#`.
+
+**Three amendments:** A1 pin the R1 latest-year tiebreak; A2 define empty-key/within-year class handling and guarantee every pin gets a `cluster_id`; A3 reaffirm artifact exclusion is **pin-year** (whole-pin exclusion would inject a 1,095,189.00 delta and a false STOP).
+
+DISPATCH-READY-WITH-AMENDMENTS

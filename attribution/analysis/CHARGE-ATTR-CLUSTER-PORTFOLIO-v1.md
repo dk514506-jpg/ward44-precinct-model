@@ -141,3 +141,27 @@ point, and end.
 ## Cost gate
 Compute-only over frozen captures, GOAT-billed cmd lane, session persisted
 (--no-session prohibited). Turn cap: 35.
+
+## AMENDMENT-1 (judge folds A1–A3, 2026-11-25)
+A1 (R1 tiebreak — cluster_id uniquely determined): the E1 capture carries
+multiple rows per pin10-year. Selection algorithm: (i) latest year = max
+`year` among the pin's E1 rows; (ii) address key = the MODAL key among that
+year's rows (most frequent); (iii) ties broken lexicographically ascending.
+This algorithm is the only cluster_id determinant — no implementation choice.
+A2 (R2/R3 class precedence + empty-key handling):
+  (a) class precedence: NO-ADDRESS first (ALL of the pin's E1 rows have
+  empty mail_address_full → NO-ADDRESS; cluster_id = 'NO-ADDRESS', and
+  these pins are carried in the reconciliation as their own group — never
+  dropped);
+  (b) a pin whose latest year is entirely empty-keyed falls back to the
+  modal key of its latest NON-EMPTY year (the 56 latest-empty-but-not-all
+  pins the judge measured are handled here); an empty key is NEVER rendered
+  as a street-address cluster;
+  (c) multi_address_flag counts DISTINCT keys across ALL of the pin's E1
+  rows (any year), count printed as address_key_count;
+  (d) every pin — including NO-ADDRESS — receives a cluster_id, so no
+  certified dollars fall out of the reconciliation.
+A3 (R5 exclusion granularity, reaffirmed): artifact exclusion is per
+pin10-YEAR — exactly the 7 named pin-year rows (253,569,119.00 total).
+Excluding whole pins instead injects a 1,095,189.00 error and a false
+RECONCILIATION-DELTA-STOP. Exclusion is never whole-pin.
