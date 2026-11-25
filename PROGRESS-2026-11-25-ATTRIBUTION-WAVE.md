@@ -6,6 +6,23 @@ the first PROGRESS-* in this repo; subsequent phase closes overwrite this
 fixed path. History lives in ledger.md, dated HANDOFFs, gate records, and
 JOURNAL entries — not here.
 
+## 2026-11-25 session: LAWSON-RECORD GATED PASS (9c7578a) + AUGMENT SUITE STAGED
+- LAWSON-RECORD v1 gated (RECORD-ANALYSIS-CLEAN, labeled-rescue close — seat
+  cap-killed at turn 35 mid sha-collection, all 12 deliverables survived):
+  is_tif_agreement=0 GENUINE (recordNumber intersection 0, shapes match);
+  RECIPIENT-LAWSON 85 rows / 5 spelling variants carried separately; gift
+  windows 3,586 (±90d) / 13,218 (±365d); 1 entity edge (chicago park
+  district); filingSponsor 42 distinct (Lawson 137/367); determinism 11/11;
+  facts-only 0 hits.
+- E5-PERMITS gated (f60a508): 18,336 rows two-source count; officer-contact
+  lane OPEN. Cluster-portfolio gated (13974e2): 4,041 clusters, class census
+  5,133, reconciliation delta 0.00.
+- STAGED, judge-cleared, awaiting dispatch orders: LINKAGE-GRAPH
+  (ac097b4…, precondition satisfied), LOB-CLIENTS (0bdca2d…), GEOCACHE
+  (633f834…), E8-CRS-TOPCLUSTERS (bc155b9…), TIF-PDFS (0087bec…,
+  precondition SATISFIED by LAWSON-RECORD gate), ISBE-FINANCE
+  (aae748e…, REAL-BROWSER lane). All amendment-folded, shas pinned.
+
 ## 2026-11-25 session: CAPTURE LEGS 2–3 GATED PASS — capture program COMPLETE
 - Leg 2 (two seats, mimo-v2.6-flash): E2 lobbyist gifts 9,315 rows == scout
   hard value (data-quality artifact flagged: 31 rows pre-2000, min date
