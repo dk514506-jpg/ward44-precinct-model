@@ -1,0 +1,11 @@
+CAPTURE-CLEAN. Deliverables written under `attribution/captures/`; no commits, no deletions, nothing outside scope touched (the `e6e7-close.md` and review files pre-existed from other seats).
+
+Summary:
+- **EXPECTED-WARD44-COUNT** = 1419 (`$select=count(*)&$where=ward = 44`); count(license_id) = 1419. Magnitude guard PASS (0 < 1419 ≤ 48,888).
+- **Captured** `e3-business-licenses-ward44.csv` — 1 page, offset 0, limit 50000, `$order=:id`; HTTP 200, 0 retries, 1419 data rows (+1 header), 22 columns.
+- **Header byte-match** with the select list; page sum 1419 == total 1419.
+- **Census**: sha256 `fb1d50a53afab9a2348c16c8cc71884e0811e2a93d132ccfe3e1627cdbf0d28e`; distinct license_id 1419, distinct legal_name 894; empty-field census recorded (precinct 7, license_start_date 1, latitude 35, longitude 35; all others 0).
+- **Source manifest** row E3-CAP appended to `e3-source-manifest.csv`.
+- Checkpoints and full census/verdict live in `e3-close.md`.
+
+Off-manifest notes (reported, not acted on): `date_issued`/`license_start_date` values were captured as-is; 35 rows lack lat/lon.
