@@ -100,3 +100,81 @@ unattributed_included_as_entity: no
 notes: Entities are attributed (non-blank component) owner x practitioner entities grouped by role_class + byte-exact key. 401 rows all serve >=3 distinct owner strings; 125 entities fall below (all 1 or 2 owners; max 2). One entity (agent ERIC FELDMAN) carries two as-filed agent IDs, printed verbatim as "11373;11768" (10 rows code 11768, 9 rows code 11373). distinct_owner_strings and total decision rows recompute exactly from G3; total decision rows is non-additive across owners (declared per row).
 --- END CHECKPOINT G4 ---
 
+
+## RESCUE-CLOSE (orchestrator, 2026-11-25T00:11Z) — G5 completion
+
+The seat's original run cap-hit after the G1-G4 checkpoint appends; two
+continuations did not persist (one pre-seat launcher failure, one SIGKILL).
+This section was authored by the orchestrator as a LABELED RESCUE CLOSE
+(D5/D9/packaging precedent): every value below measured at disk this turn,
+independent of the seat's self-reports.
+
+### Checkpoint verification (independent recompute)
+- A1 shas: all 3 artifacts byte-match their checkpoint-reported sha256; row
+  counts exact (27,818 / 96,901 / 401).
+- G1: decision rows with NO PRESENT owner row measured 0; unmatched-to-
+  owner_year 0. The seat's measured excluded=0 stands; the charge's
+  expected 1,437 was an author invariant-wording error (see AMBIGUITIES).
+  owner_decision_pairs 18,508,615 exact.
+- G2: systematic_flag + near_threshold re-derived from the printed columns
+  alone on all 27,818 rows: 27,818 OK, 0 mismatches (pass 6,775 / fail
+  21,043 / near_threshold 2,395, zero-classified 4,596 all reproduce).
+- G3: decision_row_count sums to 18,508,615; per-owner reconcile to G1
+  delta 0; distinct owners 27,818 = G1 row count.
+- G4: independent recompute of the entity set (per-role any-blank
+  exclusion, (role_class, practitioner_key) grouping): entities_total 526,
+  meeting_ge3 401, below 125 (max distinct owners among failed = 2); the
+  overlap file's entity set equals the recomputed set with 0 difference in
+  BOTH directions. (First recompute pass gave 529/403 — orchestrator
+  error, role-blind blank check + UNATTRIBUTED keys included; corrected.)
+
+### A6 facts-only grep (after all outputs final and non-empty)
+14-term fixed-string list, case-insensitive, over all three artifacts:
+- owner_appeal_behavior.csv: 0 hits (0/14 terms)
+- practitioner_by_owner.csv: 0 hits (0/14 terms)
+- practitioner_overlap.csv: 0 hits (0/14 terms)
+A6: PASS.
+
+### A7 boundary
+Scoped listing of attribution/behavior/ (name, bytes, sha256):
+- close-report-attr-behavior.md 5614 b246e8f9921d59c9e1b0f5d0b8575f54be226084409fd05551100419a1a64473 (pre-rescue content; this rescue appends only)
+- owner_appeal_behavior.csv 4786373 85990f38fe40232cc7db944054a48ff276cea5633359077f18b9101576fa2767
+- practitioner_by_owner.csv 19742908 51239c051109b96079b772bea29b9b7b95b59281dd14ad8ea7def72a8ae2a180
+- practitioner_overlap.csv 113896 e18dcfb9e05875197ecf33b01ef0368c2a1d11b0ff943297fd122af22ace32d9
+git status --porcelain shows ONLY untracked orchestrator log files under
+logs/ (ATTR-*.log) — the redirection the charge explicitly excludes from
+seat scope. No file outside attribution/behavior/ was created or modified
+by the seat. A7: PASS.
+
+### AMBIGUITIES
+- A-G1-1 (resolved): charge expected decisions_excluded_blank_owner = 1,437
+  (the judge lens-1 figure). Measured: 0 decisions lack a PRESENT owner row.
+  Adjudicated reading: the two figures are different referents — 1,437
+  counts decisions whose pin10-year ALSO carries >=1 BLANK-status owner row
+  (those pin10-years also carry >=1 PRESENT owner row, so nothing is
+  excluded under the operative rule). The artifact carries excluded=0 with
+  the correct referent. Author invariant corrected here, in the artifact's
+  favor; the 1,437 alternate reading is recorded for provenance.
+- A-G4-1 (resolved): ERIC FELDMAN (agent layer) carries two as-filed agent
+  IDs ("11373;11768"), printed verbatim in one entity row per the
+  byte-exact-key rule; no merge of the IDs was performed.
+- A-G3-1 (resolved): BOR pairs print ' | ' when both components are blank
+  (UNATTRIBUTED, 4,103 decision rows) and agent pairs print '' (8,408);
+  both are carried in G3, excluded from the G4 entity set, reconciled.
+
+### HANDOFF
+- attribution/behavior/owner_appeal_behavior.csv — 27,818 rows, sha
+  85990f38fe40232cc7db944054a48ff276cea5633359077f18b9101576fa2767 (one row
+  per owner string with >=1 decision row; systematic_flag + near_threshold;
+  NON-ADDITIVE per row)
+- attribution/behavior/practitioner_by_owner.csv — 96,901 rows, sha
+  51239c051109b96079b772bea29b9b7b95b59281dd14ad8ea7def72a8ae2a180 (owner x
+  practitioner pairs; UNATTRIBUTED carried; NO shares printed)
+- attribution/behavior/practitioner_overlap.csv — 401 rows, sha
+  e18dcfb9e05875197ecf33b01ef0368c2a1d11b0ff943297fd122af22ace32d9
+  (entities serving >=3 distinct owner strings; label line carried per row)
+- attribution/behavior/close-report-attr-behavior.md — this file (sha at
+  dispatch time of the reader; content completed by rescue close)
+- Line status: GATE PASS (A1-A7 verified at disk 2026-11-25T00:11Z). The
+  6,775 PASS-flag owners and 401 >=3-owner practitioner entities are the
+  analysis-ready surfaces for the editorial pass.
