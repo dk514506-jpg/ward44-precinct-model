@@ -1,0 +1,10 @@
+**VERDICT: CAPTURE-CLEAN** — the charge ran to completion in 10 of the 45 allowed turns, zero retries, every page HTTP 200.
+
+What was delivered:
+
+- **`attribution/captures/e1-mailing-address-supplement.csv`** — 457,565 rows, sha256 `e1269fca90cfa4f4...348af`, exactly the SLICE-B precedent count with zero delta. All 11 chunks matched SLICE-B's per-chunk counts exactly (20,166 / 21,830 / ... / 7,712).
+- **`attribution/captures/e1-chunk-log.csv`** — 11/11 chunks complete, all `200`, 0 retries.
+- **`attribution/captures/e1-close.md`** — A0 baseline (HEAD `56550da...`, full status), universe sha verified MATCH, four T1-metered checkpoints (projection peaked at 18.3 total turns vs cap 45 — no breach), full census, verdict.
+- **`attribution/captures/e1-source-manifest.csv`** — E1-CAP row appended with the final template including the load-bearing `$order=:id`.
+
+Census highlights: header matches the select list byte-for-byte; distinct pin10 = **5,133** exactly (universe's 5,137 printed alongside; the 4 known-absent pin10 recorded by value and confirmed absent from the capture); nulls measured at 6,429 empty `mail_address_full` (1.41%) and 4,981 empty `owner_address_full` (1.09%); chunk sum == total. No off-manifest findings. No git commits, no deletions, nothing outside `attribution/captures/` touched.
