@@ -151,3 +151,47 @@ E19 condition-transitions -> E20 owner-donor-bridge -> E21 machine-scorecard
 Sequential dispatch; each gates at disk before the next launches. All seven
 analysis charges staged ea87b45; combined judge proc_e3040c184eab in flight;
 folds land before first launch. LINKAGE-GRAPH staged ac097b4... cap 40.
+
+## 2026-11-25 session (evening): ANALYSIS SUITE GATED + LINKAGE DISPATCHED + NAMES MODULE
+- ANALYSIS SUITE ALL 7 GATED (sequence principal-approved, LINKAGE last):
+  E16 reduction-market (3f1ec14: $89.24B/135,194 events; top-20=70.3% dollars,
+  HHI 370 unconcentrated; LLC mean $32,534 vs individual $3,911, 8.3x);
+  E17 enforcement-outcomes (a558809: COLLAPSE 184->44 events 2022-2026,
+  Liable->0; 652 complaints vs 102 enforcement = 6.4:1; Default median fine
+  $3,000 highest); E18 fine-gap (5a8b3b9, labeled-rescue close: 4,381/8,713
+  = 50.3% $0-fine events; 2026 ward-wide $1,000 gross); E19
+  condition-transitions (b74396e: CDU 99.9% stable; where it moves, 73.5%
+  of transitions within 1yr of a permit event vs median 6yr to ownership
+  change — PERMIT TIMING IS THE SIGNAL); E20 owner-donor-bridge (19233d9:
+  121/150 donors NEITHER, 25 OWNER-ONLY via exact-address R2, 4
+  LOBBYIST-CLIENT via R3 e.g. BlitzLake, 0 BOTH; name-match-not-identity
+  wall); E21 machine-scorecard (e58a8ad: 540-row composite, FIELD &
+  GOLDBERG + SARNOFF each 32/37 pins in precinct 32007); E22 renttax (3f24fe6:
+  bivariate Spearman +0.28-0.30 significant BUT controlled OLS NULL
+  (appeal coeff t=-0.015 p=0.988) — VALUE story, not appeal-behavior story,
+  as the confound ruling predicted).
+- LINKAGE-GRAPH dispatched per principal order (proc_5fb767ac4a66, cap 40)
+  after totality judge (muse-spark-1.3-contributor via OpenRouter lane
+  'openrouter/meta/...'; the commandcode/meta lane 500s): AMENDMENT-2 folded
+  (CITE-AS-GATED + EXCLUDE-WITH-REASON; 0 required ingests; geocache
+  optional-safe; W-1 respondent/applicant-no-nodes, W-2 donor-no-nodes, W-3
+  no-ecological-edges; TOTALITY census table; continuation judge all 10
+  folds FOLDED-VERIFIED, sha 4b897601, commit dfaf638).
+- LINKAGE v1 OOM-KILLED (kernel CONSTRAINT_MEMCG ~4.1GB; infra death):
+  AMENDMENT-3 staged (ef8a21e, sha d1e45024) — seat amends own script to
+  chunked/streaming pandas; rebuild-overwrite; determinism re-run same
+  discipline. RELAUNCH QUEUED: fires the moment NAMES-REGISTER lands (no
+  new authorization needed; principal ordered both).
+- GRAPH-AUDIT staged+judge-cleared (60c8af4, cap 12): fires after LINKAGE
+  build gates; WALL-FAIL-STOP on W-1/W-2/W-3 scans.
+- NAMES-REGISTER staged+judge-cleared (sha 31846d99, 676555d): PRINCIPAL
+  AUTHORIZED naming; role classes OWNER/PRACTITIONER/DONOR/LOBCLIENT/
+  LOBBYIST/RESPONDENT/TRUSTEE/CONTACT-APPLICANT (E5 INCLUDED per principal
+  correction — W-1 governs the graph, not the register); R-B3 clarified:
+  trustees named verbatim, bar is behind-the-trust beneficiary INFERENCE;
+  count-then-build, COUNT-STOP 500k/role; ~950k worst-case rows;
+  IN FLIGHT proc_777b463e2ea4 mimo-v2.6-flash cap 30.
+- NOTE staged (ac0ead3): NOTE-STANDARDS-OF-EVIDENCE-TRUST-OWNERSHIP.md —
+  T1 record-direct / T2 record-indirect / T3 coincidence framework for any
+  future beneficial-ownership naming; deferred work item, recommends-not-
+  authorizes.
