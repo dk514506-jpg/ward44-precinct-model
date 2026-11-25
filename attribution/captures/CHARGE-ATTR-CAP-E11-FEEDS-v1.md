@@ -97,3 +97,14 @@ exceeds your turn cap, STOP, append `projected-cap-breach: true`, end.
 
 ## Cost gate
 GOAT-billed cmd lane, session persisted (--no-session prohibited). Turn cap: 15.
+
+## AMENDMENT-1 (judge fold, A-E11-MANIFEST-MAP, 2026-11-25)
+The e11-source-manifest.csv rows map ALL 11 columns of the pinned schema
+(dossier-2e/slices/source_manifest.csv): slice_id = E11-BLOCKCLUB /
+E11-SUNTIMES / E11-CONNECTCRE; scope = NEWS; dataset_id = the feed host
+(blockclubchicago.org / chicago.suntimes.com / www.connectcre.com);
+endpoint = the FINAL URL after redirect as measured by the seat;
+query_template = the feed URL requested (one per row); fields = the entry
+inventory columns (source,entry_index,title,link,published,updated);
+chunk_count = 1 (single GET per feed); captured_at, file, sha256,
+row_count as specified in §Census. No cell left blank.
