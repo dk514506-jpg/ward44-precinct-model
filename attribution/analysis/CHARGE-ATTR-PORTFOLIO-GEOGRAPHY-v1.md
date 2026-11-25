@@ -121,3 +121,40 @@ checkpoints are the resume surface.
 
 ## Cost gate
 GOAT-billed cmd lane, session persisted (--no-session prohibited). Turn cap: 30.
+
+## AMENDMENT-1 (judge folds A-GEO/A-BASE/A-DETERM/A-CRS + minors; 2026-11-25)
+Judge context: reviewed the pre-withdrawal text; A-D3-INPUTS and A-CROSSWALK
+are VOID here (D3 withdrawn) — their factual findings are RECORDED, not
+folded: the legacy crosswalk EXISTS (tables/crosswalk_legacy_to_2023.csv,
+1b-gated, sha eb4a1f0083c82996eebf7a3edd2894a3ede7bef0c7a51baf2fd15c1414740cf9,
+73 rows, 41/41 legacy precincts, weight-sum dev 4.5e-13) and ballot-measure
+per-precinct returns EXIST (tables/bch_2024_w44_post.csv, 21 precinct rows +
+referenda_2026_*). Both feed the FUTURE target-sheet charge after the
+principal's math brainstorm — named here so that charge inherits pinned
+inputs instead of re-discovering them.
+
+A-GEO (MAJOR, folded): A0 probe records python version + import/version for
+geopandas, shapely, pyproj. geopandas absent + shapely present → D1 proceeds
+shapely-only (prepared-geometry/STRtree PIP — a real geometry library, not a
+hand-rolled fallback). NOT-DONE only if BOTH absent. The claim "geopandas
+available" is unverified and no longer relied on.
+
+A-BASE (MAJOR, folded): precinct universe DECLARED per deliverable — D1
+rollup + choropleths are CITYWIDE over the in-bbox geocoded set with an
+in_ward44 flag from M4-ward44-boundary.geojson and counted non-ward
+exclusions (R2); D2's precinct columns inherit D1's assignment. The
+withdrawn D3's W44-21-precinct base clause leaves with it.
+
+A-DETERM (MAJOR, folded): render determinism defined — the BINDING gate is
+every CSV byte-identical on re-run; PNGs are rendered with metadata
+suppressed (savefig(..., metadata={'Software': None, 'Creation Time': None}))
+and any residual PNG diff is reported with a metadata-vs-pixel attribution,
+never treated as data non-determinism.
+
+A-CRS (MAJOR, folded): the 10 m approx-boundary distance test is computed in
+projected CRS EPSG:26916 (Illinois East), tolerance fixed at 10.0 m; the PIP
+itself may stay in geographic coordinates. Distance in degrees is prohibited.
+
+A-MANIFEST (MINOR, folded): a source-manifest row is appended for the
+deliverable set (row id PORTGEO-CAP, schema as dossier-2e/slices/
+source_manifest.csv) listing every output file + sha.
