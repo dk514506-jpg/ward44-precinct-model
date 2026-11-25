@@ -220,3 +220,25 @@ re-emit fenced matches); W-3 — no edge/node annotation with E22 block-group/pi
 associations (ECOLOGICAL-ASSOCIATION ONLY; the controlled null t=-0.015, p=0.988 MUST NOT be
 re-interpreted as entity signal). (d) Census: close file carries a TOTALITY table — per excluded
 artifact: gated row count, gate commit, one-line reason (CITE / WALL / DUPLICATE / DERIVED-SIBLING).
+
+
+## AMENDMENT-3 (OOM recovery, 2026-11-25 — resume contract)
+The v1 build seat was OOM-KILLED by the user-slice memory cgroup
+(CONSTRAINT_MEMCG at ~4.1GB anon-rss; kernel log verified) — an
+infrastructure death, not a work failure. Survivors at disk:
+`attribution/analysis/linkage-graph/` nodes.csv (43,767 rows), edges.csv
+(100,986 rows), build_linkage_graph.py, close (Checkpoint 1 done: A0 +
+precondition PASS + 10/10 input shas verified).
+- RESUME CONTRACT: sha-verify the existing build script; the seat AUTHORED
+  it and may amend it. REQUIRED mechanism fix: chunked/streaming execution —
+  pandas read_csv with chunksize, incremental node/edge writes, peak RSS
+  kept well below the cgroup limit; never hold the full join space in
+  memory at once.
+- REBUILD from scratch is correct (CPU cost ~52s; the partial outputs are
+  deterministic intermediates, not trusted state). Do NOT resume-append into
+  the partial CSVs; overwrite.
+- Checkpoint cadence unchanged; after the rebuild, run the determinism
+  re-run (clean-dir byte-identical) as the acceptance requires.
+- Memory discipline applies to the determinism re-run as well.
+- All AMENDMENT-2 terms (cite-and-exclude, W-1/W-2/W-3, TOTALITY census)
+  verbatim.
