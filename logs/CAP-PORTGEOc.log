@@ -1,0 +1,16 @@
+Charge executed. Verdict: **GEOGRAPHY-CLEAN**.
+
+**A0** — Cited the seat-1 sha table (8/8 inputs + 2 geometry sources MATCH) with a HEAD note (`05aed1f`→`8e85610`, inputs content-addressed, unaffected); no PRECONDITION-FAIL-STOP.
+
+**The 939-within-10 m adjudication (first deliverable, before anything else)**
+- Reproduced exactly: 3,284 assigned, **939 ≤10 m**. Full decile curve (p0 4.52 m → p50 69.8 m → p100 381.6 m) recorded.
+- The band is not a density curve: 919 of 939 sit at **6.374 m, std 0.013 m** across 152 precincts, always perpendicular to the boundary. A uniform-random control gives 3.2 % <5 m; observed is 0.09 %.
+- **Ruled NOT a projection slip** (EPSG:26916 metres verified, axis-swap 0, union area 598.4 km²) and **not random density** — a rigid ~6.37 m address-point↔street-centerline offset. 10.0 m tolerance retained; all 939 assigned-and-flagged APPROX-BOUNDARY; the ruling is carried verbatim in `pip_audit.csv` on every one of the 939 rows.
+
+**D1** — `precinct_rollup.csv`, 1,291 precincts (full universe): 271 DATA / 1,020 NO-DATA; $461,887,549.00 assigned of $661,124,417.00 citywide (unassigned $199,236,868.00 reported, never forced); 36 precincts in Ward 44. Two choropleths, both vision-checked (legends, grey NO-DATA, denominators, legible boundaries).
+
+**D2** — `practitioner_geography.csv`, 528 practitioners = 401 overlap + 127 by-owner-only (never merged); 27,818/27,818 owner strings joined exactly; 389 operate in ≥2 precincts. Max spread 139 (the blank-name `' | '` bucket — flagged factually) and 100 among named practitioners (MORAN); verbatim owner lists in `maxspread_owner_list.txt`. Decision columns are `_nonadditive` with the note carried.
+
+**Determinism** — clean-dir re-run: all four text outputs **and both PNGs byte-identical**. Manifest appended (7 `PORTGEO-CAP` rows). Only tracked change is the manifest append; inputs untouched; no commits, no deletions.
+
+One reported-not-acted observation: the gate appendix's "270 out-of-bbox" measures 530 under the M2-extent bbox (303 IL-ZIP + 220 out-of-state + 7 unclassified); recorded in the close, not reconciled away.
