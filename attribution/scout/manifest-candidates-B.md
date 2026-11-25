@@ -355,3 +355,115 @@ curl -c jar -b jar -A "$UA" 'https://crs.cookcountyclerkil.gov/Document/Detail?d
 ```
 
 ---
+
+## E10 — COURT DOCKETS (Cook County Circuit Court public case search)
+
+**VERDICT: PROBED** (access path, search surface, and bot protection measured).
+Sub-item **name-search execution** is **SCOUT-BLOCKED** — Google reCAPTCHA on
+submit + F5 WAF tarpit after 3 attempts (trail at end). Not a silent skip.
+
+### Host landscape (measured)
+| host | role | measured result |
+|---|---|---|
+| `casesearch.cookcountyclerkofcourt.org` | **public** Online Case Search | F5 BIG-IP ASM in front; plain HTTP → "Request Rejected" (see WAF below); **real browser passes the JS challenge** and renders the app |
+| `cccportal.cookcountyclerkofcourt.org/CCCPortal` | Tyler Odyssey "CCC Portal" | **NOT public** — page text: registration is *"for justice partner and illinois-licensed attorneys use only … PLEASE DO NOT REGISTER"*. Ruled out as a public lane. |
+| `www.cookcountyclerkofcourt.org/online-case-information` | info landing | 200; links to the casesearch host; states the on-line service is a public "electronic docket … brief summaries of court documents and court events" and is **not the official record** |
+
+### Public search surface (rendered via headless Chrome)
+Landing `Default.aspx` (title "Online Case Search | Clerk of the Circuit Court
+of Cook County") exposes **eight modules** (measured hrefs):
+`CivilCaseSearchAPI.aspx`, `CountyCaseSearch.aspx`, `CourtCallSearch.aspx`,
+`ProbateDocketSearchAPI.aspx`, `ProbateWillSearchAPI.aspx`, `TrafficSearch.aspx`,
+`MortgageForeclosure.aspx`, `UnclaimedSearch.aspx` (+ Child Support Check,
+Naturalization Declaration of Intention, Surplus in the nav).
+
+### Civil / Law / Chancery / Domestic — the module that matters for LLC principals
+`CivilCaseSearchAPI.aspx` (measured DOM):
+- **Division dropdown** `ctl00$MainContent$ddlDatabase` — options (from page text):
+  - **Chancery** — mortgage, foreclosure, injunctions, mechanics liens
+  - **Domestic Relations / Child Support** — divorce, custody, paternity
+  - **Civil** — personal injury / contract under $30K, **evictions, housing**,
+    garnishments, small claims
+  - **Law** — personal injury / contract over $30K, malpractice, attorney codes
+- **Search-type radios** `ctl00$MainContent$rblSearchType`:
+  `value="CaseNumber"` (default, checked) and **`value="Name"`** (its
+  `onclick` fires `__doPostBack('ctl00$MainContent$rblSearchType$1','')` — the
+  Name field set is revealed by an ASP.NET postback, not a static page).
+- Case-number field `ctl00$MainContent$txtCaseNumber` (maxlength 20).
+- **Bot gate: `g-recaptcha-response` textarea present** → the submit is gated by
+  Google reCAPTCHA. Submit button `ctl00$MainContent$btnSearch`
+  (`value="Start New Search"`).
+
+### Bot protection (measured)
+- **F5 BIG-IP ASM**: plain `curl` (even with a real Chrome UA + full browser
+  headers) → HTTP 200 body `Request Rejected` (244 B), `Set-Cookie: TS130c30f9…`,
+  "support ID" — i.e. the WAF, not the app. Same for `/robots.txt`.
+- The ASM serves a **JS challenge** (injected `document.referrer` getter +
+  obfuscated `Oj.Li_` challenge blob). A one-shot `google-chrome --headless
+  --dump-dom --virtual-time-budget=12000` **passes it** and returns the real app
+  DOM. CDP-driven headless with a held connection did **not** clear it (title
+  stayed `Request Rejected` at 11 s and 26 s).
+- After ~4 renders the host began **tarpitting** (a repeat `--dump-dom` hung past
+  its 12 s budget) → **stopped all probing there** per "never hammering".
+
+### ASP.NET WebForms mechanics a capture seat must replay (S-A4)
+- `<form method="post" action="./" id="ctl01">`; hidden `__VIEWSTATE`,
+  `__VIEWSTATEGENERATOR`, `__EVENTVALIDATION`, `__EVENTTARGET`,
+  `__EVENTARGUMENT`, `__LASTFOCUS`.
+- Postbacks are field-name-scoped: `ctl00$MainContent$rblSearchType`,
+  `ctl00$MainContent$ddlDatabase`, `ctl00$MainContent$txtCaseNumber`,
+  `ctl00$MainContent$btnSearch`.
+- Search state is **server viewstate**, not URL params — there is no GET
+  `?q=` result URL to bookmark; results come back from the same POST.
+- Session tokens: `ASP.NET_SessionId` + `BIGipServer…` + `TS…` (WAF) cookies;
+  a capture seat must keep **one cookie jar** across GET → postback → results,
+  and re-solve the WAF JS challenge in a real browser when cookies expire.
+
+### Assessment against the E10 questions
+1. **Access path:** established (browser-required; modules + civil form fields
+   named above). A capture seat can follow it without rediscovery for the
+   **Case Number** lane.
+2. **Name-search availability:** the UI **declares** a Name search (radio
+   present, triggers postback). Its **field set was not rendered** (postback
+   needs the WAF-cleared session; CDP run failed the challenge) → see AMBIGUITY.
+3. **Entity-string feasibility (LLC principals):** **cannot be confirmed.** If
+   the Name form is person-shaped (Last/First/Middle, the common Cook County
+   pattern), an LLC string will not fit cleanly; a business-name field would be
+   required. Unverified — flagged, not assumed.
+4. **Party names without payment:** **not verified** (no search executed;
+   submission is reCAPTCHA-gated). The info page only states the electronic
+   docket carries "brief summaries of court documents and court events". Do not
+   assert party-name exposure until a human/browser session runs one lookup.
+5. **reCAPTCHA:** present on the Civil submit → **automated name search is not
+   feasible** for a scout/capture seat without CAPTCHA solving. This is the
+   binding constraint on this item.
+
+### AMBIGUITIES
+- **Name-form field set unrendered** (postback + WAF). Whether a
+  business/organization name field exists is the deciding fact for entity-string
+  search and is **unmeasured**.
+- **Party-name display in results unverified** — no executed search.
+- WAF behavior is **stateful/tarpitting**: a seat must throttle hard
+  (single browser session, human-like pacing) or it will be shut out.
+- `casesearch` is a WebForms app with **no documented API**; any capture is
+  browser-form automation, inherently fragile.
+
+### Attempt trail — name-search execution (bounded, stopped at 3)
+1. `curl` GET (real UA, full headers) → `Request Rejected` (F5, 244 B).
+2. Headless `--dump-dom` (12 s virtual time): landing + `CivilCaseSearchAPI.aspx`
+   rendered → confirmed modules, division list, CaseNumber/Name radios,
+   `g-recaptcha-response`. (This is the successful probe the findings rest on.)
+3. CDP-driven headless to click the Name radio: challenge never cleared
+   (`Request Rejected` at 11 s/26 s); follow-up `--dump-dom` tarpitted past
+   budget. **Stopped; no further requests to the host.** The reCAPTCHA on submit
+   is the hard gate regardless.
+
+### Verdict detail
+- **PROBED:** host choice (public vs restricted), module list, civil division /
+  search-type map, WebForms field names, WAF+challenge behavior, reCAPTCHA
+  presence, session-cookie requirement.
+- **SCOUT-BLOCKED (sub-item):** executing a Name search / observing result
+  party-name display — blocked by (a) reCAPTCHA submit gate and (b) WAF tarpit;
+  trail above.
+
+---
