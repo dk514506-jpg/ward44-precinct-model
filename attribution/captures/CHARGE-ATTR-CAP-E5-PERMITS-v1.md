@@ -24,7 +24,7 @@ character.
   = 387,265.
 - Ward filter path (measured): `$where=ward = 44` (number field).
 - Size anchor (stored precedent slice): 2,010-row demolition slice ≈ 289
-  B/row for 16 columns → this charge's ~49-column ward-scoped select is a
+  B/row for 16 columns → this charge's 46-column ward-scoped select (A-COLCOUNT) is a
   small fraction of the 853,832-row corpus. pin_list is sparse — NOT a
   primary join key; the address triple + lat/lon are the geographics.
 
@@ -105,3 +105,8 @@ target-file line count, plus T1 metering lines (`usage-turns:`,
 
 ## Cost gate
 GOAT-billed cmd lane, session persisted (--no-session prohibited). Turn cap: 25.
+
+## AMENDMENT-1 (judge fold A-COLCOUNT, cosmetic, 2026-11-25)
+The size-anchor paragraph said ~49 columns; the operative select list, page
+template, and census all say 46 (16 core + 30 contact). 46 is correct and
+now stated everywhere.

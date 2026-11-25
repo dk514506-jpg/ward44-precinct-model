@@ -4,6 +4,9 @@ STATUS: STAGED — dispatch awaits the principal's explicit order naming this
 launch. This file is the seat prompt body; it begins with a non-`---` text
 character.
 
+## Working directory (A-CWD-REC)
+Every action runs from `/home/greenknight/ward44-model`.
+
 ## Scope note (principal-approved items)
 This charge executes approved suggestions **1 (dealings map), 2 (committee
 profile), 3 (recipient-side money), 4 (donor-to-dealings join), 7 (license
@@ -43,12 +46,19 @@ legal_name/doing_business_as_name, an E2 `recipient`, or an owner-class
 string and an E6 title-extracted entity string creates an edge labeled
 NAME-EXACT-WEAK. Weak is part of the label in every output row — a name
 match is never reported as identity.
-R2 ADDRESS-EDGE: E6 titles are parsed for street addresses with the
-mechanical regex `(\d{2,5})\s+([NSEW])\s+([A-Z ]+? ST|AVE|RD|BLVD|DR|PKWY|CT|PL|TER|CIR)`;
-the extracted triple (number, direction, street) is matched against E3's
-`address` (parsed to the same triple shape, case-insensitive) — a match is
-an edge labeled ADDR-EXACT. Extraction failures are counted and reported,
-never guessed.
+R2 ADDRESS-EDGE (AMENDMENT-1 A-REGEX — re-specified after the judge
+measured the prior regex at 0/318 matches): E6 titles are parsed for street
+addresses CASE-INSENSITIVELY with separate groups — optional period after
+the direction letter; street-name and suffix as SEPARATE groups; suffix
+vocabulary covering abbreviated AND spelled-out forms (St/Street,
+Ave/Avenue, Rd/Road, Blvd/Boulevard, Dr/Drive, Pkwy/Parkway, Ct/Court,
+Pl/Place, Ter/Terrace, Cir/Circle). A printed SUFFIX-NORMALIZATION MAP
+(Road→RD, Avenue→AVE, Street→ST, …) is applied to BOTH the E6 triple and
+the E3 address triple before the ADDR-EXACT comparison (both sides
+normalized identically). The exact regex and the map are printed in the
+close file. Extraction failures and no-pattern titles are counted and
+reported, never guessed. (Judge feasibility probe: 210/318 titles match
+the relaxed form.)
 R3 DATE WINDOW: D3's co-occurrence windows are printed mechanical rules:
 gift within ±90 days of a sponsored matter's `introductionDate` (and, as a
 second unfiltered column, ±365 days). Every row ships both flags; no
@@ -62,12 +72,12 @@ file. Amounts, dates, addresses, record numbers, mechanism labels. The
 juxtaposition speaks; the editorial layer is the principal's. Do not grep
 or enumerate banned stems in the close file — state that the facts-only
 scan ran and the hit count.
-R6 NO identity resolution: near-miss names, variants, and cross-source
+R6 (AMENDMENT-1 A-NORM) NO identity resolution: normalized (for D4's three-way zero rule) = case-folded + whitespace-trimmed, per R1. NO identity resolution: near-miss names, variants, and cross-source
 same-strings are carried as separate nodes with their edge labels. No
 merging, no 'same person' claims, no beneficial-owner inference.
 
 ## Deliverables (all under attribution/analysis/lawson-record/)
-D1 `dealings_map.csv` — one row per E7 sponsored matter:
+D1 `dealings_map.csv` — one row per E7 sponsored matter (AMENDMENT-1 A-SPONSORCOL: `filingSponsor` carried verbatim as a column; its value-count distribution printed in the census):
 `recordNumber,title,introductionDate,fileYear,status,controllingBody,
 is_tif_agreement (recordNumber ∈ E6 list),extracted_address,
 address_parse_ok,attachment_link_count (from e6-attachment-links.csv)`,
@@ -96,9 +106,11 @@ strings): count, distinct legal_name count, distinct address count; plus
 Plus `build_lawson_record.py` (deterministic) and the close file
 `close-lawson-record.md`.
 
-## Determinism check
-Re-execute build_lawson_record.py from a clean copy; all outputs
-byte-identical (both sha sets recorded).
+## Determinism check (AMENDMENT-1 A-SORT)
+Every output CSV is written in a stated canonical sort order (sorted by its
+first key column, then remaining columns ascending). "Clean copy" means a
+clean OUTPUT directory with the inputs unchanged. Re-execute
+build_lawson_record.py; all outputs byte-identical (both sha sets recorded).
 
 ## First action (A0 baseline)
 Close file records git HEAD (full sha) + full `git status --short` first.
@@ -145,3 +157,13 @@ the next deliverable boundary.
 ## Cost gate
 Compute-only, GOAT-billed cmd lane, session persisted (--no-session
 prohibited). Turn cap: 35.
+
+## AMENDMENT-1 (judge folds, 2026-11-25)
+- A-REGEX (MAJOR, folded above into R2): the original suffix-alternation
+  regex matched 0/318 titles (judge-measured); re-specified as above.
+- A-SPONSORCOL (folded above into D1): filingSponsor column + census
+  distribution (42 distinct values, Lawson 137/367 per the judge's measure).
+- A-CWD-REC: Working directory — every action runs from
+  /home/greenknight/ward44-model.
+- A-SORT (folded above into Determinism check).
+- A-NORM (folded above into R6).
