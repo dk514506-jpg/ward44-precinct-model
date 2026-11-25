@@ -1,0 +1,20 @@
+Charge executed. Summary:
+
+**Phase A — discovery (4 bounded families, page size All):** LAWSON 10, LUCIANO 2, WARD 44 0 (empty, measured), 44TH WARD 6 → 18-row roster. Mechanical selection by id ascending picked 10, overflow 2 (41267, 41342).
+
+**Phase B — capture:** 10/10 detail HTMLs saved; 364 index rows enumerated. Window defined as current quarter (2026 Q4) + two prior (Q3, Q2). Only the two active committees had in-window D-2 filings:
+- 18257 Friends for Lawson → 2026 Q2 + Q3
+- 38699 Friends of Bennett Lawson → 2026 Q2 + Q3
+
+All 4 PDFs fetched through the live persisted Chrome session and verified `%PDF-` (0 failures, 0 retries needed). Every other committee's offered D-2s are older than 2026-04-01 and recorded OUTSIDE-WINDOW, not read as absence.
+
+**Artifacts** (all under `attribution/captures/`):
+- `isbe-committee-roster.csv` (18 rows) — sha `a5295819…dba09b9`
+- `isbe-filing-index.csv` (364 rows) — sha `59554123…cf37cb`
+- `isbe-filings/` — 10 detail HTML + 4 D-2 PDFs
+- `isbe-source-manifest.csv` — ISBE-CAP row appended
+- `isbe-close.md` — A0 baseline, roster, 10 per-committee checkpoints, census, YEAR-COVERAGE, observations
+
+**Notable mechanics findings (reported, not acted on):** `CommitteeDetail.aspx?CommitteeID=<n>` returns 200-but-error; the working page is the encrypted `ID=` link. `CDPDFViewer.aspx` serves `application/pdf` inline (no download event), so bytes were pulled via same-origin in-session fetch. A-1 itemized reports exist for active committees but were not captured (charge specifies D-2).
+
+**Verdict: ISBE-CAPTURE-CLEAN.** No purchases/logins, no git commits, no deletions; only the five named capture paths written.
