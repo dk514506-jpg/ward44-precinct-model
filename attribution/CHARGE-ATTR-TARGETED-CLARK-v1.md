@@ -14,12 +14,22 @@ stage: /home/greenknight/ward44-model/attribution/analysis/targeted-clark/
 model: moonshotai/kimi-k2.7-code (session/cookie-jar work; NOT the
   deepseek flash tier — fragile-browser-session lanes separate from
   API-pattern seats per the access-mode split)
-cap: 20 turns
+cap: 25 turns (amendment A2 added Lane 3; budget raised accordingly)
 scope: ATTR-TARGETED-CLARK
 discovery_basis: scout manifests B (E8 CRS recipe, sha
   03e5f847..., full sha in close-scout-B.md) and C (E9(b) OpenCorporates,
   sha 2d4a3571a8a6f570e7bed2529f1727b5d5fe566a15da5b107e0c705b8f16cd1d) —
   CITE, do not re-probe the recipes.
+AMENDMENT RECORD (superseding version; prior shas retained as provenance):
+- v1 original sha 5eb8d68677f042de8a8c9840b5e2fc90dfeb34d945097253b469af1f26e5ff2e.
+- AMENDMENT-1 (2026-11-25, principal-approved): Lane 3 added (official-record
+  + permit-contact channel) after orchestrator discovery — ZBA minutes name
+  Clark Apartments, LLC as applicant on 463-19-Z (3839 N Clark, 5-story
+  9-unit) AND 239-21-S / 240-21-Z (3833 N Clark — a THIRD parcel not in the
+  two-pin picture); Chicago permit 100959101 shows OWNER-typed contacts on
+  the LLC's parcels; Chicago YIMBY covered the 2024 renovation. Lane 2
+  (OpenCorporates) status pre-set: principal has NO api token — the lane is
+  EXPECTED to close OPENCORP-NO-KEY; do not spend turns searching for one.
 
 ## PRIMARY OBJECTIVE
 Resolve, from free public records only, who stands behind CLARK APTS LLC /
@@ -88,16 +98,47 @@ name ships with its verbatim source line.
   every fact from it carries the source URL and retrieval date in the
   deliverable.
 
+## LANE 3 — OFFICIAL RECORD + PERMIT CONTACTS (added by AMENDMENT-1)
+- 3a ZBA MINUTES: retrieve the Chicago ZBA minutes PDFs containing cases
+  463-19-Z (3839 N Clark, Sept 2019 agenda) and 239-21-S / 240-21-Z
+  (3833 N Clark, June 2021 agenda) from
+  chicago.gov/content/depts/zlup/Administrative_Reviews_and_Approvals
+  (verified path family from the orchestrator's discovery search; record
+  each URL + sha). Extract every line naming the applicant/owner/agent —
+  attorney or agent names in ZBA files are PRINCIPAL LEADS (labeled
+  ZBA-AGENT, never auto-elevated to beneficial owner).
+- 3b LEGISTAR/eLMS: one bounded check via the City Clerk eLMS Legislation
+  API (manifest-B E6/E7 recipe) for legislation naming Clark Apartments —
+  record case ids + sponsors/agents verbatim. 3 bounded attempts max.
+- 3c PERMIT CONTACTS: Socrata ydr8-5enu @ data.cityofchicago.org (manifest-A
+  E5 recipe; contact_N_name/contact_N_type N=1..15 verified). Two
+  mechanical queries, recorded verbatim:
+  (i) contact-name search: `$where=contains(upper(contact_1_name),'CLARK
+  APARTMENTS') OR ... OR contains(upper(contact_15_name),'CLARK
+  APARTMENTS')` — every permit anywhere in the city naming the entity;
+  (ii) parcel-address search: `$where=ward=44 AND street_name='CLARK ST'
+  AND street_number IN (3833,3839,3841)`.
+  Capture: permit_, permit_type, issue_date, work_description, and for
+  EVERY contact slot N: contact_N_type + contact_N_name + city/zip. Rows
+  where any contact type is OWNER/APPLICANT and the name is an INDIVIDUAL
+  (not the LLC itself) are the highest-value principal leads — ship them
+  flagged PERMIT-INDIVIDUAL-CONTACT with the permit number, never as
+  conclusions.
+- Lane 3 stop conditions: 404/blocked on the PDFs -> declared trail; no
+  third-party scraping beyond these public documents.
+
 ## DELIVERABLES (stage directory)
 1. entity-resolution-clark.md — FACTS ONLY: per-lane verdicts (CRS-CAPTURED
    / CRS-BLOCKED; OPENCORP-RESOLVED / OPENCORP-NO-KEY / OPENCORP-COVERAGE-
-   EMPTY), verbatim source lines with doc numbers and retrieval dates, a
+   EMPTY; ZBA-CAPTURED / ZBA-BLOCKED; PERMITS-CAPTURED / PERMITS-BLOCKED),
+   verbatim source lines with doc numbers and retrieval dates, a
    RESOLUTIONS section covering BOTH entity strings (each variant gets an
    explicit search trail even if unproductive), and a MECHANISM-STATEMENT
    per link (deed-conveyance / trust-nominee / registry-officer / ptax-
    declaration). Zero characterization language.
-2. Raw evidence files: crs-resultbypin-<pin>.html/.txt captures and
-   opencorp-<company>.json, retained unmodified for the gate.
+2. Raw evidence files: crs-resultbypin-<pin>.html/.txt captures,
+   zba-<case>.pdf + extracted text, permits-<queryname>.csv, and
+   opencorp-<company>.json if reached, retained unmodified for the gate.
 3. Checkpoint cadence: stub the resolution file first; append per document.
 
 ## ACCEPTANCE (each with falsifier)
@@ -123,6 +164,12 @@ name ships with its verbatim source line.
 - A7: close marker "TARGETED-CLARK COMPLETE" last line of the resolution
   file; falsifier — absent (cap-killed seat: orchestrator completes the
   verification leg as LABELED RESCUE).
+- A8 (AMENDMENT-1): both ZBA case sets (463-19-Z; 239-21-S/240-21-Z) appear
+  either as captured PDFs with extracted applicant/agent lines or as an
+  explicit per-attempt blocker trail; falsifier — a case named in this
+  charge with neither capture nor trail. The 3833 N Clark expansion is
+  RECORDED (as a third-parcel fact with its source line), never analyzed
+  beyond capture in this charge.
 
 ## NON-GOALS
 - No opens by the campaign's other owner strings, no bulk CRS, no document
