@@ -6,6 +6,17 @@ the first PROGRESS-* in this repo; subsequent phase closes overwrite this
 fixed path. History lives in ledger.md, dated HANDOFFs, gate records, and
 JOURNAL entries — not here.
 
+## 2026-11-25 session: E1 CAPTURE LEG 1 GATED PASS (aa64bbf)
+CHARGE-ATTR-CAP-E1-MAILING-v2 (STAGED → principal dispatch order → judge
+DISPATCH-READY 5/5 folds → single cmd GOAT seat, glm-5.3-flash) captured
+e1-mailing-address-supplement.csv: 457,565 rows == SLICE-B precedent exactly,
+header byte-match, distinct pin10 5,133, 11/11 chunks HTTP 200 / 0 retries,
+nulls 6,429 mail / 4,981 owner. T1 mid-run token metering carried in every
+checkpoint (projection peak 18.3/45 turns, no breach). Seat cost $0.0419
+(11 requests, ledger 0e864423). ADDRESS-level clustering is now UNLOCKED;
+next compute step is the cluster-collapsed portfolio table over
+owner_appeal_behavior + E1 mailing addresses — awaiting dispatch order.
+
 ## 2026-11-25 session: CHARGE-ATTR-TOP20-REDUCTIONS-v2 GATED PASS
 Seat cap-killed on its close leg after the build landed; orchestrator
 completed the close as a LABELED RESCUE (b91fedc). Amendment-1 invariants
