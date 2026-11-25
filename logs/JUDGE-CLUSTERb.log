@@ -1,0 +1,16 @@
+Done. I verified the folded charge and wrote the continuation verdict.
+
+**What I confirmed**
+- Reviewed text sha256 = `dc2ee333…6ba1e` — matches the pin (prior verdict had `6b2634b1…`, consistent with AMENDMENT-1 being folded in).
+- 3/3 spot-verifies reproduced my prior findings exactly:
+  - E1: 5,133 pins; 1,034 with ≥2 distinct latest-year keys; 165 all-empty / 221 entirely-empty-latest / 56 residual; 8 mixed-empty latest years, 0 with empty modal key.
+  - Reductions: 135,194 CERTIFIED rows, 0 duplicates; citywide 914,693,536.00; artifact pin-year sum 253,569,119.00; whole-pin error 1,095,189.00; reconcile target 661,124,417.00.
+
+**Fold dispositions** (`attribution/reviews/judge-verdict-cluster-portfolio-continuation.md`)
+- A1 — FOLDED-VERIFIED (modal-key tiebreak, lexicographic ties)
+- A2 — FOLDED-VERIFIED (NO-ADDRESS precedence; latest-empty fallback; no empty street cluster; multi-address across ALL rows; every pin gets cluster_id)
+- A3 — FOLDED-VERIFIED (pin10-YEAR exclusion, never whole-pin)
+
+All folds land verbatim and are mutually consistent (A2's precedence/fallback orders over A1; A2(c) governs R3's wording; A3 reaffirms R5). No OPEN items. Final line:
+
+DISPATCH-READY
