@@ -1,0 +1,11 @@
+Judge charge executed. Verdict written incrementally to `attribution/reviews/judge-verdict-e15.md` (header + 5-entry spot-verify ledger, then L1–L5, final line on disk exactly `DISPATCH-READY-WITH-AMENDMENTS`).
+
+Findings, in brief:
+
+- **L1 PASS WITH AMENDMENT A1** — cap 15 and single-capture no-chunk at 8,713 rows are sound (`$limit=50000` makes one page the short page; SIZE-GATE >20k unreachable at ~335 rows/yr). But the charge self-contradicts: discovery basis says "17 select columns per the locked sketch" while step 4 executes 21 — the locked RETR-1 sketch's 17 fields plus 4 unflagged native street components. Explicit enumeration keeps it executable; the wording must be reconciled and the addition flagged under cite-don't-re-decide.
+- **L2 PASS WITH AMENDMENT A2** — rows==E_t is genuinely two-sided and cross-checked (prior recorded verbatim, page sum, distinct id, sha256). Gap: upward drift is declared EXPECTED, downward drift vs the 8,713 prior is unaddressed — should be a REPORT-level revision signal.
+- **L3 PASS** — `respondents` (person names) kept raw verbatim, no owner/donor inference, facts-only wall intact.
+- **L4 PASS** — dispositions/codes censused as raw counts only; free-text and name columns captured but never characterized.
+- **L5 PASS** — three e15 outputs absent (no collisions), GOAT lane/session persisted, non-`---` first byte, no commits, 22u3-xenr and the rejected list correctly fenced off.
+
+All 5 spot-verifies MATCH: scout close (8,713/102, rejected list, RETR-1 lock), RETR-1 sketch, source-manifest schema resolves, E13E14 sibling convention, gate commit 70c61e1 exists.

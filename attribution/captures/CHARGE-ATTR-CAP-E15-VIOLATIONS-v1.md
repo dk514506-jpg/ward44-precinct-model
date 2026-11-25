@@ -30,14 +30,18 @@ Every action runs from `/home/greenknight/ward44-model`.
    capture time (call it E_t). Scout says 8,713 as of 2026-11-25; daily
    cadence means E_t may drift upward — that is EXPECTED and fine: the
    acceptance comparison is against E_t, with the scout figure recorded as
-   the prior. Paginated rows must equal E_t exactly (ROW-DELTA-STOP
+   the prior. AMENDMENT-1 A2: E_t BELOW the scout prior 8,713 is NOT
+   expected drift — record both figures verbatim and REPORT as a revision
+   signal; do not silently accept. Paginated rows must equal E_t exactly (ROW-DELTA-STOP
    otherwise, both figures verbatim).
 4. Capture: `$where=ward=44`, `$select=` the 17 locked columns
    (id,docket_number,nov_number,address,street_number,street_direction,
    street_name,street_type,ward,issuing_department,hearing_date,
    case_disposition,imposed_fine,admin_costs,last_modified_date,
    violation_date,violation_code — plus violation_description,respondents,
-   latitude,longitude = 21 columns total), `$order=:id&$limit=50000&$offset`
+   latitude,longitude = 21 columns total; AMENDMENT-1 A1: 21 = the locked 17
+   + 4 native address-component fields (street_number, street_direction,
+   street_name, street_type) — flagged addition to the LOCKED sketch), `$order=:id&$limit=50000&$offset`
    paginate until short page. Single capture, no chunking (size gate: any
    count > 20,000 = SIZE-GATE-STOP, both figures verbatim, capture nothing).
 5. Retry ladder: 15s/60s; third failure = STOP with the blocker recorded.
