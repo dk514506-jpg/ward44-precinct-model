@@ -1,0 +1,20 @@
+CHARGE-ATTR-NAMES-REGISTER-v1 executed — verdict **REGISTER-CLEAN**.
+
+**BUILD GUARD**: `register-counts.csv` was the first deliverable written. Max per-role distinct-name count was OWNER 39,209 — far under the 500k COUNT-STOP, so the build proceeded in pinned role order with a checkpoint after each role.
+
+**Deliverables** in `attribution/analysis/names-register/`:
+
+| file | sha256 | size |
+|---|---|---|
+| `register.csv` | `c9ef57af…` | 1,863,421 rows × 161 cols, 1.09 GB |
+| `register-index.csv` | `d29180cc…` | 67,538 distinct names |
+| `register-counts.csv` | `7efe207e…` | 8 role classes |
+| `register-close.md` | `c31ad499…` | A0 + verbatim scope/walls + censuses |
+
+Wave-manifest row `NAMES-REGISTER` appended (appears exactly once).
+
+**Census**: OWNER 1,631,096 / PRACTITIONER 125,377 / DONOR 187 / LOBBYIST-CLIENT 22,467 / LOBBYIST 9,315 / RESPONDENT 17,044 / TRUSTEE 257 / CONTACT-APPLICANT 57,678.
+
+**Verification**: 0 missing citations, 0 sha mismatches, 0 duplicate `(name, role, source_row_ref)` keys, 0 blank names, 0 out-of-class roles, censuses match `register-counts.csv` exactly, and both outputs are byte-identical on a full re-run. 1,413 same-string-different-role names are listed side-by-side in the index, unmerged. `recipient` was dropped per the exclusion; no commits, HEAD unchanged.
+
+Five off-manifest findings are **reported, not acted on** in the close — most notably the volume came in at 1,863,421 rows versus the judge's ~950k estimate, because the pinned (pin10, year) join fans 405,582 appeal rows out over co-owners (mean 3.02/pin-year); the COUNT-STOP keys on distinct-name count, which was not approached.
