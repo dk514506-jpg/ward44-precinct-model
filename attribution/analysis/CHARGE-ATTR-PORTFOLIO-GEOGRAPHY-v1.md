@@ -3,8 +3,11 @@
 STATUS: STAGED — dispatch awaits the principal's explicit order naming this
 launch. Seat prompt body; begins with a non-`---` text character.
 
-## Scope (principal-approved items 5, 6, 8 — one charge, one access mode)
-All three items are pure computation over GATED artifacts. No network, no
+## Scope (principal-approved items 5, 6 — one charge, one access mode; item 8
+## (target-sheet four-factor refresh) WITHDRAWN by the principal 2026-11-25
+## pending a math brainstorm — it lives in the repo history and returns as a
+## separate charge after the weighting conversation)
+Both items are pure computation over GATED artifacts. No network, no
 new retrieval, no characterization. Output tree:
 `attribution/analysis/portfolio-geography/`.
 
@@ -44,7 +47,7 @@ Mechanical, facts-only:
    co-owner aggregates carried verbatim per its census), owner-string count.
 3. Legacy-geography note: all joins are to 2025 precincts; no pre-2025
    return is blended without the crosswalk (out of scope here — returns
-   joins live in the target sheet, D3).
+   joins live in the withdrawn target-sheet charge).
 4. Deliverables: `precinct_rollup.csv` (one row per precinct:
    precinct_id, pin10_count, cluster_count, reduction_certified_dollars,
    owner_string_count), `pip_audit.csv` (per-cluster: matched/match_status,
@@ -76,32 +79,6 @@ Mechanical, facts-only:
    >=2 precincts; the max-spread practitioner by distinct_precincts with
    their owner list verbatim.
 
-## D3 — TARGET-SHEET FOUR-FACTOR REFRESH (item 8)
-Mechanical refresh of the four factors over the NEW data, on the 2025
-precinct base. This is a TABLE, not a strategy document — the weighting
-itself stays with the principal; this charge ships UNWEIGHTED factor
-columns and prints every rank driver:
-1. Persuadability (election history): from the gated stage-2 returns files
-   (`verified/stage-2/E1-2023-aldermanic-w44.csv` + mayoral/GE files as
-   present on disk) — per-precinct contest columns, turnout, movement.
-   LEGACY-geography elections are flagged, never blended (skill ruling);
-   if the 2013-2022 crosswalk is absent from disk, those contests ship as
-   NOT-JOINABLE rows, never approximated.
-2. Mobilization value (issue-Yes with soft turnout): if ballot-measure
-   per-precinct returns exist on disk, join them; if absent, the column
-   ships NOT-DATA — never improvised from demographics.
-3. Reachability: precinct counts of geocoded OWNER clusters (from D1) +
-   practitioner precincts (from D2) + institution/reachability columns
-   ONLY if they already exist in gated stage artifacts; otherwise NOT-DATA.
-4. Cost (density/walkability): from gated census/shapefile artifacts only;
-   else NOT-DATA.
-- Deliverable: `target_sheet_refresh.csv` — one row per 2025 precinct;
-  every factor column carries a VALUE or the literal NOT-DATA token; a
-  `rank_drivers` column names which columns produced any ordering shown.
-  NO overall ranking column is emitted (weighting = principal's call);
-  if the principal's prior weighting exists in a gated artifact, reproduce
-  it as a SEPARATE clearly-labeled column with its source sha.
-
 ## R walls (verbatim)
 R1: facts only — no characterization of owners, donors, practitioners, or
 the alderman anywhere in the deliverables. R2: flag-not-filter — every
@@ -124,7 +101,7 @@ After each deliverable: rows written, columns, usage-turns / usage-estimate
 
 ## Census
 sha256 of every deliverable; per-file row counts; PIP audit counts
-(assigned / APPROX / out-of-bbox / no-match); NOT-DATA column census for D3;
+(assigned / APPROX / out-of-bbox / no-match).
 determinism: re-run the build script to a clean output dir and report
 byte-identical or the diff.
 
