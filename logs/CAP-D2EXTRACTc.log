@@ -1,0 +1,18 @@
+**D2-EXTRACT-CLEAN.** The charge is complete under AMENDMENT-1.
+
+What I did:
+- **A0 + resume verification** — HEAD `0e7ae94`, recorded full `git status --short`, re-verified the four input PDFs against the charge hashes (all match), confirmed `pdftotext 24.02.0`, and byte-verified the prior seat's four text files against fresh scratch re-extraction (all four `cmp`-clean, so I did not re-run extraction).
+- **Parse spec** quoted verbatim from the PDFs' own headers, including their misspelling **AGGRAGATE**.
+- **Parser** for Schedule A Part 1, per-page blocks. Fixed two real traps: blank lines can occur *inside* a block (Marsalek redaction blocks, which orphaned 3 rows until fixed), and donor names are single-line (the only non-address second lines are `Redaction Requested` / `One Unlisted`).
+- **Reconciliation** — both printed figures quoted verbatim per PDF with delta:
+  - 38699 Q2: parsed **$91,100.00** = 1a **$91,100.00** = Part-1 **$91,100.00**, delta $0.00
+  - 38699 Q3: parsed **$57,500.00** = 1a **$57,500.00** = Part-1 **$57,500.00**, delta $0.00
+  - 18257 both quarters: 0 rows, 1a **$0.00**, delta $0.00 (no Schedule A; the $9,000 is Schedule C debt — reported, not compared)
+- **Deliverables** (committee-separated, verified unmixed, 187/187 raw lines exact):
+  - `isbe-d2-38699-contributors.csv` — 187 rows, 150 distinct donors
+  - `isbe-d2-18257-contributors.csv` — header-only (0 contributions)
+  - `isbe-d2-extract-census.csv`
+  - `isbe-d2-close.md` with A0, parse spec, checkpoints, reconciliation, census, hashes, verdict
+- **Manifest** — appended the one permitted row to `isbe-source-manifest.csv` (+1 line, existing rows untouched).
+
+0 parse_ok=0 rows, 0 cross-committee leakage, no network, no commits, no deletions.
