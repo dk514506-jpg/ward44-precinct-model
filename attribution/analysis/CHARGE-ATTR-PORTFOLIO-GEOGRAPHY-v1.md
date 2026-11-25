@@ -158,3 +158,19 @@ itself may stay in geographic coordinates. Distance in degrees is prohibited.
 A-MANIFEST (MINOR, folded): a source-manifest row is appended for the
 deliverable set (row id PORTGEO-CAP, schema as dossier-2e/slices/
 source_manifest.csv) listing every output file + sha.
+
+## AMENDMENT-2 (continuation, 2026-11-25)
+- Turn cap raised 30 → 60. First seat cap-killed at 30 mid-D1 validation.
+- PRE-VERIFIED AT A0-B (cite, don't re-probe): ALL eight precondition shas
+  MATCH (table in close-portfolio-geography.md stands); geopandas 1.2.0 /
+  shapely 2.2.0 / pyproj 3.8.0 verified on ~/miniconda/bin/python — full
+  geopandas lane, A-GEO discharged.
+- RESUME CONTRACT: re-run the PIP build (no build script survived the cap
+  kill; the run is cheap), then FIRST deliverable = the 939-within-10m
+  ADJUDICATION: print the full distance distribution (deciles + counts),
+  state both readings (projection slip vs genuine urban density), rule by
+  the A-CRS mechanism (EPSG:26916, 10.0 m) with the distribution as
+  evidence, and carry the ruling verbatim into pip_audit.csv as a
+  `distance_ruling` column note before writing any other deliverable. All
+  original terms (walls, NOT-DATA vocabulary, vision checks, determinism)
+  verbatim.
