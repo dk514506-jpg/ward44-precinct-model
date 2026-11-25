@@ -1,0 +1,10 @@
+Executed the charge verbatim. Verdict: **CLUSTERS-CLEAN**.
+
+- **Inputs:** all four sha pins verified before build and re-verified unmodified after (e1 `e1269fca…`, owner_year `ba217009…`, reductions `525c5ef3…`, artifact-register `f355e8b9…`); rows 457,565 / 407,797 / 405,582 / 7.
+- **Deliverables** in `attribution/analysis/cluster-portfolio/`: `build_cluster_portfolio.py`, `pin10_cluster_map.csv` (5,133 rows), `cluster_portfolio.csv` (4,042 rows = 4,041 address clusters + NO-ADDRESS group), `multi_address_register.csv` (41,135 rows), `no_address_register.csv` (165 rows), plus the close file.
+- **Class census:** CLUSTERED 1,321 / SOLO-ADDRESS 3,647 / NO-ADDRESS 165 = **5,133**, zero unclassified. A1 modal/latest/lexicographic selection; A2(b) fallback handled the 56 latest-empty pins; NO-ADDRESS is its own reconciliation group ($311,005.00, never dropped).
+- **Reconciliation:** CERTIFIED total 914,693,536.00 − artifact 253,569,119.00 (7 rows, per-pin10-YEAR per A3) = 661,124,417.00; cluster sum 661,124,417.00; **delta 0.00**; excluded_pin_years total 7.
+- **R6 screen:** STREET 414 / NONE 3,628 clusters; 478 flagged owner strings of 39,209.
+- **Determinism:** clean-working-copy re-run byte-identical (`cmp` IDENTICAL; matching shas) for all four CSVs.
+
+No network, no commits, no deletions, no input modification; only the new `attribution/analysis/cluster-portfolio/` directory is untracked.
