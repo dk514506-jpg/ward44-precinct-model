@@ -1,7 +1,7 @@
 # BRIEF — Seat GT1 (giving-timeline analysis)
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-GIVING-TIMELINE-v1.md
-Charge sha16 pin: verify by sha256sum FIRST ACTION; the pin is the first 16
-hex of that output; mismatch = STOP and report NOT-DONE.
+Charge sha16 pin: verify by sha256sum FIRST ACTION; pin a5f026fe4af5143a (first 16 hex of the
+full sha256); mismatch = STOP and report NOT-DONE.
 
 Lane/billing (verbatim, record in your close): this seat runs on the cmd
 (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not
