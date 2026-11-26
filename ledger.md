@@ -214,3 +214,17 @@
 - PRODUCTION RUN (21 precincts + final interactive) = first FORMAL CHARGE per gating
   discussion; must wait for design-reference + alignment diagnosis + principal return.
 - All artifacts through 8b committed and pushed (github.com/dk514506-jpg/ward44-precinct-model).
+
+## T13-A capture (2026-11-26) — CAPTURE-GATE PASS
+- Seat/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan; session persisted; `usage.costUsd` sum 0.011021641 USD (22 records, ledger c6eea1e1-2d19-448c-b6cb-d573f4f81066).
+- Charge sha256 68fb5d1a63db93e11613fa4a0a6e1b58f5832e0e65b1605de02aa630a496c233 (pin 68fb5d1a63db93e1 verified); charge endpoint 404, same-dataset city portal used and DECLARED in close.
+- Artifact: attribution/captures/isbe-county-permits-v2/permits-ward44-v2.csv — sha256 def43f7c5a6ebfefb358b0ee3fc407f0238ce20cae7865579d7aae1ff5cb8329; 18,336 rows, 20 cols, ward=44 only; chunk log pre-written; byte-identical re-run; e5 overlap 18,336 permits with 0 cell mismatches (e5 byte-unchanged).
+- Gate: PASS — two-source count 18,336/18,336; delta 0; no non-44 rows; PINS reconciled (T1 turns=22/70 proj=24); analysis NOT run (Seat B).
+- Close: attribution/captures/isbe-county-permits-v2/close-t13A-capture.md
+- Orchestrator gate verification 2026-11-26: independent census + cell-level
+  reconciliation reproduce seat's claims (0 mismatches); session cost
+  measured 0.013701413 USD (seat declared 0.011021641 across 22 records —
+  both recorded); endpoint deviation (data.cityofchicago.org for 404'd
+  cookcountyil catalog host) DECLARED by seat, ACCEPTED (same dataset id as
+  frozen e5 provenance); close header corrected IN PROGRESS->COMPLETE by
+  orchestrator. GATE PASS — T13-B analysis seat authorized.
