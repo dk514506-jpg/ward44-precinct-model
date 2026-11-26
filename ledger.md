@@ -256,3 +256,22 @@
 - Cost measured $0.025196 (33 records; seat declared 0.022155 at close).
 - Orchestrator machine checks: census counter, manifest 0-unlisted/0-sha
   mismatch, chunk log 15/15, index lines 365. GATE PASS — SG-B authorized.
+## C3839 capture+dossier (2026-11-26) — GATE PASS
+- Timeline 21 provenanced rows: purchase 2016-06-01 (gated deed) ->
+  demolition app 2019-06-05/issued 2019-08-09 -> ZBA 2019-09 ->
+  new construction issued 2020-01-27 ($625K, GC Mangan Builders) ->
+  follow-on permits through 2024-10 (six-unit addition, $1.2M) ->
+  donations begin 2022-09-28 (first 38699 D-2 ever filed 2022-08-30),
+  8 certified Mangan rows, $4,500 total, recurring through 2026-06-23.
+- Outcome: DONATION-FOLLOWS-SERVICE. Baseline: SINGLE-CASE (no second
+  example in captured corpus — declared, not papered).
+- PREMISE CORRECTIONS (seat, verified by orchestrator): (1) all six
+  3839 N Clark permits ARE in e5 ward-44 capture (permit-era warding;
+  all six ids + 6 address rows confirmed at disk); (2) certified donation
+  set (8 rows/$4,500) supersedes orchestrator provisional figures.
+- Machine checks: donations 8 rows sum $4,500; permits 6 rows + live
+  Socrata count(1)=6 two-source PASS; e5 six ids present; line-ref 366
+  verified verbatim; manifest shas 0 mismatch; cost measured $0.0331421
+  (39 records; seat declared 0.02948692 at close).
+- Note: donor corpus overlaps SG-A v2 corpus (same periods) — SG-B must
+  count once per period.
