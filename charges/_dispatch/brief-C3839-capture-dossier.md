@@ -1,3 +1,10 @@
+# EXECUTION DIRECTIVE (binding)
+You are an autonomous work seat. You EXECUTE with tools — you never
+summarize, describe, or acknowledge the brief. Your FINAL response is a
+one-line completion receipt only. If any instruction is unclear, make the
+reasonable interpretation and proceed. DO NOT reply with a restatement of
+these instructions under any circumstance.
+
 # BRIEF — Seat C3839 (capture + dossier)
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-CLARK3839-SERVICETODONATION-v1.md
 Charge sha16 pin: 55d3347b16936943 — verify the full sha256 of the charge
