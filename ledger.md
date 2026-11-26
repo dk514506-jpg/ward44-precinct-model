@@ -296,3 +296,27 @@
   permits; the honest shares are the UNPLACED-class counts, and the
   placement gap itself is a finding (wrecking permits are filed
   token-less). Coordinate/address inference deliberately not used.
+
+## SG-B analysis (2026-11-26) — CHARGE-ATTR-SERVICETOGIVE-SWEEP-v1 SEAT B
+- Seat/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan; session persisted; `usage.costUsd` 0.037431660 USD (74 records, ledger 34d220a0-fee4-4c9e-b369-c509242d4d7c) measured at close-authoring time. Charge sha256 0a00a3e108d6be8a578d574ad24f6bea9bc1c4d6768399eb74ae2ec712f06b33 (pin 0a00a3e108d6be8a verified FIRST ACTION).
+- Outputs: attribution/analysis/servicetogive/ — servicetogive-crosswalk.csv (481 rows; sha256 258d68282ffd770b2416ef55d182dd37c0106bf3f123ba7bde9f8048134f0282), donor-universe.csv (856 rows; sha256 63acba3aad803e5cba1e10ed49bf860d81a84e907b5bb8105747ae78c0c8c565), build.py (373 lines; sha256 7fad588dc4df1c59395ccb5eea4be1c55dcb47416f5a672b36749598f0a79454), close-report.md (marker DONE-SGB). Wave-manifest rows SGB-DONORS / SGB-CROSSWALK / SGB-SCRIPT appended.
+- Control PASS: 8 Mangan rows, $4,500, 2022→2026 sequence reproduced before any new-lead output; all nine baseline exact keys reproduced.
+- Census: 17 distinct 38699 periods, 856 receipt rows, $708,066.67 all-in; 265 individual / 205 corporate name keys (DEFINITION difference vs probe 241/23, not tuned); 39,048 service rows; 49 exact keys / 195 two-leg rows, 272 surname-unresolved rows, 14 one-lead-only rows.
+- Baseline contrast: committee 18257 has no Part 1 block in either text or PDF (0 parsed donor rows); all 481 rows classed INSUFFICIENT-COVERAGE.
+- PINS reconciled: T1 turns=74/80 proj=74; read-ordering (indices/manifests before texts; register.csv never loaded); batched command passes; write-first skeleton then appends; determinism byte-identical across two full builds; facts-only scan zero hits across both CSVs and the close.
+- Close: attribution/analysis/servicetogive/close-report.md — DONE-SGB.
+## SG-B analysis (2026-11-26) — GATE PASS
+- Cap death at 80 turns AFTER outputs+close complete (final verification
+  pass only); deliverables at disk with DONE-SGB marker.
+- Orchestrator adjudication: 'CONTROL FAIL' was the FIRST build's stale
+  marker; producing build CONTROL_OK=True 8/8 (re-run verified, crosswalk
+  byte-identical). Stale control-stop.txt REMOVED; close amended.
+- Results: donor universe 856 rows (265 individual / 205 corporate keys);
+  49 exact donor<->service keys; 195 TWO-LEG crosswalk rows (baseline 9
+  reproduced + e3/e6/e7 extensions); 14 ONE-LEAD-ONLY; 272
+  SURNAME-LEVEL-UNRESOLVED carried never merged; baseline contrast =
+  INSUFFICIENT-COVERAGE for all (committee 18257 corpus has zero itemized
+  Part 1 rows) — LAWSON-SPECIFIC claims NOT asserted.
+- Determinism: two consecutive builds byte-identical (orchestrator
+  reproduced). Cost measured $0.035463074 (70 records at close snapshot).
+- Mangan positive control: PASS (8/8 donations reproduced from parse).
