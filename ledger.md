@@ -215,6 +215,13 @@
   discussion; must wait for design-reference + alignment diagnosis + principal return.
 - All artifacts through 8b committed and pushed (github.com/dk514506-jpg/ward44-precinct-model).
 
+## Attribution — CLARK3839 service-then-donation seat (C3839, 2026-11-26)
+- C3839 capture+dossier: cmd/GOAT lane; charge sha16 55d3347b16936943 verified first action; DOSSIER-COMPLETE / TIMELINE-COMPLETE under attribution/analysis/clark3839/
+- Capture 1: 6 address-scoped 3839 N Clark permits (ydr8-5enu), two-sourced count(1)=6; capture 2 gated CRS chain cited, not re-fetched; capture 3: 17 committee-38699 D-2 periods (15 out-of-window fetched, 15/15 PDFs verified)
+- Certified donation record: 8 Mangan rows, $4,500 total; 2 provisional entries corrected (LTF Properties 9/13/2022, Lustig 10/28/2022); outcome DONATION-FOLLOWS-SERVICE; baseline SINGLE-CASE
+- Metering T1 turns=34/80 proj=34 (seat-observed); session usage.costUsd sum $0.02948692 (34 records) — measured, not estimated
+- Close: attribution/analysis/clark3839/close-clark3839.md (marker C3839-COMPLETE last line)
+
 ## T13-A capture (2026-11-26) — CAPTURE-GATE PASS
 - Seat/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan; session persisted; `usage.costUsd` sum 0.011021641 USD (22 records, ledger c6eea1e1-2d19-448c-b6cb-d573f4f81066).
 - Charge sha256 68fb5d1a63db93e11613fa4a0a6e1b58f5832e0e65b1605de02aa630a496c233 (pin 68fb5d1a63db93e1 verified); charge endpoint 404, same-dataset city portal used and DECLARED in close.
@@ -228,3 +235,24 @@
   cookcountyil catalog host) DECLARED by seat, ACCEPTED (same dataset id as
   frozen e5 provenance); close header corrected IN PROGRESS->COMPLETE by
   orchestrator. GATE PASS — T13-B analysis seat authorized.
+
+## SG-A capture (2026-11-26) — CHARGE-ATTR-SERVICETOGIVE-SWEEP-v1 SEAT A
+- Seat/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan; session persisted; `usage.costUsd` 0.022154876 USD (29 records, ledger c2906759-555a-4946-8e68-61218a6dfacd). Charge sha256 0a00a3e108d6be8a578d574ad24f6bea9bc1c4d6768399eb74ae2ec712f06b33 (pin 0a00a3e108d6be8a verified FIRST ACTION).
+- Artifacts: attribution/captures/isbe-d2-receipts-v2/ — 15 new 38699 D-2 filings (2022-Q3→2026-Q1) with list HTML + PDF + itemized HTML + text; manifest.csv 77 sha-pinned rows, 0 foreign committee ids; filing-census.csv 364 rows; chunk-log.csv 15 pre-logs before 15 captures; capture-results.csv two-source count delta 0 / amount delta 0 on 15/15; 669 new Part 1 receipts ($559,466.67), all-in 17-period corpus 856 rows ($708,066.67).
+- Gate: PASS — census classes captured 17 / on-paper 97 / failed-with-trail 0 / outside-window 250 = 364 data rows = 365 physical lines incl. header (charge's "365 filings" header-count discrepancy DECLARED, not tuned); 15/15 new PDFs byte-identical to pre-existing dossier-2e corpus (stale window premise REPORTED); no cadence refusal, 0 retries; PINS reconciled (T1 turns=29/150 proj=31); Seat B analysis NOT run.
+- Close: attribution/captures/isbe-d2-receipts-v2/close-sgA-capture.md
+## SG-A capture (2026-11-26) — CAPTURE-GATE PASS
+- 15 filings fetched (pre-logged chunks, delta 0 two-source counts) under
+  attribution/captures/isbe-d2-receipts-v2/; v2 corpus = 17 periods,
+  856 receipt rows, $708,066.67 all-in (669 new rows $559,466.67 + frozen
+  187 rows $148,600.00).
+- PREMISE CORRECTION (charge, declared): "365 filings" = 365 physical index
+  LINES = 1 header + 364 data rows; census 17 captured / 0 failed /
+  97 on-paper / 250 outside-window = 364 exactly.
+- STALE-PREMISE CATCH (declared by seat, verified by orchestrator
+  name-independent): all 15 new PDFs content-identical to dossier-2e
+  corpus — the 2022-2026 series was already on disk; v2 corpus + parsed
+  rows now exist under the charge path with live-source trail.
+- Cost measured $0.025196 (33 records; seat declared 0.022155 at close).
+- Orchestrator machine checks: census counter, manifest 0-unlisted/0-sha
+  mismatch, chunk log 15/15, index lines 365. GATE PASS — SG-B authorized.
