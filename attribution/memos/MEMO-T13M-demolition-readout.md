@@ -43,7 +43,7 @@ No gated table carries a signed demolition→renovation-transition lag. The E19 
 ## E4 HONEST-NULL — VERDICT: **PASS** (each claim states its refutation)
 
 - **Precinct concentration is partly exposure, not pure targeted destruction.** 44002 holds only 373/18,336 (2.0%) of ward-44 permits but 74/512 (14.5%) of placed wrecking; its within-precinct wrecking rate is 74/373 (19.8%) vs the ward 512/18,336 (2.8%). 44016 is 682/18,336 (3.7%) of permits and 75/512 (14.7%) of wrecking (rate 11.0%). But rates do **not** simply track counts: 44010 is 57/338 (16.9%) on a small permit base, while 44011 is 34/455 (7.5%). **Refutation, stated:** the precinct skew is *consistent with* concentration but is not separable from parcel-mix/permit-mix here; no significance test is performed, and a within-stratum rate test is not available on these tables. [SS].
-- **The E19 contrast could be corridor co-location, not precedence.** Pins that get demolished are plausibly the same pins that get renovated (§E2 limit); 17 pins appear in both the transition and first-yes sets. **Refutation, stated:** 59/97 vs 54/600 is consistent with a redevelopment corridor and is equally consistent with demolition and renovation sharing the same eligible parcels. It cannot distinguish the two without the signed-lag capture in §E3.
+- **The E19 contrast could be corridor co-location, not precedence.** Pins that get demolished are plausibly the same pins that get renovated (§E2 limit); 17 distinct pins appear in both the transition and first-yes sets (a set count the memo derives across the two gated E19 pin tables; C20). **Refutation, stated:** 59/97 vs 54/600 is consistent with a redevelopment corridor and is equally consistent with demolition and renovation sharing the same eligible parcels. It cannot distinguish the two without the signed-lag capture in §E3.
 - **Not scattered decline.** Both null checks fail to restore uniformity: top-two 3.1× uniform, and the transition contrast 6.8×. If destruction were scattered, both would sit near uniform. They do not. [SS].
 
 ## Owner-cluster lens
@@ -89,8 +89,9 @@ Every numeric claim above, mapped to a pinned artifact and row key. Artifacts: *
 | C17 | permit shares 373/18,336 (2.0%), 682/18,336 (3.7%) | U | `permits_n` per precinct ÷ C4 |
 | C18 | E20 25/150, 4/150, 0, 121/150 | `owner-donor-bridge/e20-match-census.csv` | rows `axis=MATCH-CLASS`, cells OWNER-ONLY / LOBBYIST-CLIENT-ONLY / BOTH / NEITHER (denominator 150) |
 | C19 | C3839 dates | `clark3839/dossier-clark3839.md` | §Timeline (deed 2016-06-01, demo 2019-08-09, new-constr 2020-01-27, donation range 2022-09-28–2026-06-23) |
+| C20 | §E4 line 46: "17 pins appear in both the transition and first-yes sets" | attribution/analysis/condition-transitions/e19-transition-event-timing.csv (sha256 6a6bbc79ca6c0d089ac70000d501771e2a69d8bc9cb4c5820cf7dab6c209d040) + attribution/analysis/condition-transitions/e19-renovation-onsets.csv (sha256 2aa629644e7f6dd13b813659a06236dc836eeec0cc688de69c88c9ff249ca126) | distinct pin10 where record_type=TRANSITION (95 pins) intersected with distinct pin10 where record_type=FIRST-YES-PIN (600 pins) = 17 |
 
-Derived values not tabulated above (ratios, percentages, medians) are arithmetic on the cited cells only; no statistic outside these tables is introduced.
+Derived values not tabulated above (ratios, percentages, medians) are arithmetic on the cited cells only; no statistic outside these tables is introduced. C20 is a distinct-pin10 set intersection across the two E19 pin tables named therein; it is a set-cardinality count, not a rate or estimate.
 
 ## Completion marker
 
