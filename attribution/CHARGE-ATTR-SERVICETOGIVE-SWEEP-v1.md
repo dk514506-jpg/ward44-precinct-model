@@ -113,6 +113,13 @@ beyond 'donation follows service'.
   6. Baseline contrast: same matched donors searched in captured receipt
      corpora of OTHER committees held on disk (e.g. 18,257) —
      LAWSON-SPECIFIC / NOT-LAWSON-SPECIFIC / INSUFFICIENT-COVERAGE per hit.
+     PRINCIPAL RULING 2026-11-26: the other-committee contrast is OUT OF
+     SCOPE as a decision input — the principal does not care whether donors
+     give to other aldermen. The column is retained only as recorded
+     coverage status (it may remain INSUFFICIENT-COVERAGE permanently).
+     The decision question is TEMPORAL: the donor's giving timeline
+     relative to their own service events, carried in
+     CHARGE-ATTR-GIVING-TIMELINE-v1.
 - POSITIVE CONTROL FIRST: reproduce Mangan pair + the 2022/2026 donation
   sequence; if the control fails, STOP and report, no new-lead output.
 - Output: servicetogive-crosswalk.csv (one row per donor×service hit with

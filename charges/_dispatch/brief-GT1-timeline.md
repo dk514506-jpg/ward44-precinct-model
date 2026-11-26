@@ -1,0 +1,26 @@
+# BRIEF — Seat GT1 (giving-timeline analysis)
+Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-GIVING-TIMELINE-v1.md
+Charge sha16 pin: verify by sha256sum FIRST ACTION; the pin is the first 16
+hex of that output; mismatch = STOP and report NOT-DONE.
+
+Lane/billing (verbatim, record in your close): this seat runs on the cmd
+(Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not
+OpenRouter, not Xiaomi.
+
+You are the single analysis seat. Execute the charge exactly:
+1. Verify the two frozen crosswalk shas (258d68282ffd770b servicetogive-
+   crosswalk.csv, 63acba3aad803e5c donor-universe.csv) plus the charge pin.
+2. Run analyses 1-7 of the charge under
+   /home/greenknight/ward44-model/attribution/analysis/giving-timeline/:
+   per-donor timeline table, latency distribution, before/after structure,
+   amount behavior, same-quarter coincidences, the two-leg vs no-service
+   cohort contrast, and the Mangan anchor reproduction.
+3. EXCLUDE the 272 SURNAME-LEVEL-UNRESOLVED rows from every aggregate
+   (count the exclusion, never merge).
+4. PINS per the charge: metering `T1 turns=<n>/<cap> proj=<peak>`,
+   read-ordering, batching, write-first skeleton, session usage.costUsd
+   in the close, byte-identical determinism re-run.
+5. Close at /home/greenknight/ward44-model/attribution/analysis/giving-timeline/close-giving-timeline.md
+   (skeleton first, marker last). Wave-manifest + ledger.md rows.
+6. Facts only; ordering facts and cohort contrasts; no causal verbs.
+7. Reply DONE-GT1 and stop when the close is written.
