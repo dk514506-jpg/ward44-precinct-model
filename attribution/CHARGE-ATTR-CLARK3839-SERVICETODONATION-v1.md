@@ -35,10 +35,36 @@ timeline table.
 - e5-permits-ward44.csv contains 805 WRECKING/DEMOLITION rows in-ward, for
   in-ward contrast later (not required by this charge).
 
+## OWNER IDENTITY: RESOLVED (gated 2026-11-25, entity-resolution-clark.md)
+- 3839/3841 N Clark owner = CLARK APARTMENTS LLC = CLARK APTS LLC, same
+  holding; principals ROBERT & JOHN MANGAN via the 2018 city lobbyist
+  registration "CLARK APARTMENTS LLC C/O ROBERT & JOHN MANGAN" (1607 W
+  Waveland) — OFFICIAL-FILING-CARE-OF tier; build family of 10 registrations
+  (Wellington/Wrigley/Paulina Flats/4646 Damen/3720 Ashland/Mangan
+  Builders); Northside Properties LLC = management/leasing arm (same
+  address; ARO phone match).
+- Captured donation record (provisional, from D2 text corpus — seat certifies
+  full-period): John Mangan $1,000 (2022-09-13); John $500 + Robert $500
+  (2022-09-28); John W $250 (2022-10-28); Robert Mangan $1,000
+  (2026-06-23, employer Mangan Builders Inc, occupation Property Manager).
+  Sequence: purchase 2016 → demolition/ZBA 2019 → new construction 2020 →
+  donations begin 2022 → recurring through 2026. The hypothesis test below
+  is therefore CONFIRMED-SHAPE pending full-period certification; the seat
+  must still sweep ALL filing periods for every Mangan variant
+  (MANGAN, ROBERT/JOHN/JOHN W; entity principals; Northside Properties) so
+  the record is complete rather than windowed.
+- Cross-thread note: Mangan Builders / the Mangan family are REGISTERED
+  CITY LOBBYIST CLIENTS (10 registrations) — the service-then-give pattern
+  here runs through a lobbying relationship as well as permits. The Blue
+  Raven dossier (CHARGE-ATTR-BLUERAVEN-v1) and this dossier are distinct
+  threads; no entity overlap observed so far (Blue Raven = 0 hits in
+  Mangan contexts — re-verify during the sweep).
+
 ## CAPTURE SPEC (declared in charge; seat executes exactly this)
 1. CITY PERMITS (county-wide, ydr8-5enu): filter street_number=3839 AND
    street_name='CLARK ST' AND street_direction='N' — full history, all
    permit types, contact names. Small, address-scoped; NOT the bulk slice.
+   (The in-ward e5 capture correctly has none of this — out-of-ward parcel.)
 2. CRS DEED/TRUST CHAIN (E8 recipe documented in scout manifest): FullSearch/
    AddressSearch for 3839 N Clark + ResultByPin; grantor/grantee + deed dates
    for the purchase; pin free, images NOT required. Cadence-limited per the
