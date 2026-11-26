@@ -45,6 +45,30 @@ disinvestment theory, per precinct and per owner-cluster over time.
 - [ ] No row outside ward=44 in the captured artifact. FALSIFIER: any
       non-44 ward value.
 
+## PINS — token/cost discipline (standing, from TOKEN-COST-PINS.md)
+1. METERING: every checkpoint line logs `T1 turns=<n>/<cap> proj=<peak>` where
+   proj = turns_used/turns_elapsed extrapolated; projection > cap forces
+   write-first completion (append remaining sections, close, stop) — no
+   silent breach, no mid-air scope expansion.
+2. READ-ORDERING: read index/manifest artifacts FIRST
+   (wave-manifest.csv, register-index.csv, source manifests, close-report
+   headers); NEVER load a raw corpus where the index answers the question —
+   register.csv (1,037MB, disk-only) is grep/row-ref access only, never a
+   full read. Never re-read a file the seat has already read this run.
+3. BATCHING: batch shell commands (one call, multiple greps/passes); never
+   spend a turn on a single wc/sha that could ride an existing batch.
+4. WRITE-FIRST: deliverable skeleton written first action, sections appended
+   as completed, completion marker last — a cap death then leaves salvage.
+5. TIERING: assigned seat model is the cheapest tier that can carry the leg
+   (flash tiers for capture/analysis); advisory/judge passes route to the
+   Nous FREE lane only with principal approval; routers barred from
+   attribution-gated seats.
+6. COST ACCOUNTING: sessions PERSISTED (no --no-session) on every metered
+   seat; `usage.costUsd` from the session ledger recorded in the close and
+   ledger.md — estimated cost is an authoring defect.
+7. CONTINUATION OVER RE-DISPATCH: a cap death with artifacts at disk gets a
+   micro-continuation scoped to the missing sections only — never a full
+   re-run, never a re-submission of data already fetched.
 ## NON-GOALS
 No county-wide bulk download; no out-of-ward permit capture (T14-class
 thread stays principal-gated); no inference language beyond demolition facts.
