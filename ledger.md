@@ -320,3 +320,23 @@
 - Determinism: two consecutive builds byte-identical (orchestrator
   reproduced). Cost measured $0.035463074 (70 records at close snapshot).
 - Mangan positive control: PASS (8/8 donations reproduced from parse).
+## GT1 analysis (2026-11-26) — CHARGE-ATTR-GIVING-TIMELINE-v1 SEAT GT1
+- Charge sha256 a5f026fe4af5143adf02f84ec8a5057e945285b222056bd58ad8a5d4e5a03e06 (sha16 pin a5f026fe4af5143a verified FIRST ACTION); frozen crosswalk 258d68282ffd770b and donor universe 63acba3aad803e5c verified before computation.
+- Lane/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not OpenRouter, not Xiaomi. Session 5bf782e2-e28d-4296-9b41-e28cdd415422 persisted; `usage.costUsd` 31 records, sum $0.024155222 measured at close-authoring time.
+- PINS: T1 turns=31/80 proj=31; indices/manifests before frozen CSVs; register.csv never loaded; batched shell passes; write-first skeleton then section appends, marker last; two full builds byte-identical (14 output shas, 0 drift); independent sqlite re-derivation 23/23 metrics match.
+- Outputs: 14 CSVs + `build_giving_timeline.py` (sha16 6006bb540f18de848) under attribution/analysis/giving-timeline/; 16 GT1 rows appended to wave-manifest.csv; 272 SURNAME-LEVEL-UNRESOLVED crosswalk rows excluded from every aggregate and counted, never merged; 14 ONE-LEAD-ONLY rows carry no donation leg.
+- Measured: 49 exact donors / 195 two-leg rows / 318 provenanced timeline events with 0 missing source refs; 25 donors with first donation following first service (median 3565 days; buckets 1/1/2/21 over 1-30/31-90/91-365/>365); 42 repeat donations after latest service across 14 donors (median 3531 days); 24 donors with pre-earliest-service giving, 4 with giving starting within 12 months, 4 continuing after service.
+- Cohort contrast: exact-key donors 49 keys / 124 donation rows / median $1,000 / recurrence 27/49; no-exact-service-match donors 421 keys (250 individual + 171 corporate) / 732 rows / median $500 / recurrence 158/421. Charge premise of 174 individual + 205 corporate no-match keys differs from disk (250 + 171); reported as premise difference, not tuned. Donation-rate field is 49/49 and 421/421 by construction of the donor universe.
+- Same-quarter: 15 donation/service pairs across 6 donors (permit-issued/license-issued/matter-filed only); all pairs listed with donation and service row refs.
+- Mangan anchor: 8/8 certified rows reproduced ($4,500; 2022-09-28 to 2026-06-23); gated permit issue dates 2019-08-09 to 2024-10-18 with two 2016 property-chain entries; first gift is 1146 days (3y1m19d) after demolition permit issue, a premise difference versus the charge's 2-years-plus-about-3-months wording. 17 D-2 periods and 8/8 certified dates inside them verified.
+- Close: attribution/analysis/giving-timeline/close-giving-timeline.md — DONE-GT1.
+## GT1 giving-timeline (2026-11-26) — GATE PASS
+- 17 outputs + build harness (sha 6006bb540f18de84) under
+  attribution/analysis/giving-timeline/. Orchestrator re-run
+  byte-identical; Mangan control 8/8 (charge wording premise-diff
+  reported: first gift 1146 days after demolition permit); independent
+  sqlite pass 23/23.
+- HEADLINE (facts-only): donor-level 25 FOLLOWS / 20 PRECEDES / 4 mixed;
+  row-level 110 follows / 74 precedes. Cohort contrast: service-matched
+  donors median total $1,500 + recurrence 55.1% vs no-match $700 + 37.5%.
+  Same-quarter pairs 15 across 6 donors. Cost $0.029899.
