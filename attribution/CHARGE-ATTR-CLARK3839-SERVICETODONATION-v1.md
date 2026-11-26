@@ -1,0 +1,98 @@
+---
+charge_id: CHARGE-ATTR-CLARK3839-SERVICETODONATION-v1
+issued: 2026-11-25
+issued_by: Silvey (orchestrator)
+authority: Dallas (principal) — 2026-11-25: investigate the Clark St Apts LLC
+  sequence at 3839 N Clark St (purchase → permitting → demolition → donations
+  to Bennett Lawson) as a test of the SERVICE-THEN-GIVE fundraising-strategy
+  hypothesis. FRAMING IS FIXED BY THE PRINCIPAL: the hypothesis is
+  GRATITUDE/RECIPROCITY-AS-STRATEGY (the owner donated in appreciation for
+  time and attention — exemplary of a servicing-the-business-community
+  fundraising model, and of a priorities difference vs Kalen Luciano). The
+  charge investigates the TIMELINE and the DONATION RECORD as facts; it
+  explicitly does NOT frame any illegality. STAGED — NOT DISPATCHED.
+addressee seat: one capture+dossier seat (browser lane capable)
+status: STAGED — NOT DISPATCHED
+stage: /home/greenknight/ward44-model/attribution/analysis/clark3839/
+
+## PRIMARY OBJECTIVE
+Establish the measured timeline for 3839 N Clark St (purchase deed, permits
+incl. any wrecking/demolition, occupancy outcome) and the measured donation
+record of its owner(s) (entity + principal names) to Bennett Lawson's
+committee (and neighbor-committee baseline), then test the stated hypothesis:
+donation follows completed service. Output: analysis/clark3839/ dossier +
+timeline table.
+
+## MEASURED BASELINE (orchestrator 2026-11-25, at disk)
+- 'Clark St Apts LLC' has ZERO hits in: linkage graph nodes/edges, names
+  register index, e5 permits (ward-44-filtered), D2-38699 contributor table,
+  all captured D2 receipt texts. The owner's donations are NOT in the
+  captured corpus — this thread requires NEW CAPTURE (declared, not guessed).
+- 3839 N Clark St is OUTSIDE Ward 44 (Uptown; 2023-remap Ward 46) — out-of-
+  ward servicing is itself part of the hypothesis, not a defect. The ward-44
+  e5 capture correctly contains no rows for it; do not treat absence as
+  evidence.
+- e5-permits-ward44.csv contains 805 WRECKING/DEMOLITION rows in-ward, for
+  in-ward contrast later (not required by this charge).
+
+## CAPTURE SPEC (declared in charge; seat executes exactly this)
+1. CITY PERMITS (county-wide, ydr8-5enu): filter street_number=3839 AND
+   street_name='CLARK ST' AND street_direction='N' — full history, all
+   permit types, contact names. Small, address-scoped; NOT the bulk slice.
+2. CRS DEED/TRUST CHAIN (E8 recipe documented in scout manifest): FullSearch/
+   AddressSearch for 3839 N Clark + ResultByPin; grantor/grantee + deed dates
+   for the purchase; pin free, images NOT required. Cadence-limited per the
+   E8 rules (cookie-jar + __RequestVerificationToken recipe).
+3. ISBE D2 (campaign side): committee 38699 receipt schedules for the periods
+   AFTER the demolition date (from capture 1) — the D2-EXTRACT
+   contributor table (2cf8030f978cffef, Q2+Q3 2026, 187 rows) covers only
+   those two quarters; pull the filing-index pdf/txt for the surrounding
+   periods and search for the owner entity AND principal names as
+   contributors. Out-of-window filings enumerated in the filing index first
+   (count-then-build).
+4. OWNER IDENTITY: from the deed chain (capture 2) — LLC name and principal;
+   cross-check against OpenCorporates IL lookup for the entity's filing
+   agent/officers (T11 lane rules; ≤5 requests; NO-COVERAGE allowed).
+
+## HYPOTHESIS TEST (facts, then structure)
+- Timeline table: purchase date → permit dates → demolition/completion dates
+  → each donation (date, amount, recipient, donor-as-filed).
+- Test outcome vocabulary: DONATION-PRECEDES-SERVICE / DONATION-FOLLOWS-
+  SERVICE / NO-DONATION-FOUND / INDETERMINATE. No causal or ethical language
+  beyond the principal's fixed framing; the interpretation (fundraising
+  strategy; priorities contrast) belongs to the principal/orchestrator, and
+  the dossier's analysis section cites the framing as PRINCIPAL-SET.
+- Baseline for contrast: whether OTHER out-of-ward service recipients
+  (as evidenced in captured D2 contributor rows with non-44 addresses)
+  show the same give-after-service pattern — if the corpus supports a
+  second example, report it; if not, declare the single-case status.
+
+## ACCEPTANCE (falsifier each)
+- [ ] Timeline table with every date traceable to a fetched row (url/row ref
+      in the dossier). FALSIFIER: any date without provenance.
+- [ ] Donation record states exactly what was found and what was searched
+      (committee, periods, name variants); NO-DONATION-FOUND is an honest
+      outcome, never backfilled. FALSIFIER: a donation asserted without a
+      filing row.
+- [ ] Capture counts two-sourced where the surface allows (CRS doc count,
+      permit count). FALSIFIER: single-source counts presented as verified.
+- [ ] Framing section quotes the principal's fixed framing verbatim; no
+      illegality language anywhere. FALSIFIER: any such language.
+- [ ] Determinism byte-identical for parsed outputs (network captures carry
+      fetch-date + source sha in the manifest).
+
+## NON-GOALS
+No bulk captures; no other addresses beyond the 3839 N Clark parcel and its
+immediate deed-chain parcels; no ward-44-resident analysis; no editorial
+strategy memo (orchestrator/principal lane).
+
+## DEFECT LEDGER
+1. Owner-name variants risk — carry every variant separately until the deed
+   chain resolves the exact entity string (RECIPIENT-LAWSON precedent).
+2. ISBE D2 receipt availability outside captured windows is UNMEASURED —
+   the filing index census bounds it; anything un-retrievable is
+   DECLARED-GAP with path, never silent.
+3. CRS cadence limits — the seat must stop on cadence refusal and declare
+   partial, not retry-storm.
+4. Demolition may have been permitted under a prior owner — the timeline
+   must separate DEED-date ownership from PERMIT-dated action.
