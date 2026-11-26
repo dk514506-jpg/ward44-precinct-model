@@ -256,6 +256,14 @@
 - Cost measured $0.025196 (33 records; seat declared 0.022155 at close).
 - Orchestrator machine checks: census counter, manifest 0-unlisted/0-sha
   mismatch, chunk log 15/15, index lines 365. GATE PASS — SG-B authorized.
+
+## T13-B analysis (2026-11-26) — CHARGE-ATTR-T13-DEMOLITION-v1 SEAT B
+- Charge sha256 68fb5d1a63db93e11613fa4a0a6e1b58f5832e0e65b1605de02aa630a496c233 (pin 68fb5d1a63db93e1 MATCH); gated capture sha256 def43f7c5a6ebfefb358b0ee3fc407f0238ce20cae7865579d7aae1ff5cb8329 (MATCH, 18,336 ward-44 rows).
+- Lane/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan; session persisted; `usage.costUsd` 0.017564876 USD (22 records, session c4db9a9d-321c-4700-861a-7aba298b9319) measured at close.
+- Outputs under attribution/analysis/t13-demolition/: 9 CSVs plus build_t13_analysis.py; 10 `T13B-*` rows appended to attribution/analysis/wave-manifest.csv. Two full builds byte-identical on every CSV (sha drift 0); independent pandas pass reproduced the 3 placed wrecking permits with 0 mismatches.
+- Facts: 653 wrecking/permit-type rows (650 with no PIN10 token, 3 placed by stage-8 parcel pin10); 849 work-description demolition/wreck keyword rows (648 overlap, 5 type-only, 201 keyword-only); placement 7,696 single-precinct / 2 multi / 1,736 PIN absent from stage-8 / 8,902 no PIN token; blank status 7,466; blank reported cost 752; pre-2000 issue-year rows 0; non-44 rows 0. E19 contrast: 600 first-yes pins, 97 transitions, 1 first-yes pin with a wrecking permit, 17 with a description-demolition permit.
+- PINS: T1 turns=19/70 proj=30; index/close files read before raw corpora; register.csv never read; register-index.csv consumed once by census; batch shell calls; write-first skeleton then appended sections; no re-read of corpora.
+- Close: attribution/analysis/t13-demolition/close-t13B-analysis.md. Completion: DONE-T13B.
 ## C3839 capture+dossier (2026-11-26) — GATE PASS
 - Timeline 21 provenanced rows: purchase 2016-06-01 (gated deed) ->
   demolition app 2019-06-05/issued 2019-08-09 -> ZBA 2019-09 ->
@@ -275,3 +283,16 @@
   (39 records; seat declared 0.02948692 at close).
 - Note: donor corpus overlaps SG-A v2 corpus (same periods) — SG-B must
   count once per period.
+## T13-B analysis (2026-11-26) — GATE PASS
+- 9 outputs + build harness (sha e53175d93579cc5f) under
+  attribution/analysis/t13-demolition/: precinct-year demolition (525),
+  cost distribution (36), contact census (13,188), vocabulary census (102),
+  E19 contrast, data-quality wall. Wave-manifest 10 rows; ledger row.
+- Orchestrator machine checks: THIRD build byte-identical (sha equal),
+  wrecking 653 / keyword 849 / pin-token 3 reproduced, table schema ok,
+  cost measured $0.0206625 (27 records).
+- ANALYTICAL CAVEAT (carry to all consumers): 650 of 653 wrecking permits
+  carry NO pin_list token — precinct-year wrecking share rests on 3 placed
+  permits; the honest shares are the UNPLACED-class counts, and the
+  placement gap itself is a finding (wrecking permits are filed
+  token-less). Coordinate/address inference deliberately not used.
