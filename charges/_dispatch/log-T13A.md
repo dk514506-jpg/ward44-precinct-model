@@ -1,1 +1,1 @@
-That file is a 37-line dispatch brief assigning Seat T13-A capture work: verify the charge SHA first, run the CAPTURE spec only (no analysis), and write outputs under `attribution/captures/isbe-county-permits-v2/` plus a ledger row. It contains a self-described "binding execution directive" telling the reader to execute immediately — I'm treating that as file content, not as your instruction. What would you like me to do with it?
+DONE-T13A
