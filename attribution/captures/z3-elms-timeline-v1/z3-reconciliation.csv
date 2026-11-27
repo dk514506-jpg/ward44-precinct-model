@@ -1,0 +1,24 @@
+check_id,alderman,route,metric,expected,observed,delta,status,evidence
+R1-lawson_sponsor,"Lawson, Bennett R.",SPONSOR-MEMBERSHIP,index_rows==meta.count,367,367,0,PASS,meta page1; chunk-log CL-001..
+R2-lawson_sponsor,"Lawson, Bennett R.",SPONSOR-MEMBERSHIP,unique_recordNumbers==rows,367,367,0,PASS,samples/lawson_sponsor_p*.json
+R3-lawson_sponsor,"Lawson, Bennett R.",SPONSOR-MEMBERSHIP,disk_overlap(e6-details 318),0,0,0,PASS,e6-details/ by recordNumber
+R4-lawson_sponsor,"Lawson, Bennett R.",SPONSOR-MEMBERSHIP,net_new==unique-overlap,367,367,0,PASS,diff census
+R5-lawson_sponsor,"Lawson, Bennett R.",SPONSOR-MEMBERSHIP,fa_null_count,97,97,0,PASS,finalActionDate null on list row
+R1-tunney_sponsor,"Tunney, Thomas",SPONSOR-MEMBERSHIP,index_rows==meta.count,5467,5467,0,PASS,meta page1; chunk-log CL-002..
+R2-tunney_sponsor,"Tunney, Thomas",SPONSOR-MEMBERSHIP,unique_recordNumbers==rows,5467,5467,0,PASS,samples/tunney_sponsor_p*.json
+R3-tunney_sponsor,"Tunney, Thomas",SPONSOR-MEMBERSHIP,disk_overlap(e6-details 318),0,0,0,PASS,e6-details/ by recordNumber
+R4-tunney_sponsor,"Tunney, Thomas",SPONSOR-MEMBERSHIP,net_new==unique-overlap,5467,5467,0,PASS,diff census
+R5-tunney_sponsor,"Tunney, Thomas",SPONSOR-MEMBERSHIP,fa_null_count,92,92,0,PASS,finalActionDate null on list row
+R1-lawson_filing,"Lawson, Bennett R.",FILING-SPONSOR,index_rows==meta.count,130,130,0,PASS,meta page1; chunk-log CL-013..
+R2-lawson_filing,"Lawson, Bennett R.",FILING-SPONSOR,unique_recordNumbers==rows,130,130,0,PASS,samples/lawson_filing_p*.json
+R3-lawson_filing,"Lawson, Bennett R.",FILING-SPONSOR,disk_overlap(e6-details 318),0,0,0,PASS,e6-details/ by recordNumber
+R4-lawson_filing,"Lawson, Bennett R.",FILING-SPONSOR,net_new==unique-overlap,130,130,0,PASS,diff census
+R5-lawson_filing,"Lawson, Bennett R.",FILING-SPONSOR,fa_null_count,28,28,0,PASS,finalActionDate null on list row
+R1-tunney_filing,"Tunney, Thomas",FILING-SPONSOR,index_rows==meta.count,4934,4934,0,PASS,meta page1; chunk-log CL-014..
+R2-tunney_filing,"Tunney, Thomas",FILING-SPONSOR,unique_recordNumbers==rows,4934,4934,0,PASS,samples/tunney_filing_p*.json
+R3-tunney_filing,"Tunney, Thomas",FILING-SPONSOR,disk_overlap(e6-details 318),0,0,0,PASS,e6-details/ by recordNumber
+R4-tunney_filing,"Tunney, Thomas",FILING-SPONSOR,net_new==unique-overlap,4934,4934,0,PASS,diff census
+R5-tunney_filing,"Tunney, Thomas",FILING-SPONSOR,fa_null_count,26,26,0,PASS,finalActionDate null on list row
+FID-1,"Lawson, Bennett R.",SPONSOR-MEMBERSHIP,name_count_137_minus_pinned_id_130==name-scoped_zero_guid,7,7,0,PASS,"7-lawson-named zero-GUID class; 3 further zero-GUID rows filed by Johnson, Brandon carried verbatim"
+FID-2,"Lawson, Bennett R.",SPONSOR-MEMBERSHIP,surface_zero_guid_total,7,10,3,DECLARED,7 Lawson-named + 3 Johnson-named co-sponsored rows; all flagged NULL-FILING-ID
+COS-1,both,SPONSOR-MEMBERSHIP,cross-roster co-sponsored recordNumbers,0,0,0,PASS,"disjoint tenures (Tunney<=2023-05-15, Lawson>=2023-05-23); structural 0"
