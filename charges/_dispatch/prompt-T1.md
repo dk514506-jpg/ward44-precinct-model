@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat T1
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md
-Charge sha16 pin: 7d306c83898936dc — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: 025c33ba81835b70 — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE.
 
 The charge file at the path above is your FULL contract: execute its

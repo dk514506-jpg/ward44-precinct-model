@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat N4 (parcel-geometry capture leg)
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md
-Charge sha16 pin: 3dce3d22da55bae3 — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: fb7c84d7010a2629 — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE.
 
 Lane/billing (verbatim, record in your close): this seat runs on the cmd
