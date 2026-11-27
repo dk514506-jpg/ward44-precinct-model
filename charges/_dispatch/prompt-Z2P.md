@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat Z2-PROBE
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-Z2-PROBE-POLICY-TIMELINE-v1.md
-Charge sha16 pin: 90ba6ddabaaea33f — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: 3c905359a93e5369 — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE. The charge file is your FULL
 contract: answer its PROBE QUESTIONS Q1-Q5 with cited evidence, honor
 its FETCH LAW (bounded ≤40 fetches, named hosts only, no bulk) and its

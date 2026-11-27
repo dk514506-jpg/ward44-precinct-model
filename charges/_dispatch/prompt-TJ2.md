@@ -50,6 +50,11 @@ Do NOT read any verdict-TA/TE/TJ file (prior panel) or any sibling
 body's file except as your protocol explicitly permits. Do NOT edit the
 charge.
 
+WRITE-FIRST DISCIPLINE (binding): create the verdict file skeleton with
+all section headings FIRST, append each axis section as completed, and
+the JUDGE-COMPLETE marker LAST — a death mid-run must leave salvageable
+sections at disk, never an unwritten file.
+
 REVIEW AXES: A. EXECUTABILITY (can the probe run with zero improvised
 steps; are the five probe questions answerable with bounded fetches?);
 B. SPEC COMPLETENESS (is "feasibility" operationally defined — what

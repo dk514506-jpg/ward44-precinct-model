@@ -29,7 +29,7 @@ re-verified at disk before commit.
 | V1 | Commercial value + tax basis (e14 FMV paired deltas; appeal-reduction measure relabeled per V1-A2) | 13467eac11347745 ⚠ | 60 | **NOT DISPATCHABLE**: RV-fold amendments unapplied + gated R1 crosswalk (block-GROUP grain per fold F1) |
 | V2 | Vacant land / parking inventory (class-anchored vacancy rule; teardown-lot cohort vs demolition bands) | ccb0921d4f478553 | 60 | STOP-guard: N4 AND B1 must be gated first |
 | P1 | Construction/renovation value series from e5 permits (declared permit-class mapping) | 371e24a4862d8df9 | 60 | none |
-| Z2P | PROBE: ward-scoped policy-timeline feasibility (Q1 ward/sponsor filter; Q2 depth; Q3 ordinance text; Q4 volume; ≤40 bounded fetches; no bulk; no citywide projection) | 90ba6ddabaaea33f | 40 | none (precedes any policy-timeline capture) |
+| Z2P | PROBE: policy-timeline feasibility (pinned ELMS seeds + roster enumeration 1990-2026; FEASIBLE/FEASIBLE-WINDOWED/INFEASIBLE verdict; pre-2010 ladder ≤12 sub-budget; text-layer test; amended per FOLD-Z2P-panel) | 3c905359a93e5369 | 40 | none (precedes any policy-timeline capture) |
 
 ## Completed & gated (for reference)
 T13DC deed-chain (DIFFUSE), T13F2 flippers (DIFFUSE both sides),
