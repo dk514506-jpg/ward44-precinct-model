@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat T13-D (deed capture leg)
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-T13D-DEEDS-v1.md
-Charge sha16 pin: 52c3343f649b4d6a — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: 6f9bdb4c9a017fd7 — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE.
 
 Lane/billing (verbatim, record in your close): this seat runs on the cmd
