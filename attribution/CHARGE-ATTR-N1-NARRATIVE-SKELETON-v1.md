@@ -29,8 +29,11 @@ stages — it must not assert anything the gated data does not carry.
   or T13F2-pair row carries that row's completeness label
   (TRUNCATION-SUSPECT / shared-doc / NEAR-only) inline with the trace
   — lower-bound facts are never transcribed as headline facts.
-- G3: OPEN list with named captures (corridor re-cut, corridor-basis
-  baseline capture, value panel, commercial turnover).
+- G3: OPEN list with named captures (corridor-basis baseline capture
+  = N3; value panel; commercial turnover), now narrowed by the N2
+  corridor cut: any OPEN the corridor tables resolve is moved from
+  OPEN to GROUNDED with its trace; anything they cannot resolve stays
+  OPEN with its capture.
 - G4: Binding caveats section: (a) the 1999 renovation-onset artifact
   (403/600 FIRST-YES-PIN onsets sit in 1999 = first-snapshot year, not
   a wave — the condition series cannot see pre-1999 state; recount
@@ -72,13 +75,36 @@ stages — it must not assert anything the gated data does not carry.
    count reported. [SS] attaches: all counts classify by the 2026
    situs snapshot, not year-of-narrative geography.)
 8. attribution/captures/tif-pdfs-text/ (corridor commercial context,
-   qualitative use only, cited not quantified unless a table is derived).
+   qualitative use only, cited not quantified unless a table is derived)
+9. attribution/analysis/n2-corridor/n2-corridor-axis.csv
+   sha256 bd462753ef01a4ff24a7a2df74ef94e63bb06e7cdea1500427ee54049c588a79
+10. attribution/analysis/n2-corridor/n2-deeds-by-corridor.csv
+   sha256 662b2d1645f07eb6fb4669dd75e3d1b3a989c9d436b1b9c7d9b5f54aace55026
+11. attribution/analysis/n2-corridor/n2-wrecking-by-corridor.csv
+   sha256 56ec6ad4b6aa2ade73d0b4a307c5556970be8556bba47e88781dcd34f15dca09
+12. attribution/analysis/n2-corridor/n2-onsets-by-corridor.csv
+   sha256 f900fb9d4d2dbc47d8841ff196d6b54a8e99b3dea2ed1a02f49a67d7fd54e982
+13. attribution/analysis/n2-corridor/n2-lag-by-corridor.csv
+   sha256 9ef9e92ec8c15d9699a6662c2057712a60d4a917764f37895c8d17fb7d0dee94
+14. attribution/analysis/n2-corridor/n2-flips-by-corridor.csv
+   sha256 1852bbf76af56d040170a37f25ab4b3dd8c343cb9feaea012d8ce190fce068ea
+15. attribution/analysis/n2-corridor/n2-summary.md
+   sha256 7e16fdc65b4c86c81791ea2ceb286953a42afbcc0fd38354c46cdf02d907cc3f
+16. attribution/analysis/n2-corridor/close-N2-corridor.md
+   sha256 f4a8e95973c171f79f2bc24c739257adeb95c0418c634cc9a799254c3cd0be7e
+   (the gated N2 corridor cut: axis 5,133 pins; deeds 841; wrecking
+   509-BRIDGE-BASIS; onsets 600 FIRST-YES-PIN incl. the 403
+   FIRST-SNAPSHOT-ARTIFACT band; T13L lags 97; flips 192)
 
 ## ACCEPTANCE (falsifier each)
 - [ ] Every numeric claim in the memo traces to artifact+row key;
       FALSIFIER: any claim whose row key fails to reproduce at disk.
 - [ ] Every OPEN names its capture; FALSIFIER: an OPEN without a named
       resolution path.
+- [ ] Every corridor figure traces to an N2 frozen input cell and
+      reproduces at disk; a corridor statement with no N2 cell is
+      marked PENDING-N2. FALSIFIER: any corridor figure that fails to
+      reproduce from inputs 9-16.
 - [ ] Caveats G4a-d appear verbatim in the binding-caveats section;
       FALSIFIER: any narrative sentence whose evidential basis contradicts
       a caveat.
@@ -110,13 +136,19 @@ edits to MEMO-T13M (read-only); no charge authoring.
    parcel renumbered/re-addressed since the 90s classifies by today's
    street. Corridor-composition language carries [SS] inline;
    year-of-narrative geography is never asserted.
-3. Corridor-level statements are not yet cut (N2 owns that) — the
-   skeleton may only state corridor hypotheses, marked PENDING-N2.
-   READ RULE: the seat reads ONLY the 8 frozen inputs above; N2/N3
+3. Corridor-level statements are cut (N2 gated; frozen inputs 9-16)
+   — corridor claims ground in those tables per the READ RULE;
+   anything beyond them stays a marked PENDING-N2 hypothesis.
+   READ RULE: the seat reads ONLY the 16 frozen inputs above; N3
    outputs do not exist at dispatch and are never awaited, fetched, or
-   assumed — every corridor hypothesis carries its PENDING-N2 marker
-   and the capture that would resolve it, with no values filled in
-   from any other source.
+   assumed. Corridor statements ARE grounded — but only in frozen
+   inputs 9-16, and only as those tables state them (counts, rates,
+   bands, EMPTY declarations); a corridor figure that does not appear
+   in an N2 table is a PENDING-N2 hypothesis or an OPEN, never derived
+   here. The 1999 band is read as FIRST-SNAPSHOT-ARTIFACT censoring,
+   never a wave peak; wrecking figures are 509-BRIDGE-BASIS (the 3
+   T13B token placements excluded per the N2 ruling), never silently
+   restated as 512.
 
 ## PINS — 1-7 identical in force to CHARGE-ATTR-T13R-PINPLACEMENT-v1.
 Cap 40 (memo authoring from gated outputs). Session persisted; costUsd

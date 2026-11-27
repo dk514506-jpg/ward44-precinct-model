@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat N1 (narrative skeleton memo leg)
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md
-Charge sha16 pin: 89b06a3711f45e4d — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: 803a528eccdccfc9 — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE.
 
 Lane/billing (verbatim, record in your close): this seat runs on the cmd
