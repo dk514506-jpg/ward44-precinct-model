@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat T13-F2 (flip-market analysis leg)
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md
-Charge sha16 pin: 6299cd68035e673e — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: 89b0a2690be56334 — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE.
 
 Lane/billing (verbatim, record in your close): this seat runs on the cmd
