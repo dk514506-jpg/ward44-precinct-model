@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat Z3 (ELMS timeline capture leg)
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-Z3-ELMS-TIMELINE-CAPTURE-v1.md
-Charge sha16 pin: ae9971b242927302 — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: 602217668318be0e — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE. The charge file is your FULL
 contract: execute its ANALYSIS section exactly under its stage path,
 honor its EFFICIENCY LAW (diff-against-disk before any detail fetch;

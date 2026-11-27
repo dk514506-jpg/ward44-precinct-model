@@ -42,8 +42,10 @@ S1. /home/greenknight/ward44-model/attribution/CHARGE-ATTR-Z3-ELMS-TIMELINE-CAPT
     (sha256 ae9971b242927302999aea6ff553ba73d87a3de133f007464394be5fe2877c12 — verify FULL sha FIRST ACTION; mismatch = STOP,
     report NOT-DONE.)
 
-Lane/billing (record verbatim in your verdict): cmd lane →
-api.commandcode.ai → GOAT plan. Not OpenRouter, not Nous, not Xiaomi.
+Lane/billing (record verbatim in your verdict): opencode lane →
+OpenRouter (~z-ai/glm-flash-latest; the GOAT plan is out of credits —
+principal-directed lane switch 2026-11-27). Not cmd, not Nous, not
+Xiaomi.
 
 Convention precedent you may read read-only:
 - attribution/captures/z2-policy-probe/z2-probe-receipt.md (the route
