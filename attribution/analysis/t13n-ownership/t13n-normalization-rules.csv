@@ -1,0 +1,10 @@
+rule_class,input_token,canonical,note
+CASE,upper,,case-fold to upper before tokenizing
+PUNCTUATION-STRIPPED,".,#&'()-/_", ,declared punctuation class replaced by space then split
+WHITESPACE,collapse,,"collapse runs, trim ends"
+UNIT-DESIGNATOR-STRIPPED,"#,APT,APARTMENT,UNIT,STE,SUITE,FL,FLOOR",,designator AND a following NUMERIC unit token required; entity names are never truncated
+NO-SUFFIX-STRIPPING,"INC,LLC,CORP,LTD,CO",,entity suffixes NOT stripped (declared; defect class 1)
+NO-INITIALS-EXPANSION,initials,,no initial expansion
+NO-NICKNAME-FOLDING,nicknames,,no nickname folding
+MATCH-POLICY,EXACT-NORMALIZED-STRING,,no fuzzy matching; unmatched stays unmatched
+T13R-RULE-INHERITANCE,case/punctuation,,T13R rule set inherited; name suffix/initial rules added as declared above
