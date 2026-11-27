@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="format-detection" content="telephone=no">
+    <title>Property Records Search | Clerk's Recordings System</title>
+    <noscript>
+
+        <meta http-equiv="refresh" content="0;URL=http://crs.cookcountyclerkil.gov/Home/EnableJavascript" />
+        
+    </noscript>
+
+    <script src="/Scripts/popper.js"></script>
+    <script src="/bundles/modernizr?v=inCVuEFe6J4Q07A0AcRsbJic_UE5MwpRMNGcOtk94TE1"></script>
+
+    <script src="/bundles/jquery?v=8Oos0avDZyPg-cbyVzvkIfERIE1DGSe3sRQdCSYrgEQ1"></script>
+
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+
+    <link href="/Content/css?v=rsU2Eji0u9P2WvZEOnL1IuAZ4thNyibej24hJDWdkAY1" rel="stylesheet"/>
+
+
+    
+
+
+    <link href="/Content/font-awesome.min.css" rel="stylesheet" />
+    <link href="/Content/PagedList.css" rel="stylesheet" type="text/css" />
+
+    <script src="/bundles/maskedinput?v=IndHTEQMh70Ra3yP5TZNrwDp50M1KbiN0kpoXmd4k_01"></script>
+
+
+    
+
+    
+    <script src="/Scripts/jquery.maskedinput-1.4.1.js"></script>
+
+
+
+    <link href="/Content/jquery-ui.css" rel="stylesheet" />
+    <link rel="icon" href="https://www.cookcountyclerkil.gov/themes/custom/clerk/cookcountyclerk.ico" />
+
+    <link href="/Content/Site.css?v=1" rel="stylesheet" />
+    <script type="text/javascript" src="/Scripts/jquery-ui.js"></script>
+
+    
+    
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.date').mask("99/99/9999");
+            //$('.phone_with_ddd').mask('000-000-0000');
+            $('.zip').mask('99999');
+
+
+        });
+        function clearForm(form) {
+            var $f = $(form);
+            var $f = $f.find(':input').not(':button, :submit, :reset, :hidden');
+            $f.val('').attr('value', '').removeAttr('checked').removeAttr('selected');
+
+        }
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1SM56R5RNE"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-1SM56R5RNE');
+    </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!--<script async src="https://www.googletagmanager.com/gtag/js?id=G-1SM56R5RNE"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-1SM56R5RNE');
+    </script>-->
+    
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+</head>
+<body>
+    
+
+    <div class="bg-light container">
+        <div class="mRow">
+            <div class="Column" style="width:8%;">
+                <div class="nav-clerk-logo-link">
+                    <a href="/Search" title="Home">
+                        <img src="/Images/seal.png" alt="Home" />
+                    </a>
+                </div>
+            </div>
+            <div class="Column p-0 m-0 pt-3" style="vertical-align:top;">
+                <div class="text-end" id="cartDisplay">
+                    <div class="shoppingCart ms-2">
+    <a href="/Cart" class="no-textdecoration" id="lnkCart">
+            <span>0</span>
+    </a>
+</div>
+
+                </div>
+                <div class="font-weight-boldOld text-uppercase float-left" style="font-size:12px;">Recordings</div>
+
+                <div class="smallFont text-uppercase float-left">
+                    Cook County Clerk's Office
+                </div>
+
+                <hr class="w-100 float-left p-0 mt-0 mb-0" />
+
+                <div class="float-left">
+                    <span class="appTitle small"><small></small></span>
+
+                    <div class="text-end">
+
+                        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                            <div class="container-fluid ps-0">
+                                <div class="ms-auto">
+                                    <button class="navbar-toggler btn btn-primary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                        <span class="navbar-toggler-icon1"><i class="fa fa-bars fa-lg" style="background-color:#337AB7;color:white; "></i></span>
+                                    </button>
+                                </div>
+                                <div class="collapse navbar-collapse collapse w-100 order-3 dual-collapse2 text-end" id="navbarSupportedContent">
+                                    <ul class="navbar-nav ms-auto" style="font-size :15px;">
+                                        <li class="nav-item text-start">
+
+                                            <a href="/Search" class="nav-link menuActiveLink"><i class="fa fa-search"></i> Search</a>
+                                            
+                                        </li>
+                                        
+                                        <li class="nav-item text-start">
+                                            <a href="/Public" class="nav-link "><i class="fa fa-commenting-o"></i> Property Fraud Alert</a>
+                                        </li>
+                                        <li class="nav-item text-start">
+                                            <a href="/MailTracking?returnUrl=%2FSearch%2FResultByPin%3Fid1%3D14203260150000" class="nav-link "><i class="fa fa-envelope-o"></i> Mail Tracking</a>
+
+                                        </li>
+                                        <li class="nav-item text-start">
+                                            <a href="/ChangeRequest" class="nav-link "><i class="fa fa-table"></i> Indexing Corrections</a>
+                                        </li>
+                                            <li class="nav-item text-start">
+                                                <a href="/Order/Search?column=OrderDate&amp;direction=desc" class="nav-link "><i class="fa fa-table"></i> Orders</a>
+                                            </li>
+                                                                                    <li class="nav-item text-start">
+                                                <a href="/Account/Login?returnUrl=%2FSearch%2FResultByPin%3Fid1%3D14203260150000" class="nav-link "><i class="fa fa-sign-in"></i> Account</a>
+
+                                            </li>
+
+
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </nav>
+                        
+
+                    </div>
+
+
+
+                </div>
+            </div>
+
+            
+        </div>
+
+        
+
+
+    </div>
+
+
+
+
+
+    <div class="container">
+        <div class="row ">
+            <div class="breadcrumb container m-0 p-0">
+                <p class="float-right m-0">
+
+                    
+    <text>Search Results - Documents</text>
+
+                </p>
+            </div>
+            <div class="bg-white">
+                
+                
+
+
+                
+            </div>
+            
+            <div class="container mt-1">
+                
+                <div class="row container-box" style="padding:5px 20px;" role="main">
+                    
+
+<script src="/Scripts/Custom.js"></script>
+
+<form action="/Cart/AddItem" id="__AjaxAntiForgeryForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="8aVTrsh_j2P6vQ1wP7ywPdDkhm8boJwCfuEz-us6h_eXsvxP_zvQMqjOTRjx_tb8hO0055F73PyPj8TUMGz5yKHKb1w1" /><div class="validation-summary-valid text-danger" data-valmsg-summary="true"><ul><li style="display:none"></li>
+</ul></div>    <div class="row mt-2">
+        <div class="col-md-6">
+            <strong><a href="javascript: window.history.back();"> <i class="fa fa-arrow-circle-left fa-lg" style="color:black;"></i> Back</a></strong>
+            
+
+        </div>
+    </div>
+    <div id="result">
+            <fieldset class="mt-1">
+                <legend class="border-bottom">PIN & Address</legend>
+                <div class="row">
+                    <div class="col-md-1">
+                        <label>PIN:</label>
+                    </div>
+                    <div class="col-md-4">
+                        <span>14-20-326-015-0000</span>
+                    </div>
+                    <div class="col-md-1">
+                        <label>Address:</label>
+                    </div>
+                    <div class="col-md-4">
+                        <span>1333 W SCHOOL ST</span>
+                    </div>
+                </div>
+                <hr />
+                <div class="row border-bottom">
+                    <div class="col-md-1">
+                        <label>City:</label>
+                    </div>
+                    <div class="col-md-4">
+                        <span>CHICAGO</span>
+                    </div>
+                    <div class="col-md-1">
+                        <label>Zipcode:</label>
+                    </div>
+                    <div class="col-md-4">
+                        <span>60657</span>
+                    </div>
+                </div>
+            </fieldset>
+
+    <div class="row mb-2 mt-2">
+        <div class="col-md-6">
+            Total Documents : <span class="text-big-and-bold">40</span>         </div>
+    </div>
+
+<div>
+    <span class="fw-bold">Click the boxes to select your documents before adding to the cart.</span><br />
+</div>
+<div class="row mb-1">
+            <div class="col-md-2 pt-2 productlist">
+                <a href="1" id="btnAddDoc" class="1 CartItemButton" title="Select your documents"> <i class="fa fa-shopping-cart" style="color:lightblue;"></i> Buy Documents</a>
+            </div>
+            <div class="col-md-3 pt-2 productlist">
+                <a href="2" id="btnAddData" class="3 CartItemButton" title="Select your documents"> <i class="fa fa-shopping-cart" style="color:lightblue;"></i> Buy Certified Documents</a>
+            </div>
+            <div class="col-md-3 pt-2 productlist">
+                <a href="3" id="btnAddData" class="3 CartItemButton" title="Select your documents"> <i class="fa fa-shopping-cart" style="color:lightblue;"></i> Buy Search Result (No Images)</a>
+            </div>
+    
+    
+
+    
+    
+</div>
+
+
+<div class="table-responsive">
+        <div id="totalSelected"></div>
+        <table class="table table-hover table-responsive tblfmt">
+            <thead>
+                <tr>
+                    <td scope="col" class="align-middle"><input aria-label="select all" id="selectAll" name="selectAll" title="Select All" type="checkbox" value="true" /><input name="selectAll" type="hidden" value="false" /></td>
+                    <th scope="col" class="align-middle text-center">
+                        <span >View Doc</span>
+                    </th>
+
+                    <th scope="col"><a href='/Search/SortResultByPin?id1=14203260150000&column=AlphaDocNumber&direction=asc' class='searchresult'> Doc Number</a></th>
+                    <th scope="col" class="text-center">
+                        <a href='/Search/SortResultByPin?id1=14203260150000&column=DateRecorfded&direction=asc' class='searchresult'> Doc Recorded</a>
+                    </th>
+                    <th scope="col" class="text-center">
+                        <a href='/Search/SortResultByPin?id1=14203260150000&column=DateExecuted&direction=asc' class='searchresult'> Doc Executed</a>
+                    </th>
+                    <th scope="col">
+                        <a href='/Search/SortResultByPin?id1=14203260150000&column=DocTypeDescription&direction=asc' class='searchresult'> Doc Type</a>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="43700224" type="checkbox" value="true" /><input name="43700224" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NDM3MDAyMjQ1&amp;hId=ZTdjN2UzNjY5NTcyNWYzODZjZTg3ZTVmMDk2OTcxZDhmMTVhYmQ1OTI2YjljODJiMzM5NmQxNWZlZmZkZWYzZg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>2134334017</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>12/9/2021</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>12/3/2021</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="43679483" type="checkbox" value="true" /><input name="43679483" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NDM2Nzk0ODM1&amp;hId=NTNhY2RlZWFlYjRhYmFiYWUzMDE4ODc5OGViZDUyODY2MWZkYzA2MzExOWUyOGM2YjJkMzM1ZGZmOTliYTAyZg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>2133321538</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>11/29/2021</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>11/13/2021</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="43395233" type="checkbox" value="true" /><input name="43395233" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NDMzOTUyMzM1&amp;hId=NmZkOTE5MjI5ODBkMWNlZjVhN2U3MDMwMWZjYmY1MmZiNzBkYmE5N2U4NjM4ZGU2NjE2OTM0OWE4YzUyYWYxYg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>2120119011</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>7/20/2021</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>6/3/2020</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>QUIT CLAIM DEED</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="43395234" type="checkbox" value="true" /><input name="43395234" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NDMzOTUyMzQ1&amp;hId=OTlmMWE4NTQwNTY1MmFmNDc5YzAxMTcxMzFmZGE0MmZmNmNmY2ExOTYzMTZmN2I3ZGE4MmM1ZTEzODZiOWZlMg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>2120119012</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>7/20/2021</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>6/3/2021</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="42614500" type="checkbox" value="true" /><input name="42614500" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NDI2MTQ1MDA1&amp;hId=ZDBkNmNiNGYxNmYxNGM4Yjk4MzQ1NDhjZTE0OTk4MzQzYjQ4NDdmZjFiNWQwY2I2OThmNGY4NWE2YmYwODA5OQ2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>2021639074</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>8/3/2020</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>6/23/2020</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="40026521" type="checkbox" value="true" /><input name="40026521" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NDAwMjY1MjE1&amp;hId=MTY5MGUxOTI5MDIyYTg3NDQ1ZTNkMmRjYzU4ZjVlMDk0ZjJmMzhiMWUyN2ExNWUzMDEzNWY3NzljZWFhMTliYg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1610356033</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/12/2016</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>3/18/2016</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="40003975" type="checkbox" value="true" /><input name="40003975" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NDAwMDM5NzU1&amp;hId=Y2M4YjhiYjVhY2FhNzA3ZmNjOGEwNTNjZjQ1ZWYzOTlmNmY5MGJiY2I4ZDE0NzUyYTU0N2Q1ZGYwZjI1YWJiMg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1609149025</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>3/31/2016</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>2/23/2016</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="39984103" type="checkbox" value="true" /><input name="39984103" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=Mzk5ODQxMDM1&amp;hId=YzI1OWM1MmFmOGFkY2QwM2JmMGUxY2FjYzQ0OWJiNmE5Y2YzNmVlNWM4YzY5Njg4MGJiOWVlZGI2MDZlZmI1Yg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1608208120</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>3/22/2016</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>3/17/2016</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="39298486" type="checkbox" value="true" /><input name="39298486" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzkyOTg0ODY1&amp;hId=MWJkZDg5MTJmMDk0Njc0MGM5MWMzZjUyNzg1MTFiYWJmMmFkNGYzMTFiMTEzNDE0NGM0ZjRiYjQ1ZjkzNzgxMA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1512850199</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>5/8/2015</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>5/8/2015</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="39269612" type="checkbox" value="true" /><input name="39269612" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzkyNjk2MTI1&amp;hId=YTQwNTY5NTJjMzFjZGM3NDAxZjNlNWMyMzQyNjQ0NTY5YWI3ZGQ0MTI1NTliYThlNjExNDE3MjBmZTA0NzVlMg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1511801004</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/28/2015</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/13/2015</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>POWER OF ATTORNEY</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="39269613" type="checkbox" value="true" /><input name="39269613" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzkyNjk2MTM1&amp;hId=NzNjNjg4NDI5NTQ0ZTc3MzAyMWU4OTNjM2VhMzZkOTUzOTkyYjQ4NGUxNjY3Zjg5YTBmNWI1Nzk2YmYxOTM2NA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1511801005</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/28/2015</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/16/2015</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="39269614" type="checkbox" value="true" /><input name="39269614" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzkyNjk2MTQ1&amp;hId=ZDAyOGM3ZGNlMGU0NDAzN2JmZjZlY2JiZGUwNDI1NGNiYTJmODIyOWVkYmRjODY2NjQ0ODJmMzA1NWViOWZlNw2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1511801006</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/28/2015</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/16/2015</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="38021667" type="checkbox" value="true" /><input name="38021667" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzgwMjE2Njc1&amp;hId=ODNhN2EzZTFlYTU2MDRlYzk2MzQzZWRlMzJhYTFkOWM5NzkxZTU2NGMwNzFmN2Y0NGU4MmQxYzgwZjA1OGY2NQ2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1324841041</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/5/2013</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>8/16/2013</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>QUIT CLAIM DEED</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="38021668" type="checkbox" value="true" /><input name="38021668" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzgwMjE2Njg1&amp;hId=Y2IxMjNjMDdmYjM4YThiM2UyOGI1N2U5NzZmY2Y4MGY1M2U1ZDI0ZWY4MzllNjcwYzIyYmJkMGY2ZWYwNTIyNQ2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1324841042</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/5/2013</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>8/12/2013</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>POWER OF ATTORNEY</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="38021669" type="checkbox" value="true" /><input name="38021669" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzgwMjE2Njk1&amp;hId=NmQwNTM0NzhhN2ZkMTUyY2NmMWIzMDE2YjJjNWQ2MTZkZGEyZTQ5NmZjNTUwNjQ1NzA0ODUzZTBiMjJiYjgzNw2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1324841043</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/5/2013</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>8/16/2013</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="37602189" type="checkbox" value="true" /><input name="37602189" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=Mzc2MDIxODk1&amp;hId=MWFjZjU3MmVjNTNhZmFhZjM4Njg0NzhmMTEyYzIxZDBlNWQzZGY2MmI0NTJkNmNjODM5ZGQ5YjVjY2Q1Mzc4Ng2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1308441161</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>3/25/2013</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>1/2/2013</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="37384247" type="checkbox" value="true" /><input name="37384247" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzczODQyNDc1&amp;hId=YjMzZDAyODFhNGFlN2UwMGVjNDgwMTk0NWJkMTQ1Zjk3NGFmYmU5MWY0YmI2YzRmOWMzNmQ5OGI4ODk3OGYwYw2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1236201042</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>12/27/2012</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>12/4/2012</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>WARRANTY DEED</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="37138668" type="checkbox" value="true" /><input name="37138668" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzcxMzg2Njg1&amp;hId=YWNkMGM5YTlmMzQ3MGQwNjRmZWZkM2UyZThhOGU3NWQwNzE0NGMwZTI3MDJkYzkzMGIyNjFmYmE5ZmMwOGE0Yg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1226826024</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/24/2012</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/5/2012</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>WARRANTY DEED</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="37138670" type="checkbox" value="true" /><input name="37138670" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzcxMzg2NzA1&amp;hId=NmY2NGE2Mjc1MWI0NjM4MzZjNzk1ZDI0MzJkYzM5NmEzMDg1YjQwN2Y4ODE2YmE1YmQyMWE0MzM5MjkxMTAzYw2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1226826025</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/24/2012</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/11/2012</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="37138671" type="checkbox" value="true" /><input name="37138671" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MzcxMzg2NzE1&amp;hId=NzNjMjZmZmRlYzU4MzFlYTNmNmNjYzI5YWJmN2E4Y2UyNTQ3MDM3NDI0ZDIwNDgxMmE4ZDE3OTUwYTBiZDUxZA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>1226826026</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/24/2012</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/11/2012</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>ASSIGNMENT</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="24590097" type="checkbox" value="true" /><input name="24590097" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MjQ1OTAwOTc1&amp;hId=OWUwODFiZmNiMTc1MGVjZDgyNDcyODFmYTc0ZDhjNDE5NGEyZTc2ZDI4YTA3MjQ5YWYzNjVjMDE2YmJiYzdjMQ2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>0316326131</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>6/12/2003</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>6/6/2003</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>ASSIGNMENT</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="24590096" type="checkbox" value="true" /><input name="24590096" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MjQ1OTAwOTY1&amp;hId=YjYxNGNiMDYyYTg5YzhlMGU5OTQ1YmUzMjNiM2ZhNjI0Y2M3N2NlNTc1OTIxY2RjZTlmNTJlZjIxYThhOWJhNA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>0316326130</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>6/12/2003</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>6/6/2003</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="19423632" type="checkbox" value="true" /><input name="19423632" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTk0MjM2MzI1&amp;hId=YWQyOTM4ODc1YWIyZjg5M2Q4NzBiZDI1MTdlM2ViNDEyZjQ5OGU1ZGRkZDg0OGM3Njk2MDJjMzU3NDJlZDM4YQ2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>09010336</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/27/1999</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/6/1999</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="19417503" type="checkbox" value="true" /><input name="19417503" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTk0MTc1MDM1&amp;hId=NThhOTVkZjg4ZTA3ZGFkZDljMDMxMjdmMGQ4NjVhNmU4ODYzMThhZGUyNTlkZDNmZGJkYjgxYTJjMjk1MjA0NA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>09004751</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/26/1999</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/6/1999</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>ASSIGNMENT</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="19417502" type="checkbox" value="true" /><input name="19417502" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTk0MTc1MDI1&amp;hId=NzU2MWEwZjdiOGNiYjFiZjAyOTE2ZDJjMzllNzE1Njc4MzRlNzA4MWIwNDFkY2NhZDM2YTI3NjAzNDMxNDYxNg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>09004750</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/26/1999</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/6/1999</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="19380473" type="checkbox" value="true" /><input name="19380473" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTkzODA0NzM1&amp;hId=MTM3MWEyM2UzMDg0MTVlNjYwNDU1ZDFjODgwOTJlZjk1MDdjMTk4MWM1MGY0NzY3ZmFlNDk3ZWU3YmI3YjVmMg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>99970421</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/15/1999</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>9/21/1999</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>WARRANTY DEED</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="19359867" type="checkbox" value="true" /><input name="19359867" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTkzNTk4Njc1&amp;hId=ZGU0MGE4NjBmNmE0OWY2NWM5MTRjNjE3ZTFkOTMzNDNlNzg1MTU2MWUwOTU3ZGRlZmU3YWJiMTUyNzQ0YTgzZA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>99952813</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/8/1999</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/5/1999</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>POWER OF ATTORNEY</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="19359866" type="checkbox" value="true" /><input name="19359866" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTkzNTk4NjY1&amp;hId=ZjBhZjJjMGZkMDNhY2U5NGI3N2YxNDJhZDUwODM0NDRiMjFhMTkwNmNhMjE5YTcwZDA1YWYzNzUzZTdhYmEwMQ2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>99952812</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/8/1999</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/5/1999</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>POWER OF ATTORNEY</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="18352566" type="checkbox" value="true" /><input name="18352566" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTgzNTI1NjY1&amp;hId=OGY4OGU0MTY3NzhiNDAyNDc4ZjZmM2E3MWZjMDMzZmJmZTIyNTcyZmM2NWQ0NGQzMzk1MTlmNDkxOTAwNDUzZA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>99029934</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>1/11/1999</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>7/1/1998</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>ASSIGNMENT</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="17665229" type="checkbox" value="true" /><input name="17665229" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTc2NjUyMjk1&amp;hId=NDI5ODc2YjljOTc3ODc4MmRlOGJhMjNiNzBkNzkyZmQ2MzU0NzRmNzkwMWM4NTBiMGEyYmNmYmY0ODA0MWNmOA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>98576519</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>7/6/1998</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>6/16/1998</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="17523456" type="checkbox" value="true" /><input name="17523456" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTc1MjM0NTY1&amp;hId=ODc0Y2Q4YTM5ZWJhOWM0MmI4NWIyYTIzM2VjZWU3YTkyNTlmODA1ZGYwOTEwYjdjYmVmMDViNmJlMzdiOWEyNQ2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>98433704</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>5/26/1998</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>5/21/1998</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>ASSIGNMENT</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="17523455" type="checkbox" value="true" /><input name="17523455" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTc1MjM0NTU1&amp;hId=OTllYTc4NWExMTkwODRhNzk2YTk5ZDI3YTFkY2NmZmM4ODdiZTU5NDBiODRkZWNjZWJjOTgyM2FkNzBhMTk3MA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>98433703</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>5/26/1998</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>5/21/1998</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="14611968" type="checkbox" value="true" /><input name="14611968" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTQ2MTE5Njg1&amp;hId=NDdkYzY4NDQ5ODE4NWQyZWNiMjgyN2M0YmEzNzQ1MWZhYzc5NGVlYjg4ZTA4YWExMTg3MWFiYTk1NWY4NWY1YQ2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>95449593</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>7/12/1995</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>1/6/1995</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>ASSIGNMENT</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="11249201" type="checkbox" value="true" /><input name="11249201" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTEyNDkyMDE1&amp;hId=Yjk1NGNmZjc4ZWI2NmZlZDVkNjNhYTUyYjZlMjcyZDMzYjgxZjMwZDJiMDEwZjg5NWZlNzBlOTQ5NTM2MGQxNw2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>92253118</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/20/1992</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>3/17/1992</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="11249192" type="checkbox" value="true" /><input name="11249192" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTEyNDkxOTI1&amp;hId=YjY4MGRjNzNjZWYwNTU1MDEzYjdmNWNjZWMxYzk3NzhiMDc4NzRmYThmYWRjYjRjYmIxYjZhMTY3NjU5MTJhOA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>92253109</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>4/20/1992</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>2/14/1992</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="11019533" type="checkbox" value="true" /><input name="11019533" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=MTEwMTk1MzM1&amp;hId=MGQzYzA0ZWQ2OWU0ODBmZGY1MjEyMGNmNzZkZjAzZWRmY2VjZmYzOTlmYjQzYjQxZjU3YjNjYmRiNmUyM2NhNA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>92024178</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>1/14/1992</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>1/10/1992</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="8626220" type="checkbox" value="true" /><input name="8626220" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=ODYyNjIyMA2&amp;hId=OTIwNWM5MThlYjdlMTJkYWY1M2Y5MGU0MmE4M2Y1MzdmZmQ0OGE1ZDMyZjY1NGU1ZDc1ZTdmZGM5M2VkNThkMg2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>88462145</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/6/1988</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>8/23/1988</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="7122558" type="checkbox" value="true" /><input name="7122558" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NzEyMjU1OA2&amp;hId=M2ViY2YyZDRkYjNiOTQ0NmQxN2Q0NWFmMzliMjkyZmI1ODNiNDNkM2Q0NTZlYWEyZWMwYTM4ZmZjZTVmM2ExMw2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>86463521</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>10/8/1986</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>5/23/1986</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>RELEASE</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="6681366" type="checkbox" value="true" /><input name="6681366" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NjY4MTM2Ng2&amp;hId=ZGVjZTBiY2Y0NTZhMDgzNWE5MWFiNzRkNWMxMzEzYjU5YzUxYzM2ZjkzOWU5M2E2MjIyYWVlNmE4NTIyNWI5ZA2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>86080400</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>2/27/1986</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>2/26/1986</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>ASSIGNMENT</span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="align-middle"> <input aria-label="Doc ID" class="docitem" name="6681365" type="checkbox" value="true" /><input name="6681365" type="hidden" value="false" /></td>
+                        <td class="align-middle text-center">
+                            <a href="/Document/Detail?dId=NjY4MTM2NQ2&amp;hId=YmVlNmMyY2E0OTY3YjQzMGNkNDMyYzcyNjQ0MWI3MzIzOTVmMjBkNDc1NDNmZGY1NTRiODgxZjliZmEyNDM4Mw2" style="display:block;" title="View">View</a>
+                        </td>
+                        <td class="align-middle">
+                            <span>86080399</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>2/27/1986</span>
+                        </td>
+                        <td class="align-middle text-center">
+                            <span>2/26/1986</span>
+                        </td>
+                        <td class="align-middle">
+                            <span>MORTGAGE</span>
+                        </td>
+
+                    </tr>
+            </tbody>
+        </table>
+        <br />
+<p class="text-start small mark">
+    <b> Please Note: </b> Annexations, Condominium declarations, Dedications, Easements, Highway plats, Monuments, Plats, Vacations/Dedications, and Real estate transfer declarations are not available for purchase on our website. If you would like a copy
+    of these document types, you may purchase them at our <a target="_blank" href="https://www.cookcountyclerkil.gov/about/locations/downtown-chicago-recordings">downtown office</a>.
+</p>
+</div>    </div>
+</form><script type="text/javascript">
+    $(document).ready(function () {
+        var totalSelected = 0;
+        var $dialog = $('<div class="modal fade" id="modaldiag" tabindex="-1" role="dialog" data-bs-backdrop="static"><div class="modal-dialog modal-dialog-centered justify-content-center" role = "document"><span class="fa fa-spinner fa-spin fa-3x"></span></div></div>');
+
+          $(document).on('click', '#selectAll', function (e) {
+            $('input:checkbox').not(this).prop('checked', this.checked);
+            $("#totalSelected").empty();
+              totalSelected = 0;
+              $("table > tbody > tr").each(function () {
+                  $(this).removeClass("table-success");
+              });
+            if (this.checked) {
+                $('input[type=checkbox][class=docitem]').each(function () {
+                    if (this.checked) {
+                        var arr = {};
+                        totalSelected = totalSelected + 1;
+                        $("#totalSelected").html('<span>' + totalSelected + ' Selected <span>'); // <input type="hidden" name="Selecteditem[' + index + ']" value="' + docId + '"/>');
+                    }
+                });
+                $("table > tbody > tr").each(function () {
+                    $(this).addClass("table-success");
+                });
+            }
+        });
+
+
+        $(document).on('click', 'input[type=checkbox][class=docitem]', function (e) {
+            $("#totalSelected").empty();
+            if (this.checked) {
+                totalSelected = totalSelected + 1;
+                $("#totalSelected").html('<span>' + totalSelected + ' Selected <span>');
+                $(this).closest('tr').addClass("table-success");
+            }
+            else {
+                $(this).closest('tr').removeClass("table-success");
+                totalSelected = totalSelected - 1;
+                if (totalSelected <= 0) {
+                    $("#totalSelected").empty();
+                }
+                else {
+                    $("#totalSelected").html('<span>' + totalSelected + ' Selected <span>');
+                }
+            }
+        });
+
+        $(document).on('click', '#btnAddDoc, #btnAddData,  #btnAddCert, #btnAllData', function (e) {
+
+                //debugger;
+                if (totalSelected > 0) {
+                    $dialog.modal('show');
+                    var obj = $(this).attr('href');
+                    var all = "";
+                    if ($(this).attr('id') == "btnAllData") {
+                        all = "all";
+                    }
+                    $dialog.on('shown.bs.modal', function (e) {
+                        var url = "/Cart/AddItem";
+                        loadData(obj, all, url, $dialog);
+
+                        $('#selectAll').prop('checked', false);
+                        $("#totalSelected").empty();
+                        $('input[type=checkbox][class=docitem]').prop('checked', false);
+                        $("table > tbody > tr").each(function () {
+                            $(this).removeClass("table-success");
+                            totalSelected = 0;
+                        });
+
+                    });
+                    $dialog.modal('hide');
+
+            }
+                else {
+                    alert("Select your documents before adding to the cart.");
+                }
+                e.preventDefault();
+                return false;
+            });
+
+
+        $(document).on('click', '.searchresult', function (e) {
+            $("#result").empty();
+
+            var href = $(this).attr('href');
+            var result = GetParam(href);
+
+
+            var url = "/search/SortResultByPin";
+
+            $.ajax({
+                type: "GET",
+                url: url,
+                data: { id1: result.id1, sr: result.sr,  column: result.column, direction: result.direction, page: result.page },
+                success: function (data) {
+                    $("#result").html(data);
+                }
+            });
+            e.preventDefault();
+            return false;
+
+        });
+
+        $(document).on('click', '#Paging a[href]', function (e) {
+
+            var href = $(this).attr('href');
+            var result = GetParam(href);
+
+            var url = "/search/SortResultByPin";
+            $.ajax({
+                type: "GET",
+                url:url,
+                data: { id1: result.id1, sr: result.sr, column: result.column, direction: result.direction, page: result.page },
+                success: function (data) {
+                    $("#result").html(data);
+                }
+            });
+
+            e.preventDefault();
+            return false;
+        });
+        function GetParam(href) {
+            var result = {};
+            var pars = href.split("?")[1].split("&");
+
+            for (var i = 0; i < pars.length; i++) {
+                var tmp = pars[i].split("=");
+                result[tmp[0]] = tmp[1];
+            }
+            return result;
+        }
+    });
+
+</script>
+
+
+                </div>
+            </div>
+        </div>
+        <hr />
+        <footer style="margin-top:10px;">
+           
+            <div class="footerLeft">
+                <p>&copy; Copyright 2026 Cook County Clerk's Office. All Rights Reserved.</p>
+
+            </div>
+            <div class="footerRight">
+                <p class="cookCounty"><a href="https://www.cookcountyclerkil.gov/recordings/search-recordings" target="_blank" class="cookCountyLink" title="Cook County Website">Go To Cook County Clerk's Website</a></p>
+            </div>
+            <div class="clear">
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+
+</html>
