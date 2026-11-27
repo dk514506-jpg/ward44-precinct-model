@@ -10,7 +10,7 @@ re-verified at disk before commit.
 | id | subject | pin | cap | deps |
 |---|---|---|---|---|
 | N4 | Parcel geometry REUSE-FIRST (P1 2021 layer, all shas pinned) + tax-PIN vs physical dedup on tieback key; per-precinct on M2 base | fb7c84d7010a2629 | 150 | none |
-| Z1 | Zoning polygons + 2010-2026-bounded rezoning record (TIMELINE-BOUNDED-2010; 1990-2009 named OPEN; e7 reuse with pinned parse recipe) | 67ae54398ce5197d | 120 | none |
+| Z1 | Current zoning polygons only (ward-clipped; rezoning-record leg REMOVED per principal no-citywide directive — ward-44 rezoning history named OPEN for a ward-scoped later charge) | 9370b61ab5e91fa7 | 120 | none |
 | B1 | Building footprints; per-PIN census + e13 per-card cross-check (per-PIN-latest-year rule); items 3 AND 4 gated on N4 | 8dd5149d1f0f0fb8 | 120 | none raw; PIN join + density gated on N4 |
 | T1 | CTA lines/stations; 5,133-PIN distances in EPSG:6454 from P1 representative points; radius-R station set with roster | 025c33ba81835b70 | 80 | none |
 | D1 | SSA + TIF district boundaries; majority-area PIN membership; tif-pdfs-pins bidirectional cross-check | c42ae332c06b3270 | 80 | none |
