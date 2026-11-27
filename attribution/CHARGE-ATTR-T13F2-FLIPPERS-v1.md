@@ -37,8 +37,11 @@ unanswerable questions are declared OPEN with the named fetch.
 4. attribution/analysis/t13n-ownership/t13n-normalization-rules.csv
    sha256 1489c1a2fd5797bf77d7966a3cc2b4d95b04c3a3d75f4d9fdcc21b9c32e25b83
    (NAME-NORM v1, applied verbatim)
-5. The E20 universe files as enumerated in the T13D close gate table
-   (donor / owner / lobbyist-client, each by path + sha recorded there)
+5. The E20 universe files as enumerated in the INPUT GATES table of
+   attribution/captures/crs-deeds-wrecking-v1/close-T13D-deeds.md
+   (donor / owner / lobbyist-client, each by path + sha recorded
+   there; the seat records the three paths + shas in its gate check
+   before any computation and stops on mismatch)
 6. attribution/analysis/t13n-ownership/t13n-operator-census-normalized-basis.csv
    sha256 16f94f10d7072ef1f9d80eb2d8113c6a6a0cb9ad39d497ad69d7ba85aa33a055
    (operator universe for the flipper-vs-operator cross-check)
@@ -48,14 +51,28 @@ unanswerable questions are declared OPEN with the named fetch.
 ## ANALYSIS (pre-registration)
 - analysis/t13f2-flippers/:
   1. t13f2-flip-pairs.csv: the 192 pairs enriched per pair — parcel,
-     d1/d2 doc numbers and dates, window days, seller (overlap name),
+     d1/d2 doc numbers and recorded dates carried verbatim from the
+     flip census, window days = carried days_between cross-checked
+     against recomputed calendar-day d2_recorded_date −
+     d1_recorded_date (FALSIFIER on any mismatch), seller =
+     seller_overlap_names carried verbatim (split on ";" only inside
+     the seller-side attribution view per the decision rule),
      buyer (d2 grantee cell, split on ";" into normalized names),
-     d1/d2 consideration (numeric where present; blank counted
-     CONSIDERATION-MISSING, never imputed), consideration delta where
-     both numeric (reported raw, never annualized), and demolition
-     position: DEMOLISHED-BETWEEN (wrecking anchor year strictly
-     between d1 and d2 years), DEMOLISHED-BEFORE-PAIR, DEMOLISHED-
-     AFTER-PAIR — counts only, no intent language.
+     d1/d2 consideration joined from t13dc-pin-chains.consideration
+     via (pin10, d1_doc_number) / (pin10, d2_doc_number) (chain
+     grain, deduped — never the 841-row wave1 grain): strip "$" and
+     commas to numeric; blank or non-numeric counted
+     CONSIDERATION-MISSING, never imputed. Consideration delta =
+     d2 − d1 where both numeric (reported raw, never annualized), and demolition
+     position, with wrecking anchor year = anchor_issue_year carried
+     from t13dc-pin-chains.csv via the (pin10) join (constant per
+     pin) and d1/d2 years = calendar year of the carried d1/d2
+     recorded dates: DEMOLISHED-BETWEEN (anchor year strictly between
+     d1 and d2 years), DEMOLISHED-BEFORE-PAIR (anchor year earlier
+     than both deed years), DEMOLISHED-AFTER-PAIR (anchor year later
+     than both deed years); a pair whose anchor year equals either
+     deed year is placed in neither and falls in the boundary
+     sensitivity note — counts only, no intent language.
   2. t13f2-flipper-recurrence.csv: normalized buyer names → qualifying
      flip pairs as buyer, distinct parcels flipped, total consideration
      moved (sum where numeric), first/last flip dates, collision flags
@@ -65,19 +82,28 @@ unanswerable questions are declared OPEN with the named fetch.
      flip-pair denominator (see decision rule), plus seller-side
      concentration as a secondary view (same rule, seller names).
   4. t13f2-flip-name-match.csv: normalized flipper (buyer and seller)
-     names matched against the donor/owner/lobbyist universes and the
-     operator census — LEADS ONLY, every row collision-flagged.
+     names matched exact-normalized-string-only (NAME-NORM v1, no
+     fuzzy/initial/suffix folding) against donor_name_verbatim in the
+     donor file, owner_name (non-blank) in owner_year.csv, name in
+     lob-clients-full.csv, and name_normalized in the operator census
+     — LEADS ONLY (never identities), every row carrying its universe,
+     both verbatims, and its T13N collision flag.
   5. t13f2-summary.md: the readout — flipper concentration verdict
      (decision rule below), recurrence census, margin picture with
      coverage rate, demolition-position census, lead list, and every
      OPEN named with its fetch.
 - PRE-REGISTERED DECISION RULE (before computation): denominator =
-  the 192 qualifying flip pairs (each pair counted once); a buyer
-  entity = one normalized name from the d2 grantee cell (a pair with
-  multiple buyer names contributes one attribution per name, mirroring
-  the T13DC attribution rule). CONCENTRATED iff the top-5 buyer names
-  hold ≥40% of pair attributions; DIFFUSE iff top-5 hold <25%; else
-  MIXED. Fixed before computation; the seat applies it as written.
+  total buyer-name attributions N over the 192 pairs: explode each
+  pair's d2 grantee cell on ";", normalize each token NAME-NORM v1,
+  dedupe within the pair, count one attribution per surviving name
+  (mirroring the T13DC attribution rule, whose denominator was
+  likewise total attributions). Buyer share = top-k attributions / N.
+  CONCENTRATED iff the top-5 buyer names hold ≥40% of N; DIFFUSE iff
+  top-5 hold <25% of N; else MIXED. The seller-side secondary view
+  uses denominator = total seller-name attributions M (explode
+  seller_overlap_names on ";", normalize, dedupe within pair) with
+  the same 40%/25% cutoffs. Fixed before computation; the seat
+  applies it as written.
 - NAME LAW: NAME-NORM v1 verbatim; seller/buyer names are RECURRING-
   NAME facts, never identities; collision flags mandatory per row;
   trust-style strings are grantee-of-record, never beneficiaries.
@@ -87,11 +113,17 @@ unanswerable questions are declared OPEN with the named fetch.
 ## ACCEPTANCE (falsifier each)
 - [ ] Independent pass reproduces every table with 0 mismatches.
 - [ ] Determinism byte-identical re-runs. FALSIFIER: sha drift.
-- [ ] Pair reconciliation: every one of the 192 T13DC flip pairs lands
-      in exactly one enriched row; no pair invented, none dropped.
-      FALSIFIER: any count gap (bidirectional).
-- [ ] Zero network fetches (ledger audit for source-host requests;
-      chunk-log sha unchanged). FALSIFIER: any fetch event.
+- [ ] Pair reconciliation on key (pin10, d1_doc_number, d2_doc_number):
+      every one of the 192 T13DC flip pairs lands in exactly one
+      enriched row; no pair invented, none dropped. FALSIFIER: any
+      key-set gap in either direction.
+- [ ] Zero network fetches: no web_fetch, web_search, curl, or
+      any HTTP tool call; the only network-host strings in the session
+      are inert text already present in frozen inputs
+      (crs.cookcountyclerkil.gov). The seat re-measures
+      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+      at gate and at close and asserts equality. FALSIFIER: any
+      fetch/search tool event or any chunk-log sha change.
 - [ ] Every name-match row collision-flagged; every consideration
       delta row traces to two numeric source cells. FALSIFIER: an
       unflagged lead or an imputed consideration.
@@ -117,8 +149,17 @@ feeds a principal-gated memo amendment).
    contributes one attribution per buyer name; per-entity parcel
    credits dedupe within pair.
 4. DEMOLISHED-BETWEEN uses year grain (wrecking anchor year vs deed
-   years); a pair straddling the demolition year is placed by strict
-   inequality, and near-boundary pairs are counted in a boundary
-   sensitivity note, never silently assigned.
+   years); placement uses strict inequality, and the boundary
+   sensitivity note population is exactly the pairs with anchor_year
+   equal to d1_year or d2_year (the strict-inequality-unplaceable
+   set), counted separately with their window days and deltas, never
+   silently assigned.
 5. Trust-style buyer strings (land trusts) are the collision-prone
    class here exactly as in T13DC; MULTI-ENTITY-n flags govern.
+6. Shared-document pairs: the 3 T13DC shared doc_numbers are credited
+   once per pin; a flip pair touching a shared doc carries per-pin
+   consideration/margin, never pooled across pins.
+7. Capped-depth pairs: on the 6 TRUNCATION-SUSPECT pins a pair's d1
+   may not be the true prior deed, so its window days and delta are
+   lower-bound facts carried with the pin's completeness label, never
+   market-rate claims.
