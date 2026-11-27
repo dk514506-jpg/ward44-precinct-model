@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat N2 (corridor axis + re-cut leg)
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md
-Charge sha16 pin: bf43cc7a32cff978 — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: 6a1faa206288b278 — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE.
 
 Lane/billing (verbatim, record in your close): this seat runs on the cmd
