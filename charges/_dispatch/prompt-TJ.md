@@ -63,6 +63,12 @@ Convention precedent you may read read-only:
 Do NOT read any verdict-RV* / verdict-RVJ file (prior panel) or any
 sibling body's file except as your protocol explicitly permits.
 
+WRITE-FIRST DISCIPLINE (binding): create the verdict file skeleton with
+all four subject headings FIRST, then append each subject's verdict
+section as you complete it, and the JUDGE-COMPLETE marker LAST — a
+death mid-run must leave salvageable sections at disk, never an
+unwritten file.
+
 REVIEW AXES (per subject): A. EXECUTABILITY (zero improvised steps,
 join targets resolvable); B. SPEC COMPLETENESS (decision rules,
 denominators, declared methods operational); C. ACCEPTANCE
