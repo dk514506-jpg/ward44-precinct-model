@@ -36,10 +36,21 @@ bands, from data already on disk.
 
 ## ANALYSIS (pre-registration)
 Under analysis/p1-construction-series/:
-1. p1-permit-class-census.csv: the e5 permit-type vocabulary census
-   (declared mapping of permit_type values to NEW-CONSTRUCTION /
-   ALTERATION / DEMOLITION-ADJACENT / OTHER; the mapping table is a
-   deliverable, applied as written, never re-tuned).
+1. p1-permit-class-census.csv: the e5 permit-type vocabulary census.
+   The 9 observed values are (measured): PERMIT - NEW CONSTRUCTION
+   (975); PERMIT - RENOVATION/ALTERATION (3,786); PERMIT -
+   WRECKING/DEMOLITION (653); PERMIT – EXPRESS PERMIT PROGRAM (5,456,
+   EN-DASH, a process CHANNEL not a work class); PERMIT - EASY PERMIT
+   PROCESS (4,395, a CHANNEL); PERMIT - SIGNS (1,945); PERMIT -
+   ELEVATOR EQUIPMENT (630); PERMIT - SCAFFOLDING (364); PERMIT -
+   REINSTATE REVOKED PMT (132). The mapping table maps EACH value to
+   EXACTLY ONE class (NEW-CONSTRUCTION / ALTERATION /
+   DEMOLITION-ADJACENT / OTHER-WORK / OTHER-CHANNEL), is a deliverable
+   applied as written, never re-tuned; an unmapped value is carried
+   UNMAPPED, counted, never forced. EXPRESS/EASY are OTHER-CHANNEL and
+   are NEVER reclassified as construction/alteration from
+   work_description. Matching is exact-string including the en-dash
+   variant; the census reports the value counts and the class totals.
 2. p1-value-series.csv: year × corridor × class — permit count and
    declared construction-value sum (present-n declared per cell;
    values as recorded, never imputed). CORRIDOR = axis `class`
@@ -92,7 +103,11 @@ no narrative; no cross-corpus joins beyond the axis.
 1. Declared construction values are self-reported at application —
    a basis caveat carried in every cell.
 2. Permit-class vocabulary drift across years is handled by the
-   declared mapping table; unmapped types are declared, never forced.
+   declared mapping table (§ANALYSIS item 1): each of the 9 measured
+   permit_type values maps to EXACTLY ONE class; EXPRESS/EASY are
+   process CHANNELS (OTHER-CHANNEL), never inferred to work classes
+   from work_description; en-dash matching is exact-string; unmapped
+   types are carried UNMAPPED, counted, never forced.
 3. Permit year = issue year; pipelining effects are named, not
    modeled.
 4. Multi-PIN permit lists and blank/zero reported_costs are

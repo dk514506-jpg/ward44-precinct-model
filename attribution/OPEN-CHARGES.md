@@ -25,11 +25,11 @@ re-verified at disk before commit.
 ## Analysis charges (NO-FETCH seats)
 | id | subject | pin | cap | deps |
 |---|---|---|---|---|
-| R1 | Rent readout (e14 commercial rent/SF 2021/2024 paired delta; e22 gross rent by block group) | 1fa92f3f63ef557b ⚠ | 70 | **NOT DISPATCHABLE**: RV-fold amendments (FOLD-RV-panel) unapplied; re-pin required |
-| V1 | Commercial value + tax basis (e14 FMV paired deltas; appeal-reduction measure relabeled per V1-A2) | 13467eac11347745 ⚠ | 60 | **NOT DISPATCHABLE**: RV-fold amendments unapplied + gated R1 crosswalk (block-GROUP grain per fold F1) |
-| V2 | Vacant land / parking inventory (class-anchored vacancy rule; teardown-lot cohort vs demolition bands) | ccb0921d4f478553 | 60 | STOP-guard: N4 AND B1 must be gated first |
+| R1 | Rent readout (e14 commercial rent/SF 2021/2024 paired delta; e22 gross rent by block group) | d23a8c148c8fcdda | 70 | **DONE-R1** gate pass 2026-11-27 (19/19) |
+| V1 | Commercial value + tax basis (e14 FMV paired deltas; appeal-reduction measure relabeled per V1-A2) | 44f5cd816e611eda | 60 | **DONE-V1** gate pass 2026-11-27 (21/21) |
+| V2 | Vacant land / parking inventory (class-anchored vacancy rule; teardown-lot cohort vs demolition bands) | ccb0921d4f478553 | 60 | **DONE-V2** gate pass 2026-11-27 (41/41) |
 | Z4 | Policy timeline assembly: ZONING-RELATED series 2010-2026 per tenure from the Z3 index (ENACTED/PENDING split, FA-anchor discipline; pre-2010 EMPTY:PRE-ELMS-GAP; classifier reproduction) | 896e30c63889b470 | 60 | Z3 gated |
-| P1 | Construction/renovation value series from e5 permits (declared permit-class mapping) | 371e24a4862d8df9 | 60 | none |
+| P1 | Construction/renovation value series from e5 permits (declared permit-class mapping; 9-value census + OTHER-CHANNEL class per PA5-S4-A2, folded per principal order) | a70c5252dab0ce4e | 60 | none — STAGED, pending principal dispatch |
 | Z2P | PROBE: policy-timeline feasibility (pinned ELMS seeds + roster enumeration 1990-2026; FEASIBLE/FEASIBLE-WINDOWED/INFEASIBLE verdict; pre-2010 ladder ≤12 sub-budget; text-layer test; amended per FOLD-Z2P-panel) | 3c905359a93e5369 | 40 | none (precedes any policy-timeline capture) |
 | Z3 | ELMS timeline capture: Tunney + Lawson sponsor-scoped matters (filter of record pinned verbatim sponsors/any + filing-sponsor dual route; FA-NULL detail trigger 98/367; MATTER-KEY dedup on legacyRecordNumber; FIXED ≤60 budget with SPLIT-leg rule; amended per FOLD-Z3-panel) | 602217668318be0e | 150 | Z2P receipt (gated) |
 
