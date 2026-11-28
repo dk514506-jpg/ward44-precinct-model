@@ -39,9 +39,14 @@ N2 corridor axis + re-cuts (5,133-pin axis), N1 narrative skeleton
 (4-phase spine + 8 OPENs), N3 corridor-baseline capture (128 parcels,
 324 deeds, 1983-2026, 87 in the 1990s bucket).
 
+## Target-sheet lane (principal-gated)
+| id | subject | pin | cap | deps |
+|---|---|---|---|---|
+| TGT-REPS | PANEL of 4 independent ideation seats (TDS deepseek-v4.1-flash-1017 · THY hy4-flash · TMM minimax-m3.1-flash · TMU muse-ember, ids live-resolved at dispatch) — ≥4 novel candidate representations of the "ideal target" each, hypothesis-testing stance per principal reframe 2026-11-28; lens-paired per charge §SEAT ASSIGNMENTS | 3be0466f0281c3ad | 60/seat | STAGED — NOT DISPATCHED; principal order required |
+
 ## Pending non-charge threads
-1. RV-fold amendments to R1 + V1 unapplied (fold 866ed0c) — apply,
-   re-pin, then both dispatchable.
+1. ~~RV-fold amendments~~ RESOLVED — R1/V1 amended, dispatched, DONE
+   (gate pass 2026-11-27).
 2. N1 memo needs an independent reviewer seat (author-seat only so far).
 3. Baseline-contrast charge (wave-1 vs N3 control deeds, same-decade
    comparison) — designed in conversation, not yet authored.
