@@ -42,8 +42,10 @@ S1. /home/greenknight/ward44-model/attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTU
     (sha256 ca4dfae5e8822894f258be4e7494a4e7efaa6bb1f05dd19d6291894b2fa4dfaf — verify FULL sha FIRST ACTION; mismatch = STOP,
     report NOT-DONE.)
 
-Lane/billing (record verbatim in your verdict): cmd lane →
-api.commandcode.ai → GOAT plan. Not OpenRouter, not Nous, not Xiaomi.
+Lane/billing (record verbatim in your verdict): opencode lane →
+OpenRouter (tencent/hy4-flash; the GOAT plan is out of credits —
+principal-directed lane switch 2026-11-27). Not cmd, not Nous, not
+Xiaomi.
 
 Convention precedent you may read read-only:
 - attribution/reviews/verdict-NQ.md (amendment conventions)

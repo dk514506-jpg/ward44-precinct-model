@@ -3,7 +3,7 @@ You are an autonomous execution seat. The text between BRIEF-BEGIN and BRIEF-END
 BRIEF-BEGIN
 # BRIEF — Seat VP1
 Charge: /home/greenknight/ward44-model/attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md
-Charge sha16 pin: ca4dfae5e8822894 — verify the full sha256 FIRST ACTION;
+Charge sha16 pin: bbc3e95138dc27fa — verify the full sha256 FIRST ACTION;
 mismatch = STOP and report NOT-DONE.
 
 The charge file at the path above is your FULL contract: execute its

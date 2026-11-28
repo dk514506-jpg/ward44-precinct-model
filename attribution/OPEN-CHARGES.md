@@ -14,7 +14,7 @@ re-verified at disk before commit.
 | B1 | Building footprints; per-PIN census + e13 per-card cross-check (per-PIN-latest-year rule); items 3 AND 4 gated on N4 | 8dd5149d1f0f0fb8 | 120 | none raw; PIN join + density gated on N4 |
 | T1 | CTA lines/stations; 5,133-PIN distances in EPSG:6454 from P1 representative points; radius-R station set with roster | 025c33ba81835b70 | 80 | none |
 | D1 | SSA + TIF district boundaries; majority-area PIN membership; tif-pdfs-pins bidirectional cross-check | c42ae332c06b3270 | 80 | none |
-| VP1 | Value panel: assessed value PIN×year + recorded sales 1990-2026; reachable window declared in probe | ca4dfae5e8822894 | 150 | none |
+| VP1 | Value panel (amended per FOLD-VP1-panel): market value per PIN (E14 refresh) + sales per transfer; certified-value leg HARD-STOP (no per-PIN certified surface at disk — probe resolves before bulk); universe pinned 5,133; raw+distinct cross-check denominators; e22 authority pinned | bbc3e95138dc27fa | 150 | none |
 | G1 | Demographic panel: population/income/race/tenure/vacancy/education, 1990-2026, boundary-vintage handling declared | a3901541a413433d | 100 | none |
 | C1 | Crime incident panel 2001-2026, ward-filtered, tract-year counts; counts/rates only | 345bf1c63ec8e976 | 100 | none |
 | L1 | Landmark/historic-district geometry + designation dates | 8f990994765f5b49 | 80 | none |
