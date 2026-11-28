@@ -8,8 +8,10 @@ authority: Dallas (principal) — 2026-11-28 order: "author a charge to develop
   policy-support assumption; plank-to-bloc mapping deferred).
 addressee seats: four independent ideation seats (parallel, same brief,
   different models; diversity enforced by representation-class constraint)
-  plus a fifth AUTHOR-BLIND adjudication seat at fold (TJNE — principal
-  order 2026-11-28: "fifth blind judge", google gemini-4-neon family,
+  plus a fifth AUTHOR-BLIND adjudication seat at fold (TNE — principal
+  order 2026-11-28: "fifth blind judge", AMENDED same day to
+  nvidia/nemotron-3.5-super-vl (paid metered, not :free) replacing
+  google/gemini-4-neon on principal's cost-effectiveness order;
   live-resolved at dispatch)
 status: STAGED — NOT DISPATCHED (authoring never launches; dispatch requires
   explicit principal order)
@@ -99,8 +101,8 @@ selection, synthesis, and any subsequent modeling charge remain
 principal-gated.
 
 ## FOLD PLAN (post-completion, orchestrator, principal-gated)
-After all four seats close, a FIFTH AUTHOR-BLIND judge seat (TJNE,
-google gemini-4-neon family, live-resolved at dispatch) adjudicates:
+After all four seats close, a FIFTH AUTHOR-BLIND judge seat (TNE,
+nvidia/nemotron-3.5-super-vl, live-resolved at dispatch) adjudicates:
 - AUTHOR-BLIND means it reads all four representations-*.md files with
   filenames anonymized (cand-A..cand-D, randomized order) and no access
   to seat/model provenance — it judges CANDIDATES, not seats.

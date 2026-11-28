@@ -42,7 +42,7 @@ N2 corridor axis + re-cuts (5,133-pin axis), N1 narrative skeleton
 ## Target-sheet lane (principal-gated)
 | id | subject | pin | cap | deps |
 |---|---|---|---|---|
-| TGT-REPS | PANEL of 4 ideation seats (TDS deepseek/deepseek-v4.1-flash-1017 · THY tencent/hy4-flash · TMM minimax/minimax-m3.1-flash · TMU meta/muse-ember, ids live-resolved 2026-11-28) + fifth AUTHOR-BLIND fold judge TJNE google/gemini-4-neon — ≥4 novel candidate representations of the "ideal target" each, hypothesis-testing stance per principal reframe 2026-11-28; lens-paired per charge §SEAT ASSIGNMENTS | 049a16ebac2eedf2 | 60/seat | STAGED — NOT DISPATCHED; principal order required; awaiting QA-panel verdicts + fold |
+| TGT-REPS | PANEL of 4 ideation seats (TDS deepseek/deepseek-v4.1-flash-1017 · THY tencent/hy4-flash · TMM minimax/minimax-m3.1-flash · TMU meta/muse-ember, ids live-resolved 2026-11-28) + fifth AUTHOR-BLIND fold judge TNE nvidia/nemotron-3.5-super-vl (principal swap 2026-11-28, 20-33x cheaper than neon) — ≥4 novel candidate representations of the "ideal target" each, hypothesis-testing stance per principal reframe 2026-11-28; lens-paired per charge §SEAT ASSIGNMENTS | 38f5033ada2d5f91 | 60/seat | STAGED — NOT DISPATCHED; principal order required; awaiting QA-panel verdicts + fold |
 | TGT-REPS-QA | Three-body QA review of TGT-REPS charge (TA2 muse-ember architect-first · TE2 hy4-flash engineer-pairwise · TJ2 muse-spark-1.3-contributor judge-blind): M1 quality / M2 mechanical token-cost efficiency without quality harm / M3 charge-element improvements; fold → blocking sets → principal ratification → re-pin → dispatch TGT-REPS | fc3eb855e1454c06 | 80/seat | **DISPATCHED** on principal order 2026-11-28 |
 
 ## Pending non-charge threads
