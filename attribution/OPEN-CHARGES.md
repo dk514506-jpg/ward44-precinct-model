@@ -59,3 +59,5 @@ N2 corridor axis + re-cuts (5,133-pin axis), N1 narrative skeleton
    not yet authored.
 7. Narrative assembly charge (grand memo) — awaits gated evidence
    base; principal-gated by design.
+
+| TGT-MODEL | Synthesis-and-modeling charge: integrate the four ratified layers (TMM allocation spine / TDS robust-recourse commitment / THY measurement graph / TMU durability-priced objective) into ONE axiomize Model IR policy object; weights in → allocations+sensitivity+uncertainty out; NO ranked target list. TSY deepseek-v4.1-flash-1017 build (cap 150) · TVR hy4-flash independent verify (80) · TNJ nemotron-3.5-super-vl adjudicate (60); axiomize CLI v1.15.0 substrate; staged per principal order | f020bbcdf6a4bc63 | 150/80/60 | STAGED — NOT DISPATCHED |
