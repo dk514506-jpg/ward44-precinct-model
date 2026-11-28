@@ -8,6 +8,9 @@ authority: Dallas (principal) — 2026-11-28 order: "author a charge to develop
   policy-support assumption; plank-to-bloc mapping deferred).
 addressee seats: four independent ideation seats (parallel, same brief,
   different models; diversity enforced by representation-class constraint)
+  plus a fifth AUTHOR-BLIND adjudication seat at fold (TJNE — principal
+  order 2026-11-28: "fifth blind judge", google gemini-4-neon family,
+  live-resolved at dispatch)
 status: STAGED — NOT DISPATCHED (authoring never launches; dispatch requires
   explicit principal order)
 stage: target-sheet/representations-panel/
@@ -96,11 +99,19 @@ selection, synthesis, and any subsequent modeling charge remain
 principal-gated.
 
 ## FOLD PLAN (post-completion, orchestrator, principal-gated)
-After all four seats close: orchestrator cross-reads, deduplicates,
-flags convergence/divergence per formal-object class, and presents the
-merged candidate field to the principal for selection. A judge seat is
-OPTIONAL — principal decides at fold time (prior panels used one; this
-panel's deliverable is ideation, so adjudication may be overkill).
+After all four seats close, a FIFTH AUTHOR-BLIND judge seat (TJNE,
+google gemini-4-neon family, live-resolved at dispatch) adjudicates:
+- AUTHOR-BLIND means it reads all four representations-*.md files with
+  filenames anonymized (cand-A..cand-D, randomized order) and no access
+  to seat/model provenance — it judges CANDIDATES, not seats.
+- Verdict per candidate: schema compliance (8 fields), stance
+  compliance (no latent-support assumption), hypothesis-interface
+  strength, distinctness from the four on-record representations, and
+  a ranked selection with one-line warrants.
+- Orchestrator then deduplicates, flags convergence/divergence per
+  formal-object class, attaches the TJNE ranking to the de-anonymized
+  provenance, and presents the merged field to the principal for
+  selection. Selection remains principal-gated.
 
 ## PINS
 Session persisted; costUsd measured from opencode DB. Tiering: flash tier.
