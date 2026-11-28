@@ -1,0 +1,69 @@
+[
+  {
+    "row_id": "P1",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/api/catalog/v1?q=zoning%20districts&limit=20",
+    "purpose": "catalog search: confirm current zoning district dataset id",
+    "status": "CAPTURED",
+    "http_code": 200,
+    "bytes": 76321,
+    "source_sha256": "5d396767d9f94569fc36ebcea2ad8ab5824037b70436c0cf0dd47b06dc597842",
+    "retry_count": 0,
+    "file": "probe/catalog-search.json"
+  },
+  {
+    "row_id": "P2",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/api/views/7cve-jgbp.json",
+    "purpose": "dataset view metadata: name, rowsUpdatedAt, owner",
+    "status": "CAPTURED",
+    "http_code": 200,
+    "bytes": 8731,
+    "source_sha256": "cbe07acab830d6dc84a636d305f755d0b6ca0beba571de2861c39be6e9263492",
+    "retry_count": 0,
+    "file": "probe/view-metadata.json"
+  },
+  {
+    "row_id": "P3",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/api/views/metadata/v1/7cve-jgbp.json",
+    "purpose": "column metadata: license/attribution and field list",
+    "status": "CAPTURED",
+    "http_code": 200,
+    "bytes": 1751,
+    "source_sha256": "7022baba3a42b0f5c95915406a5d4de72fd2cf3f2e8b3e0817d51eab93539eef",
+    "retry_count": 0,
+    "file": "probe/column-metadata.json"
+  },
+  {
+    "row_id": "P4",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/resource/7cve-jgbp.json?$select=count(1)&$where=within_box(the_geom,41.954451508803714,-87.66653019704539,41.932521590563546,-87.63042364347358)",
+    "purpose": "ward-bbox feature count (layer's own count, pinned before bulk)",
+    "status": "FAILED-AFTER-3",
+    "http_code": "",
+    "bytes": 0,
+    "source_sha256": "",
+    "retry_count": 3,
+    "error": "<HTTPError 400: 'Bad Request'>",
+    "file": ""
+  },
+  {
+    "row_id": "P5",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/resource/7cve-jgbp.geojson?$where=within_box(the_geom,41.954451508803714,-87.66653019704539,41.932521590563546,-87.63042364347358)&$limit=5",
+    "purpose": "5-row sample: verify district-class join field and geometry shape",
+    "status": "FAILED-AFTER-3",
+    "http_code": "",
+    "bytes": 0,
+    "source_sha256": "",
+    "retry_count": 3,
+    "error": "<HTTPError 400: 'Bad Request'>",
+    "file": ""
+  }
+]

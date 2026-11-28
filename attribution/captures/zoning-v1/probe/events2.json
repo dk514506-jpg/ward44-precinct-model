@@ -1,0 +1,54 @@
+[
+  {
+    "row_id": "P6",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/api/views/dj47-wfun.json",
+    "purpose": "dataset view metadata: current zoning district polygons",
+    "status": "CAPTURED",
+    "http_code": 200,
+    "bytes": 33227,
+    "source_sha256": "64ed00d9dacb198d8ef984da723062589aa2b5492d6b2f90da1d979a6af514d4",
+    "retry_count": 0,
+    "file": "probe/view-metadata-dj47.json"
+  },
+  {
+    "row_id": "P7",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/api/views/metadata/v1/dj47-wfun.json",
+    "purpose": "column metadata: license/attribution and provenance",
+    "status": "CAPTURED",
+    "http_code": 200,
+    "bytes": 2702,
+    "source_sha256": "ca314120637439dac5888e63a9d5b5387b59368f7a495b32f3d65cc0b2c422e9",
+    "retry_count": 0,
+    "file": "probe/column-metadata-dj47.json"
+  },
+  {
+    "row_id": "P8",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/resource/dj47-wfun.json?$select=count(1)&$where=within_box(the_geom,41.954451508803714,-87.66653019704539,41.932521590563546,-87.63042364347358)",
+    "purpose": "ward-bbox feature count pinned before bulk",
+    "status": "CAPTURED",
+    "http_code": 200,
+    "bytes": 20,
+    "source_sha256": "63087f0595e0766e1370e6e763febe5826f63cb22de3da65d0ae0d5de3f97e22",
+    "retry_count": 0,
+    "file": "probe/ward-bbox-count-dj47.json"
+  },
+  {
+    "row_id": "P9",
+    "event": "FETCH",
+    "host": "data.cityofchicago.org",
+    "resource": "https://data.cityofchicago.org/resource/dj47-wfun.geojson?$where=within_box(the_geom,41.954451508803714,-87.66653019704539,41.932521590563546,-87.63042364347358)&$limit=5",
+    "purpose": "5-row sample: verify zone_class/pd_num join fields and geometry",
+    "status": "CAPTURED",
+    "http_code": 200,
+    "bytes": 11082,
+    "source_sha256": "0659c63a9acbc63a62752782fb73f3904b73cdf88b9d4c94eadbdeca858785c1",
+    "retry_count": 0,
+    "file": "probe/ward-sample-dj47.geojson"
+  }
+]
