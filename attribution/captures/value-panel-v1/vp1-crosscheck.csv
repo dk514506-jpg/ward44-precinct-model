@@ -1,0 +1,33 @@
+grain,key_definition,side,metric,denominator,count,declaration
+raw,row-ordinal,captured,rows_total,841,841,ROW-ORDINAL IDENTITY: every captured sales row traces to its wave-1 source row
+raw,row-ordinal,wave1,rows_total,841,841,ROW-ORDINAL IDENTITY: wave-1 frozen input
+raw,row-ordinal,bidirectional,matched,841,841,raw grain keyed by row ordinal; bidirectional census
+raw,row-ordinal,bidirectional,unmatched_captured,841,0,raw grain keyed by row ordinal; bidirectional census
+raw,row-ordinal,bidirectional,unmatched_wave1,841,0,raw grain keyed by row ordinal; bidirectional census
+raw,row-ordinal,bidirectional,delta,841,0,raw grain keyed by row ordinal; bidirectional census
+raw,full-row,census,rows_total,841,841,raw denominator
+raw,full-row,census,distinct_full_rows,841,683,158 exact duplicate full rows declared at raw grain
+raw,full-row,census,duplicate_full_rows,841,158,"EXACT duplicate full rows, never absorbed"
+raw,consideration,census,rows_total,841,841,raw denominator
+raw,consideration,census,consideration_bearing,841,705,consideration-bearing raw rows
+raw,consideration,census,blank_rows,841,136,"BLANKS STAY BLANK, never coerced to 0"
+distinct,full-row-among-consideration,census,distinct_full_rows,705,570,charge-stated 570 distinct = distinct FULL rows among consideration-bearing
+distinct,full-row-among-consideration,census,duplicate_full_rows,705,135,duplicate full rows among consideration-bearing
+distinct,"(pin10,doc_number,consideration)",census,distinct_keys,705,540,independently measured distinct-key count; distinct-key and distinct-full-row denominators both reported
+distinct,"(pin10,doc_number,consideration)",bidirectional,matched,540,540,"distinct grain keyed by (pin10,doc_number,consideration)"
+distinct,"(pin10,doc_number,consideration)",bidirectional,unmatched_captured,540,0,"distinct grain keyed by (pin10,doc_number,consideration)"
+distinct,"(pin10,doc_number,consideration)",bidirectional,unmatched_wave1,540,0,"distinct grain keyed by (pin10,doc_number,consideration)"
+distinct,"(pin10,doc_number,consideration)",bidirectional,delta,540,0,"distinct grain keyed by (pin10,doc_number,consideration)"
+cross-grain,consideration,delta,raw_minus_distinct_full,705,135,"705 raw - 570 distinct full = duplicate-inflated delta, declared not absorbed"
+cross-grain,consideration,delta,raw_minus_distinct_key,705,165,"705 raw - 540 distinct keys = duplicate-inflated delta, declared not absorbed"
+cross-grain,full-row,delta,raw_minus_distinct,841,158,"841 - 683 = 158 duplicate rows, declared"
+raw,doc_type_normalized,census,CORRECTED DEED,841,3,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,CORRECTED QUIT CLAIM DEED,841,1,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,CORRECTED WARRANTY DEED,841,1,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,DEED,841,20,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,DEED IN TRUST,841,93,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,QUIT CLAIM DEED,841,148,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,SPECIAL WARRANTY DEED,841,43,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,TRUST DEED,841,27,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,TRUSTEES DEED,841,139,doc-type carried verbatim; no published arms-length flag
+raw,doc_type_normalized,census,WARRANTY DEED,841,366,doc-type carried verbatim; no published arms-length flag

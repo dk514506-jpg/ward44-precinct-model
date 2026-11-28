@@ -1,0 +1,1931 @@
+{
+  "id" : "y282-6ig3",
+  "name" : "Assessor - Appeals",
+  "assetType" : "dataset",
+  "attribution" : "Cook County Assessor's Office",
+  "averageRating" : 0,
+  "category" : "Property & Taxation",
+  "createdAt" : 1679866997,
+  "description" : "<i><b>Data Quality Warning:</b> Appeals for many years are currently missing from this dataset as we repopulate our system of record with updated records. We will update this text when the data has been added.</i>\n\nLand, building, and total assessed values, pre and post-appeal with the Cook County Assessor’s office, for all Cook County parcels, from 1999 to present. The Assessor's Office uses these values for reporting, evaluating assessment performance over time, and research.\n\nWhen working with Parcel Identification Numbers (PINs) make sure to zero-pad them to 14 digits. Some datasets may lose leading zeros for PINs when downloaded.\n\nThis data is parcel-level. Each row contains the assessed values for a single PIN for a single year pre and post-appeal. Important notes:<ul><li>This dataset includes appeal cases that are <b>currently open</b>. Data for these cases is not final and is subject to change.</li>\n<li>Each row includes two stages: 1) mailed, these are the initial assessed values (AVs) estimated by the Assessor's Office and mailed to taxpayers. The columns mailed_bldg, mailed_land, and mailed_tot are the AVs for the building, land, and total, at the mailed stage.  2) certified, these are values after the Assessor's Office closes appeals. The columns certified_bldg, certified_land, and certified_tot are the AVs for the building, land, and total, after the Assessor has completed appeal decisions.</li>\n<li>Values in this dataset are not final assessed values for a given year as they are still subject to change if a taxpayer appeals to the Cook County Board of Review. At present, this dataset does not contain appeal decisions from this final third stage. However, the final stage AVs and appeal decisions can be downloaded from the <a href=\"https://datacatalog.cookcountyil.gov/Property-Taxation/Board-of-Review-Appeal-Decision-History/7pny-nedm\">Board of Review Appeal Decision History</a> dataset.</li>\n<li>Due to the current transition from the county's legacy system to a modern system of record, appeal data is sparse prior to 2021. Values and change/no change decisions are available, but the reason, agent, and type fields will only be complete once the new system has been successfully batch updated with complete historical data.</li>\n<li>The values in this data are assessed values, NOT market values. Assessed values must be adjusted by their <a href=\"https://prodassets.cookcountyassessoril.gov/s3fs-public/form_documents/classcode.pdf\">level of assessment</a> to arrive at market value. Note that levels of assessment have changed throughout the time period covered by this data set.</li>\n<li>This data set will be updated <i>semi-monthly</i> regardless of the  <a href=\"https://www.cookcountyassessoril.gov/assessment-calendar-and-deadlines\">Assessor's mailing and certification schedule</a>. There may be small discrepancies between the Assessor's site and this data set, as each pulls from a slightly different system. If you find a discrepancy, please email the Data Department using the contact link below.</li>\n<li>This dataset contains data for the current tax year, which may not yet be complete or final. Assessed values for any given year are subject to change until <a href=\"https://www.cookcountyassessoril.gov/assessment-calendar-and-deadlines\">review and certification of values by the Cook County Board of Review</a>, though there are a few rare circumstances where values may change for the current or past years after that.</li>\n<li>Rowcount for a given year is final once the Assessor <a href=\"https://www.cookcountyassessoril.gov/assessment-calendar-and-deadlines\">has certified the assessment roll</a> all townships.</li>\n<li>Current property class codes, their levels of assessment, and descriptions can be found <a href=\"https://prodassets.cookcountyassessoril.gov/s3fs-public/form_documents/classcode.pdf\">on the Assessor's website (pdf)</a> and <a href=\"https://github.com/ccao-data/data-architecture/blob/master/dbt/seeds/ccao/ccao.class_dict.csv\">in this class code dictionary (csv)</a>. Note that class code details can change across time.</li>\n</ul>For more information on the preparation of this dataset, see the <a href=\"https://github.com/ccao-data/wiki/blob/master/SOPs/Open-Data.md\">Assessor's Standard Operating Procedures for Open Data</a> on GitHub.\n\nSee additional datasets in the <a href=\"https://datacatalog.cookcountyil.gov/stories/s/gzdr-q7c4\">Assessor's Open Data Catalog.</a>",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 6800,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41824132,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1766177052,
+  "publicationGroup" : 19107133,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 623127559,
+  "rowsUpdatedAt" : 1795456049,
+  "rowsUpdatedBy" : "s6b5-uz7b",
+  "tableId" : 20218239,
+  "totalTimesRated" : 0,
+  "viewCount" : 18167,
+  "viewLastModified" : 1792515586,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1681418357,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 7270068,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1681418357,
+    "targetAudience" : "public",
+    "workflowId" : 2031,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1681418357,
+      "failureCount" : 0,
+      "startedAt" : 1681418357,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "s6b5-uz7b",
+      "displayName" : "Cook County Assessor's Office Data Department"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 623127537,
+    "name" : "pin",
+    "dataTypeName" : "text",
+    "description" : "Parcel Identification Number (PIN)",
+    "fieldName" : "pin",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287333,
+    "cachedContents" : {
+      "non_null" : "2193381",
+      "largest" : "33323020140000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "17032010671034",
+        "count" : "10"
+      }, {
+        "item" : "26201220020000",
+        "count" : "9"
+      }, {
+        "item" : "17092120271011",
+        "count" : "9"
+      }, {
+        "item" : "03064000631104",
+        "count" : "9"
+      }, {
+        "item" : "19131010110000",
+        "count" : "9"
+      }, {
+        "item" : "03043020371539",
+        "count" : "9"
+      }, {
+        "item" : "12134090190000",
+        "count" : "9"
+      }, {
+        "item" : "17092120271224",
+        "count" : "9"
+      }, {
+        "item" : "05173120490000",
+        "count" : "8"
+      }, {
+        "item" : "04073010490000",
+        "count" : "8"
+      }, {
+        "item" : "04324011730000",
+        "count" : "8"
+      }, {
+        "item" : "04193010020000",
+        "count" : "8"
+      }, {
+        "item" : "04363020030000",
+        "count" : "8"
+      }, {
+        "item" : "05084000370000",
+        "count" : "8"
+      }, {
+        "item" : "05174100140000",
+        "count" : "8"
+      }, {
+        "item" : "04014060020000",
+        "count" : "8"
+      }, {
+        "item" : "03293340080000",
+        "count" : "8"
+      }, {
+        "item" : "03342000560000",
+        "count" : "8"
+      }, {
+        "item" : "04061010060000",
+        "count" : "8"
+      }, {
+        "item" : "02353110030000",
+        "count" : "8"
+      } ],
+      "smallest" : "01011000020000",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127538,
+    "name" : "tax_year",
+    "dataTypeName" : "number",
+    "description" : "Tax year",
+    "fieldName" : "year",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146287332,
+    "cachedContents" : {
+      "non_null" : "2193381",
+      "largest" : "2026",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2024",
+        "count" : "440512"
+      }, {
+        "item" : "2021",
+        "count" : "373659"
+      }, {
+        "item" : "2025",
+        "count" : "362533"
+      }, {
+        "item" : "2022",
+        "count" : "302361"
+      }, {
+        "item" : "2026",
+        "count" : "243745"
+      }, {
+        "item" : "2023",
+        "count" : "243449"
+      }, {
+        "item" : "2000",
+        "count" : "151060"
+      }, {
+        "item" : "1999",
+        "count" : "73422"
+      }, {
+        "item" : "2004",
+        "count" : "708"
+      }, {
+        "item" : "2003",
+        "count" : "707"
+      }, {
+        "item" : "2002",
+        "count" : "611"
+      }, {
+        "item" : "2001",
+        "count" : "586"
+      }, {
+        "item" : "2020",
+        "count" : "27"
+      }, {
+        "item" : "2014",
+        "count" : "1"
+      } ],
+      "smallest" : "1999",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "noCommas" : "true"
+    }
+  }, {
+    "id" : 623127539,
+    "name" : "class",
+    "dataTypeName" : "text",
+    "description" : "Property class",
+    "fieldName" : "class",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287331,
+    "cachedContents" : {
+      "non_null" : "2193381",
+      "largest" : "RR",
+      "null" : "0",
+      "top" : [ {
+        "item" : "299",
+        "count" : "883648"
+      }, {
+        "item" : "203",
+        "count" : "243514"
+      }, {
+        "item" : "211",
+        "count" : "151912"
+      }, {
+        "item" : "278",
+        "count" : "145632"
+      }, {
+        "item" : "234",
+        "count" : "87034"
+      }, {
+        "item" : "205",
+        "count" : "75796"
+      }, {
+        "item" : "206",
+        "count" : "74819"
+      }, {
+        "item" : "204",
+        "count" : "63966"
+      }, {
+        "item" : "295",
+        "count" : "55466"
+      }, {
+        "item" : "202",
+        "count" : "50223"
+      }, {
+        "item" : "517",
+        "count" : "41228"
+      }, {
+        "item" : "593",
+        "count" : "37122"
+      }, {
+        "item" : "590",
+        "count" : "26624"
+      }, {
+        "item" : "208",
+        "count" : "24752"
+      }, {
+        "item" : "207",
+        "count" : "23496"
+      }, {
+        "item" : "212",
+        "count" : "18719"
+      }, {
+        "item" : "315",
+        "count" : "16992"
+      }, {
+        "item" : "100",
+        "count" : "15853"
+      }, {
+        "item" : "597",
+        "count" : "15616"
+      }, {
+        "item" : "209",
+        "count" : "15402"
+      } ],
+      "smallest" : "100",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127540,
+    "name" : "township_code",
+    "dataTypeName" : "text",
+    "description" : "Township code",
+    "fieldName" : "township_code",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287330,
+    "cachedContents" : {
+      "non_null" : "2193375",
+      "largest" : "77",
+      "null" : "6",
+      "top" : [ {
+        "item" : "74",
+        "count" : "225323"
+      }, {
+        "item" : "73",
+        "count" : "205726"
+      }, {
+        "item" : "77",
+        "count" : "170921"
+      }, {
+        "item" : "71",
+        "count" : "166050"
+      }, {
+        "item" : "76",
+        "count" : "141974"
+      }, {
+        "item" : "38",
+        "count" : "93445"
+      }, {
+        "item" : "22",
+        "count" : "71390"
+      }, {
+        "item" : "29",
+        "count" : "66128"
+      }, {
+        "item" : "25",
+        "count" : "65543"
+      }, {
+        "item" : "35",
+        "count" : "65420"
+      }, {
+        "item" : "72",
+        "count" : "64875"
+      }, {
+        "item" : "21",
+        "count" : "59309"
+      }, {
+        "item" : "24",
+        "count" : "55646"
+      }, {
+        "item" : "39",
+        "count" : "55382"
+      }, {
+        "item" : "70",
+        "count" : "53718"
+      }, {
+        "item" : "31",
+        "count" : "52495"
+      }, {
+        "item" : "16",
+        "count" : "48875"
+      }, {
+        "item" : "23",
+        "count" : "48803"
+      }, {
+        "item" : "28",
+        "count" : "48028"
+      }, {
+        "item" : "37",
+        "count" : "45579"
+      } ],
+      "smallest" : "10",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127541,
+    "name" : "case_no",
+    "dataTypeName" : "text",
+    "description" : "Case number",
+    "fieldName" : "case_no",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287323,
+    "cachedContents" : {
+      "non_null" : "2193381",
+      "largest" : "9999",
+      "null" : "0",
+      "top" : [ {
+        "item" : "21-73-483932",
+        "count" : "1684"
+      }, {
+        "item" : "25-76-1991869",
+        "count" : "1285"
+      }, {
+        "item" : "24-76-1507384",
+        "count" : "1275"
+      }, {
+        "item" : "21-76-437371",
+        "count" : "1256"
+      }, {
+        "item" : "23-74-996041",
+        "count" : "1156"
+      }, {
+        "item" : "25-74-1985095",
+        "count" : "1156"
+      }, {
+        "item" : "24-74-1498018",
+        "count" : "1156"
+      }, {
+        "item" : "22-74-691128",
+        "count" : "1156"
+      }, {
+        "item" : "21-74-428660",
+        "count" : "1148"
+      }, {
+        "item" : "24-73-1314521",
+        "count" : "1124"
+      }, {
+        "item" : "21-73-478874",
+        "count" : "1083"
+      }, {
+        "item" : "24-74-1438976",
+        "count" : "968"
+      }, {
+        "item" : "21-76-425456",
+        "count" : "962"
+      }, {
+        "item" : "23-76-989712",
+        "count" : "932"
+      }, {
+        "item" : "24-76-1505517",
+        "count" : "932"
+      }, {
+        "item" : "21-76-420944",
+        "count" : "930"
+      }, {
+        "item" : "25-76-1984884",
+        "count" : "929"
+      }, {
+        "item" : "22-76-683325",
+        "count" : "929"
+      }, {
+        "item" : "3642",
+        "count" : "903"
+      }, {
+        "item" : "21-74-415735",
+        "count" : "898"
+      } ],
+      "smallest" : "1",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127564,
+    "name" : "hearing_type",
+    "dataTypeName" : "text",
+    "description" : "Appeal hearing type - Current year appeal or Current appeal & certificate of error",
+    "fieldName" : "hearing_type",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 164173404,
+    "cachedContents" : {
+      "non_null" : "2193381",
+      "largest" : "Current year appeal & prior year(s) certificate of error",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Current year appeal",
+        "count" : "2169779"
+      }, {
+        "item" : "Current year appeal & prior year(s) certificate of error",
+        "count" : "23602"
+      } ],
+      "smallest" : "Current year appeal",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127563,
+    "name" : "subkey",
+    "dataTypeName" : "number",
+    "description" : "Unique number to allow multiple hearings per level",
+    "fieldName" : "subkey",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 164173403,
+    "cachedContents" : {
+      "non_null" : "2193381",
+      "largest" : "970.0",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1.0",
+        "count" : "2067271"
+      }, {
+        "item" : "2.0",
+        "count" : "8519"
+      }, {
+        "item" : "3.0",
+        "count" : "4780"
+      }, {
+        "item" : "4.0",
+        "count" : "3516"
+      }, {
+        "item" : "5.0",
+        "count" : "2815"
+      }, {
+        "item" : "6.0",
+        "count" : "2461"
+      }, {
+        "item" : "7.0",
+        "count" : "2041"
+      }, {
+        "item" : "8.0",
+        "count" : "1856"
+      }, {
+        "item" : "9.0",
+        "count" : "1665"
+      }, {
+        "item" : "10.0",
+        "count" : "1520"
+      }, {
+        "item" : "11.0",
+        "count" : "1428"
+      }, {
+        "item" : "12.0",
+        "count" : "1363"
+      }, {
+        "item" : "13.0",
+        "count" : "1265"
+      }, {
+        "item" : "14.0",
+        "count" : "1188"
+      }, {
+        "item" : "15.0",
+        "count" : "1135"
+      }, {
+        "item" : "16.0",
+        "count" : "1087"
+      }, {
+        "item" : "17.0",
+        "count" : "1028"
+      }, {
+        "item" : "18.0",
+        "count" : "1006"
+      }, {
+        "item" : "19.0",
+        "count" : "952"
+      }, {
+        "item" : "20.0",
+        "count" : "904"
+      } ],
+      "smallest" : "1.0",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127542,
+    "name" : "appeal_type",
+    "dataTypeName" : "text",
+    "description" : "Appeal type",
+    "fieldName" : "appeal_type",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287322,
+    "cachedContents" : {
+      "non_null" : "2140968",
+      "largest" : "residential",
+      "null" : "52413",
+      "top" : [ {
+        "item" : "residential",
+        "count" : "1054885"
+      }, {
+        "item" : "condo/coop",
+        "count" : "851807"
+      }, {
+        "item" : "commercial",
+        "count" : "210637"
+      }, {
+        "item" : "incentive",
+        "count" : "12997"
+      }, {
+        "item" : "land",
+        "count" : "10095"
+      }, {
+        "item" : "omitted assessment",
+        "count" : "435"
+      }, {
+        "item" : "c of e - valuations",
+        "count" : "96"
+      }, {
+        "item" : "c of e - incentive",
+        "count" : "12"
+      }, {
+        "item" : "c of e - exempt",
+        "count" : "3"
+      }, {
+        "item" : "c of e - omitted",
+        "count" : "1"
+      } ],
+      "smallest" : "c of e - exempt",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127543,
+    "name" : "status",
+    "dataTypeName" : "text",
+    "description" : "Appeal status - Open, Closed, Pending, or Closed Pending Ceritifcate of Error. Only available for 2021 and later.",
+    "fieldName" : "status",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287315,
+    "cachedContents" : {
+      "non_null" : "1966264",
+      "largest" : "pending",
+      "null" : "227117",
+      "top" : [ {
+        "item" : "closed",
+        "count" : "1909635"
+      }, {
+        "item" : "open",
+        "count" : "47557"
+      }, {
+        "item" : "closed pending c of e",
+        "count" : "9069"
+      }, {
+        "item" : "pending",
+        "count" : "3"
+      } ],
+      "smallest" : "closed",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127544,
+    "name" : "mailed_bldg",
+    "dataTypeName" : "number",
+    "description" : "Assessor mailed building value",
+    "fieldName" : "mailed_bldg",
+    "position" : 10,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146287329,
+    "cachedContents" : {
+      "non_null" : "2193359",
+      "largest" : "294543681.0",
+      "null" : "22",
+      "top" : [ {
+        "item" : "0.0",
+        "count" : "26055"
+      }, {
+        "item" : "1.0",
+        "count" : "1787"
+      }, {
+        "item" : "5140.0",
+        "count" : "1257"
+      }, {
+        "item" : "4690.0",
+        "count" : "1069"
+      }, {
+        "item" : "24000.0",
+        "count" : "951"
+      }, {
+        "item" : "4188.0",
+        "count" : "917"
+      }, {
+        "item" : "496.0",
+        "count" : "905"
+      }, {
+        "item" : "23000.0",
+        "count" : "894"
+      }, {
+        "item" : "4757.0",
+        "count" : "882"
+      }, {
+        "item" : "22000.0",
+        "count" : "872"
+      }, {
+        "item" : "5247.0",
+        "count" : "861"
+      }, {
+        "item" : "25000.0",
+        "count" : "823"
+      }, {
+        "item" : "1355.0",
+        "count" : "808"
+      }, {
+        "item" : "22500.0",
+        "count" : "797"
+      }, {
+        "item" : "18500.0",
+        "count" : "790"
+      }, {
+        "item" : "21000.0",
+        "count" : "776"
+      }, {
+        "item" : "6244.0",
+        "count" : "770"
+      }, {
+        "item" : "20500.0",
+        "count" : "765"
+      }, {
+        "item" : "1111.0",
+        "count" : "757"
+      }, {
+        "item" : "21500.0",
+        "count" : "753"
+      } ],
+      "smallest" : "0.0",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127545,
+    "name" : "mailed_land",
+    "dataTypeName" : "number",
+    "description" : "Assessor mailed land value",
+    "fieldName" : "mailed_land",
+    "position" : 11,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146287328,
+    "cachedContents" : {
+      "non_null" : "2193359",
+      "largest" : "19468160.0",
+      "null" : "22",
+      "top" : [ {
+        "item" : "10500.0",
+        "count" : "3910"
+      }, {
+        "item" : "7500.0",
+        "count" : "3672"
+      }, {
+        "item" : "9375.0",
+        "count" : "3477"
+      }, {
+        "item" : "9300.0",
+        "count" : "3436"
+      }, {
+        "item" : "13125.0",
+        "count" : "3346"
+      }, {
+        "item" : "9000.0",
+        "count" : "3257"
+      }, {
+        "item" : "3000.0",
+        "count" : "2792"
+      }, {
+        "item" : "6000.0",
+        "count" : "2767"
+      }, {
+        "item" : "4500.0",
+        "count" : "2621"
+      }, {
+        "item" : "3500.0",
+        "count" : "2510"
+      }, {
+        "item" : "7000.0",
+        "count" : "2446"
+      }, {
+        "item" : "5000.0",
+        "count" : "2394"
+      }, {
+        "item" : "5625.0",
+        "count" : "2354"
+      }, {
+        "item" : "3750.0",
+        "count" : "2176"
+      }, {
+        "item" : "14063.0",
+        "count" : "2134"
+      }, {
+        "item" : "6250.0",
+        "count" : "2115"
+      }, {
+        "item" : "1875.0",
+        "count" : "2084"
+      }, {
+        "item" : "4688.0",
+        "count" : "2039"
+      }, {
+        "item" : "46500.0",
+        "count" : "2026"
+      }, {
+        "item" : "7813.0",
+        "count" : "1969"
+      } ],
+      "smallest" : "0.0",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127546,
+    "name" : "mailed_tot",
+    "dataTypeName" : "number",
+    "description" : "Assessor mailed total value",
+    "fieldName" : "mailed_tot",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146287327,
+    "cachedContents" : {
+      "non_null" : "2193359",
+      "largest" : "309753181.0",
+      "null" : "22",
+      "top" : [ {
+        "item" : "32000.0",
+        "count" : "15088"
+      }, {
+        "item" : "33000.0",
+        "count" : "13843"
+      }, {
+        "item" : "31000.0",
+        "count" : "13627"
+      }, {
+        "item" : "30000.0",
+        "count" : "13460"
+      }, {
+        "item" : "34000.0",
+        "count" : "13444"
+      }, {
+        "item" : "36000.0",
+        "count" : "13182"
+      }, {
+        "item" : "35000.0",
+        "count" : "12897"
+      }, {
+        "item" : "28000.0",
+        "count" : "12811"
+      }, {
+        "item" : "29000.0",
+        "count" : "12715"
+      }, {
+        "item" : "37000.0",
+        "count" : "12563"
+      }, {
+        "item" : "39000.0",
+        "count" : "12494"
+      }, {
+        "item" : "38000.0",
+        "count" : "12260"
+      }, {
+        "item" : "25000.0",
+        "count" : "12179"
+      }, {
+        "item" : "40000.0",
+        "count" : "12010"
+      }, {
+        "item" : "27000.0",
+        "count" : "11925"
+      }, {
+        "item" : "41000.0",
+        "count" : "11467"
+      }, {
+        "item" : "26000.0",
+        "count" : "11255"
+      }, {
+        "item" : "22000.0",
+        "count" : "11143"
+      }, {
+        "item" : "24000.0",
+        "count" : "10847"
+      }, {
+        "item" : "23000.0",
+        "count" : "10311"
+      } ],
+      "smallest" : "0.0",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127547,
+    "name" : "certified_bldg",
+    "dataTypeName" : "number",
+    "description" : "Assessor certified building value",
+    "fieldName" : "certified_bldg",
+    "position" : 13,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146287326,
+    "cachedContents" : {
+      "non_null" : "2115881",
+      "largest" : "237590366.0",
+      "null" : "77500",
+      "top" : [ {
+        "item" : "0.0",
+        "count" : "26124"
+      }, {
+        "item" : "1.0",
+        "count" : "2200"
+      }, {
+        "item" : "5140.0",
+        "count" : "1259"
+      }, {
+        "item" : "4690.0",
+        "count" : "1068"
+      }, {
+        "item" : "741.0",
+        "count" : "939"
+      }, {
+        "item" : "4188.0",
+        "count" : "919"
+      }, {
+        "item" : "4757.0",
+        "count" : "882"
+      }, {
+        "item" : "5075.0",
+        "count" : "879"
+      }, {
+        "item" : "496.0",
+        "count" : "864"
+      }, {
+        "item" : "24000.0",
+        "count" : "863"
+      }, {
+        "item" : "5247.0",
+        "count" : "860"
+      }, {
+        "item" : "1355.0",
+        "count" : "808"
+      }, {
+        "item" : "23000.0",
+        "count" : "806"
+      }, {
+        "item" : "6244.0",
+        "count" : "768"
+      }, {
+        "item" : "22000.0",
+        "count" : "764"
+      }, {
+        "item" : "1111.0",
+        "count" : "744"
+      }, {
+        "item" : "18500.0",
+        "count" : "730"
+      }, {
+        "item" : "22500.0",
+        "count" : "712"
+      }, {
+        "item" : "25000.0",
+        "count" : "707"
+      }, {
+        "item" : "3860.0",
+        "count" : "704"
+      } ],
+      "smallest" : "0.0",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127548,
+    "name" : "certified_land",
+    "dataTypeName" : "number",
+    "description" : "Assessor certified land value",
+    "fieldName" : "certified_land",
+    "position" : 14,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146287325,
+    "cachedContents" : {
+      "non_null" : "2115881",
+      "largest" : "31327478.0",
+      "null" : "77500",
+      "top" : [ {
+        "item" : "10500.0",
+        "count" : "3874"
+      }, {
+        "item" : "7500.0",
+        "count" : "3432"
+      }, {
+        "item" : "9375.0",
+        "count" : "3173"
+      }, {
+        "item" : "9000.0",
+        "count" : "3120"
+      }, {
+        "item" : "9300.0",
+        "count" : "3101"
+      }, {
+        "item" : "3000.0",
+        "count" : "2722"
+      }, {
+        "item" : "13125.0",
+        "count" : "2690"
+      }, {
+        "item" : "6000.0",
+        "count" : "2656"
+      }, {
+        "item" : "4500.0",
+        "count" : "2519"
+      }, {
+        "item" : "3500.0",
+        "count" : "2464"
+      }, {
+        "item" : "1.0",
+        "count" : "2386"
+      }, {
+        "item" : "7000.0",
+        "count" : "2268"
+      }, {
+        "item" : "5000.0",
+        "count" : "2175"
+      }, {
+        "item" : "3750.0",
+        "count" : "2116"
+      }, {
+        "item" : "14063.0",
+        "count" : "2078"
+      }, {
+        "item" : "5625.0",
+        "count" : "2065"
+      }, {
+        "item" : "1875.0",
+        "count" : "2060"
+      }, {
+        "item" : "6250.0",
+        "count" : "2051"
+      }, {
+        "item" : "4688.0",
+        "count" : "2025"
+      }, {
+        "item" : "0.0",
+        "count" : "1976"
+      } ],
+      "smallest" : "0.0",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127549,
+    "name" : "certified_tot",
+    "dataTypeName" : "number",
+    "description" : "Assessor certified total value",
+    "fieldName" : "certified_tot",
+    "position" : 15,
+    "renderTypeName" : "number",
+    "tableColumnId" : 146287324,
+    "cachedContents" : {
+      "non_null" : "2115881",
+      "largest" : "252799866.0",
+      "null" : "77500",
+      "top" : [ {
+        "item" : "32000.0",
+        "count" : "11155"
+      }, {
+        "item" : "33000.0",
+        "count" : "10392"
+      }, {
+        "item" : "31000.0",
+        "count" : "10241"
+      }, {
+        "item" : "30000.0",
+        "count" : "10216"
+      }, {
+        "item" : "34000.0",
+        "count" : "10189"
+      }, {
+        "item" : "28000.0",
+        "count" : "9782"
+      }, {
+        "item" : "36000.0",
+        "count" : "9700"
+      }, {
+        "item" : "29000.0",
+        "count" : "9659"
+      }, {
+        "item" : "35000.0",
+        "count" : "9567"
+      }, {
+        "item" : "37000.0",
+        "count" : "9348"
+      }, {
+        "item" : "39000.0",
+        "count" : "9154"
+      }, {
+        "item" : "25000.0",
+        "count" : "9051"
+      }, {
+        "item" : "27000.0",
+        "count" : "9016"
+      }, {
+        "item" : "38000.0",
+        "count" : "8908"
+      }, {
+        "item" : "26000.0",
+        "count" : "8878"
+      }, {
+        "item" : "40000.0",
+        "count" : "8621"
+      }, {
+        "item" : "22000.0",
+        "count" : "8612"
+      }, {
+        "item" : "41000.0",
+        "count" : "8450"
+      }, {
+        "item" : "24000.0",
+        "count" : "8254"
+      }, {
+        "item" : "23000.0",
+        "count" : "7950"
+      } ],
+      "smallest" : "0.0",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "precisionStyle" : "currency",
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127550,
+    "name" : "change",
+    "dataTypeName" : "text",
+    "description" : "Change: result of appeal",
+    "fieldName" : "change",
+    "position" : 16,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287321,
+    "cachedContents" : {
+      "non_null" : "2145064",
+      "largest" : "no change",
+      "null" : "48317",
+      "top" : [ {
+        "item" : "no change",
+        "count" : "1597267"
+      }, {
+        "item" : "change",
+        "count" : "547797"
+      } ],
+      "smallest" : "change",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127551,
+    "name" : "reason_code1",
+    "dataTypeName" : "text",
+    "description" : "Reason code for change or no change",
+    "fieldName" : "reason_code1",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287320,
+    "cachedContents" : {
+      "non_null" : "2145185",
+      "largest" : "Y",
+      "null" : "48196",
+      "top" : [ {
+        "item" : "49",
+        "count" : "1225359"
+      }, {
+        "item" : "38",
+        "count" : "298905"
+      }, {
+        "item" : "22",
+        "count" : "97042"
+      }, {
+        "item" : "11",
+        "count" : "78342"
+      }, {
+        "item" : "16",
+        "count" : "68104"
+      }, {
+        "item" : "48A",
+        "count" : "55271"
+      }, {
+        "item" : "9",
+        "count" : "47468"
+      }, {
+        "item" : "27",
+        "count" : "41872"
+      }, {
+        "item" : "1",
+        "count" : "35929"
+      }, {
+        "item" : "27A",
+        "count" : "33039"
+      }, {
+        "item" : "5",
+        "count" : "22552"
+      }, {
+        "item" : "18",
+        "count" : "21008"
+      }, {
+        "item" : "17",
+        "count" : "20728"
+      }, {
+        "item" : "15",
+        "count" : "13926"
+      }, {
+        "item" : "19",
+        "count" : "10629"
+      }, {
+        "item" : "7",
+        "count" : "8512"
+      }, {
+        "item" : "2",
+        "count" : "8456"
+      }, {
+        "item" : "9A",
+        "count" : "5659"
+      }, {
+        "item" : "12",
+        "count" : "5575"
+      }, {
+        "item" : "36A",
+        "count" : "5516"
+      } ],
+      "smallest" : "0",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127552,
+    "name" : "reason_desc1",
+    "dataTypeName" : "text",
+    "description" : "Reason description for change or no change",
+    "fieldName" : "reason_desc1",
+    "position" : 18,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155259115,
+    "cachedContents" : {
+      "non_null" : "2144120",
+      "largest" : "You have exceeded the number of years of vacancy reduction under our policy and no additional vacancy benefit can be granted.",
+      "null" : "49261",
+      "top" : [ {
+        "item" : "This is a result of a market analysis of your property as well as an analysis of comparable properties.",
+        "count" : "1524264"
+      }, {
+        "item" : "This is due to income, market or cost analysis supporting the assessment.",
+        "count" : "97042"
+      }, {
+        "item" : "This is the result of an income, market or cost analysis.",
+        "count" : "78342"
+      }, {
+        "item" : "This is due to your property's uniformity with comparable properties.",
+        "count" : "68104"
+      }, {
+        "item" : "This result is based upon consideration of the appraisal submitted and an analysis of recent comparable property sales.",
+        "count" : "55271"
+      }, {
+        "item" : "This is the result of a sale analysis of your property.",
+        "count" : "47468"
+      }, {
+        "item" : "This is due to an analysis of the sale of the property.",
+        "count" : "41872"
+      }, {
+        "item" : "This is the result of an analysis of comparable properties.",
+        "count" : "35929"
+      }, {
+        "item" : "This is due to an analysis of the actual sale transaction of the property.",
+        "count" : "33039"
+      }, {
+        "item" : "This is the result of the partial occupancy of your property.",
+        "count" : "22552"
+      }, {
+        "item" : "This is due to lack of data having been submitted for our review.",
+        "count" : "21008"
+      }, {
+        "item" : "This is due to your property's uniformity with comparable properties. The analysis included an update of your property's characteristics.",
+        "count" : "20728"
+      }, {
+        "item" : "This is the result of a Property Tax Appeal Board Decision",
+        "count" : "13926"
+      }, {
+        "item" : "This is due to insufficient data having been submitted for our review.",
+        "count" : "10629"
+      }, {
+        "item" : "This is the result of the total vacancy of your property.",
+        "count" : "8512"
+      }, {
+        "item" : "This is the result of an analysis of comparable properties. The decrease includes an update of your property's characteristics.",
+        "count" : "8456"
+      }, {
+        "item" : "This is the result of a comparable sales analysis of your property.",
+        "count" : "5659"
+      }, {
+        "item" : "This is the result of a change in classification.",
+        "count" : "5575"
+      }, {
+        "item" : "This result is based on consideration of submitted appraisal and an analysis of comparable sales of like properties.",
+        "count" : "5516"
+      }, {
+        "item" : "This is the result of a factual change in your property records.",
+        "count" : "4646"
+      } ],
+      "smallest" : "Cancellation of omitted assessment values as a result of a granted appeal.",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127553,
+    "name" : "reason_code2",
+    "dataTypeName" : "text",
+    "description" : "Reason code for change or no change",
+    "fieldName" : "reason_code2",
+    "position" : 19,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287319,
+    "cachedContents" : {
+      "non_null" : "57538",
+      "largest" : "Y",
+      "null" : "2135843",
+      "top" : [ {
+        "item" : "34",
+        "count" : "15440"
+      }, {
+        "item" : "84",
+        "count" : "14077"
+      }, {
+        "item" : "27A",
+        "count" : "4670"
+      }, {
+        "item" : "49",
+        "count" : "4607"
+      }, {
+        "item" : "28",
+        "count" : "3703"
+      }, {
+        "item" : "28A",
+        "count" : "2151"
+      }, {
+        "item" : "22",
+        "count" : "1897"
+      }, {
+        "item" : "33",
+        "count" : "1167"
+      }, {
+        "item" : "17",
+        "count" : "1068"
+      }, {
+        "item" : "19",
+        "count" : "855"
+      }, {
+        "item" : "48A",
+        "count" : "841"
+      }, {
+        "item" : "38",
+        "count" : "686"
+      }, {
+        "item" : "26",
+        "count" : "638"
+      }, {
+        "item" : "16",
+        "count" : "585"
+      }, {
+        "item" : "75",
+        "count" : "545"
+      }, {
+        "item" : "18",
+        "count" : "468"
+      }, {
+        "item" : "5",
+        "count" : "388"
+      }, {
+        "item" : "9A",
+        "count" : "327"
+      }, {
+        "item" : "53",
+        "count" : "302"
+      }, {
+        "item" : "2A",
+        "count" : "236"
+      } ],
+      "smallest" : "",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127554,
+    "name" : "reason_desc2",
+    "dataTypeName" : "text",
+    "description" : "Reason description for change or no change",
+    "fieldName" : "reason_desc2",
+    "position" : 20,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155259114,
+    "cachedContents" : {
+      "non_null" : "57459",
+      "largest" : "You have exceeded the number of years of vacancy reduction under our policy and no additional vacancy benefit can be granted.",
+      "null" : "2135922",
+      "top" : [ {
+        "item" : "Insufficient or no data was provided to substantiate a field check at the time the appeal was filed.",
+        "count" : "15440"
+      }, {
+        "item" : "No evidence provided to warrant a field inspection.",
+        "count" : "14077"
+      }, {
+        "item" : "This is a result of a market analysis of your property as well as an analysis of comparable properties.",
+        "count" : "5293"
+      }, {
+        "item" : "This is due to an analysis of the actual sale transaction of the property.",
+        "count" : "4670"
+      }, {
+        "item" : "This is due to a Board of Review decision or reduction.",
+        "count" : "3703"
+      }, {
+        "item" : "This is due to a prior year Board of Review decision or reduction.",
+        "count" : "2151"
+      }, {
+        "item" : "This is due to income, market or cost analysis supporting the assessment.",
+        "count" : "1897"
+      }, {
+        "item" : "This is due to the absence of a vacancy affidavit and/or the lack of documentation required for vacancy relief.",
+        "count" : "1167"
+      }, {
+        "item" : "This is due to your property's uniformity with comparable properties. The analysis included an update of your property's characteristics.",
+        "count" : "1068"
+      }, {
+        "item" : "This is due to insufficient data having been submitted for our review.",
+        "count" : "855"
+      }, {
+        "item" : "This result is based upon consideration of the appraisal submitted and an analysis of recent comparable property sales.",
+        "count" : "841"
+      }, {
+        "item" : "This is due to a development incentive grant.",
+        "count" : "638"
+      }, {
+        "item" : "This is due to your property's uniformity with comparable properties.",
+        "count" : "585"
+      }, {
+        "item" : "You have exceeded the number of years of vacancy reduction under our policy and no additional vacancy benefit can be granted.",
+        "count" : "545"
+      }, {
+        "item" : "This is due to lack of data having been submitted for our review.",
+        "count" : "468"
+      }, {
+        "item" : "This is the result of the partial occupancy of your property.",
+        "count" : "388"
+      }, {
+        "item" : "This is the result of a comparable sales analysis of your property.",
+        "count" : "327"
+      }, {
+        "item" : "The submitted appraisal was not for current year, did not meet acceptable standards, and/or not prepared for the purpose of valuation.",
+        "count" : "302"
+      }, {
+        "item" : "This is the result of an analysis of comparable properties, including an update due to a change in your property characteristics.",
+        "count" : "236"
+      }, {
+        "item" : "This is due to the sale of the property not having been disclosed or incomplete sale data submitted. (i.e. closing statement, deed.)",
+        "count" : "220"
+      } ],
+      "smallest" : "Cancellation of omitted assessment values as a result of a granted appeal.",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127555,
+    "name" : "reason_code3",
+    "dataTypeName" : "text",
+    "description" : "Reason code for change or no change",
+    "fieldName" : "reason_code3",
+    "position" : 21,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287318,
+    "cachedContents" : {
+      "non_null" : "10008",
+      "largest" : "N",
+      "null" : "2183373",
+      "top" : [ {
+        "item" : "26A",
+        "count" : "6422"
+      }, {
+        "item" : "10",
+        "count" : "634"
+      }, {
+        "item" : "44A",
+        "count" : "392"
+      }, {
+        "item" : "N",
+        "count" : "375"
+      }, {
+        "item" : "34",
+        "count" : "338"
+      }, {
+        "item" : "84",
+        "count" : "325"
+      }, {
+        "item" : "19",
+        "count" : "249"
+      }, {
+        "item" : "43",
+        "count" : "220"
+      }, {
+        "item" : "12",
+        "count" : "171"
+      }, {
+        "item" : "33",
+        "count" : "140"
+      }, {
+        "item" : "17",
+        "count" : "79"
+      }, {
+        "item" : "26",
+        "count" : "61"
+      }, {
+        "item" : "70",
+        "count" : "59"
+      }, {
+        "item" : "49",
+        "count" : "57"
+      }, {
+        "item" : "35A",
+        "count" : "57"
+      }, {
+        "item" : "27A",
+        "count" : "46"
+      }, {
+        "item" : "28",
+        "count" : "37"
+      }, {
+        "item" : "18",
+        "count" : "31"
+      }, {
+        "item" : "27",
+        "count" : "27"
+      }, {
+        "item" : "57",
+        "count" : "25"
+      } ],
+      "smallest" : "1",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127556,
+    "name" : "reason_desc3",
+    "dataTypeName" : "text",
+    "description" : "Reason description for change or no change",
+    "fieldName" : "reason_desc3",
+    "position" : 22,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155259113,
+    "cachedContents" : {
+      "non_null" : "9633",
+      "largest" : "You have exceeded the number of years of vacancy reduction under our policy and no additional vacancy benefit can be granted.",
+      "null" : "2183748",
+      "top" : [ {
+        "item" : "This is due to an incentive class being applied.",
+        "count" : "6422"
+      }, {
+        "item" : "This is the result of a development incentive grant including an income, market or cost analysis.",
+        "count" : "634"
+      }, {
+        "item" : "The documents required to apply the incentive to your property were missing from your submission.",
+        "count" : "392"
+      }, {
+        "item" : "Insufficient or no data was provided to substantiate a field check at the time the appeal was filed.",
+        "count" : "338"
+      }, {
+        "item" : "No evidence provided to warrant a field inspection.",
+        "count" : "325"
+      }, {
+        "item" : "This is due to insufficient data having been submitted for our review.",
+        "count" : "249"
+      }, {
+        "item" : "Incentive improvements were not assessed for the current year.",
+        "count" : "220"
+      }, {
+        "item" : "This is the result of a change in classification.",
+        "count" : "171"
+      }, {
+        "item" : "This is due to the absence of a vacancy affidavit and/or the lack of documentation required for vacancy relief.",
+        "count" : "140"
+      }, {
+        "item" : "This is due to your property's uniformity with comparable properties. The analysis included an update of your property's characteristics.",
+        "count" : "79"
+      }, {
+        "item" : "This is a result of a market analysis of your property as well as an analysis of comparable properties.",
+        "count" : "67"
+      }, {
+        "item" : "This is the result of a Property Tax Freeze Program for Historic Residences.",
+        "count" : "61"
+      }, {
+        "item" : "This is due to a development incentive grant.",
+        "count" : "61"
+      }, {
+        "item" : "This is a result of the renewal of the Incentive (only).",
+        "count" : "59"
+      }, {
+        "item" : "This is due to an analysis of the actual sale transaction of the property.",
+        "count" : "46"
+      }, {
+        "item" : "This is due to a Board of Review decision or reduction.",
+        "count" : "37"
+      }, {
+        "item" : "This is due to lack of data having been submitted for our review.",
+        "count" : "31"
+      }, {
+        "item" : "This is due to an analysis of the sale of the property.",
+        "count" : "27"
+      }, {
+        "item" : "Incentive classification denied due to Non-Industrial use.",
+        "count" : "25"
+      }, {
+        "item" : "This is due to the sale of the property not having been disclosed or incomplete sale data submitted. (i.e. closing statement, deed.)",
+        "count" : "23"
+      } ],
+      "smallest" : "Evidence provided contradicts recent field inspection.",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127557,
+    "name" : "agent_code",
+    "dataTypeName" : "text",
+    "description" : "Agent code assigned by assessor to anonymize appeal for review. Only available for 2021 and later.",
+    "fieldName" : "agent_code",
+    "position" : 23,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287317,
+    "cachedContents" : {
+      "non_null" : "1602119",
+      "largest" : "991",
+      "null" : "591262",
+      "top" : [ {
+        "item" : "2276",
+        "count" : "248809"
+      }, {
+        "item" : "1269",
+        "count" : "185225"
+      }, {
+        "item" : "2949",
+        "count" : "75164"
+      }, {
+        "item" : "11051",
+        "count" : "46348"
+      }, {
+        "item" : "3116",
+        "count" : "42293"
+      }, {
+        "item" : "283",
+        "count" : "39571"
+      }, {
+        "item" : "3102",
+        "count" : "34728"
+      }, {
+        "item" : "680",
+        "count" : "31416"
+      }, {
+        "item" : "307",
+        "count" : "28518"
+      }, {
+        "item" : "100",
+        "count" : "28156"
+      }, {
+        "item" : "552",
+        "count" : "27418"
+      }, {
+        "item" : "15388",
+        "count" : "26937"
+      }, {
+        "item" : "1466",
+        "count" : "26650"
+      }, {
+        "item" : "385",
+        "count" : "21221"
+      }, {
+        "item" : "2299",
+        "count" : "21121"
+      }, {
+        "item" : "11490",
+        "count" : "20018"
+      }, {
+        "item" : "11162",
+        "count" : "19775"
+      }, {
+        "item" : "794",
+        "count" : "17895"
+      }, {
+        "item" : "11077",
+        "count" : "17033"
+      }, {
+        "item" : "316",
+        "count" : "16723"
+      } ],
+      "smallest" : "10",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 623127558,
+    "name" : "agent_name",
+    "dataTypeName" : "text",
+    "description" : "Agent name, typically taxpayer or attorney filing appeal. Only available for 2021 and later.",
+    "fieldName" : "agent_name",
+    "position" : 24,
+    "renderTypeName" : "text",
+    "tableColumnId" : 146287316,
+    "cachedContents" : {
+      "non_null" : "1601772",
+      "largest" : "ZWELLING LAW, PLLC",
+      "null" : "591609",
+      "top" : [ {
+        "item" : "MICHAEL J.  ELLIOTT",
+        "count" : "248809"
+      }, {
+        "item" : "TIMOTHY C JACOBS",
+        "count" : "185225"
+      }, {
+        "item" : "JAMES A. FIELD",
+        "count" : "75164"
+      }, {
+        "item" : "SCOTT SINAR",
+        "count" : "46348"
+      }, {
+        "item" : "STEVEN SALZMAN",
+        "count" : "42293"
+      }, {
+        "item" : "JAMES SARNOFF",
+        "count" : "39571"
+      }, {
+        "item" : "ROBERT M SARNOFF",
+        "count" : "34728"
+      }, {
+        "item" : "DAVID C. DUNKIN",
+        "count" : "31416"
+      }, {
+        "item" : "EDWIN M WITTENSTEIN",
+        "count" : "28518"
+      }, {
+        "item" : "JOSEPH LOCALLO III",
+        "count" : "28156"
+      }, {
+        "item" : "SCOTT E LONGSTREET",
+        "count" : "27418"
+      }, {
+        "item" : "JOHN LAMBROS",
+        "count" : "26937"
+      }, {
+        "item" : "THOMAS J THORSON",
+        "count" : "26650"
+      }, {
+        "item" : "ABBY L STRAUSS",
+        "count" : "21221"
+      }, {
+        "item" : "ROBERT H ROSENFELD",
+        "count" : "21121"
+      }, {
+        "item" : "JAMES P BOYLE",
+        "count" : "20018"
+      }, {
+        "item" : "AMY FLOYD",
+        "count" : "19775"
+      }, {
+        "item" : "JENNIFER L  KANIK",
+        "count" : "17895"
+      }, {
+        "item" : "EDWARD MULLEN",
+        "count" : "17033"
+      }, {
+        "item" : "FRANCIS W O'MALLEY",
+        "count" : "16723"
+      } ],
+      "smallest" : "6302584 MOTLAGH",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  }, {
+    "id" : 623127559,
+    "name" : "row_id",
+    "dataTypeName" : "text",
+    "description" : "Unique row key for API",
+    "fieldName" : "row_id",
+    "position" : 25,
+    "renderTypeName" : "text",
+    "tableColumnId" : 155774542,
+    "cachedContents" : {
+      "non_null" : "2193381",
+      "largest" : "33323020140000202525-12-2005717A1",
+      "null" : "0",
+      "top" : [ {
+        "item" : "01011000020000202525-10-1787532A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000040000202222-10-524638A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000050000202121-10-327088A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000050000202222-10-522064A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000050000202323-10-748787A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000050000202424-10-1263486A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000050000202525-10-1813407A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000090000199939A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000090000202323-10-700602A1",
+        "count" : "1"
+      }, {
+        "item" : "0101100011000019999000083A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000110000200089A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000120000202121-10-332606C1",
+        "count" : "1"
+      }, {
+        "item" : "01011000120000202222-10-508037A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000120000202525-10-1824064A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000120000202626-10-2375539C1",
+        "count" : "1"
+      }, {
+        "item" : "01011000180000202525-10-1809123A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000180000202626-10-2402019A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000230000202121-10-315374A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000230000202222-10-515831A1",
+        "count" : "1"
+      }, {
+        "item" : "01011000020000202222-10-507711A1",
+        "count" : "1"
+      } ],
+      "smallest" : "01011000020000202222-10-507711A1",
+      "count" : "2193381",
+      "cardinality" : "2193381"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "custom_fields" : {
+      "Department" : {
+        "Publishing Department" : "Data Department"
+      },
+      "Source Details" : {
+        "Source System" : "iasWorld"
+      },
+      "Detailed Descriptive" : {
+        "Temporal coverage" : "1999-Present",
+        "Geographic coverage" : "Countywide",
+        "Geographic unit" : "Parcel"
+      },
+      "Publishing Details" : {
+        "Data change frequency" : "Bi-weekly",
+        "Publishing frequency" : "Bi-weekly"
+      }
+    },
+    "rowIdentifier" : 623127559,
+    "rowLabel" : "Parcel",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "s6b5-uz7b",
+    "displayName" : "Cook County Assessor's Office Data Department",
+    "profileImageUrlLarge" : "/api/users/s6b5-uz7b/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/s6b5-uz7b/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/s6b5-uz7b/profile_images/TINY",
+    "screenName" : "Cook County Assessor's Office Data Department",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "s6b5-uz7b",
+    "displayName" : "Cook County Assessor's Office Data Department",
+    "profileImageUrlLarge" : "/api/users/s6b5-uz7b/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/s6b5-uz7b/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/s6b5-uz7b/profile_images/TINY",
+    "screenName" : "Cook County Assessor's Office Data Department",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "cook county assessor", "property tax" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}
