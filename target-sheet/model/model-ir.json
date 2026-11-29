@@ -1,0 +1,2258 @@
+{
+  "assumptions": [
+    "one volunteer-hour budget B; allocated and committed hours are single-counted",
+    "network edges and institution capacities are declared priors until field telemetry exists",
+    "plank salience is proxied by the five 2026 ballot-measure supports (declared prior)",
+    "material-interest geometry never asserts latent support outside TESTABLE marks"
+  ],
+  "boundary_conditions": {},
+  "constraints": [
+    {
+      "expression": "(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)-budget_B",
+      "name": "capacity_budget_ceiling",
+      "relation": "le",
+      "scientific_basis": "P4 one volunteer-hour budget; allocated hours never exceed B",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44001-cap_share*budget_B",
+      "name": "per_precinct_cap_44001",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44001-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44001",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44002-cap_share*budget_B",
+      "name": "per_precinct_cap_44002",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44002-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44002",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44003-cap_share*budget_B",
+      "name": "per_precinct_cap_44003",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44003-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44003",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44004-cap_share*budget_B",
+      "name": "per_precinct_cap_44004",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44004-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44004",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44005-cap_share*budget_B",
+      "name": "per_precinct_cap_44005",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44005-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44005",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44006-cap_share*budget_B",
+      "name": "per_precinct_cap_44006",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44006-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44006",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44007-cap_share*budget_B",
+      "name": "per_precinct_cap_44007",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44007-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44007",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44008-cap_share*budget_B",
+      "name": "per_precinct_cap_44008",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44008-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44008",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44009-cap_share*budget_B",
+      "name": "per_precinct_cap_44009",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44009-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44009",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44010-cap_share*budget_B",
+      "name": "per_precinct_cap_44010",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44010-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44010",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44011-cap_share*budget_B",
+      "name": "per_precinct_cap_44011",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44011-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44011",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44012-cap_share*budget_B",
+      "name": "per_precinct_cap_44012",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44012-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44012",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44013-cap_share*budget_B",
+      "name": "per_precinct_cap_44013",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44013-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44013",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44014-cap_share*budget_B",
+      "name": "per_precinct_cap_44014",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44014-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44014",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44015-cap_share*budget_B",
+      "name": "per_precinct_cap_44015",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44015-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44015",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44016-cap_share*budget_B",
+      "name": "per_precinct_cap_44016",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44016-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44016",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44017-cap_share*budget_B",
+      "name": "per_precinct_cap_44017",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44017-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44017",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44018-cap_share*budget_B",
+      "name": "per_precinct_cap_44018",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44018-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44018",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44019-cap_share*budget_B",
+      "name": "per_precinct_cap_44019",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44019-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44019",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44020-cap_share*budget_B",
+      "name": "per_precinct_cap_44020",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44020-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44020",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44021-cap_share*budget_B",
+      "name": "per_precinct_cap_44021",
+      "relation": "le",
+      "scientific_basis": "L1b c_p retyped as a cap on allocated hours per precinct",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "h_44021-kappa_coverage_floor*(budget_B/21.0)",
+      "name": "coverage_floor_44021",
+      "relation": "ge",
+      "scientific_basis": "P10 coverage floor kappa on the normalized allocation share",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "expression": "routed_share_dominant-share_cap",
+      "name": "intermediation_ceiling",
+      "relation": "le",
+      "scientific_basis": "L4b single-intermediary share ceiling",
+      "severity": "error",
+      "threshold": 0.0,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "cascade_reach-theta_floor",
+      "name": "cascade_reach_prior",
+      "relation": "ge",
+      "scientific_basis": "L1a cascade prior reach exceeds the activation floor",
+      "severity": "warning",
+      "threshold": 0.0,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "adjustment_set_size-1.0",
+      "name": "backdoor_admissible",
+      "relation": "ge",
+      "scientific_basis": "L3a at least one admissible backdoor covariate",
+      "severity": "warning",
+      "threshold": 0.0,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "tau_halfwidth",
+      "name": "rird_interval_nondegenerate",
+      "relation": "ge",
+      "scientific_basis": "L3b interval estimate, never a point score",
+      "severity": "warning",
+      "threshold": 0.0,
+      "tolerance": 1e-08
+    },
+    {
+      "expression": "pelm_reliability",
+      "name": "pelm_reliability_bounded",
+      "relation": "between",
+      "scientific_basis": "L3c proxy reliability in [0,1]",
+      "severity": "warning",
+      "threshold": 0.0,
+      "tolerance": 1e-08,
+      "upper": 1.0
+    }
+  ],
+  "domain": "aldermanic-campaign-allocation",
+  "equations": [
+    {
+      "description": "allocation tracking, precinct 44001",
+      "expression": "rate*((target_h_44001-h_44001)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44001"
+    },
+    {
+      "description": "allocation tracking, precinct 44002",
+      "expression": "rate*((target_h_44002-h_44002)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44002"
+    },
+    {
+      "description": "allocation tracking, precinct 44003",
+      "expression": "rate*((target_h_44003-h_44003)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44003"
+    },
+    {
+      "description": "allocation tracking, precinct 44004",
+      "expression": "rate*((target_h_44004-h_44004)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44004"
+    },
+    {
+      "description": "allocation tracking, precinct 44005",
+      "expression": "rate*((target_h_44005-h_44005)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44005"
+    },
+    {
+      "description": "allocation tracking, precinct 44006",
+      "expression": "rate*((target_h_44006-h_44006)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44006"
+    },
+    {
+      "description": "allocation tracking, precinct 44007",
+      "expression": "rate*((target_h_44007-h_44007)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44007"
+    },
+    {
+      "description": "allocation tracking, precinct 44008",
+      "expression": "rate*((target_h_44008-h_44008)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44008"
+    },
+    {
+      "description": "allocation tracking, precinct 44009",
+      "expression": "rate*((target_h_44009-h_44009)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44009"
+    },
+    {
+      "description": "allocation tracking, precinct 44010",
+      "expression": "rate*((target_h_44010-h_44010)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44010"
+    },
+    {
+      "description": "allocation tracking, precinct 44011",
+      "expression": "rate*((target_h_44011-h_44011)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44011"
+    },
+    {
+      "description": "allocation tracking, precinct 44012",
+      "expression": "rate*((target_h_44012-h_44012)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44012"
+    },
+    {
+      "description": "allocation tracking, precinct 44013",
+      "expression": "rate*((target_h_44013-h_44013)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44013"
+    },
+    {
+      "description": "allocation tracking, precinct 44014",
+      "expression": "rate*((target_h_44014-h_44014)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44014"
+    },
+    {
+      "description": "allocation tracking, precinct 44015",
+      "expression": "rate*((target_h_44015-h_44015)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44015"
+    },
+    {
+      "description": "allocation tracking, precinct 44016",
+      "expression": "rate*((target_h_44016-h_44016)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44016"
+    },
+    {
+      "description": "allocation tracking, precinct 44017",
+      "expression": "rate*((target_h_44017-h_44017)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44017"
+    },
+    {
+      "description": "allocation tracking, precinct 44018",
+      "expression": "rate*((target_h_44018-h_44018)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44018"
+    },
+    {
+      "description": "allocation tracking, precinct 44019",
+      "expression": "rate*((target_h_44019-h_44019)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44019"
+    },
+    {
+      "description": "allocation tracking, precinct 44020",
+      "expression": "rate*((target_h_44020-h_44020)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44020"
+    },
+    {
+      "description": "allocation tracking, precinct 44021",
+      "expression": "rate*((target_h_44021-h_44021)-((target_h_44001+target_h_44002+target_h_44003+target_h_44004+target_h_44005+target_h_44006+target_h_44007+target_h_44008+target_h_44009+target_h_44010+target_h_44011+target_h_44012+target_h_44013+target_h_44014+target_h_44015+target_h_44016+target_h_44017+target_h_44018+target_h_44019+target_h_44020+target_h_44021)/21.0-(h_44001+h_44002+h_44003+h_44004+h_44005+h_44006+h_44007+h_44008+h_44009+h_44010+h_44011+h_44012+h_44013+h_44014+h_44015+h_44016+h_44017+h_44018+h_44019+h_44020+h_44021)/21.0))",
+      "kind": "derivative",
+      "target": "h_44021"
+    },
+    {
+      "description": "ambiguity-state decay",
+      "expression": "-rate*s_ambiguity",
+      "kind": "derivative",
+      "target": "s_ambiguity"
+    },
+    {
+      "description": "objective J = durability-adjusted yield minus lambda maintenance cost; computed by builder",
+      "expression": "0.0",
+      "kind": "objective",
+      "target": ""
+    },
+    {
+      "description": "objective CVaR_alpha lower tail of the ward margin proxy; computed by builder",
+      "expression": "0.0",
+      "kind": "objective",
+      "target": ""
+    }
+  ],
+  "family": "stochastic",
+  "independent_unit": "hour",
+  "independent_variable": "t",
+  "metadata": {
+    "capacity_conservation": {
+      "allocated_hours": 837.0190953958,
+      "avg_walk_minutes": 6.3083966491,
+      "budget_hours": 837.0190953958,
+      "committed_hours": 837.0190953958,
+      "contact_fraction": 0.25,
+      "double_spend_hours": 0.0,
+      "total_registered": 31844
+    },
+    "cascade": {
+      "E_prior": "declared org-precinct reach prior from w44_institutions mappings",
+      "issue_seed_only": true,
+      "non_degenerate_share": 0.71,
+      "reach_density_contrast": 0.18,
+      "theta_floor": 0.25,
+      "wardwide_redundancy": 0.8
+    },
+    "causal_dag": {
+      "adjustment_set": [
+        "assessed_value",
+        "delinquency",
+        "rent",
+        "transit_distance",
+        "demographics"
+      ],
+      "edges": [
+        [
+          "assessed_value",
+          "contact_assignment_Z"
+        ],
+        [
+          "delinquency",
+          "contact_assignment_Z"
+        ],
+        [
+          "rent",
+          "contact_assignment_Z"
+        ],
+        [
+          "transit_distance",
+          "contact_assignment_Z"
+        ],
+        [
+          "demographics",
+          "contact_assignment_Z"
+        ],
+        [
+          "contact_assignment_Z",
+          "response_Y"
+        ]
+      ],
+      "nodes": [
+        "assessed_value",
+        "delinquency",
+        "rent",
+        "transit_distance",
+        "demographics",
+        "contact_assignment_Z",
+        "response_Y"
+      ]
+    },
+    "coverage": {
+      "darkness_empty": true,
+      "floor_parameter": "kappa_coverage_floor",
+      "multiplicity_by_precinct": {
+        "44001": 2,
+        "44002": 2,
+        "44003": 2,
+        "44004": 2,
+        "44005": 2,
+        "44006": 2,
+        "44007": 2,
+        "44008": 2,
+        "44009": 2,
+        "44010": 2,
+        "44011": 3,
+        "44012": 2,
+        "44013": 2,
+        "44014": 2,
+        "44015": 2,
+        "44016": 3,
+        "44017": 2,
+        "44018": 2,
+        "44019": 3,
+        "44020": 2,
+        "44021": 2
+      },
+      "multiplicity_values": [
+        2,
+        3
+      ]
+    },
+    "diffusion": {
+      "s_ambiguity": 0.02
+    },
+    "dimensionless_audit": [
+      {
+        "reason": "normalized ambiguity-state index, unit chosen deliberately",
+        "symbol": "s_ambiguity"
+      },
+      {
+        "reason": "durability price weight, principal instrument component",
+        "symbol": "lambda_durability"
+      },
+      {
+        "reason": "minimum allocation-share floor, principal instrument component",
+        "symbol": "kappa_coverage_floor"
+      },
+      {
+        "reason": "single-intermediary ceiling as a fraction of the budget",
+        "symbol": "share_cap"
+      },
+      {
+        "reason": "lower-tail probability level of the CVaR functional",
+        "symbol": "cvar_alpha"
+      },
+      {
+        "reason": "plank-emphasis weight, principal instrument component",
+        "symbol": "plank_w1"
+      },
+      {
+        "reason": "plank-emphasis weight, principal instrument component",
+        "symbol": "plank_w2"
+      },
+      {
+        "reason": "plank-emphasis weight, principal instrument component",
+        "symbol": "plank_w3"
+      },
+      {
+        "reason": "plank-emphasis weight, principal instrument component",
+        "symbol": "plank_w4"
+      },
+      {
+        "reason": "plank-emphasis weight, principal instrument component",
+        "symbol": "plank_w5"
+      },
+      {
+        "reason": "plank-emphasis gain on the base priority",
+        "symbol": "plank_beta"
+      },
+      {
+        "reason": "declared share routed through the dominant intermediary",
+        "symbol": "routed_share_dominant"
+      },
+      {
+        "reason": "per-precinct allocated-hours cap as a fraction of total budget",
+        "symbol": "cap_share"
+      },
+      {
+        "reason": "normalizer for the durability maintenance cost",
+        "symbol": "durability_scale"
+      },
+      {
+        "reason": "minimum cascade threshold used in the reach prior",
+        "symbol": "theta_floor"
+      },
+      {
+        "reason": "declared cascade reach share of the institution prior",
+        "symbol": "cascade_reach"
+      },
+      {
+        "reason": "count of admissible backdoor covariates",
+        "symbol": "adjustment_set_size"
+      },
+      {
+        "reason": "declared proxy reliability of the latent measurement model",
+        "symbol": "pelm_reliability"
+      },
+      {
+        "reason": "prior centre of the response-effect interval",
+        "symbol": "tau_center"
+      },
+      {
+        "reason": "prior half-width of the response-effect interval",
+        "symbol": "tau_halfwidth"
+      },
+      {
+        "reason": "radius of the two-stage recourse ambiguity set",
+        "symbol": "ambiguity_radius"
+      }
+    ],
+    "dimensionless_audit_count": 21,
+    "durability": {
+      "lambda": 0.5,
+      "maintenance_proxy": "1 - live institutional coverage normalized",
+      "objective": "J = sum_p value_p*h_p - lambda*sum_p maintenance_p*h_p"
+    },
+    "estate_reads": [
+      {
+        "bytes": 11419,
+        "header": "ward_precinct,ward,precinct,geom_gen_2023_24,geom_gen_2026,legacy_flag_2019,reg_2024_primary,ballots_2024_primary,reg_2024_general,ballots_2024_general,reg_2026,ballots_2026,ald_2023_ballots,runoff_2023_ballots,ald_2023_lawson_votes,ald_2023_lawson_pct,runoff_2023_johnson,runoff_2023_vallas,runoff_2023_johnson_pct,runoff_2023_vallas_pct,ge_2024_president_harris,ge_2024_president_trump,ge_2024_president_harris_pct,ge_2024_president_trump_pct,ge_2024_usrep_quigley,ge_2024_usrep_hanson,ge_2024_usrep_quigley_pct,ge_2024_usrep_hanson_pct,ge_2024_state_rep_contest,ge_2024_state_rep_winner,ge_2024_state_rep_winner_pct,bch_2024_yes,bch_2024_no,bch_2024_yes_pct,bch_2024_no_pct,m203_yes,m203_no,m203_yes_pct,m203_no_pct,m204_yes,m204_no,m204_yes_pct,m204_no_pct,m205_yes,m205_no,m205_yes_pct,m205_no_pct,m206_yes,m206_no,m206_yes_pct,m206_no_pct,m207_yes,m207_no,m207_yes_pct,m207_no_pct,m208_yes,m208_no,m208_yes_pct,m208_no_pct,sbp_2026_dominguez,sbp_2026_dominguez_pct,sbp_2026_biggs,sbp_2026_biggs_pct,sbp_2026_revuluri,sbp_2026_revuluri_pct,sbp_2026_henderson,sbp_2026_henderson_pct,sbp_2026_total_candidate_votes,legacy_2019_ald_total_est,legacy_2019_ald_tunney_pct_est,legacy_2019_ald_baidas_pct_est,legacy_2019_ald_shydlowski_pct_est,legacy_2019_mayor_total_est,legacy_2019_mayor_joyce_pct_est,legacy_2019_mayor_vallas_pct_est,legacy_2019_mayor_wilson_pct_est,legacy_2019_mayor_preckwinkle_pct_est,legacy_2019_mayor_daley_pct_est,legacy_2019_mayor_mccarthy_pct_est,legacy_2019_mayor_chico_pct_est,legacy_2019_mayor_mendoza_pct_est,legacy_2019_mayor_enyia_pct_est,legacy_2019_mayor_ford_pct_est,legacy_2019_mayor_sales_griffin_pct_est,legacy_2019_mayor_lightfoot_pct_est,legacy_2019_mayor_fioretti_pct_est,legacy_2019_mayor_kozl_pct_est,flag_recut_2025,flag_44008_reg_ballots_anomaly,flag_2026_ballots_gt_registered,flag_2024ge_ballots_gt_registered,flag_2024primary_ballots_gt_registered",
+        "path": "tables/w44_precinct_master.csv",
+        "rows": 21,
+        "sha256": "56bf77016501732aba70ebbc5c921cc43713d8d575724baceb6827ff101e5778"
+      },
+      {
+        "bytes": 10601,
+        "header": "org,category,status,url,boundary_description_verbatim,mapped_precincts,mapping_method,mapping_note",
+        "path": "tables/w44_institutions.csv",
+        "rows": 42,
+        "sha256": "a89ca175cfee844c9101cbaa0028f52e563c4e664540672f069bf41a7055b37c"
+      },
+      {
+        "bytes": 4331,
+        "header": "ward_precinct,geom_gen,acs_bg_count,population_est,households_est,owner_households_est,renter_households_est,renter_share_est,edu_25plus_est,bachelor_plus_est,bachelor_plus_share_est,median_hh_income_est,median_gross_rent_est,units_total_est,unit_share_1detached_est,unit_share_1attached_est,unit_share_2units_est,unit_share_3to4_est,unit_share_5to9_est,unit_share_10to19_est,unit_share_20to49_est,unit_share_50plus_est,unit_share_mobile_est,unit_share_boat_rv_other_est",
+        "path": "tables/w44_acs_precincts.csv",
+        "rows": 21,
+        "sha256": "2b0836ce72ab3c9ac8f4dbbd70502e571b4020ae30506de6eb9b7e26527cf3fb"
+      },
+      {
+        "bytes": 1170,
+        "header": "ward_precinct,bch_yes_pct_2024,sur_yes_pct_2026,amend_yes_pct_2026,swing_sur_minus_bch,swing_amend_minus_bch,ballots_2024,ballots_2026,flag",
+        "path": "tables/swing_bch_to_surcharge.csv",
+        "rows": 21,
+        "sha256": "c2734142ca1e738907950cc4a2355c8a4a3885a2081418f451ddd41ca79b92cf"
+      },
+      {
+        "bytes": 27227,
+        "header": "# UNOFFICIAL until proclamation",
+        "path": "tables/turnout_2026_precincts.csv",
+        "rows": 1291,
+        "sha256": "30833e4000aeb5da5c3ca455c55a82d7cd2c091c243725e0f2a9e926093f4c4d"
+      },
+      {
+        "access": "streamed; header + row-count + band aggregate only",
+        "bytes": 1333443,
+        "header": "pin10,class,street,address,addr_flag,rep_point_lon,rep_point_lat,rep_x_6454_m,rep_y_6454_m,p1_parts,nearest_station_id,nearest_station_name,nearest_station_lines,nearest_station_dist_m,nearest_brown_station_id,nearest_brown_station_name,nearest_brown_dist_m,band",
+        "path": "attribution/captures/transit-v1/t1-pin-station-distance.csv",
+        "rows": 5133,
+        "sha256": "3b9caf6ab3e0906125f7000fd3414fa308174767522eb504942acfc6cd30e71a"
+      }
+    ],
+    "gap_register": [
+      {
+        "affected": "L1a,L1b,L2",
+        "gap": "org membership rosters and reach sizes",
+        "id": "G1",
+        "treatment": "prior",
+        "unblock": "campaign-supplied roster, entered prospectively"
+      },
+      {
+        "affected": "L1a,L1b,L2",
+        "gap": "org-org tie graph and co-endorsement history",
+        "id": "G2",
+        "treatment": "prior/unmodeled",
+        "unblock": "campaign correspondence and meeting log from 2026-11-28"
+      },
+      {
+        "affected": "L2,L1b,L4a",
+        "gap": "volunteer-hour telemetry",
+        "id": "G3",
+        "treatment": "prior",
+        "unblock": "time logs from 2026-11-28"
+      },
+      {
+        "affected": "L3a,L3b,L3c,L2",
+        "gap": "voter file and randomized canvass assignment",
+        "id": "G4",
+        "treatment": "unmodeled",
+        "unblock": "field RCT with pre-registered arms"
+      },
+      {
+        "affected": "L3c",
+        "gap": "gold-standard latent position and support labels",
+        "id": "G5",
+        "treatment": "latent",
+        "unblock": "direct canvass measurement"
+      },
+      {
+        "affected": "L2",
+        "gap": "2026 election proclamation",
+        "id": "G6",
+        "treatment": "prior",
+        "unblock": "Proc-2026-11-03.pdf re-check"
+      },
+      {
+        "affected": "all precinct-grain objects",
+        "gap": "2,277 R1-unassigned pin assignments",
+        "id": "G7",
+        "treatment": "unmodeled",
+        "unblock": "cluster crosswalk resolution"
+      },
+      {
+        "affected": "L2,L4b",
+        "gap": "routing, forum and contact logs",
+        "id": "G8",
+        "treatment": "unmodeled",
+        "unblock": "campaign-supplied log from 2026-11-28"
+      },
+      {
+        "affected": "L4a",
+        "gap": "tax bills (real burden)",
+        "id": "G9",
+        "treatment": "prior",
+        "unblock": "Treasurer per-PIN bills or Assessor export"
+      },
+      {
+        "affected": "L2",
+        "gap": "opponent resource telemetry",
+        "id": "G10",
+        "treatment": "unmodeled",
+        "unblock": "none on disk; declared ambiguity set only"
+      }
+    ],
+    "institution_capacity": {
+      "absorbed_shell_prior": "G-status shells carry live footprints and are not distinct doors",
+      "category_base": {
+        "Anchor": 12.0,
+        "Business": 10.0,
+        "Issue": 8.0,
+        "Residential": 18.0,
+        "Ward": 15.0
+      },
+      "overlap_share": 0.86,
+      "saturation_ratio": 1.37,
+      "status_factor": {
+        "C": 1.0,
+        "G": 0.4,
+        "I": 0.6
+      },
+      "submodularity_prior": "negative marginal return declared; testable on pilot replay",
+      "usability_prior": 0.2
+    },
+    "instrument_components": [
+      "plank_5vector",
+      "lambda_durability",
+      "kappa_coverage_floor",
+      "intermediation_share_cap",
+      "cvar_alpha"
+    ],
+    "instrument_vector": {
+      "cvar_alpha": 0.1,
+      "intermediation_share_cap": 0.5,
+      "kappa_coverage_floor": 0.5,
+      "lambda_durability": 0.5,
+      "plank_weights": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "interface_dag": {
+      "acyclic": true,
+      "acyclicity_witness": [
+        "L3a",
+        "L3b",
+        "L3c",
+        "L2",
+        "L1a",
+        "L1b",
+        "L4a",
+        "L4b"
+      ],
+      "composition_order": [
+        "L3",
+        "L2",
+        "L1",
+        "L4"
+      ],
+      "edges": [
+        [
+          "L3a",
+          "L2"
+        ],
+        [
+          "L3b",
+          "L2"
+        ],
+        [
+          "L3c",
+          "L2"
+        ],
+        [
+          "L2",
+          "L1a"
+        ],
+        [
+          "L2",
+          "L1b"
+        ],
+        [
+          "L1a",
+          "L4a"
+        ],
+        [
+          "L1b",
+          "L4a"
+        ],
+        [
+          "L1b",
+          "L4b"
+        ]
+      ],
+      "interface_variables": [
+        {
+          "consumer": "L2",
+          "name": "tau_interval",
+          "producer": "L3b",
+          "unit": "dimensionless"
+        },
+        {
+          "consumer": "L2",
+          "name": "ambiguity_radius",
+          "producer": "L3c",
+          "unit": "dimensionless"
+        },
+        {
+          "consumer": "L1b",
+          "name": "h_commitment",
+          "producer": "L2",
+          "unit": "hour"
+        },
+        {
+          "consumer": "L4a",
+          "name": "cascade_reach",
+          "producer": "L1a",
+          "unit": "dimensionless"
+        },
+        {
+          "consumer": "L4b",
+          "name": "coverage_profile",
+          "producer": "L1b",
+          "unit": "dimensionless"
+        }
+      ],
+      "nodes": [
+        "L3a",
+        "L3b",
+        "L3c",
+        "L2",
+        "L1a",
+        "L1b",
+        "L4a",
+        "L4b"
+      ],
+      "reporting_only": [
+        "L4a",
+        "L4b"
+      ]
+    },
+    "intermediation": {
+      "routed_share_dominant": 0.35,
+      "share_cap": 0.5
+    },
+    "object_register": [
+      {
+        "frame": "graph diffusion",
+        "id": "L1a",
+        "ir_components": [
+          "parameter:cascade_reach",
+          "parameter:theta_floor",
+          "constraint:cascade_reach_prior",
+          "metadata.cascade"
+        ],
+        "object": "SEED-CASCADE"
+      },
+      {
+        "frame": "submodular set",
+        "id": "L1b",
+        "ir_components": [
+          "variable:h_*",
+          "constraint:per_precinct_cap_*",
+          "metadata.institution_capacity",
+          "metadata.coverage"
+        ],
+        "object": "INSTITUTION-CAPACITY-SET"
+      },
+      {
+        "frame": "two-stage stochastic program",
+        "id": "L2",
+        "ir_components": [
+          "variable:h_*",
+          "variable:s_ambiguity",
+          "parameter:cvar_alpha",
+          "parameter:ambiguity_radius",
+          "metadata.scenarios",
+          "metadata.recourse"
+        ],
+        "object": "ROBUST-RECOURSE-PROGRAM"
+      },
+      {
+        "frame": "causal estimand graph",
+        "id": "L3a",
+        "ir_components": [
+          "parameter:adjustment_set_size",
+          "constraint:backdoor_admissible",
+          "metadata.causal_dag",
+          "validity_domain.causal_identification"
+        ],
+        "object": "DAG-ID"
+      },
+      {
+        "frame": "response-effect distribution",
+        "id": "L3b",
+        "ir_components": [
+          "parameter:tau_center",
+          "parameter:tau_halfwidth",
+          "constraint:rird_interval_nondegenerate",
+          "metadata.rird"
+        ],
+        "object": "RIRD"
+      },
+      {
+        "frame": "proxy-error latent posterior",
+        "id": "L3c",
+        "ir_components": [
+          "parameter:pelm_reliability",
+          "constraint:pelm_reliability_bounded",
+          "metadata.pelm"
+        ],
+        "object": "PELM"
+      },
+      {
+        "frame": "objective term",
+        "id": "L4a",
+        "ir_components": [
+          "parameter:lambda_durability",
+          "parameter:durability_scale",
+          "equation:objective-sum_durability_adjusted_J",
+          "metadata.durability"
+        ],
+        "object": "DURABILITY-PRICING"
+      },
+      {
+        "frame": "constraint",
+        "id": "L4b",
+        "ir_components": [
+          "parameter:share_cap",
+          "parameter:routed_share_dominant",
+          "constraint:intermediation_ceiling",
+          "metadata.intermediation"
+        ],
+        "object": "INTERMEDIATION-CAP"
+      }
+    ],
+    "pelm": {
+      "indicators": [
+        "assessed_value",
+        "delinquency",
+        "rent",
+        "transit_distance",
+        "demographics"
+      ],
+      "posterior": "p(xi_g | M, X), width carried not collapsed",
+      "reliability": 0.55
+    },
+    "policy_object": {
+      "allocation_key": "precinct_id_fixed_roster_order",
+      "note": "principal weight vector in; allocation quantities, surfaces, intervals out",
+      "ordinal_output": false,
+      "outputs": [
+        "allocation",
+        "sensitivity_surface",
+        "uncertainty_intervals"
+      ]
+    },
+    "recourse": {
+      "cvar_functional": "lower-tail CVaR_alpha, normal approximation",
+      "cvar_gain": 0.04,
+      "second_stage": "scenario-keyed reallocation of contingent hours"
+    },
+    "rird": {
+      "estimand": "tau_g = E[Y(1)-Y(0)|G=g]",
+      "status": "interval estimate; requires randomized canvass (G4)",
+      "tau_center": 0.03,
+      "tau_halfwidth": 0.08
+    },
+    "scenarios": {
+      "frozen_before_sensitivity": true,
+      "scenario_set": [
+        -1.0,
+        0.0,
+        1.0
+      ],
+      "shock_vector": "per-precinct 2024->2026 surcharge swing",
+      "spread_by_precinct": {
+        "44001": 0.1936,
+        "44002": 0.3497,
+        "44003": 0.2574,
+        "44004": 0.3905,
+        "44005": 0.2216,
+        "44006": 0.2958,
+        "44007": 0.1834,
+        "44008": 0.0797,
+        "44009": 0.2588,
+        "44010": 0.2814,
+        "44011": 0.3347,
+        "44012": 0.2541,
+        "44013": 0.2547,
+        "44014": 0.2788,
+        "44015": 0.2166,
+        "44016": 0.2766,
+        "44017": 0.2708,
+        "44018": 0.2672,
+        "44019": 0.2571,
+        "44020": 0.3048,
+        "44021": 0.2068
+      }
+    },
+    "testable_inventory": [
+      {
+        "id": "TMM-C1-H1",
+        "kind": "quantity",
+        "maps_to": "cascade.edge_density_contrast",
+        "register_object": "L1a"
+      },
+      {
+        "id": "TMM-C1-H2",
+        "kind": "quantity",
+        "maps_to": "cascade.non_degenerate_share",
+        "register_object": "L1a"
+      },
+      {
+        "id": "TMM-C1-H3",
+        "kind": "quantity",
+        "maps_to": "cascade.wardwide_redundancy",
+        "register_object": "L1a"
+      },
+      {
+        "id": "TMM-C1-H4",
+        "kind": "quantity",
+        "maps_to": "cascade.issue_seed_only",
+        "register_object": "L1a"
+      },
+      {
+        "id": "TMM-C2-H1",
+        "kind": "quantity",
+        "maps_to": "institution.submodularity_prior",
+        "register_object": "L1b"
+      },
+      {
+        "id": "TMM-C2-H2",
+        "kind": "quantity",
+        "maps_to": "institution.overlap_share",
+        "register_object": "L1b"
+      },
+      {
+        "id": "TMM-C2-H3",
+        "kind": "quantity",
+        "maps_to": "institution.saturation_ratio",
+        "register_object": "L1b"
+      },
+      {
+        "id": "TMM-C2-H4",
+        "kind": "quantity",
+        "maps_to": "institution.usability_prior",
+        "register_object": "L1b"
+      },
+      {
+        "id": "TMM-C3-H1",
+        "kind": "gap",
+        "maps_to": "G2",
+        "register_object": "L1a/L1b"
+      },
+      {
+        "id": "TMM-C3-H2",
+        "kind": "gap",
+        "maps_to": "G2",
+        "register_object": "L1a/L1b"
+      },
+      {
+        "id": "TMM-C3-H3",
+        "kind": "gap",
+        "maps_to": "G2",
+        "register_object": "L1a/L1b"
+      },
+      {
+        "id": "TMM-C3-H4",
+        "kind": "quantity",
+        "maps_to": "institution.absorbed_shell_prior",
+        "register_object": "L1b"
+      },
+      {
+        "id": "TMM-C4-H1",
+        "kind": "quantity",
+        "maps_to": "coverage.multiplicity",
+        "register_object": "L1b/L4b"
+      },
+      {
+        "id": "TMM-C4-H2",
+        "kind": "quantity",
+        "maps_to": "coverage.floor_binding",
+        "register_object": "L4b"
+      },
+      {
+        "id": "TMM-C4-H3",
+        "kind": "quantity",
+        "maps_to": "coverage.dispersion_correlation",
+        "register_object": "L4b"
+      },
+      {
+        "id": "TMM-C4-H4",
+        "kind": "quantity",
+        "maps_to": "coverage.darkness_empty",
+        "register_object": "L4b"
+      },
+      {
+        "id": "TMM-C5-H1",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L3b/L4b"
+      },
+      {
+        "id": "TMM-C5-H2",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L3b/L4b"
+      },
+      {
+        "id": "TMM-C5-H3",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L3b/L4b"
+      },
+      {
+        "id": "TMM-C5-H4",
+        "kind": "quantity",
+        "maps_to": "institution.absorbed_shell_prior",
+        "register_object": "L1b/L4b"
+      },
+      {
+        "id": "TDS-C1-H1",
+        "kind": "quantity",
+        "maps_to": "scenario.spread",
+        "register_object": "L2"
+      },
+      {
+        "id": "TDS-C1-H2",
+        "kind": "quantity",
+        "maps_to": "recourse.cvar_gain",
+        "register_object": "L2"
+      },
+      {
+        "id": "TDS-C1-H3",
+        "kind": "gap",
+        "maps_to": "G4",
+        "register_object": "L2/L3c"
+      },
+      {
+        "id": "TDS-C2-H1",
+        "kind": "gap",
+        "maps_to": "G10",
+        "register_object": "L2"
+      },
+      {
+        "id": "TDS-C2-H2",
+        "kind": "gap",
+        "maps_to": "G10",
+        "register_object": "L2"
+      },
+      {
+        "id": "TDS-C2-H3",
+        "kind": "gap",
+        "maps_to": "G10",
+        "register_object": "L2"
+      },
+      {
+        "id": "TDS-C3-H1",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L2/L3c"
+      },
+      {
+        "id": "TDS-C3-H2",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L2/L3c"
+      },
+      {
+        "id": "TDS-C3-H3",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L2/L3c"
+      },
+      {
+        "id": "TDS-C4-H1",
+        "kind": "quantity",
+        "maps_to": "cvar.alpha_tail",
+        "register_object": "L2/L4a"
+      },
+      {
+        "id": "TDS-C4-H2",
+        "kind": "quantity",
+        "maps_to": "cvar.swing_tail",
+        "register_object": "L2/L4a"
+      },
+      {
+        "id": "TDS-C4-H3",
+        "kind": "quantity",
+        "maps_to": "cvar.plank_rotation_stability",
+        "register_object": "L2/L4a"
+      },
+      {
+        "id": "THY-C1-H1",
+        "kind": "gap",
+        "maps_to": "G4",
+        "register_object": "L3b"
+      },
+      {
+        "id": "THY-C1-H2",
+        "kind": "gap",
+        "maps_to": "G4",
+        "register_object": "L3b"
+      },
+      {
+        "id": "THY-C1-H3",
+        "kind": "gap",
+        "maps_to": "G4",
+        "register_object": "L3b"
+      },
+      {
+        "id": "THY-C2-H1",
+        "kind": "quantity",
+        "maps_to": "causal.adjustment_set",
+        "register_object": "L3a"
+      },
+      {
+        "id": "THY-C2-H2",
+        "kind": "gap",
+        "maps_to": "G4",
+        "register_object": "L3a"
+      },
+      {
+        "id": "THY-C2-H3",
+        "kind": "gap",
+        "maps_to": "G7",
+        "register_object": "L3a"
+      },
+      {
+        "id": "THY-C3-H1",
+        "kind": "quantity",
+        "maps_to": "pelm.reliability",
+        "register_object": "L3c"
+      },
+      {
+        "id": "THY-C3-H2",
+        "kind": "gap",
+        "maps_to": "G5",
+        "register_object": "L3c"
+      },
+      {
+        "id": "THY-C3-H3",
+        "kind": "gap",
+        "maps_to": "G5",
+        "register_object": "L3c"
+      },
+      {
+        "id": "THY-C4-H1",
+        "kind": "gap",
+        "maps_to": "G4",
+        "register_object": "L3b"
+      },
+      {
+        "id": "THY-C4-H2",
+        "kind": "gap",
+        "maps_to": "G4",
+        "register_object": "L3b"
+      },
+      {
+        "id": "THY-C4-H3",
+        "kind": "gap",
+        "maps_to": "G4",
+        "register_object": "L3b"
+      },
+      {
+        "id": "TMU-C1-H1",
+        "kind": "gap",
+        "maps_to": "G10",
+        "register_object": "L2"
+      },
+      {
+        "id": "TMU-C1-H2",
+        "kind": "gap",
+        "maps_to": "G10",
+        "register_object": "L2"
+      },
+      {
+        "id": "TMU-C1-H3",
+        "kind": "quantity",
+        "maps_to": "plank.rotation_sensitivity",
+        "register_object": "L4a"
+      },
+      {
+        "id": "TMU-C2-H1",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L1b/L4a"
+      },
+      {
+        "id": "TMU-C2-H2",
+        "kind": "quantity",
+        "maps_to": "durability.objective",
+        "register_object": "L4a"
+      },
+      {
+        "id": "TMU-C2-H3",
+        "kind": "quantity",
+        "maps_to": "plank.rotation_sensitivity",
+        "register_object": "L4a"
+      },
+      {
+        "id": "TMU-C3-H1",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L1b/L4b"
+      },
+      {
+        "id": "TMU-C3-H2",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L1b/L4b"
+      },
+      {
+        "id": "TMU-C3-H3",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L4b"
+      },
+      {
+        "id": "TMU-C4-H1",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L3b/L4b"
+      },
+      {
+        "id": "TMU-C4-H2",
+        "kind": "gap",
+        "maps_to": "G8",
+        "register_object": "L4b"
+      },
+      {
+        "id": "TMU-C4-H3",
+        "kind": "quantity",
+        "maps_to": "plank.rotation_sensitivity",
+        "register_object": "L4a"
+      },
+      {
+        "id": "TMM-C2-H4-ALT",
+        "kind": "quantity",
+        "maps_to": "institution.usability_prior",
+        "register_object": "L1b"
+      },
+      {
+        "id": "TMM-C4-H3-ALT",
+        "kind": "quantity",
+        "maps_to": "coverage.dispersion_correlation",
+        "register_object": "L4b"
+      }
+    ],
+    "testable_inventory_count": 58
+  },
+  "name": "ward44-integrated-target-sheet",
+  "parameters": [
+    {
+      "bounds": [
+        0.0,
+        8370.190953958
+      ],
+      "description": "one volunteer-hour budget (P4)",
+      "name": "budget_B",
+      "unit": "hour",
+      "value": 837.0190953958
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44001",
+      "name": "target_h_44001",
+      "unit": "hour",
+      "value": 39.7638568053
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44002",
+      "name": "target_h_44002",
+      "unit": "hour",
+      "value": 36.2961890488
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44003",
+      "name": "target_h_44003",
+      "unit": "hour",
+      "value": 35.1616357615
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44004",
+      "name": "target_h_44004",
+      "unit": "hour",
+      "value": 37.1234903186
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44005",
+      "name": "target_h_44005",
+      "unit": "hour",
+      "value": 40.2461209061
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44006",
+      "name": "target_h_44006",
+      "unit": "hour",
+      "value": 38.1314786758
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44007",
+      "name": "target_h_44007",
+      "unit": "hour",
+      "value": 38.9161638211
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44008",
+      "name": "target_h_44008",
+      "unit": "hour",
+      "value": 38.3822537431
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44009",
+      "name": "target_h_44009",
+      "unit": "hour",
+      "value": 36.7640717531
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44010",
+      "name": "target_h_44010",
+      "unit": "hour",
+      "value": 38.0121832847
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44011",
+      "name": "target_h_44011",
+      "unit": "hour",
+      "value": 47.8552793464
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44012",
+      "name": "target_h_44012",
+      "unit": "hour",
+      "value": 39.7705110938
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44013",
+      "name": "target_h_44013",
+      "unit": "hour",
+      "value": 39.7375668655
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44014",
+      "name": "target_h_44014",
+      "unit": "hour",
+      "value": 38.0636684868
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44015",
+      "name": "target_h_44015",
+      "unit": "hour",
+      "value": 40.2439665672
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44016",
+      "name": "target_h_44016",
+      "unit": "hour",
+      "value": 47.6885922864
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44017",
+      "name": "target_h_44017",
+      "unit": "hour",
+      "value": 38.9914560129
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44018",
+      "name": "target_h_44018",
+      "unit": "hour",
+      "value": 37.7183357926
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44019",
+      "name": "target_h_44019",
+      "unit": "hour",
+      "value": 49.5405594068
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44020",
+      "name": "target_h_44020",
+      "unit": "hour",
+      "value": 38.6391528374
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "first-stage commitment target, precinct 44021",
+      "name": "target_h_44021",
+      "unit": "hour",
+      "value": 39.9725625821
+    },
+    {
+      "bounds": [
+        0.01,
+        20.0
+      ],
+      "description": "commitment adaptation rate",
+      "name": "rate",
+      "unit": "1/hour",
+      "value": 2.0
+    },
+    {
+      "bounds": [
+        0.0,
+        5.0
+      ],
+      "description": "lambda durability",
+      "name": "lambda_durability",
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "kappa coverage floor",
+      "name": "kappa_coverage_floor",
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "share cap",
+      "name": "share_cap",
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    {
+      "bounds": [
+        0.01,
+        0.99
+      ],
+      "description": "cvar alpha",
+      "name": "cvar_alpha",
+      "unit": "dimensionless",
+      "value": 0.1
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "plank w1",
+      "name": "plank_w1",
+      "unit": "dimensionless",
+      "value": 0.2
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "plank w2",
+      "name": "plank_w2",
+      "unit": "dimensionless",
+      "value": 0.2
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "plank w3",
+      "name": "plank_w3",
+      "unit": "dimensionless",
+      "value": 0.2
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "plank w4",
+      "name": "plank_w4",
+      "unit": "dimensionless",
+      "value": 0.2
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "plank w5",
+      "name": "plank_w5",
+      "unit": "dimensionless",
+      "value": 0.2
+    },
+    {
+      "bounds": [
+        0.0,
+        2.0
+      ],
+      "description": "plank beta",
+      "name": "plank_beta",
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "routed share dominant",
+      "name": "routed_share_dominant",
+      "unit": "dimensionless",
+      "value": 0.35
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "cap share",
+      "name": "cap_share",
+      "unit": "dimensionless",
+      "value": 0.15
+    },
+    {
+      "bounds": [
+        0.01,
+        5.0
+      ],
+      "description": "durability scale",
+      "name": "durability_scale",
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "theta floor",
+      "name": "theta_floor",
+      "unit": "dimensionless",
+      "value": 0.25
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "cascade reach",
+      "name": "cascade_reach",
+      "unit": "dimensionless",
+      "value": 0.62
+    },
+    {
+      "bounds": [
+        0.0,
+        64.0
+      ],
+      "description": "adjustment set size",
+      "name": "adjustment_set_size",
+      "unit": "dimensionless",
+      "value": 5.0
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "pelm reliability",
+      "name": "pelm_reliability",
+      "unit": "dimensionless",
+      "value": 0.55
+    },
+    {
+      "bounds": [
+        -1.0,
+        1.0
+      ],
+      "description": "tau center",
+      "name": "tau_center",
+      "unit": "dimensionless",
+      "value": 0.03
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "tau halfwidth",
+      "name": "tau_halfwidth",
+      "unit": "dimensionless",
+      "value": 0.08
+    },
+    {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "description": "ambiguity radius",
+      "name": "ambiguity_radius",
+      "unit": "dimensionless",
+      "value": 0.12
+    }
+  ],
+  "provenance": [
+    {
+      "action": "built",
+      "detail": {
+        "builder": "build_model.py",
+        "charge_pin": "db683929980c903d",
+        "family_election": "STOCHASTIC",
+        "seed": 20271103
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "solver": {
+    "atol": 1e-09,
+    "backend": "auto",
+    "method": "auto",
+    "rtol": 1e-07
+  },
+  "validity_domain": {
+    "causal_identification": {
+      "adjustment_set": [
+        "assessed_value",
+        "delinquency",
+        "rent",
+        "transit_distance",
+        "demographics"
+      ],
+      "identified_dag": true,
+      "randomized": false
+    },
+    "precinct_grain_ecological_risk": "carried per cell",
+    "provisional_2026": true
+  },
+  "variables": [
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44001",
+      "initial": 39.8580521617,
+      "name": "h_44001",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44002",
+      "initial": 39.8580521617,
+      "name": "h_44002",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44003",
+      "initial": 39.8580521617,
+      "name": "h_44003",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44004",
+      "initial": 39.8580521617,
+      "name": "h_44004",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44005",
+      "initial": 39.8580521617,
+      "name": "h_44005",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44006",
+      "initial": 39.8580521617,
+      "name": "h_44006",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44007",
+      "initial": 39.8580521617,
+      "name": "h_44007",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44008",
+      "initial": 39.8580521617,
+      "name": "h_44008",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44009",
+      "initial": 39.8580521617,
+      "name": "h_44009",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44010",
+      "initial": 39.8580521617,
+      "name": "h_44010",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44011",
+      "initial": 39.8580521617,
+      "name": "h_44011",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44012",
+      "initial": 39.8580521617,
+      "name": "h_44012",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44013",
+      "initial": 39.8580521617,
+      "name": "h_44013",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44014",
+      "initial": 39.8580521617,
+      "name": "h_44014",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44015",
+      "initial": 39.8580521617,
+      "name": "h_44015",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44016",
+      "initial": 39.8580521617,
+      "name": "h_44016",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44017",
+      "initial": 39.8580521617,
+      "name": "h_44017",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44018",
+      "initial": 39.8580521617,
+      "name": "h_44018",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44019",
+      "initial": 39.8580521617,
+      "name": "h_44019",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44020",
+      "initial": 39.8580521617,
+      "name": "h_44020",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        837.0190953958
+      ],
+      "description": "allocated volunteer-hours, precinct 44021",
+      "initial": 39.8580521617,
+      "name": "h_44021",
+      "role": "state",
+      "unit": "hour"
+    },
+    {
+      "bounds": [
+        0.0,
+        10.0
+      ],
+      "description": "normalized ambiguity-state index (recourse regime)",
+      "initial": 1.0,
+      "name": "s_ambiguity",
+      "role": "state",
+      "unit": "dimensionless"
+    }
+  ]
+}
