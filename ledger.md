@@ -626,3 +626,7 @@
 - METHOD: zero fetches (NO-FETCH absolute; axiomize CLI capabilities/--help local subprocess only, no heavy action, no --approve-heavy); write-first skeleton before substantive reads, marker last; parent artifacts byte-unchanged (re-sha at close: QA charge ee9fc27f…, synthesis f020bbcd…, FOLD-DEANON c15ddd2f…, four seats 9709fa3e/4fb82ab7/4eb10322/af81f8da, four dossiers a5d8cec0/f0f58b45/ea1a0e33/5661f059, CHARTER 84c8c4fb…, KNOWLEDGE-MAP 03c9dee3…, verdict-TA3 ecffeabe… — all MATCH). Close: target-sheet/model/reviews/verdict-TE3.md — DONE-TE3.
 | SEAT-TSY-or | deepseek/deepseek-v4.1-flash-1017 | TGT-MODEL build | 0.078622116 (close-snapshot; DB-at-fold authoritative) | gate PASS (orchestrator re-validate PASS; deliverables complete) |
 | SEAT-TVR-or | tencent/hy4-flash | TGT-MODEL verify | 0.010150559 (close-snapshot; DB-at-fold authoritative) | gate PASS (taint receipt clean; 47/47 checks; SOUND-WITH-AMENDMENTS, no blocking) |
+| SEAT-TNJ-or | nvidia/nemotron-3.5-super-vl | TGT-MODEL adjudicate | 0.03069089 (close-snapshot; DB-at-fold authoritative) | gate PASS: SOUND-WITH-AMENDMENTS, blocking ∅; defects all carried with unblock routes |
+
+## TGT-MODEL charge — COMPLETE 2026-11-29 (all gates PASS)
+Build chain total: $0.119464 measured (TSY 0.078622 + TVR 0.010151 + TNJ 0.030691). Model = validated STOCHASTIC-family Model IR (43 params / 22 vars / 24 eqs), no-ranking structural, sensitivity + uncertainty surfaces on disk; instrument is live for principal weight-vector runs.
