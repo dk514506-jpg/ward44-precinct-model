@@ -1,0 +1,165 @@
+[0m
+> build · nvidia/nemotron-3.5-super-vl
+[0m
+[0m→ [0mRead map-fabric/CHARGE-MAP-WARD-FABRIC-v1.md
+[0m
+[0m$ [0msha256sum /home/greenknight/ward44-model/map-fabric/CHARGE-MAP-WARD-FABRIC-v1.md
+ec5270f0f04b106866ca99799abf220086e1913b73ece57f9d898996086822b5  /home/greenknight/ward44-model/map-fabric/CHARGE-MAP-WARD-FABRIC-v1.md
+[0m
+[0m$ [0mls -la /home/greenknight/ward44-model/map-fabric/
+total 1776
+drwxrwxr-x  6 greenknight greenknight    4096 Nov 29 17:37 .
+drwxrwxr-x 19 greenknight greenknight    4096 Nov 28 20:07 ..
+-rw-rw-r--  1 greenknight greenknight    2862 Nov 28 22:11 build-msd-log.json
+-rw-rw-r--  1 greenknight greenknight   33186 Nov 28 21:50 build_msd.py
+-rw-rw-r--  1 greenknight greenknight    3598 Nov 28 21:51 build-msd-stdout.log
+-rw-rw-r--  1 greenknight greenknight    4118 Nov 28 21:02 CHARGE-MAP-FABRIC-QA-PANEL-v1.md
+-rw-rw-r--  1 greenknight greenknight   10413 Nov 28 21:39 CHARGE-MAP-WARD-FABRIC-v1.md
+-rw-rw-r--  1 greenknight greenknight     919 Nov 28 21:52 checkpoints-MSD.md
+-rw-rw-r--  1 greenknight greenknight   14553 Nov 28 21:52 close-MSD.md
+-rw-rw-r--  1 greenknight greenknight    7131 Nov 28 21:46 derivation-rules-MSD.md
+drwxrwxr-x  3 greenknight greenknight    4096 Nov 28 21:39 exports
+-rw-rw-r--  1 greenknight greenknight    8951 Nov 28 22:12 mvr-verify-results.json
+-rw-rw-r--  1 greenknight greenknight 1379570 Nov 28 22:11 parcel-master.csv
+-rw-rw-r--  1 greenknight greenknight     364 Nov 28 22:11 parceltype-cross-tab.csv
+-rw-rw-r--  1 greenknight greenknight    6455 Nov 28 22:11 pin10-collision-register.csv
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 28 21:28 reviews
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 28 20:07 run-record
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 28 21:42 streets-v1
+-rw-rw-r--  1 greenknight greenknight      63 Nov 28 22:11 unit-count-census.csv
+-rw-rw-r--  1 greenknight greenknight     344 Nov 28 22:11 unknown-by-band-source.csv
+-rw-rw-r--  1 greenknight greenknight   21200 Nov 28 22:12 verify_fabric.py
+-rw-rw-r--  1 greenknight greenknight    4212 Nov 28 21:51 verify_msd.py
+-rw-rw-r--  1 greenknight greenknight    9200 Nov 29 17:37 verify-MVR.md
+-rw-rw-r--  1 greenknight greenknight   69704 Nov 28 22:11 violations-join-detail-2020p.csv
+-rw-rw-r--  1 greenknight greenknight   10494 Nov 28 22:11 violations-unmatched-2020p.csv
+[0m
+[0m$ [0mls -la /home/greenknight/ward44-model/map-fabric/reviews/ /home/greenknight/ward44-model/map-fabric/run-record/
+/home/greenknight/ward44-model/map-fabric/reviews/:
+total 124
+drwxrwxr-x 2 greenknight greenknight  4096 Nov 28 21:28 .
+drwxrwxr-x 6 greenknight greenknight  4096 Nov 29 17:37 ..
+-rw-rw-r-- 1 greenknight greenknight  4898 Nov 28 21:28 FOLD-MAP-FABRIC-QA.md
+-rw-rw-r-- 1 greenknight greenknight 28502 Nov 28 21:08 verdict-TA4.md
+-rw-rw-r-- 1 greenknight greenknight 24214 Nov 28 21:27 verdict-TE4.md
+-rw-rw-r-- 1 greenknight greenknight 20649 Nov 28 21:12 verdict-TJ4.md
+
+/home/greenknight/ward44-model/map-fabric/run-record/:
+total 8
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 20:07 .
+drwxrwxr-x 6 greenknight greenknight 4096 Nov 29 17:37 ..
+[0m
+[0m→ [0mRead map-fabric/verify-MVR.md
+[0m→ [0mRead map-fabric/unknown-by-band-source.csv
+[0m→ [0mRead map-fabric/reviews/FOLD-MAP-FABRIC-QA.md
+[0m→ [0mRead map-fabric/unit-count-census.csv
+[0m→ [0mRead map-fabric/close-MSD.md
+[0m
+[0m$ [0mls /home/greenknight/.local/share/opencode/ 2>/dev/null; ls ~/.local/share/opencode/opencode.db 2>/dev/null
+auth.json
+log
+opencode.db
+opencode.db.bak-20261126
+opencode.db-shm
+opencode.db-shm.bak-20261126
+opencode.db-wal
+opencode.db-wal.bak-20261126
+repos
+snapshot
+storage
+tool-output
+/home/greenknight/.local/share/opencode/opencode.db
+[0m
+[0m→ [0mRead map-fabric/streets-v1/close-MCA.md
+[0m→ [0mRead map-fabric/mvr-verify-results.json
+[0m
+[0m$ [0msqlite3 ~/.local/share/opencode/opencode.db "SELECT id, title, cost, model, input_tokens, output_tokens, reasoning_tokens, cache_read_tokens, cache_write_tokens, created_at, updated_at FROM sessions WHERE title LIKE '%MNJ%' OR title LIKE '%SEAT-MNJ%';" 2>/dev/null || echo "DB query failed, trying alternate schema"
+DB query failed, trying alternate schema
+[0m
+[0m$ [0msqlite3 ~/.local/share/opencode/opencode.db ".schema sessions" 2>/dev/null
+(no output)
+[0m
+[0m$ [0msqlite3 ~/.local/share/opencode/opencode.db ".tables" 2>/dev/null
+account                message                session_context_epoch
+account_state          migration              session_input        
+control_account        part                   session_message      
+credential             permission             session_share        
+data_migration         project                todo                 
+event                  project_directory      workspace            
+event_sequence         session
+[0m
+[0m$ [0msqlite3 ~/.local/share/opencode/opencode.db ".schema session" 2>/dev/null
+CREATE TABLE `session` (
+          `id` text PRIMARY KEY,
+          `project_id` text NOT NULL,
+          `workspace_id` text,
+          `parent_id` text,
+          `slug` text NOT NULL,
+          `directory` text NOT NULL,
+          `path` text,
+          `title` text NOT NULL,
+          `version` text NOT NULL,
+          `share_url` text,
+          `summary_additions` integer,
+          `summary_deletions` integer,
+          `summary_files` integer,
+          `summary_diffs` text,
+          `metadata` text,
+          `cost` real DEFAULT 0 NOT NULL,
+          `tokens_input` integer DEFAULT 0 NOT NULL,
+          `tokens_output` integer DEFAULT 0 NOT NULL,
+          `tokens_reasoning` integer DEFAULT 0 NOT NULL,
+          `tokens_cache_read` integer DEFAULT 0 NOT NULL,
+          `tokens_cache_write` integer DEFAULT 0 NOT NULL,
+          `revert` text,
+          `permission` text,
+          `agent` text,
+          `model` text,
+          `time_created` integer NOT NULL,
+          `time_updated` integer NOT NULL,
+          `time_compacting` integer,
+          `time_archived` integer,
+          CONSTRAINT `fk_session_project_id_project_id_fk` FOREIGN KEY (`project_id`) REFERENCES `project`(`id`) ON DELETE CASCADE
+        );
+CREATE INDEX `session_project_idx` ON `session` (`project_id`);
+CREATE INDEX `session_workspace_idx` ON `session` (`workspace_id`);
+CREATE INDEX `session_parent_idx` ON `session` (`parent_id`);
+[0m
+[0m$ [0msqlite3 ~/.local/share/opencode/opencode.db "SELECT id, title, cost, model, tokens_input, tokens_output, tokens_reasoning, tokens_cache_read, tokens_cache_write, time_created, time_updated FROM session WHERE title LIKE '%MNJ%';" 2>/dev/null
+ses_dda7df5b2ffeSlfjsvHFRIM36o|SEAT-MNJ-probe|0.00134625|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|8930|4|11|0|0|1795925609037|1795925611279
+ses_dda7d7394ffe32NNZuQU7HJzuQ|SEAT-MNJ-probe2|0.00135525|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|8930|0|35|0|0|1795925642347|1795925644736
+ses_dda7d14e0ffeVeA6JY2P5cGCQj|SEAT-MNJ-probe3|0.0013503|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|8930|4|20|0|0|1795925666591|1795925669373
+ses_dda7cb906ffeCQaSssuC58wFMP|SEAT-MNJ-probe4|0.00048558|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|2306|4|12|6624|0|1795925690106|1795925692559
+ses_dda7c58abffeT8MSt63jOO2WXN|SEAT-MNJ-probe5|0.00136035|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|9000|4|19|0|0|1795925714772|1795925716992
+ses_dda7c0566fferceLKoenQQ58UY|SEAT-MNJ-probe6|0.00135945|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|9000|4|17|0|0|1795925736089|1795925738402
+ses_dda7b9ffcffe3CijqwUiuXEGuB|SEAT-MNJ-probe7|0.00034476|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|1202|4|18|7728|0|1795925762051|1795925764071
+ses_dda7b430dffelJzFwmMeAhP4ZL|SEAT-MNJ-probe8|0.00079892|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|4664|4|24|4336|0|1795925785842|1795925787907
+ses_dda7ae534ffeQy7UUu740lpWBP|SEAT-MNJ-probe9|0.00048513|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|2306|4|11|6624|0|1795925809867|1795925812520
+ses_dda7a7519ffeLA5IC8szIU9C48|SEAT-MNJ-probe10|0.00048828|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|2306|4|18|6624|0|1795925838566|1795925840733
+ses_dda7a1cfeffefbPezwcjY3twC2|SEAT-MNJ-probe11|0.00135705|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|8930|0|39|0|0|1795925861121|1795925863802
+ses_dda79abe4ffebiBfrjnMB04w6R|SEAT-MNJ-probe12|0.00020394|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|98|0|28|8832|0|1795925890075|1795925892438
+ses_dda795004ffet7zeMM13mxu72h|SEAT-MNJ-probe13|0.00135585|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|8931|4|32|0|0|1795925913595|1795925915748
+ses_dda78f633ffeVW4nq43qVQCYPs|SEAT-MNJ-probe14|0.00034206|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|1202|4|12|7728|0|1795925936588|1795925938592
+ses_dda30ac68ffe1yNqNGhUhfiscI|SEAT-MNJ-probeF|0.0013572|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|9000|4|12|0|0|1795930674071|1795930676425
+ses_dda304704ffe5d2OY4l06j1Yy7|SEAT-MNJ-warmup|0.00079847|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|4664|4|23|4336|0|1795930700027|1795930702002
+ses_dda2fe490ffeS8EHBJX7aCWnUX|SEAT-MNJ-warmup2|0.00135345|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|8930|4|27|0|0|1795930725232|1795930728140
+ses_dda2f78b3ffeN1krSUbhUi0J7l|SEAT-MNJ-warmup3|0.00079757|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|4664|4|21|4336|0|1795930752844|1795930754888
+ses_dda2f1e4effep8SeTOYfLRw0XV|SEAT-MNJ-warmup4|0.00079982|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|4664|4|26|4336|0|1795930775985|1795930777991
+ses_dda2eb715ffez4Mh5V0EPcPiUQ|SEAT-MNJ-warmup5|0.00048873|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|2306|4|19|6624|0|1795930802410|1795930804425
+ses_dda2e56acffezMZys9k6PnNJ0P|SEAT-MNJ-warmup6|0.00019084|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|18|0|22|8912|0|1795930827091|1795930848110
+ses_dda2db4e5ffeKOy5HlbbwnjFmm|SEAT-MNJ-warmup7|0.0013551|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|8950|4|24|0|0|1795930868506|1795930871599
+ses_dda2d490effeyPTz0jm7dR0cFk|SEAT-MNJ-warmup8|0.00019129|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|18|0|23|8912|0|1795930896113|1795930898032
+ses_dda2cec93ffeJFj3Btag2aXXMD|SEAT-MNJ-warmup9|0.00079352|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|4664|4|12|4336|0|1795930919788|1795930940836
+ses_dda2c4a39ffeYSowtMdwqjOXDN|SEAT-MNJ-warmup10|0.00079712|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|4664|4|20|4336|0|1795930961350|1795930982530
+ses_dda2ba7f0ffeSxQzqNQ7O843Tu|SEAT-MNJ-warmup11|0.00079982|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|4664|4|26|4336|0|1795931002895|1795931005001
+ses_dda2b3c74ffetHlxVV6dGss2WK|SEAT-MNJ-warmup12|0.00019354|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|18|0|28|8912|0|1795931030411|1795931032773
+ses_dda2adb4cffeWCz5DJTXfIYGzP|SEAT-MNJ-warmup13|0.00019489|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|18|4|27|8912|0|1795931055283|1795931057301
+ses_dda2a78f0ffe0MkajLKW6uXlUX|SEAT-MNJ-warmup14|0.00019727|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|54|4|21|8896|0|1795931080463|1795931082876
+ses_dd649d022ffeTUAn6Dp5U039n2|SEAT-MNJ-warmup|0.0013485|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|8933|3|16|0|0|1795996135389|1795996149036
+ses_dd6493accffeVyRMLOfGNEPjof|SEAT-MNJ-or|0.00831542|{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}|29556|792|1242|148336|0|1795996173620|1795996191762
+[0m
+Now I have all the evidence. Let me write the verdict.
+[0m← [0mWrite map-fabric/verdict-MNJ.md
+Wrote file successfully.
+[0m
+DONE-MNJ
