@@ -40,11 +40,16 @@ parcels). Deliverable includes a rendered map product and a
 parcel-master table the target-sheet model can join on pin10/precinct.
 
 ## TASKS (four bodies)
-- MCA capture (bounded): streets network layer for Ward 44 bounding box
-  (Chicago open data / Cook County GIS street centerlines) — THE ONLY
-  net capture, requires explicit principal approval of the source at
-  dispatch; everything else derives from disk. Capture close with
-  source pin, license note, row/geometry counts.
+- MCA capture (bounded): streets network layer for Ward 44 bounding box.
+  PRINCIPAL-APPROVED SOURCES (2026-11-29): (S1) Chicago Data Portal
+  street centerlines (data.cityofchicago.org — Transportation/
+  Street Centerlines or equivalent active dataset), (S2) Cook County
+  GIS street centerlines (gis-cookcountyil.opendata.arcgis.com).
+  Both approved; MCA tries S1 first, S2 as fallback if S1 geometry
+  coverage of the ward bounding box is incomplete, and records which
+  was used and why. Everything else derives from disk. Capture close
+  with dataset id/pin, license note, row/geometry counts, and the
+  bounding-box clause recorded verbatim.
 - MSD derivation+build (opencode, flash tier): build
   map-fabric/parcel-master.csv keyed pin10 × precinct:
   (a) UNIT-BAND designation per building parcel: single family / duplex /
