@@ -216,7 +216,7 @@ def derived_inputs(data):
 
     coverage = {k: set() for k in keys}
     reach = {k: 0.0 for k in keys}
-    cat_base = {"Residential": 18.0, "Anchor": 12.0, "Business": 10.0, "Ward": 15.0, "Issue": 8.0}
+    cat_base = {"Residential": 6.0, "Anchor": 12.0, "Business": 10.0, "Ward": 8.0, "Issue": 8.0}
     status_factor = {"C": 1.0, "G": 0.4, "I": 0.6}
     for org in data["institutions"]:
         ps = [p.strip() for p in org["mapped_precincts"].split(";") if p.strip()]

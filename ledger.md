@@ -630,3 +630,4 @@
 
 ## TGT-MODEL charge — COMPLETE 2026-11-29 (all gates PASS)
 Build chain total: $0.119464 measured (TSY 0.078622 + TVR 0.010151 + TNJ 0.030691). Model = validated STOCHASTIC-family Model IR (43 params / 22 vars / 24 eqs), no-ranking structural, sensitivity + uncertainty surfaces on disk; instrument is live for principal weight-vector runs.
+| INSTRUMENT-REPRICE 2026-11-29 | principal order: institution cat_base Residential 18→6, Ward 15→8 (build_model.py L219); rebuild PASS (validate/numerical-verify/uncertainty/widening all PASS; ir sha cb49a884…); reports regenerated from surface JSON | orchestrator | n/a | model re-derived under new priors |
