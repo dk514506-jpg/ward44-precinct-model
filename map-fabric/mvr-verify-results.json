@@ -1,0 +1,335 @@
+{
+  "seat": "MVR",
+  "started_utc": "2026-11-29T04:12:14.460038+00:00",
+  "charge_sha256": "ec5270f0f04b106866ca99799abf220086e1913b73ece57f9d898996086822b5",
+  "blind_result": {
+    "seat": "MVR",
+    "derivation_completed_utc": "2026-11-29T04:08:28.320978+00:00",
+    "blind": true,
+    "inputs_sha256": {
+      "class_translation.csv": "5632f8893e36d6df72ae92abbd3e1dd667f8929254c3e24d15a257bf0aa7daba",
+      "w44_parcels_stage8.csv": "24775f4d6f53cf456fcd1ca8d3d886deca7949f5f6c2b1551b2b424712a907b3",
+      "n4-parcels-ward44.geojson": "2cbdd23d957fdaa8d912639f44c34bfc7e3b7f1177bd648c01f0759b6394c3a2",
+      "b1-footprints-ward44.geojson": "26d77ebf36ca59c17a87771fa533290d08a969740211c6ddd7538937c0595d90"
+    },
+    "n_parcels": 5230,
+    "n_strata": 12,
+    "strata_counts": {
+      "13-30|count": 110,
+      "31-50|count": 24,
+      "4-6|count": 337,
+      "51+|count": 47,
+      "7-12|count": 144,
+      "UNKNOWN|UNKNOWN": 2174,
+      "business|class": 719,
+      "condominium|class": 4,
+      "duplex|count": 29,
+      "institutional|class": 240,
+      "single family|class": 1049,
+      "three-flat|count": 353
+    },
+    "sample_size": 200,
+    "sample_alloc": {
+      "13-30|count": 6,
+      "31-50|count": 3,
+      "4-6|count": 13,
+      "51+|count": 4,
+      "7-12|count": 7,
+      "UNKNOWN|UNKNOWN": 76,
+      "business|class": 25,
+      "condominium|class": 3,
+      "duplex|count": 3,
+      "institutional|class": 10,
+      "single family|class": 36,
+      "three-flat|count": 14
+    },
+    "seed": 4412202601,
+    "rule_text_source": "CHARGE-MAP-WARD-FABRIC-v1.md section FOLDED AMENDMENTS B2/B3 + tables/class_translation.csv",
+    "footprint_note": "Charge names footprint stories/area as THIRD signal but publishes no stories->band table; blind derivation therefore treats footprint-only rows as UNKNOWN and flags them for the builder's stated rule."
+  },
+  "reconciliation": {
+    "n4_features": 5230,
+    "stage8_rows": 5230,
+    "distinct_pin10": 5137,
+    "duplicate_pin10_values": 49,
+    "excess_features": 93,
+    "master_rows": 5230,
+    "UNKNOWN_band": 1692,
+    "UNKNOWN_pct": 32.4,
+    "unit_count_zero": 4029,
+    "unit_count_blank": 157,
+    "unit_count_zero_or_blank": 4186,
+    "unit_count_pct": 80.0,
+    "assessment_unknown": 395,
+    "assessment_pct": 7.6,
+    "e15_rows": 8713,
+    "slice2020_rows": 539,
+    "slice2020_nonzero_fine": 191,
+    "join_address": 211,
+    "join_pip": 227,
+    "join_unmatched": 101,
+    "fine_all": 388465.0,
+    "fine_matched": 324130.0,
+    "designation_counts": {
+      "business": 719,
+      "condominium": 1044,
+      "institutional": 244,
+      "school": 1
+    }
+  },
+  "clauses": [
+    {
+      "clause": "M0",
+      "check": "charge_sha256_first_action",
+      "pass": true,
+      "detail": "ec5270f0f04b106866ca99799abf220086e1913b73ece57f9d898996086822b5"
+    },
+    {
+      "clause": "M1",
+      "check": "blind_derivation_precedes_master_read",
+      "pass": true,
+      "detail": "2026-11-29T04:08:28.320978+00:00"
+    },
+    {
+      "clause": "B1",
+      "check": "master_rows_5230_polygon_grain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B2/B3",
+      "check": "full_5230_band_rederivation",
+      "pass": true,
+      "detail": "0 disagreements"
+    },
+    {
+      "clause": "M2",
+      "check": "stratified_sample_200_14cells",
+      "pass": true,
+      "detail": "200/200 exact agreement"
+    },
+    {
+      "clause": "B1",
+      "check": "reconciliation_grain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B7",
+      "check": "reconciliation_UNKNOWN_zero_blank",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B5/B10",
+      "check": "reconciliation_violations_slice",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B4/B5",
+      "check": "reconciliation_join_and_fines",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B11",
+      "check": "reconciliation_assessment_unknown",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B8/B9",
+      "check": "reconciliation_designations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B1",
+      "check": "pin10_collision_register_49",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B1",
+      "check": "precinct_join_100pct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B2",
+      "check": "dictionary_54_classes_8_buckets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B2",
+      "check": "band_source_on_every_row",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B3",
+      "check": "unknown_by_band_source_14_cells",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B4",
+      "check": "unmatched_listed_never_dropped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B5",
+      "check": "open_case_semantics",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B6",
+      "check": "geometry_valid_all_polygons",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B12",
+      "check": "footprint_vintage_stamped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B9",
+      "check": "business_3xx_only_no_proximity",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B8",
+      "check": "school_evidence_declared",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "B11",
+      "check": "assessment_never_imputed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "clause": "D2",
+      "check": "defect2_1044_collision_tagged",
+      "pass": true,
+      "detail": "{'count-vs-class:condominium': 1040, 'count-vs-class:institutional_exempt': 4}"
+    },
+    {
+      "clause": "B6",
+      "check": "bbox_reassert_n4",
+      "pass": true,
+      "detail": "40186 coords, 0 out, CRS member absent"
+    },
+    {
+      "clause": "B6",
+      "check": "bbox_reassert_b1",
+      "pass": true,
+      "detail": "66594 coords, 0 out, CRS member absent"
+    },
+    {
+      "clause": "B6",
+      "check": "crs_string_written_to_outputs",
+      "pass": true,
+      "detail": "EPSG:4326 (WGS84 lon/lat; OGC:CRS84 axis order)"
+    },
+    {
+      "clause": "B6",
+      "check": "nearest_street_spot_check",
+      "pass": true,
+      "detail": "12/12"
+    },
+    {
+      "clause": "M3",
+      "check": "delivered_artifacts_byte_identical",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "clause": "M4",
+      "check": "metering_SEAT-MVR-or",
+      "pass": true,
+      "detail": "costUsd=0.0113885605 model={\"id\":\"tencent/hy4-flash\",\"providerID\":\"openrouter\",\"variant\":\"default\"}"
+    }
+  ],
+  "geometry": {
+    "n4": {
+      "features": 5230,
+      "coords": 40186,
+      "out_of_bbox": 0,
+      "crs_member": "ABSENT"
+    },
+    "b1": {
+      "features": 6917,
+      "coords": 66594,
+      "out_of_bbox": 0,
+      "crs_member": "ABSENT"
+    },
+    "streets_crs_string": "EPSG:4326 (WGS84 lon/lat; OGC:CRS84 axis order)",
+    "streets_crs": {
+      "type": "name",
+      "properties": {
+        "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+      }
+    },
+    "street_spot_check": "12/12"
+  },
+  "defect2": {
+    "count_derived_condo_institutional_rows": 1044,
+    "collision_tagged": 1044,
+    "tags": {
+      "count-vs-class:condominium": 1040,
+      "count-vs-class:institutional_exempt": 4
+    },
+    "verdict": "The literal precedence sentence (unit_count > class bucket) supports count-first, but the same amendment declares condominium a designation NOT a rental band and TE4 rejected pattern-guess bands on condo parcels; so intent weighs against fabricating rental bands here. The collision tag records the class, making the bucket-first -> UNKNOWN alternate exactly reproducible from delivered columns alone."
+  },
+  "metering": {
+    "session_id": "ses_dda83fcc5ffeSWxfuZEJzATQCR",
+    "session_title": "SEAT-MVR-or",
+    "usage.costUsd": 0.0113885605,
+    "tokens_input": 85342,
+    "tokens_output": 15779,
+    "tokens_reasoning": 16338,
+    "tokens_cache_read": 2592768,
+    "tokens_cache_write": 0,
+    "DB_model_field": "{\"id\":\"tencent/hy4-flash\",\"providerID\":\"openrouter\",\"variant\":\"default\"}",
+    "time_updated_utc": 1795925531723
+  },
+  "determinism": {
+    "hash_identity": "13/13"
+  },
+  "sample": {
+    "size": 200,
+    "cells": 14,
+    "cell_names": [
+      "13-30|count",
+      "31-50|count",
+      "4-6|count",
+      "4-6|footprint-inferred",
+      "51+|count",
+      "7-12|count",
+      "UNKNOWN|UNKNOWN",
+      "UNKNOWN|class",
+      "duplex|count",
+      "duplex|footprint-inferred",
+      "single family|class",
+      "single family|footprint-inferred",
+      "three-flat|count",
+      "three-flat|footprint-inferred"
+    ],
+    "agreement": 200
+  },
+  "finished_utc": "2026-11-29T04:12:15.078933+00:00",
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": []
+  }
+}
