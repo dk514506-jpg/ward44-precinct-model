@@ -23,9 +23,10 @@ lane: opencode via OpenRouter, flash tier. NO-FETCH for derivations from
 3. tables/w44_parcels_stage8.csv — 5,230 rows: pin14/pin10,
    ward_precinct, parceltype, property_class/r6_class, assessed_value,
    unit_count, lot_area_m2, value_per_m2
-4. attribution/captures/e15-ordinance-violations-ward44.csv — 8,714 rows,
-   geocoded, dated (2009→), violation codes + descriptions + dispositions
-   + fines
+4. attribution/captures/e15-ordinance-violations-ward44.csv — 8,713
+   data rows [B10: corrected from 8,714 — header line was counted],
+   geocoded (8,710/8,713 with lat/lon), dated (2009→), violation
+   codes + descriptions + dispositions + fines
 5. attribution/captures/assessor-parcel-addresses-v1/ — PIN↔address
 6. attribution/captures/crs-deeds-* — corridor deed/sale-value subsets
 7. Institution graph: tables/w44_institutions.csv (schools, chambers,
@@ -82,9 +83,11 @@ parcel-master table the target-sheet model can join on pin10/precinct.
   metering. SOUND / SOUND-WITH-AMENDMENTS / NOT-DISPATCHABLE-AS-BUILT.
 
 ## ACCEPTANCE (falsifier each)
-- [ ] parcel-master.csv: 1 row per physical parcel (5,230), pin10
-      unique, precinct join rate 100%. FALSIFIER: row drift or
-      unresolved joins without GAP lines.
+- [ ] parcel-master.csv: grain = row-per-polygon (poly_id, 5,230
+      rows), pin10-collision register for the 49 duplicate pin10s
+      (93 excess features), precinct join rate 100%.
+      FALSIFIER: row drift or unresolved joins without GAP lines.
+      [B1 — replaces "pin10 unique", unsatisfiable: 5,137 distinct]
 - [ ] Every unit band carries band_source; UNKNOWN count reported
       honestly. FALSIFIER: any band without source or any invented
       band.
@@ -117,6 +120,58 @@ scrape (stage8 is the baseline; FMV citywide is a declared GAP).
    written into the close from the N4 close doc, not re-derived.
 5. e15 includes dispositions of "Default" — open-vs-closed inference
    is declared, never treated as settled.
+
+## FOLDED AMENDMENTS (QA panel B1–B12, PRINCIPAL-RATIFIED 2026-11-29
+## — "recommendations approved please fold in amendments"; fold record:
+## map-fabric/reviews/FOLD-MAP-FABRIC-QA.md)
+- B2/B3 — UNIT-BAND DERIVATION (rewritten): the class→band map is built
+  FROM the on-disk official CCAO dictionary `tables/class_translation.csv`
+  (54 classes, 8 buckets, ambiguity flags) — NEVER re-derived from data
+  patterns. Bucket→band resolution: single_family→single family;
+  flat_2_6→{duplex, three-flat, 4-6} BY unit_count where numeric (2=duplex,
+  3=three-flat, 4-6=4-6) else UNKNOWN; multifamily_7plus→{7-12, 13-30,
+  31-50, 51+} by unit_count bands else UNKNOWN; condominium→designation
+  "condominium" (NOT a rental band — per CCAO, 299 = Residential
+  condominium; TE4 correction adopted: TA4's pattern-guesses on 48.2% of
+  parcels were wrong); commercial_mixed→business designation;
+  institutional_exempt→institutional; vacant_special/special_unclear→
+  UNKNOWN with flag. SIGNAL PRECEDENCE: unit_count (numeric) > official
+  class bucket > footprint stories/area (THIRD signal — stories present
+  on only 52.0%, year_built on 57.3%, vintage ~2015 [B12: stamped on
+  every footprint-inferred band]); collisions logged per row. Every
+  band row carries band_source; UNKNOWN counts reported per band and
+  per source (80.0% of rows have zero/blank unit_count — the count is
+  a deliverable, no threshold gate).
+- B4 — VIOLATIONS JOIN (specified; principal approved the spatial
+  fallback): method 1 = normalized-address exact match vs
+  assessor-parcel-addresses (measured ceiling 53.2%, structural);
+  method 2 = point-in-polygon of e15 lat/lon (8,710/8,713 geocoded)
+  against n4 parcel polygons — APPROVED BY PRINCIPAL; rows matching
+  both methods take the address match; method recorded per row
+  (band_source convention: join_method column). Unmatched rows are
+  UNMATCHED: counted, listed, never dropped or guessed.
+- B5 — VIOLATIONS SEMANTICS: open-case = disposition in {Non-Suit,
+  Default, blank, Continuance} (unresolved-until-evidence);
+  resolved = {Liable, Not Liable, Adj-Performance}. fine_total =
+  imposed_fine + admin_costs per PIN. 2020+ slice: 539 rows, 191
+  nonzero-fine (must reconcile).
+- B6 — CRS: neither geojson declares CRS (convention-only WGS84) —
+  acceptance = assert every feature's lon/lat within the ward bbox;
+  any reprojection writes explicit CRS strings into outputs.
+- B7 — UNKNOWN reporting: per-band × per-source count table is a
+  required deliverable (see B2/B3 numbers: 4,029 exactly-0.0, 157
+  blank [all NO-R5], 4,186 zero-or-blank = 80.0%).
+- B8 — SCHOOL OVERLAY (rewritten, was unexecutable): no 78x classes on
+  disk, institution rows carry no PIN/address — match by normalized
+  address vs assessor addresses + name-similarity vs the institution
+  graph; expected yield small; ∅ is a declared GAP, not a failure.
+- B9 — BUSINESS PARCELS: 3xx classes via dictionary bucket
+  commercial_mixed (19 classes). PROXIMITY RULE DROPPED per principal
+  approval of recommendation (adds fuzz, little signal).
+- B11 — assessed_value: 395 rows (7.6%) zero/blank →
+  assessment-UNKNOWN, never imputed.
+- B12 — Footprint vintage ~2015 (syp8-uezg, height column ABSENT)
+  stamped on every footprint-inferred band row.
 
 ## PINS
 Verify shas FIRST ACTION. Caps: MSD 120, MCA 60, MVR 80, MNJ 60.
