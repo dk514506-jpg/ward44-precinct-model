@@ -1,0 +1,464 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+I'll start with Gate A: verifying the charge file's SHA-256 digest prefix against the pin before reading anythingelse.
+[0m$ [0msha256sum "/home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md"
+4f108e241668327ddbb2350cfcec6ebdd94380bfff7562651fc4fed3a13bba36  /home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+[0m
+Gate A passed — digest prefix `4f108e241668327d` matches the pin. Now reading the charge.
+[0m→ [0mRead target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+[0m
+[0m# [0mTodos
+[✓] Gate A: verify charge sha16 pin (DONE — matched 4f108e241668327d)
+[•] Verify sha16 + read 4 on-record dossiers in order (SCALAR-UPGRADED, COALITION-GEOMETRY, SET-FUNCTION-SEQUENTIAL, COALITION-DURABILITY)
+[ ] Read CHARTER.md whole
+[ ] Read KNOWLEDGE-MAP-2026-11-28.md Layers A-B only
+[ ] Write skeleton representations-THY.md (headers + INTENDED marker + completion marker last), ≤6 declared estate may-reads
+[ ] Fill ≥4 candidates (≥3 CLASS values), 8 fields ≤120w each, comparison ≤100w/cand, file ≤4500w, turn-40 checkpoint line
+[ ] Close: one batched shell (wc/sha/opencode DB metering), ledger.md row, wave-manifest row, parent artifacts unchanged
+[ ] Reply DONE-THY only
+[0m
+[0m$ [0msha256sum "/home/greenknight/ward44-model/target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/on-record/COALITION-DURABILITY.md"
+a5d8cec05e0ce295552be3a956d7642d951557f1ed58b6c3a61e77ff00796d38  /home/greenknight/ward44-model/target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md
+f0f58b45ae514c427769c2d7ec54bcea976f3fdc55463b4914da8ffd3ac28f8b  /home/greenknight/ward44-model/target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md
+ea1a0e33e7414404612dd81ccfdf616053d32eaa6fafbd1206fded8ef1a1db8a  /home/greenknight/ward44-model/target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md
+5661f05985a07a1ff9b7c9f0808143d31d76e786f537bdc46d851afd14d177b5  /home/greenknight/ward44-model/target-sheet/representations-panel/on-record/COALITION-DURABILITY.md
+[0m
+Verifying all four dossier pins in one batch before reading them inorder.
+All four dossier pins match. Reading them in prescribedorder.
+[0m→ [0mRead target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md
+[0m→ [0mRead target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md
+[0m→ [0mRead target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md
+[0m→ [0mRead target-sheet/representations-panel/on-record/COALITION-DURABILITY.md
+[0m
+[0m$ [0mls "/home/greenknight/ward44-model"
+$COMMANDCODE_SCRATCHPAD
+attribution
+briefs
+charges
+CHARTER.md
+DATA-MAP.md
+deliverables
+dossier-2e
+HANDOFF-2026-11-23-WARD44-MODEL.md
+HANDOFF-2026-11-24-DOSSIER-2E.md
+JOURNAL-2026-11-25-ATTRIBUTION-WAVE.md
+KNOWLEDGE-MAP-2026-11-28.md
+ledger.md
+logs
+manifests
+maps
+PROGRESS-2026-11-25-ATTRIBUTION-WAVE.md
+PROGRESS-2026-11-27-ATTRIBUTION-R1-V1.md
+raw
+scratch-quarantine-S1S2
+tables
+target-sheet
+verified
+[0m
+All four dossiers read. Now reading CHARTER.md whole.
+[0m→ [0mRead CHARTER.md
+[0m✱ [0mGrep "^#{1,6} .*[Ll]ayer|^## L|Layer [A-E]|^# "[90m in KNOWLEDGE-MAP-2026-11-28.md · 100 matches[0m
+CHARTER read. Now locating the Layer A–B boundary in the knowledge map.
+Layer boundary found: A at 7–63, B at 64–111, C begins at 112. Reading only Layers A–B.
+[0m→ [0mRead KNOWLEDGE-MAP-2026-11-28.md[90m [offset=1, limit=111][0m
+Layers A–B read. Now locating my stage directory, the wave-manifest, ledger format, and the opencode DB for metering.
+[0m
+[0m$ [0mls -la "/home/greenknight/ward44-model/target-sheet/representations-panel"
+total 40
+drwxrwxr-x 4 greenknight greenknight 4096 Nov 28 15:00 .
+drwxrwxr-x 3 greenknight greenknight 4096 Nov 28 14:44 ..
+-rw-rw-r-- 1 greenknight greenknight  808 Nov 28 14:44 COVERAGE-MATRIX.md
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 14:43 on-record
+-rw-rw-r-- 1 greenknight greenknight 1402 Nov 28 15:00 representations-TMU.md
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 14:40 reviews
+[0m
+[0m$ [0mls -la "/home/greenknight/.local/share/opencode" "/home/greenknight/.config/opencode" 2>/dev/null; command -v opencode; echo "HOME=$HOME"
+/home/greenknight/.config/opencode:
+total 160
+drwxrwxr-x  3 greenknight greenknight  4096 Nov 20 13:39 .
+drwxr-xr-x 43 greenknight greenknight 12288 Nov 25 16:32 ..
+-rw-rw-r--  1 greenknight greenknight    63 Sep 11 14:37 .gitignore
+drwxrwxr-x 29 greenknight greenknight  4096 Sep 11 14:37 node_modules
+-rw-------  1 greenknight greenknight  9157 Nov 20 13:39 opencode.json
+-rw-------  1 greenknight greenknight  6871 Oct 20 20:02 opencode.json.bak-default-20261021T082729
+-rw-------  1 greenknight greenknight  8799 Nov  2 07:32 opencode.json.bak-prebenchdispatch-20261102
+-rw-------  1 greenknight greenknight  7576 Oct 28 21:37 opencode.json.bak-precommandcode-20261028
+-rw-------  1 greenknight greenknight  9036 Nov  2 13:01 opencode.json.bak-pre-hy4-20261120T133912
+-rw-rw-r--  1 greenknight greenknight    65 Sep 11 14:37 package.json
+-rw-rw-r--  1 greenknight greenknight 14633 Sep 11 14:37 package-lock.json
+
+/home/greenknight/.local/share/opencode:
+total 4821836
+drwxrwxr-x  7 greenknight greenknight       4096 Nov 27 19:27 .
+drwxr-xr-x 38 greenknight greenknight      12288 Nov 22 21:13 ..
+-rw-------  1 greenknight greenknight         21 Oct 20 19:59 auth.json
+drwxrwxr-x  2 greenknight greenknight       4096 Sep 11 14:37 log
+-rw-r--r--  1 greenknight greenknight 4028178432 Nov 28 15:01 opencode.db
+-rw-r--r--  1 greenknight greenknight  791392256 Nov 26 20:34 opencode.db.bak-20261126
+-rw-r--r--  1 greenknight greenknight      32768 Nov 28 15:00 opencode.db-shm
+-rw-r--r--  1 greenknight greenknight      32768 Nov 26 20:34 opencode.db-shm.bak-20261126
+-rw-r--r--  1 greenknight greenknight   93280952 Nov 28 15:01 opencode.db-wal
+-rw-r--r--  1 greenknight greenknight   24530512 Nov 26 20:34 opencode.db-wal.bak-20261126
+drwxrwxr-x  2 greenknight greenknight       4096 Sep 11 14:36 repos
+drwxrwxr-x  8 greenknight greenknight       4096 Nov 24 07:59 snapshot
+drwxrwxr-x  3 greenknight greenknight       4096 Oct 23 13:38 storage
+drwxrwxr-x  2 greenknight greenknight       4096 Nov 28 15:00 tool-output
+/home/greenknight/.local/bin/opencode
+HOME=/home/greenknight
+[0m
+[0m✱ [0mGlob "**/*wave*manifest*"[90m in . · 1 match[0m
+[0m→ [0mRead ledger.md[90m [offset=1, limit=40][0m
+[0m→ [0mRead ledger.md[90m [offset=540, limit=45][0m
+[0m→ [0mRead target-sheet/representations-panel/COVERAGE-MATRIX.md
+[0m→ [0mRead target-sheet/representations-panel/representations-TMU.md
+[0m
+[0m$ [0mwc -l "/home/greenknight/ward44-model/attribution/analysis/wave-manifest.csv"; sed -n '1,6p' "/home/greenknight/ward44-model/attribution/analysis/wave-manifest.csv"
+268 /home/greenknight/ward44-model/attribution/analysis/wave-manifest.csv
+slice_id,scope,dataset_id,endpoint,query_template,fields,chunk_count,captured_at,file,sha256,row_count
+E16-REDUCT,ANALYSIS,ATTR-ANA-E16,,,practitioner_key;certified_reduction_dollars;distinct_pins;appeal_events;dollar_share;HHI,1,2026-11-25,attribution/analysis/reduction-market/e16-concentration.csv,5d61832033b5f729faba7eff6b1d224744b33558b6f60f1ca97b28b468ba808c,529
+E17-ENFORCE,ANALYSIS,ATTR-ANA-E17,,,case_disposition;events;events_n;imposed_fine_n;imposed_fine_median;imposed_fine_sum;admin_costs_n;admin_costs_median;admin_costs_sum,1,2026-11-25,attribution/analysis/enforcement-outcomes/e17-outcome-ledger.csv,6fa4018f8786f7fe5ea9bca1e4adcc5549cd1a282f7bf4e00d67d8c4353c714f,8
+E18-FINEGAP,ANALYSIS,ATTR-ANA-E18,,,metric;bin_type;bin;n;dollar_sum;bin_low;bin_high;median_usd,1,2026-11-25,attribution/analysis/fine-gap/e18-fine-distribution.csv,3c06d09710c7d5bb420e81e55a6fb81d56795c964caaf71601c2fbbb62467c49,85
+E19-CONDTRANS,ANALYSIS,ATTR-ANA-E19,,,axis;value;pins;snapshots;years;n,1,2026-11-25,attribution/analysis/condition-transitions/e19-panel-census.csv,1b766aa896342ae11d30971f1107d7c42d2a014866adf80c0cbb18c7025d85ac,2965
+E20-BRIDGE,ANALYSIS,ATTR-ANA-E20,,,axis;cell;rule;target;n;denominator;share;source,1,2026-11-25,attribution/analysis/owner-donor-bridge/e20-match-census.csv,815ebbc992c250415581f5cefe273f1bfc93cedac7dacb70309a378b57b8ef25,33
+[0m
+[0m✱ [0mGrep "usage\.costUsd|opencode\.db|session ID|session_id"[90m in . · 100 matches[0m
+[0m
+[0m← [0mWrite target-sheet/representations-panel/representations-THY.md
+Wrote file successfully.
+[0m
+Design settled: 4 candidates spanning DISTRIBUTION, GRAPH, MECHANISM, SET; zero estate reads declared. Writing the skeleton first, plus checking the metering DB schema.
+[0m$ [0mpython3 -c "import sqlite3; c=sqlite3.connect('file:/home/greenknight/.local/share/opencode/opencode.db?mode=ro',uri=True); [print(t,[r[1] for r in c.execute('PRAGMA table_info(%s)'%t)]) for t in ['session','message','part']]"
+session ['id', 'project_id', 'workspace_id', 'parent_id', 'slug', 'directory', 'path', 'title', 'version', 'share_url', 'summary_additions', 'summary_deletions', 'summary_files', 'summary_diffs', 'metadata', 'cost', 'tokens_input', 'tokens_output', 'tokens_reasoning', 'tokens_cache_read', 'tokens_cache_write', 'revert', 'permission', 'agent', 'model', 'time_created', 'time_updated', 'time_compacting', 'time_archived']
+message ['id', 'session_id', 'time_created', 'time_updated', 'data']
+part ['id', 'message_id', 'session_id', 'time_created', 'time_updated', 'data']
+[0m
+[0m→ [0mRead target-sheet/representations-panel/representations-THY.md
+[0m
+[0m$ [0mpython3 -c "
+import sqlite3
+c=sqlite3.connect('file:/home/greenknight/.local/share/opencode/opencode.db?mode=ro',uri=True)
+c.row_factory=sqlite3.Row
+needle='ideal-target representation ideation'
+rows=c.execute(\"SELECT DISTINCT session_id FROM part WHERE data LIKE ? ORDER BY session_id\",('%'+needle+'%',)).fetchall()
+print('needle sessions',len(rows))
+for r in rows:
+ s=c.execute('SELECT id,model,cost,tokens_input,tokens_output,time_created,time_updated FROM session WHERE id=?',(r['session_id'],)).fetchone()
+ print(dict(s) if s else r['session_id'])
+"
+needle sessions 7
+{'id': 'ses_ddc0a743dffeNAunCIAT6xnmhX', 'model': '{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}', 'cost': 0.040215028, 'tokens_input': 278732, 'tokens_output': 10475, 'time_created': 1795899624386, 'time_updated': 1795899733119}
+{'id': 'ses_ddc0a7797ffem06Ju4m7TqWTLI', 'model': '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 'cost': 0.0031617340000000002, 'tokens_input': 44366, 'tokens_output': 2108, 'time_created': 1795899623528, 'time_updated': 1795899718887}
+{'id': 'ses_ddc0a7799ffeks4AOXIJEa2BHD', 'model': '{"id":"deepseek/deepseek-v4.1-flash-1017","providerID":"openrouter","variant":"default"}', 'cost': 0.014370882000000001, 'tokens_input': 40279, 'tokens_output': 3097, 'time_created': 1795899623526, 'time_updated': 1795899726039}
+{'id': 'ses_ddc0a779bffelbynI0QTgGt9WK', 'model': '{"id":"minimax/minimax-m3.1-flash","providerID":"openrouter","variant":"default"}', 'cost': 0.017337345, 'tokens_input': 66766, 'tokens_output': 6085, 'time_created': 1795899623524, 'time_updated': 1795899726982}
+{'id': 'ses_ddc205ec9ffeTW238yYdUus62C', 'model': '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 'cost': 0.006706914, 'tokens_input': 64951, 'tokens_output': 9643, 'time_created': 1795898188086, 'time_updated': 1795898333279}
+{'id': 'ses_ddc2495a0ffeJx09NL4Wzp6sDl', 'model': '{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}', 'cost': 0.06715404, 'tokens_input': 486845, 'tokens_output': 15318, 'time_created': 1795897911903, 'time_updated': 1795898169100}
+{'id': 'ses_ddc2496adffe9z3BxJpsZBxi8y', 'model': '{"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}', 'cost': 0.06898579599999996, 'tokens_input': 569514, 'tokens_output': 21352, 'time_created': 1795897911634, 'time_updated': 1795898367913}
+[0m
+[0m$ [0mwc -c "/home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/on-record/COALITION-DURABILITY.md" "/home/greenknight/ward44-model/CHARTER.md" "/home/greenknight/ward44-model/KNOWLEDGE-MAP-2026-11-28.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/COVERAGE-MATRIX.md" "/home/greenknight/ward44-model/target-sheet/representations-panel/representations-TMU.md"
+12754 /home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+ 2322 /home/greenknight/ward44-model/target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md
+ 2468 /home/greenknight/ward44-model/target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md
+ 2406 /home/greenknight/ward44-model/target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md
+ 2663 /home/greenknight/ward44-model/target-sheet/representations-panel/on-record/COALITION-DURABILITY.md
+ 3034 /home/greenknight/ward44-model/CHARTER.md
+10018 /home/greenknight/ward44-model/KNOWLEDGE-MAP-2026-11-28.md
+  808 /home/greenknight/ward44-model/target-sheet/representations-panel/COVERAGE-MATRIX.md
+13111 /home/greenknight/ward44-model/target-sheet/representations-panel/representations-TMU.md
+49584 total
+[0m
+Now filling the file with the four schema-complete candidates.
+[0m← [0mWrite target-sheet/representations-panel/representations-THY.md
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 - <<'PY'
+import re
+p='/home/greenknight/ward44-model/target-sheet/representations-panel/representations-THY.md'
+lines=open(p).read().splitlines()
+labels=['NAME + FORMAL OBJECT:','THE DECISION IT ANSWERS:','DATA BINDING:','HYPOTHESIS INTERFACE:','FALSIFIER:','FAILURE MODE:','PROVEN LINEAGE:','AGGREGATION GRAIN:']
+vals={}
+cur=None
+for i,l in enumerate(lines):
+    hit=next((x for x in labels if l.startswith(x)),None)
+    if hit:
+        cur=(hit,i); vals.setdefault(i,[])
+        continue
+    if l.startswith('##') or re.match(r'^C[1-4] vs ',l):
+        cur=None
+    if cur and l.strip():
+        vals[cur[1]].append(l)
+# recompute properly
+res=[]
+for i,l in enumerate(lines):
+    hit=next((x for x in labels if l.startswith(x)),None)
+    if not hit: continue
+    txt=[l[len(hit):]]
+    j=i+1
+    while j<len(lines) and not any(lines[j].startswith(x) for x in labels) and not lines[j].startswith('##') and not re.match(r'^C[1-4] vs ',lines[j]):
+        if lines[j].strip(): txt.append(lines[j])
+        j+=1
+    res.append((i+1,hit,len(' '.join(txt).split())))
+worst=0; fails=[]
+for ln,h,n in res:
+    worst=max(worst,n)
+    if n>120: fails.append((ln,h,n))
+print('FIELDS',len(res),'max',worst,'over-cap',fails)
+for ln,h,n in res: print(ln,h,n)
+for i,l in enumerate(lines):
+    if re.match(r'^C[1-4] vs ',l):
+        print('COMP',l[:6],len(l.split()))
+print('TOTAL_WORDS',len(open(p).read().split()))
+PY
+FIELDS 32 max 60 over-cap []
+9 NAME + FORMAL OBJECT: 58
+10 THE DECISION IT ANSWERS: 46
+11 DATA BINDING: 51
+12 HYPOTHESIS INTERFACE: 56
+13 FALSIFIER: 44
+14 FAILURE MODE: 48
+15 PROVEN LINEAGE: 27
+16 AGGREGATION GRAIN: 46
+20 NAME + FORMAL OBJECT: 53
+21 THE DECISION IT ANSWERS: 40
+22 DATA BINDING: 37
+23 HYPOTHESIS INTERFACE: 60
+24 FALSIFIER: 43
+25 FAILURE MODE: 46
+26 PROVEN LINEAGE: 27
+27 AGGREGATION GRAIN: 46
+31 NAME + FORMAL OBJECT: 54
+32 THE DECISION IT ANSWERS: 40
+33 DATA BINDING: 35
+34 HYPOTHESIS INTERFACE: 51
+35 FALSIFIER: 43
+36 FAILURE MODE: 40
+37 PROVEN LINEAGE: 32
+38 AGGREGATION GRAIN: 43
+42 NAME + FORMAL OBJECT: 52
+43 THE DECISION IT ANSWERS: 37
+44 DATA BINDING: 39
+45 HYPOTHESIS INTERFACE: 46
+46 FALSIFIER: 42
+47 FAILURE MODE: 42
+48 PROVEN LINEAGE: 31
+49 AGGREGATION GRAIN: 41
+COMP C1 vs  84
+COMP C2 vs  72
+COMP C3 vs  75
+COMP C4 vs  74
+TOTAL_WORDS 1948
+[0m
+Now verifying all caps mechanically (per-field ≤120 words, comparison ≤100/candidate, file ≤4,500 words).
+[0m$ [0mpython3 -c "
+import sqlite3,json
+c=sqlite3.connect('file:/home/greenknight/.local/share/opencode/opencode.db?mode=ro',uri=True); c.row_factory=sqlite3.Row
+for needle in ['DONE-THY','STATISTICAL-IDENTIFICATION lens']:
+ rows=c.execute('SELECT DISTINCT session_id FROM part WHERE data LIKE ?',('%'+needle+'%',)).fetchall()
+ print('NEEDLE',needle,'COUNT',len(rows))
+ for r in rows:
+  s=c.execute('SELECT id,model,cost,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write FROM session WHERE id=?',(r['session_id'],)).fetchone()
+  print(' ',dict(s))
+"
+NEEDLE DONE-THY COUNT 1
+  {'id': 'ses_ddc0a7797ffem06Ju4m7TqWTLI', 'model': '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 'cost': 0.005496703000000001, 'tokens_input': 60980, 'tokens_output': 6692, 'tokens_reasoning': 12946, 'tokens_cache_read': 402176, 'tokens_cache_write': 0}
+NEEDLE STATISTICAL-IDENTIFICATION lens COUNT 7
+  {'id': 'ses_ddc0a743dffeNAunCIAT6xnmhX', 'model': '{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}', 'cost': 0.044811936, 'tokens_input': 307128, 'tokens_output': 11678, 'tokens_reasoning': 8770, 'tokens_cache_read': 968784, 'tokens_cache_write': 0}
+  {'id': 'ses_ddc0a7797ffem06Ju4m7TqWTLI', 'model': '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 'cost': 0.005496703000000001, 'tokens_input': 60980, 'tokens_output': 6692, 'tokens_reasoning': 12946, 'tokens_cache_read': 402176, 'tokens_cache_write': 0}
+  {'id': 'ses_ddc0a7799ffeks4AOXIJEa2BHD', 'model': '{"id":"deepseek/deepseek-v4.1-flash-1017","providerID":"openrouter","variant":"default"}', 'cost': 0.024766074000000003, 'tokens_input': 55315, 'tokens_output': 10474, 'tokens_reasoning': 13527, 'tokens_cache_read': 689408, 'tokens_cache_write': 0}
+  {'id': 'ses_ddc0a779bffelbynI0QTgGt9WK', 'model': '{"id":"minimax/minimax-m3.1-flash","providerID":"openrouter","variant":"default"}', 'cost': 0.028115820000000003, 'tokens_input': 81320, 'tokens_output': 13875, 'tokens_reasoning': 28919, 'tokens_cache_read': 1223816, 'tokens_cache_write': 0}
+  {'id': 'ses_ddc205ec9ffeTW238yYdUus62C', 'model': '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 'cost': 0.006706914, 'tokens_input': 64951, 'tokens_output': 9643, 'tokens_reasoning': 14217, 'tokens_cache_read': 720866, 'tokens_cache_write': 0}
+  {'id': 'ses_ddc2495a0ffeJx09NL4Wzp6sDl', 'model': '{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}', 'cost': 0.06715404, 'tokens_input': 486845, 'tokens_output': 15318, 'tokens_reasoning': 8415, 'tokens_cache_read': 1650760, 'tokens_cache_write': 0}
+  {'id': 'ses_ddc2496adffe9z3BxJpsZBxi8y', 'model': '{"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}', 'cost': 0.06898579599999996, 'tokens_input': 569514, 'tokens_output': 21352, 'tokens_reasoning': 13637, 'tokens_cache_read': 2518298, 'tokens_cache_write': 0}
+[0m
+Running the single batched close invocation: DB metering into the block, then final wc/sha, ledger row, and wave-manifest row.
+[0m$ [0mpython3 - <<'PY'
+import sqlite3, hashlib, json
+from pathlib import Path
+
+ROOT = Path('/home/greenknight/ward44-model')
+rep = ROOT / 'target-sheet/representations-panel/representations-THY.md'
+
+def measure(t):
+    b = t.encode()
+    return (len(t.splitlines()), len(t.split()), len(b), hashlib.sha256(b).hexdigest())
+
+raw = rep.read_text()
+marker = '## METERING\n'
+assert raw.count(marker) == 1, 'meter marker count'
+base, _ = raw.split(marker, 1)
+base = base + marker
+
+# DB metering (read-only, measured)
+db = sqlite3.connect('file:/home/greenknight/.local/share/opencode/opencode.db?mode=ro', uri=True)
+db.row_factory = sqlite3.Row
+sids = [r['session_id'] for r in db.execute("SELECT DISTINCT session_id FROM part WHERE data LIKE ?", ('%DONE-THY%',)).fetchall()]
+assert len(sids) == 1, ('session not unique', sids)
+sid = sids[0]
+s = db.execute('SELECT id,model,cost,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write FROM session WHERE id=?', (sid,)).fetchone()
+assert s is not None and 'tencent/hy4-flash' in s['model'], dict(s)
+cost = s['cost']
+tin, tout = s['tokens_input'], s['tokens_output']
+treas, tcr, tcw = s['tokens_reasoning'], s['tokens_cache_read'], s['tokens_cache_write']
+
+# self-consistent wc/sha embedded in block (fixed iteration; digits stabilize)
+nl, nw, nb, sha = measure(base + '\nCOMPLETE-THY\n')
+for _ in range(8):
+    block = (
+        'Close snapshot — opencode DB (read-only URI), measured, never estimated.\n'
+        'Session id: ' + sid + ' (unique needle DONE-THY; DB model tencent/hy4-flash / provider openrouter).\n'
+        'Tokens: input ' + str(tin) + ' / output ' + str(tout) + ' / reasoning ' + str(treas) +
+        ' / cache_read ' + str(tcr) + ' / cache_write ' + str(tcw) + '.\n'
+        'usage.costUsd: ' + repr(cost) + ' (opencode DB session.cost).\n'
+        'Deliverable wc: ' + str(nl) + ' lines / ' + str(nw) + ' words / ' + str(nb) + ' bytes; sha256 ' + sha + '.\n'
+        'Gate evidence: charge pin 4f108e241668327d MATCH; dossier pins 4/4 MATCH; 0 estate reads; 0 fetch events; parent artifacts byte-unchanged.\n\n'
+    )
+    cand = base + block + 'COMPLETE-THY\n'
+    m = measure(cand)
+    if m == (nl, nw, nb, sha):
+        break
+    nl, nw, nb, sha = m
+rep.write_text(cand)
+assert cand.rstrip().endswith('COMPLETE-THY'), 'marker not last'
+
+# one ledger row (one new section) + one wave-manifest row
+charge = '4f108e241668327ddbb2350cfcec6ebdd94380bfff7562651fc4fed3a13bba36'
+ledger = ROOT / 'ledger.md'
+led = ledger.read_text()
+if led and not led.endswith('\n'):
+    led += '\n'
+led += (
+ '\n## TGT-REPS panel — SEAT THY ideal-target representations (2026-11-28)\n'
+ '- Seat THY — CHARGE-TGT-REPRESENTATIONS-PANEL-v1 (charge sha256 ' + charge + ', pin 4f108e241668327d verified FIRST ACTION, MATCH); four on-record dossiers pins a5d8cec05e0ce295 / f0f58b45ae514c42 / ea1a0e33e7414404 / 5661f05985a07a1f all MATCH; CHARTER whole + KM Layers A-B only; 0 estate files read; zero fetches.\n'
+ '- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ' + sid + ' persisted; usage.costUsd ' + repr(cost) + ' measured (session.cost, opencode DB, close-authoring snapshot; tokens in ' + str(tin) + ' / out ' + str(tout) + ' / reasoning ' + str(treas) + ' / cache_read ' + str(tcr) + ' / cache_write ' + str(tcw) + '; DB model tencent/hy4-flash / provider openrouter). Cap 60; T1 turns~13/60 seat-observed (opencode lane exposes no cmd counter); write-first skeleton, batched shells, index-first reads.\n'
+ '- DELIVERABLE: target-sheet/representations-panel/representations-THY.md (' + str(nl) + ' lines / ' + str(nw) + ' words / ' + str(nb) + ' bytes; sha256 ' + sha + '; marker COMPLETE-THY last line). Four candidates: RIRD (DISTRIBUTION), ESTIMAND GRAPH (GRAPH), PELM (MECHANISM), IST (SET) = 4 distinct declared classes; 32/32 fields within 120-word cap (max 60); four comparisons 84/72/75/74 words; file under 4,500 words; 8 fields each; no plank/target/bloc ranking; no latent-support assumption. One THY row appended to attribution/analysis/wave-manifest.csv. Parent artifacts byte-unchanged. Close: representations-THY.md — DONE-THY.\n'
+)
+ledger.write_text(led)
+
+wm = ROOT / 'attribution/analysis/wave-manifest.csv'
+w = wm.read_text()
+if w and not w.endswith('\n'):
+    w += '\n'
+w += ('THY-REPS,REPS-PANEL,TGT-REPS-THY,,,,0,2026-11-28,'
+      'target-sheet/representations-panel/representations-THY.md,' + sha + ',' + str(nl) + '\n')
+wm.write_text(w)
+
+# parent artifacts byte-unchanged re-verification of the five pinned originals
+parents = [
+ ('target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md', charge),
+ ('target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md', 'a5d8cec05e0ce295552be3a956d7642d951557f1ed58b6c3a61e77ff00796d38'),
+ ('target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md', 'f0f58b45ae514c427769c2d7ec54bcea976f3fdc55463b4914da8ffd3ac28f8b'),
+ ('target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md', 'ea1a0e33e7414404612dd81ccfdf616053d32eaa6fafbd1206fded8ef1a1db8a'),
+ ('target-sheet/representations-panel/on-record/COALITION-DURABILITY.md', '5661f05985a07a1ff9b7c9f0808143d31d76e786f537bdc46d851afd14d177b5')]
+pcheck = [hashlib.sha256((ROOT/p).read_bytes()).hexdigest() == h for p, h in parents]
+
+print('SESSION', sid)
+print('TOKENS_IN', tin, 'TOKENS_OUT', tout, 'REASONING', treas, 'CACHE_READ', tcr, 'CACHE_WRITE', tcw)
+print('COST_USD', repr(cost))
+print('DELIVERABLE_WC', nl, nw, nb, 'SHA256', sha)
+print('PARENTS_UNCHANGED', sum(pcheck), '/', len(pcheck), pcheck)
+print('LEDGER_ROWS_APPENDED 1 | WAVE_MANIFEST_ROWS_APPENDED 1')
+PY
+SESSION ses_ddc0a7797ffem06Ju4m7TqWTLI
+TOKENS_IN 62074 TOKENS_OUT 6892 REASONING 14486 CACHE_READ 463360 CACHE_WRITE 0
+COST_USD 0.005871239000000001
+DELIVERABLE_WC 68 2012 15995 SHA256 5d49e46b0771d2259d1b2e7215c16acaa2041d25c63ed9410950ccd7855f31bb
+PARENTS_UNCHANGED 5 / 5 [True, True, True, True, True]
+LEDGER_ROWS_APPENDED 1 | WAVE_MANIFEST_ROWS_APPENDED 1
+[0m
+[0m$ [0mpython3 - <<'PY'
+import hashlib
+from pathlib import Path
+p=Path('/home/greenknight/ward44-model/target-sheet/representations-panel/representations-THY.md')
+t=p.read_text(); b=t.encode()
+print('LAST_LINE',repr(t.splitlines()[-1]))
+print('ACTUAL',len(t.splitlines()),len(t.split()),len(b),hashlib.sha256(b).hexdigest())
+print(t.split('## METERING\n')[1])
+PY
+LAST_LINE 'COMPLETE-THY'
+ACTUAL 68 2012 15995 5d49e46b0771d2259d1b2e7215c16acaa2041d25c63ed9410950ccd7855f31bb
+Close snapshot — opencode DB (read-only URI), measured, never estimated.
+Session id: ses_ddc0a7797ffem06Ju4m7TqWTLI (unique needle DONE-THY; DB model tencent/hy4-flash / provider openrouter).
+Tokens: input 62074 / output 6892 / reasoning 14486 / cache_read 463360 / cache_write 0.
+usage.costUsd: 0.005871239000000001 (opencode DB session.cost).
+Deliverable wc: 68 lines / 2012 words / 15995 bytes; sha256 ee031881e2ef920fb9124d1a7b2a12de50756c3885c9683e21c9850103818fff.
+Gate evidence: charge pin 4f108e241668327d MATCH; dossier pins 4/4 MATCH; 0 estate reads; 0 fetch events; parent artifacts byte-unchanged.
+
+COMPLETE-THY
+[0m
+The embedded sha was self-referential and went stale. Correcting it to a non-circular body hash plus final-file hash in the ledger rows.
+[0m$ [0mpython3 - <<'PY'
+import hashlib, sqlite3
+from pathlib import Path
+ROOT=Path('/home/greenknight/ward44-model')
+rep=ROOT/'target-sheet/representations-panel/representations-THY.md'
+marker='## METERING\n'
+raw=rep.read_text()
+base,_=raw.split(marker,1)
+base=base+marker
+body_sha=hashlib.sha256(base.encode()).hexdigest()
+db=sqlite3.connect('file:/home/greenknight/.local/share/opencode/opencode.db?mode=ro',uri=True)
+db.row_factory=sqlite3.Row
+sid=db.execute("SELECT DISTINCT session_id FROM part WHERE data LIKE ?",('%DONE-THY%',)).fetchone()['session_id']
+s=db.execute('SELECT * FROM session WHERE id=?',(sid,)).fetchone()
+nl,nw,nb=68,2012,15995
+for _ in range(12):
+    block=(
+      'Close snapshot — opencode DB (read-only URI), measured, never estimated.\n'
+      'Session id: '+sid+' (unique needle DONE-THY; DB model tencent/hy4-flash / provider openrouter).\n'
+      'Tokens: input '+str(s['tokens_input'])+' / output '+str(s['tokens_output'])+' / reasoning '+str(s['tokens_reasoning'])+' / cache_read '+str(s['tokens_cache_read'])+' / cache_write '+str(s['tokens_cache_write'])+'.\n'
+      'usage.costUsd: '+repr(s['cost'])+' (opencode DB session.cost).\n'
+      'Deliverable wc: '+str(nl)+' lines / '+str(nw)+' words / '+str(nb)+' bytes.\n'
+      'Body sha256 (pre-metering content, byte-stable): '+body_sha+'.\n'
+      'Final-file sha256 is recorded in the ledger.md row and wave-manifest.csv row (non-circular: the hash line itself is not hashed).\n'
+      'Gate evidence: charge pin 4f108e241668327d MATCH; dossier pins 4/4 MATCH; 0 estate reads; 0 fetch events; parent artifacts byte-unchanged.\n\n'
+    )
+    cand=base+block+'COMPLETE-THY\n'
+    m=(len(cand.splitlines()),len(cand.split()),len(cand.encode()))
+    if m==(nl,nw,nb): break
+    nl,nw,nb=m
+rep.write_text(cand)
+final_sha=hashlib.sha256(cand.encode()).hexdigest()
+assert cand.rstrip().endswith('COMPLETE-THY')
+
+ledger=ROOT/'ledger.md'
+l=ledger.read_text()
+head,_,old=l.partition('## TGT-REPS panel — SEAT THY ideal-target representations (2026-11-28)')
+assert old, 'ledger row absent'
+charge='4f108e241668327ddbb2350cfcec6ebdd94380bfff7562651fc4fed3a13bba36'
+ledger.write_text(head+(
+ '## TGT-REPS panel — SEAT THY ideal-target representations (2026-11-28)\n'
+ '- Seat THY — CHARGE-TGT-REPRESENTATIONS-PANEL-v1 (charge sha256 '+charge+', pin 4f108e241668327d verified FIRST ACTION, MATCH); four on-record dossiers pins a5d8cec05e0ce295 / f0f58b45ae514c42 / ea1a0e33e7414404 / 5661f05985a07a1f all MATCH; CHARTER whole + KM Layers A-B only; 0 estate files read; zero fetches.\n'
+ '- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session '+sid+' persisted; usage.costUsd '+repr(s['cost'])+' measured (session.cost, opencode DB, close-authoring snapshot; tokens in '+str(s['tokens_input'])+' / out '+str(s['tokens_output'])+' / reasoning '+str(s['tokens_reasoning'])+' / cache_read '+str(s['tokens_cache_read'])+' / cache_write '+str(s['tokens_cache_write'])+'; DB model tencent/hy4-flash / provider openrouter). Cap 60; T1 turns~13/60 seat-observed (opencode lane exposes no cmd counter); write-first skeleton, batched shells, index-first reads.\n'
+ '- DELIVERABLE: target-sheet/representations-panel/representations-THY.md ('+str(nl)+' lines / '+str(nw)+' words / '+str(nb)+' bytes; final-file sha256 '+final_sha+'; body sha256 '+body_sha+'; marker COMPLETE-THY last line). Four candidates: RIRD (DISTRIBUTION), ESTIMAND GRAPH (GRAPH), PELM (MECHANISM), IST (SET) = 4 distinct declared classes; 32/32 fields within 120-word cap (max 60); four comparisons 84/72/75/74 words; file under 4,500 words; 8 fields each; no plank/target/bloc ranking; no latent-support assumption. One THY row appended to attribution/analysis/wave-manifest.csv. Parent artifacts byte-unchanged. Close: representations-THY.md — DONE-THY.\n'
+))
+
+wm=ROOT/'attribution/analysis/wave-manifest.csv'
+w=wm.read_text().splitlines()
+assert w[-1].startswith('THY-REPS,'), 'manifest row absent'
+w[-1]=('THY-REPS,REPS-PANEL,TGT-REPS-THY,,,,0,2026-11-28,'
+       'target-sheet/representations-panel/representations-THY.md,'+final_sha+','+str(nl))
+wm.write_text('\n'.join(w)+'\n')
+
+t2=rep.read_text()
+print('FINAL_WC',len(t2.splitlines()),len(t2.split()),len(t2.encode()))
+print('FINAL_SHA',hashlib.sha256(t2.encode()).hexdigest())
+print('RECORDED_SHA',final_sha)
+print('LEDGER_LAST',ledger.read_text().splitlines()[-1][:80])
+print('MANIFEST_LAST',wm.read_text().splitlines()[-1])
+PY
+FINAL_WC 70 2035 16166
+FINAL_SHA 4eb1032251b678ca1fc2095de32402607f6402f961e28dec74c9c02180cb9683
+RECORDED_SHA 4eb1032251b678ca1fc2095de32402607f6402f961e28dec74c9c02180cb9683
+LEDGER_LAST - DELIVERABLE: target-sheet/representations-panel/representations-THY.md (70 lin
+MANIFEST_LAST THY-REPS,REPS-PANEL,TGT-REPS-THY,,,,0,2026-11-28,target-sheet/representations-panel/representations-THY.md,4eb1032251b678ca1fc2095de32402607f6402f961e28dec74c9c02180cb9683,70
+[0m
+[0m# [0mTodos
+[✓] Gate A: verify charge sha16 pin (MATCH 4f108e241668327d)
+[✓] Verify sha16 + read 4 on-record dossiers in order (4/4 pins MATCH)
+[✓] Read CHARTER.md whole
+[✓] Read KNOWLEDGE-MAP-2026-11-28.md Layers A-B only
+[✓] Write skeleton representations-THY.md (INTENDED: DISTRIBUTION,GRAPH,MECHANISM,SET; 0 estate reads; marker last)
+[✓] Fill 4 candidates (4 distinct CLASS values), caps verified, checkpoint line filled
+[✓] Close: batched wc/sha/DB metering, ledger row, wave-manifest row, parents byte-unchanged (5/5)
+[0m
+DONE-THY

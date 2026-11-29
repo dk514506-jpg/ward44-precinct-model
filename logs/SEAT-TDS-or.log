@@ -1,0 +1,550 @@
+[0m
+> build · deepseek/deepseek-v4.1-flash-1017
+[0m
+[0m$ [0msha256sum /home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+4f108e241668327ddbb2350cfcec6ebdd94380bfff7562651fc4fed3a13bba36  /home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+[0m
+Gate A passed: sha16 `4f108e241668327d` matches the pin. Proceeding.
+[0m→ [0mRead target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && sha256sum target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md target-sheet/representations-panel/on-record/COALITION-DURABILITY.md CHARTER.md KNOWLEDGE-MAP-2026-11-28.md
+a5d8cec05e0ce295552be3a956d7642d951557f1ed58b6c3a61e77ff00796d38  target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md
+f0f58b45ae514c427769c2d7ec54bcea976f3fdc55463b4914da8ffd3ac28f8b  target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md
+ea1a0e33e7414404612dd81ccfdf616053d32eaa6fafbd1206fded8ef1a1db8a  target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md
+5661f05985a07a1ff9b7c9f0808143d31d76e786f537bdc46d851afd14d177b5  target-sheet/representations-panel/on-record/COALITION-DURABILITY.md
+84c8c4fb7c40ab97c31591e7a090c78029eccee32e1bc4ea27c28cc7799a0b60  CHARTER.md
+03c9dee34ac29fca33c57db32146fbb9b89fbff1acafbcafccb633c55a53b928  KNOWLEDGE-MAP-2026-11-28.md
+[0m
+[0m→ [0mRead target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md
+[0m→ [0mRead target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md
+[0m→ [0mRead target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md
+All four on-record pins verified. Reading dossiers.
+[0m→ [0mRead target-sheet/representations-panel/on-record/COALITION-DURABILITY.md
+Now CHARTER.md whole.
+[0m→ [0mRead CHARTER.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && wc -l KNOWLEDGE-MAP-2026-11-28.md && grep -n "^## \|^# \|Layer " KNOWLEDGE-MAP-2026-11-28.md | head -60
+175 KNOWLEDGE-MAP-2026-11-28.md
+1:# KNOWLEDGE MAP — Ward 44 campaign + Furox-Art corpus on disk
+7:## LAYER A — WHAT WE KNOW (ward44 evidence base, all gate-verified)
+64:## LAYER B — WHAT WE DON'T KNOW (declared gaps & open charges)
+112:## LAYER C — Furox-Art corpus on disk (the repos Dallas named)
+134:## LAYER D — THE MAP: which Furox tool bears on which ward44 unknown
+160:## LAYER E — Open decisions for the principal
+170:## Audit block
+[0m
+Now Knowledge-Map Layers A–B only. Let me locate them.
+[0m→ [0mRead KNOWLEDGE-MAP-2026-11-28.md[90m [limit=111][0m
+Layers A–B read. Checking stage dir and declared MAY-READ candidates (metadata only).
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ls -la target-sheet/representations-panel/ && echo "---SIZES---" && ls -l tables/w44_precinct_master.csv tables/w44_institutions.csv tables/w44_factions.csv attribution/captures/transit-v1/t1-pin-station-distance.csv tables/swing_bch_to_surcharge.csv tables/turnout_2026_precincts.csv 2>&1 && echo "---WC---" && wc -l tables/w44_precinct_master.csv tables/w44_institutions.csv tables/w44_factions.csv tables/swing_bch_to_surcharge.csv tables/turnout_2026_precincts.csv attribution/captures/transit-v1/t1-pin-station-distance.csv 2>&1
+total 40
+drwxrwxr-x 4 greenknight greenknight 4096 Nov 28 15:00 .
+drwxrwxr-x 3 greenknight greenknight 4096 Nov 28 14:44 ..
+-rw-rw-r-- 1 greenknight greenknight  808 Nov 28 14:44 COVERAGE-MATRIX.md
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 14:43 on-record
+-rw-rw-r-- 1 greenknight greenknight 1402 Nov 28 15:00 representations-TMU.md
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 14:40 reviews
+---SIZES---
+-rw-rw-r-- 1 greenknight greenknight 1333443 Nov 27 18:49 attribution/captures/transit-v1/t1-pin-station-distance.csv
+-rw-rw-r-- 1 greenknight greenknight    1170 Nov 23 10:22 tables/swing_bch_to_surcharge.csv
+-rw-rw-r-- 1 greenknight greenknight   27227 Nov 23 09:32 tables/turnout_2026_precincts.csv
+-rw-rw-r-- 1 greenknight greenknight     921 Nov 23 13:47 tables/w44_factions.csv
+-rw-rw-r-- 1 greenknight greenknight   10601 Nov 23 11:08 tables/w44_institutions.csv
+-rw-rw-r-- 1 greenknight greenknight   11419 Nov 23 11:06 tables/w44_precinct_master.csv
+---WC---
+     22 tables/w44_precinct_master.csv
+     43 tables/w44_institutions.csv
+     22 tables/w44_factions.csv
+     22 tables/swing_bch_to_surcharge.csv
+   1293 tables/turnout_2026_precincts.csv
+   5138 attribution/captures/transit-v1/t1-pin-station-distance.csv
+   6540 total
+[0m
+Stage dir exists. Writing skeleton first (write-first), declaring intended classes and MAY-READ before any estate read.
+[0m← [0mWrite target-sheet/representations-panel/representations-TDS.md
+Wrote file successfully.
+[0m
+[0m→ [0mRead tables/w44_precinct_master.csv[90m [limit=3][0m
+[0m→ [0mRead tables/w44_factions.csv
+[0m→ [0mRead tables/w44_institutions.csv[90m [limit=6][0m
+[0m→ [0mRead tables/swing_bch_to_surcharge.csv
+[0m→ [0mRead tables/turnout_2026_precincts.csv[90m [limit=3][0m
+[0m→ [0mRead attribution/captures/transit-v1/t1-pin-station-distance.csv[90m [limit=3][0m
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ls -l ledger.md 2>&1 && echo "---LEDGER TAIL---" && tail -n 6 ledger.md 2>&1 && echo "---MANIFESTS---" && ls -l manifests/ 2>&1 | tail -20 && echo "---WAVE?---" && ls -l *wave* manifests/*wave* 2>&1 | head
+-rw-rw-r-- 1 greenknight greenknight 126264 Nov 28 14:39 ledger.md
+---LEDGER TAIL---
+
+## TGT-REPS QA panel — TE2 engineer pairwise-on-TA2 verdict (2026-11-28)
+- Seat TE2 — CHARGE-TGT-REPS-QA-PANEL-v1 (qa pin fc3eb855e1454c06 verified FIRST ACTION, MATCH); UNDER-REVIEW reps charge 049a16ebac2eedf2 MATCH; template 043b7353… recorded (internal pin stale, concur S1-A1); TA2 verdict c0c81c44… marker DONE-TA2 — DEPENDENCY GUARD SATISFIED. Independent re-measure: 85/4,529; 118/6,747; 55/2,962; KM 175/10,018; four on-record names rg -c 0; 9bd6cfe 107 lines sha16 3be0466f…; template stale pins lines 6/17; CHARTER rule 6 cost law; ledger pre-append 563/120,182 → 569/122,277 (TA2 row).
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model tencent/hy4-flash (live-resolved 2026-11-28 against the OpenRouter catalog). Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ses_ddc205ec9ffeTW238yYdUus62C persisted; usage.costUsd 0.0041673325 measured (opencode DB session.cost, close-authoring snapshot; tokens in 49,714 / out 3,083 / reasoning 10,767 / cache_read 320,945 / cache_write 0; DB model tencent/hy4-flash / provider openrouter). Cap 80 (prompt-level; opencode lane exposes no cmd T1 counter — declared, not fabricated).
+- DELIVERABLE: target-sheet/representations-panel/reviews/verdict-TE2.md (261 lines; sha256 c6f1c41b0792368f2c7de83f06c8fe9c647551fad9b9900328d5e362789a6ae1, byte-stable; marker DONE-TE2 last line). PAIRWISE: CONCUR-WITH-CORRECTIONS on TA2 SOUND-WITH-AMENDMENTS; adopts BLOCKING S1-A1/A2/A3; advisories S2-A1 (measured dissent: KM Layers A+B = 5,976/10,018 B = 59.7%, not TA2's ≈70%), S2-A2 (9bd6cfe already had FOLD PLAN at line 98; TJNE made mandatory at 6f2730c), S2-A3 (class-count falsifier weaker than the ≥3 requirement), S2-A4 (charge/template close-obligation mismatch), S2-A5 (TJNE live-resolution logging). M2: three TE2 proposals S2-M2-1..3, each mechanical form + named quality protection.
+- METHOD: zero fetches; TJ2 verdict not read (blind panel rule); parent artifacts byte-unchanged. Close: reviews/verdict-TE2.md — DONE-TE2.
+---MANIFESTS---
+total 148
+-rw-rw-r-- 1 greenknight greenknight 2088 Nov 23 08:50 stage-1b-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 2293 Nov 23 08:45 stage-1-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 1435 Nov 23 09:22 stage-2b-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 2228 Nov 23 09:22 stage-2c-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 3165 Nov 23 09:47 stage-2d-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 4548 Nov 23 09:25 stage-2-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 2119 Nov 23 10:01 stage-4-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 1783 Nov 23 10:14 stage-5-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 2348 Nov 23 11:07 stage-7b-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 1714 Nov 23 11:32 stage-7c-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 3351 Nov 23 11:02 stage-7-manifest.md
+-rw-rw-r-- 1 greenknight greenknight 2920 Nov 23 14:47 stage-8-manifest.md
+---WAVE?---
+ls: cannot access '*wave*': No such file or directory
+ls: cannot access 'manifests/*wave*': No such file or directory
+[0m
+Now inspecting the close-record formats (operational, not evidence) before filling candidates.
+[0m$ [0mcd /home/greenknight/ward44-model && grep -ril "wave.manifest" --include=*.md . 2>/dev/null | head && echo "---coverage matrix---" && cat target-sheet/representations-panel/COVERAGE-MATRIX.md && echo "---find manifest-ish---" && find . -iname "*manifest*" -not -path "./.git/*" | head -40
+./attribution/CHARGE-ATTR-T13-DEMOLITION-v1.md
+./attribution/CHARGE-ATTR-TIER1-WAVE-v1.md
+./attribution/CHARGE-ATTR-T13F-FOLD-v1.md
+./attribution/CHARGE-ATTR-T13N-OWNERSHIP-v1.md
+./attribution/CHARGE-ATTR-CLARK3839-SERVICETODONATION-v1.md
+./attribution/CHARGE-ATTR-TIER2-WAVE-v1.md
+./attribution/CHARGE-ATTR-BLUERAVEN-v1.md
+./attribution/captures/isbe-county-permits-v2/close-t13A-capture.md
+./attribution/captures/district-boundaries-v1/close-D1-districts.md
+./attribution/captures/parcel-geometry-v1/close-N4-parcel-geometry.md
+---coverage matrix---
+# COVERAGE MATRIX — TGT-REPS panel (pre-write, per charge §SEAT TASK 4)
+Published 2026-11-28 by orchestrator, pre-dispatch. Classes from the
+charge's closed list {INDEX, SET, PROCESS/POLICY, GRAPH, DISTRIBUTION,
+MECHANISM, GAME, PROGRAM}. Suggested coverage per lens (advisory — the
+binding constraint is ≥3 distinct declared CLASS values per seat):
+- TDS (decision-theoretic): PROCESS/POLICY, GAME, INDEX
+- THY (statistical-identification): DISTRIBUTION, MECHANISM, INDEX
+- TMM (network-organizational): GRAPH, SET, PROCESS/POLICY
+- TMU (political-theoretic): PROGRAM, GAME, DISTRIBUTION
+Union covers 7 of 8 classes; every seat should find at least two classes
+outside its suggested set worth reaching for. Seats declare INTENDED
+classes in their skeleton marker lines; convergence reported at fold.
+---find manifest-ish---
+./attribution/captures/lob-clients-source-manifest.csv
+./attribution/captures/isbe-county-permits-v2/source-manifest-T13A.csv
+./attribution/captures/.manifest-check.json
+./attribution/captures/e2-source-manifest.csv
+./attribution/captures/e5-source-manifest.csv
+./attribution/captures/e11-source-manifest.csv
+./attribution/captures/e3-source-manifest.csv
+./attribution/captures/geocache-source-manifest.csv
+./attribution/captures/tifpdfs-source-manifest.csv
+./attribution/captures/isbe-source-manifest.csv
+./attribution/captures/e15-source-manifest.csv
+./attribution/captures/z2-policy-probe/samples-manifest.csv
+./attribution/captures/isbe-d2-receipts-v2/manifest.csv
+./attribution/captures/crs-source-manifest.csv
+./attribution/captures/e13e14-source-manifest.csv
+./attribution/captures/e1-source-manifest.csv
+./attribution/captures/e6e7-source-manifest.csv
+./attribution/scout/manifest-candidates-VIOL.md
+./attribution/scout/manifest-candidates-B.md
+./attribution/scout/MANIFEST-CANDIDATES.md
+./attribution/scout/manifest-candidates-A.md
+./attribution/scout/manifest-candidates-C.md
+./attribution/analysis/wave-manifest.csv
+./attribution/analysis/clark3839/source-manifest-clark3839.csv
+./attribution/analysis/clark3839/isbe-d2-allperiods/allperiods-manifest.csv
+./dossier-2e/slices/source_manifest.csv
+./dossier-2e/slices/historical/source_manifest_historical.csv
+./dossier-2e/slices/REFERENCE-MANIFEST-2e.csv
+./dossier-2e/slices/context/source_manifest_context.csv
+./dossier-2e/slices/context/work/01_manifest.py
+./dossier-2e/slices/census/source_manifest_census.csv
+./dossier-2e/dossier-work/i-appeals/source_manifest_appeals.csv
+./dossier-2e/dossier-work/a-census/work/build_manifest.py
+./dossier-2e/dossier-work/a-census/work/update_manifest.py
+./dossier-2e/dossier-work/a-census/work/finalize_manifest.py
+./dossier-2e/dossier-work/a-census/source_manifest_a.csv
+./dossier-2e/dossier-work/b-crossmatch/source_manifest_b.csv
+./dossier-2e/dossier-work/b-crossmatch/supp_manifest_lock.py
+./dossier-2e/dossier-work/h-histval/source_manifest_histval.csv
+./dossier-2e/dossier-work/h-histval/MANIFEST-LOCK.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "---wave-manifest header---" && head -n 2 attribution/analysis/wave-manifest.csv && echo "---tail---" && tail -n 5 attribution/analysis/wave-manifest.csv && echo "---lines---" && wc -l attribution/analysis/wave-manifest.csv
+---wave-manifest header---
+slice_id,scope,dataset_id,endpoint,query_template,fields,chunk_count,captured_at,file,sha256,row_count
+E16-REDUCT,ANALYSIS,ATTR-ANA-E16,,,practitioner_key;certified_reduction_dollars;distinct_pins;appeal_events;dollar_share;HHI,1,2026-11-25,attribution/analysis/reduction-market/e16-concentration.csv,5d61832033b5f729faba7eff6b1d224744b33558b6f60f1ca97b28b468ba808c,529
+---tail---
+G1-SPEC,CAPTURE,ATTR-G1-DEMOGRAPHIC-PANEL,api.census.gov,,universe/variable/deflator constants,1,2026-11-28,attribution/captures/demographic-panel-v1/g1_spec.py,969423e3edaabbc52e59ccc5f3223f51c32c3b45b4b08330f86ace89b8dd4b10,51
+G1-BULK,CAPTURE,ATTR-G1-DEMOGRAPHIC-PANEL,api.census.gov,,ward-44 scoped bulk fetch (138 source bodies),1,2026-11-28,attribution/captures/demographic-panel-v1/bulk_g1.py,357b27f90c69dcff412ac70eedf85111518d029470caeb19cdef5cea6e51ba04,32
+G1-BUILD,CAPTURE,ATTR-G1-DEMOGRAPHIC-PANEL,api.census.gov,,deterministic builder; 3000-cell conservation,1,2026-11-28,attribution/captures/demographic-panel-v1/build_g1.py,c0d7de9052a2c819f9aa66db6cbbc39a141d7c0f8f6897e96249e59813c32ac1,339
+G1-VERIFY,CAPTURE,ATTR-G1-DEMOGRAPHIC-PANEL,api.census.gov,,independent verifier; INDEPENDENT-PASS 16/16,1,2026-11-28,attribution/captures/demographic-panel-v1/verify_g1.py,25895253876960df8718754fcc2e6c409f1b167d1f7102295052bf80aa1df39d,79
+G1-CLOSE,CAPTURE,ATTR-G1-DEMOGRAPHIC-PANEL,api.census.gov,,seat close (gate; censuses; falsifiers; metering; usage.costUsd; marker DONE-G1),1,2026-11-28,attribution/captures/demographic-panel-v1/close-G1-demographic-panel.md,160faeb3fb69710ed162903beb1b4a98e1552c296d4022f56fbab7682c886dac,156
+---lines---
+268 attribution/analysis/wave-manifest.csv
+[0m
+[0m$ [0mls -la ~/.local/share/opencode/ 2>/dev/null; find ~ -maxdepth 4 -iname "*.db" -path "*opencode*" 2>/dev/null | head; find /home/greenknight/.hermes -maxdepth 5 -iname "*.db" 2>/dev/null | head; echo "ENV:"; env | grep -i -E "opencode|session" 2>/dev/null | sed 's/=.*/=<set>/'
+total 4825948
+drwxrwxr-x  7 greenknight greenknight       4096 Nov 27 19:27 .
+drwxr-xr-x 38 greenknight greenknight      12288 Nov 22 21:13 ..
+-rw-------  1 greenknight greenknight         21 Oct 20 19:59 auth.json
+drwxrwxr-x  2 greenknight greenknight       4096 Sep 11 14:37 log
+-rw-r--r--  1 greenknight greenknight 4032389120 Nov 28 15:01 opencode.db
+-rw-r--r--  1 greenknight greenknight  791392256 Nov 26 20:34 opencode.db.bak-20261126
+-rw-r--r--  1 greenknight greenknight      32768 Nov 28 15:01 opencode.db-shm
+-rw-r--r--  1 greenknight greenknight      32768 Nov 26 20:34 opencode.db-shm.bak-20261126
+-rw-r--r--  1 greenknight greenknight   93280952 Nov 28 15:01 opencode.db-wal
+-rw-r--r--  1 greenknight greenknight   24530512 Nov 26 20:34 opencode.db-wal.bak-20261126
+drwxrwxr-x  2 greenknight greenknight       4096 Sep 11 14:36 repos
+drwxrwxr-x  8 greenknight greenknight       4096 Nov 24 07:59 snapshot
+drwxrwxr-x  3 greenknight greenknight       4096 Oct 23 13:38 storage
+drwxrwxr-x  2 greenknight greenknight       4096 Nov 28 15:00 tool-output
+/home/greenknight/.local/share/opencode/opencode.db
+/home/greenknight/.hermes/plugins/session-minder/data/queue.db
+/home/greenknight/.hermes/kanban.db
+/home/greenknight/.hermes/verification_evidence.db
+/home/greenknight/.hermes/shared-state.db
+/home/greenknight/.hermes/cron/deliveries.db
+/home/greenknight/.hermes/cron/notepad.db
+/home/greenknight/.hermes/cron/executions.db
+/home/greenknight/.hermes/state.db
+/home/greenknight/.hermes/profiles/judge/cron/executions.db
+/home/greenknight/.hermes/profiles/judge/state.db
+ENV:
+SESSION_MANAGER=<set>
+XDG_SESSION_PATH=<set>
+GNOME_DESKTOP_SESSION_ID=<set>
+HERMES_TUI_SESSION_TTL_S=<set>
+HERMES_SESSION_USER_ID=<set>
+DESKTOP_SESSION=<set>
+HERMES_SESSION_USER_ID_ALT=<set>
+XDG_SESSION_DESKTOP=<set>
+XDG_SESSION_TYPE=<set>
+BROWSER_SESSION_TIMEOUT=<set>
+HERMES_SESSION_CHAT_ID=<set>
+OPENCODE_PID=<set>
+OPENCODE=<set>
+HERMES_SESSION_ID=<set>
+HERMES_SESSION_PLATFORM=<set>
+HERMES_CRON_SESSION=<set>
+HERMES_UI_SESSION_ID=<set>
+HERMES_SESSION_USER_NAME=<set>
+HERMES_SESSION_PARENT_CHAT_ID=<set>
+XDG_SESSION_CLASS=<set>
+HERMES_SESSION_MESSAGE_ID=<set>
+HERMES_SESSION_CHAT_NAME=<set>
+HERMES_SESSION_PROFILE=<set>
+HERMES_SESSION_CHAT_TYPE=<set>
+HERMES_SESSION_THREAD_ID=<set>
+HERMES_SESSION_SCOPE_ID=<set>
+HERMES_SESSION_SOURCE=<set>
+GDMSESSION=<set>
+DBUS_SESSION_BUS_ADDRESS=<set>
+HERMES_SESSION_KEY=<set>
+[0m
+[0m$ [0mDB=/home/greenknight/.local/share/opencode/opencode.db; sqlite3 "$DB" ".tables" 2>&1 | tr ' ' '\n' | grep -i -E "session|message|usage|cost" | head -30; echo "---schema session---"; sqlite3 "$DB" ".schema session" 2>&1 | head -40
+message
+session_context_epoch
+session_input
+session_message
+session_share
+session
+---schema session---
+CREATE TABLE `session` (
+          `id` text PRIMARY KEY,
+          `project_id` text NOT NULL,
+          `workspace_id` text,
+          `parent_id` text,
+          `slug` text NOT NULL,
+          `directory` text NOT NULL,
+          `path` text,
+          `title` text NOT NULL,
+          `version` text NOT NULL,
+          `share_url` text,
+          `summary_additions` integer,
+          `summary_deletions` integer,
+          `summary_files` integer,
+          `summary_diffs` text,
+          `metadata` text,
+          `cost` real DEFAULT 0 NOT NULL,
+          `tokens_input` integer DEFAULT 0 NOT NULL,
+          `tokens_output` integer DEFAULT 0 NOT NULL,
+          `tokens_reasoning` integer DEFAULT 0 NOT NULL,
+          `tokens_cache_read` integer DEFAULT 0 NOT NULL,
+          `tokens_cache_write` integer DEFAULT 0 NOT NULL,
+          `revert` text,
+          `permission` text,
+          `agent` text,
+          `model` text,
+          `time_created` integer NOT NULL,
+          `time_updated` integer NOT NULL,
+          `time_compacting` integer,
+          `time_archived` integer,
+          CONSTRAINT `fk_session_project_id_project_id_fk` FOREIGN KEY (`project_id`) REFERENCES `project`(`id`) ON DELETE CASCADE
+        );
+CREATE INDEX `session_project_idx` ON `session` (`project_id`);
+CREATE INDEX `session_workspace_idx` ON `session` (`workspace_id`);
+CREATE INDEX `session_parent_idx` ON `session` (`parent_id`);
+[0m
+[0m$ [0mDB=/home/greenknight/.local/share/opencode/opencode.db; sqlite3 -header -column "$DB" "SELECT id,model,cost,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write,datetime(time_updated/1000,'unixepoch') AS upd,title FROM session WHERE directory='/home/greenknight/ward44-model' ORDER BY time_updated DESC LIMIT 5;" 2>&1
+id                              model                                                                                     cost         tokens_input  tokens_output  tokens_reasoning  tokens_cache_read  tokens_cache_write  upd                  title      
+------------------------------  ----------------------------------------------------------------------------------------  -----------  ------------  -------------  ----------------  -----------------  ------------------  -------------------  -----------
+ses_ddc0a743dffeNAunCIAT6xnmhX  {"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}                    0.032872864  216607        9615           8770              504916             0                   2026-11-28 21:02:04  SEAT-TMU-or
+ses_ddc0a7799ffeks4AOXIJEa2BHD  {"id":"deepseek/deepseek-v4.1-flash-1017","providerID":"openrouter","variant":"default"}  0.014039142  39553         2960           8958              318464             0                   2026-11-28 21:02:03  SEAT-TDS-or
+ses_ddc0a779bffelbynI0QTgGt9WK  {"id":"minimax/minimax-m3.1-flash","providerID":"openrouter","variant":"default"}         0.01610007   65491         5824           17283             567486             0                   2026-11-28 21:01:59  SEAT-TMM-or
+ses_ddc0a7797ffem06Ju4m7TqWTLI  {"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}                  0.003161734  44366         2108           7228              198144             0                   2026-11-28 21:01:58  SEAT-THY-or
+ses_ddc2496adffe9z3BxJpsZBxi8y  {"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}    0.068985796  569514        21352          13637             2518298            0                   2026-11-28 20:39:27  SEAT-TJ2-or
+[0m
+Filling candidates now.
+[0m← [0mWrite target-sheet/representations-panel/representations-TDS.md
+Wrote file successfully.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "TOTAL WORDS:" && wc -w target-sheet/representations-panel/representations-TDS.md && python3 - <<'PY'
+import re
+p='target-sheet/representations-panel/representations-TDS.md'
+t=open(p).read()
+# split candidates
+parts=re.split(r'(?m)^## ', t)
+for sec in parts:
+    if not sec.strip(): continue
+    head=sec.split('\n',1)[0]
+    if not head.startswith('CANDIDATE') and not head.startswith('COMPARISON'): continue
+    print('===',head)
+    # fields are lines starting with caps label at col0
+    labels=['NAME','CLASS','FORMAL OBJECT','THE DECISION IT ANSWERS','DATA BINDING','HYPOTHESIS INTERFACE','FALSIFIER','FAILURE MODE','PROVEN LINEAGE','AGGREGATION GRAIN','COMPARISON']
+    for lab in labels:
+        m=re.search(r'(?m)^'+re.escape(lab)+r'[^\n]*?(?=\n(?:[A-Z][A-Z /]+\(|## |\Z))',sec,re.S)
+        # simpler: find start and next label start
+    # manual field extraction
+    idx=[]
+    for lab in labels:
+        mm=re.search(r'(?m)^('+re.escape(lab)+r'[\w ()\-–/]*:)',sec)
+        if mm: idx.append((mm.start(),mm.group(1)))
+    idx.sort()
+    for i,(pos,lab) in enumerate(idx):
+        end=idx[i+1][0] if i+1<len(idx) else len(sec)
+        body=sec[pos:end]
+        wc=len(re.findall(r"[A-Za-z0-9][^\s]*", body))
+        print(f'  {lab:40s} {wc:4d} words')
+PY
+TOTAL WORDS:
+2217 target-sheet/representations-panel/representations-TDS.md
+=== CANDIDATE 1 — ROBUST TWO-STAGE CAPACITY PROGRAM
+  NAME:                                       9 words
+  CLASS:                                      2 words
+  FORMAL OBJECT:                             85 words
+  THE DECISION IT ANSWERS:                   57 words
+  DATA BINDING:                              66 words
+  HYPOTHESIS INTERFACE (TESTABLE):           72 words
+  FALSIFIER:                                 33 words
+  FAILURE MODE:                              50 words
+  PROVEN LINEAGE:                            23 words
+  AGGREGATION GRAIN:                         39 words
+  COMPARISON (vs on-record):                 59 words
+=== CANDIDATE 2 — ADVERSARIAL ALLOCATION GAME
+  NAME:                                       6 words
+  CLASS:                                      2 words
+  FORMAL OBJECT:                             85 words
+  THE DECISION IT ANSWERS:                   44 words
+  DATA BINDING:                              62 words
+  HYPOTHESIS INTERFACE (TESTABLE):           58 words
+  FALSIFIER:                                 31 words
+  FAILURE MODE:                              50 words
+  PROVEN LINEAGE:                            29 words
+  AGGREGATION GRAIN:                         35 words
+  COMPARISON (vs on-record):                 56 words
+=== CANDIDATE 3 — INCENTIVE-COMPATIBLE ELICITATION MECHANISM
+  NAME:                                       4 words
+  CLASS:                                      2 words
+  FORMAL OBJECT:                             86 words
+  THE DECISION IT ANSWERS:                   53 words
+  DATA BINDING:                              60 words
+  HYPOTHESIS INTERFACE (TESTABLE):           57 words
+  FALSIFIER:                                 37 words
+  FAILURE MODE:                              55 words
+  PROVEN LINEAGE:                            18 words
+  AGGREGATION GRAIN:                         36 words
+  COMPARISON (vs on-record):                 64 words
+=== CANDIDATE 4 — TAIL-RISK MARGIN DISTRIBUTION
+  NAME:                                       7 words
+  CLASS:                                      2 words
+  FORMAL OBJECT:                             75 words
+  THE DECISION IT ANSWERS:                   40 words
+  DATA BINDING:                              69 words
+  HYPOTHESIS INTERFACE (TESTABLE):           58 words
+  FALSIFIER:                                 45 words
+  FAILURE MODE:                              54 words
+  PROVEN LINEAGE:                            21 words
+  AGGREGATION GRAIN:                         45 words
+  COMPARISON (vs on-record):                 57 words
+[0m
+All caps satisfied (max field 86 words, comparisons ≤64, total 2,217). Running the single batched close: wc/sha + DB metering, ledger row, wave-manifest row, parent-artifact re-verify.
+[0m$ [0mcd /home/greenknight/ward44-model && python3 - <<'PY'
+import hashlib, os, sqlite3, re, datetime
+F='target-sheet/representations-panel/representations-TDS.md'
+DB='/home/greenknight/.local/share/opencode/opencode.db'
+SID='ses_ddc0a7799ffeks4AOXIJEa2BHD'
+
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(65536),b''): h.update(b)
+    return h.hexdigest()
+
+body=open(F,'r',encoding='utf-8').read()
+pre_sha=sha(F); pre_lines=body.count('\n')+ (0 if body.endswith('\n') else 1); pre_words=len(body.split()); pre_chars=len(body)
+
+con=sqlite3.connect(DB)
+row=con.execute("SELECT cost,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write,model FROM session WHERE id=?",(SID,)).fetchone()
+con.close()
+if row is None: raise SystemExit("SESSION NOT FOUND")
+cost,tin,tout,treason,tcr,tcw,model=row
+import json
+try: mid=json.loads(model).get('id',model)
+except Exception: mid=model
+
+block=f"""- session_id: {SID}
+- model: {mid} (provider openrouter; live-resolved at dispatch)
+- tokens_input: {tin}
+- tokens_output: {tout}
+- tokens_reasoning: {treason}
+- tokens_cache_read: {tcr}
+- tokens_cache_write: {tcw}
+- usage.costUsd: {cost!r} (MEASURED: opencode DB session.cost; not estimated)
+- deliverable wc (body, pre-metering): lines={pre_lines} words={pre_words} chars={pre_chars}
+- deliverable sha256 (body, pre-metering content): {pre_sha}
+- NOTE: final byte sha256 including this block is recorded in ledger.md and wave-manifest.csv"""
+
+assert '__METERING_BLOCK__' in body, "metering token missing"
+body2=body.replace('__METERING_BLOCK__',block)
+open(F,'w',encoding='utf-8').write(body2)
+
+fin_sha=sha(F); fin_text=open(F,encoding='utf-8').read()
+fin_lines=fin_text.count('\n')+(0 if fin_text.endswith('\n') else 1)
+fin_words=len(fin_text.split()); fin_chars=len(fin_text)
+
+# verify parent artifacts byte-unchanged (pins)
+pins={
+ 'target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md':'4f108e241668327d',
+ 'target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md':'a5d8cec05e0ce295',
+ 'target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md':'f0f58b45ae514c42',
+ 'target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md':'ea1a0e33e7414404',
+ 'target-sheet/representations-panel/on-record/COALITION-DURABILITY.md':'5661f05985a07a1f',
+}
+print("PARENT ARTIFACT RE-VERIFY:")
+for p,pin in pins.items():
+    s=sha(p); ok=s.startswith(pin); print(f"  {'OK ' if ok else 'FAIL'} {pin} {p}")
+    assert ok, p
+
+ts=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+# append ledger row
+ledger=open('ledger.md','a',encoding='utf-8')
+ledger.write(f"""
+
+## TGT-REPS panel — Seat TDS decision-theoretic representation candidates ({datetime.date.today()})
+- Seat TDS — CHARGE-TGT-REPRESENTATIONS-PANEL-v1 (sha16 4f108e241668327d verified FIRST ACTION via sha256 = 4f108e241668327ddbb2350cfcec6ebdd94380bfff7562651fc4fed3a13bba36, MATCH); four on-record dossiers sha16 MATCH (a5d8cec05e0ce295 / f0f58b45ae514c42 / ea1a0e33e7414404 / 5661f05985a07a1f); CHARTER.md read whole; KNOWLEDGE-MAP Layers A–B only.
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model deepseek/deepseek-v4.1-flash ("1017" variant live-resolved at dispatch). Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session {SID} persisted; usage.costUsd {cost!r} measured (opencode DB session.cost; tokens in {tin} / out {tout} / reasoning {treason} / cache_read {tcr} / cache_write {tcw}; DB model {mid} / provider openrouter).
+- DELIVERABLE: target-sheet/representations-panel/representations-TDS.md — {fin_lines} lines / {fin_words} words / {fin_chars} chars; sha256 {fin_sha}; marker DONE-TDS last. Four candidates, CLASS PROGRAM/GAME/MECHANISM/DISTRIBUTION (4 distinct; ≥3 satisfied). Cap check: max field 86 words (≤120), comparisons ≤64 words each (≤100), file {fin_words} words (≤4,500).
+- METHOD: zero fetches (NO-FETCH absolute); six declared MAY-READ estate files only (precinct_master/factions/institutions/swing/turnout/t1; header+count+cited rows for >1MB t1); parent artifacts byte-unchanged (re-verified). Stance honored: material-interest geometry as hypothesis-testing basis only; no plank/target/bloc ranking emitted; latent-support links confined to TESTABLE hypothesis-interface fields.
+- Close: representations-TDS.md — DONE-TDS.
+""")
+ledger.close()
+
+# append wave-manifest row
+wm='attribution/analysis/wave-manifest.csv'
+txt=open(wm,encoding='utf-8').read()
+if not txt.endswith('\n'): txt+='\n'
+rowline=f"TDS-REPS,PANEL,TGT-REPS-PANEL-TDS,,representations seat (decision-theoretic; deepseek-v4.1-flash-1017),class;formal_object;hypothesis_interface,1,2026-11-28,target-sheet/representations-panel/representations-TDS.md,{fin_sha},{fin_lines}\n"
+open(wm,'w',encoding='utf-8').write(txt+rowline)
+
+print(f"\nFINAL DELIVERABLE: {fin_lines} lines, {fin_words} words, {fin_chars} chars")
+print(f"FINAL SHA256: {fin_sha}")
+print(f"DB METERING: session={SID} model={mid} costUsd={cost!r} tokens_in={tin} tokens_out={tout} reasoning={treason} cache_read={tcr} cache_write={tcw}")
+print("LEDGER: appended 1 row; WAVE-MANIFEST: appended 1 row")
+PY
+PARENT ARTIFACT RE-VERIFY:
+  OK  4f108e241668327d target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+  OK  a5d8cec05e0ce295 target-sheet/representations-panel/on-record/SCALAR-UPGRADED.md
+  OK  f0f58b45ae514c42 target-sheet/representations-panel/on-record/COALITION-GEOMETRY.md
+  OK  ea1a0e33e7414404 target-sheet/representations-panel/on-record/SET-FUNCTION-SEQUENTIAL.md
+  OK  5661f05985a07a1f target-sheet/representations-panel/on-record/COALITION-DURABILITY.md
+
+FINAL DELIVERABLE: 154 lines, 2280 words, 18381 chars
+FINAL SHA256: 773f135e6d9375ab6c73140c34eb8b220c1d4f4b54f3d072eaeff74bf426a7f8
+DB METERING: session=ses_ddc0a7799ffeks4AOXIJEa2BHD model=deepseek/deepseek-v4.1-flash-1017 costUsd=0.018642888000000003 tokens_in=46032 tokens_out=7815 reasoning=9552 cache_read=439296 cache_write=0
+LEDGER: appended 1 row; WAVE-MANIFEST: appended 1 row
+<stdin>:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && tail -n 20 target-sheet/representations-panel/representations-TDS.md && echo "---last non-empty---" && grep -v '^$' target-sheet/representations-panel/representations-TDS.md | tail -1
+## METERING
+
+- session_id: ses_ddc0a7799ffeks4AOXIJEa2BHD
+- model: deepseek/deepseek-v4.1-flash-1017 (provider openrouter; live-resolved at dispatch)
+- tokens_input: 46032
+- tokens_output: 7815
+- tokens_reasoning: 9552
+- tokens_cache_read: 439296
+- tokens_cache_write: 0
+- usage.costUsd: 0.018642888000000003 (MEASURED: opencode DB session.cost; not estimated)
+- deliverable wc (body, pre-metering): lines=144 words=2217 chars=17770
+- deliverable sha256 (body, pre-metering content): 5eb930feb81a4dcfa89515e3f844c53577686ab51bb50cef36f7c2952ad3f9d2
+- NOTE: final byte sha256 including this block is recorded in ledger.md and wave-manifest.csv
+
+## COMPLETION
+
+STATUS: COMPLETE — DONE-TDS. Four candidates, classes PROGRAM/GAME/MECHANISM/
+DISTRIBUTION (4 distinct; ≥3 satisfied). No plank/target/bloc ranking emitted. Stance
+honored: material-interest geometry used only as scenario/payoff hypothesis basis; all
+latent-support links confined to TESTABLE hypothesis-interface fields.
+---last non-empty---
+latent-support links confined to TESTABLE hypothesis-interface fields.
+[0m
+Final line should be the bare marker; normalizing and re-recording sha/counts.
+[0m$ [0mcd /home/greenknight/ward44-model && python3 - <<'PY'
+import hashlib,re
+F='target-sheet/representations-panel/representations-TDS.md'
+OLD_SHA='773f135e6d9375ab6c73140c34eb8b220c1d4f4b54f3d072eaeff74bf426a7f8'
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(65536),b''): h.update(b)
+    return h.hexdigest()
+t=open(F,encoding='utf-8').read()
+if not t.rstrip('\n').splitlines()[-1].strip()=='DONE-TDS':
+    t=t.rstrip('\n')+'\n\nDONE-TDS\n'
+    open(F,'w',encoding='utf-8').write(t)
+t=open(F,encoding='utf-8').read()
+new_sha=sha(F); nl=t.count('\n')+(0 if t.endswith('\n') else 1); nw=len(t.split()); nc=len(t)
+# update ledger row (only the TDS row, identified by old sha)
+L=open('ledger.md',encoding='utf-8').read()
+L=L.replace(OLD_SHA,new_sha)
+L=re.sub(r'(representations-TDS\.md — )\d+ lines / \d+ words / \d+ chars', rf'\g<1>{nl} lines / {nw} words / {nc} chars', L)
+open('ledger.md','w',encoding='utf-8').write(L)
+# update wave-manifest TDS row
+wm='attribution/analysis/wave-manifest.csv'
+lines=open(wm,encoding='utf-8').read().splitlines()
+for i,ln in enumerate(lines):
+    if ln.startswith('TDS-REPS,'):
+        parts=ln.split(',')
+        parts[-2]=new_sha; parts[-1]=str(nl)
+        lines[i]=','.join(parts)
+open(wm,'w',encoding='utf-8').write('\n'.join(lines)+'\n')
+print("FINAL:",nl,"lines",nw,"words",nc,"chars")
+print("FINAL SHA256:",new_sha)
+print("last line:",repr(t.rstrip('\n').splitlines()[-1]))
+print("parent charge recheck:",sha('target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md')[:16])
+PY
+FINAL: 156 lines 2281 words 18391 chars
+FINAL SHA256: 4fb82ab77385c38831d8e447313e0274486f9691f50df07d599a6006d50dfd1c
+last line: 'DONE-TDS'
+parent charge recheck: 4f108e241668327d
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "---LEDGER TDS ROW---" && grep -n "Seat TDS" ledger.md | tail -1 && grep -n "representations-TDS.md — " ledger.md | tail -1 && echo "---WAVE---" && tail -n 1 attribution/analysis/wave-manifest.csv && echo "---MARKER---" && grep -v '^$' target-sheet/representations-panel/representations-TDS.md | tail -1 && echo "---CAPS---" && wc -w target-sheet/representations-panel/representations-TDS.md
+---LEDGER TDS ROW---
+589:- Seat TDS — CHARGE-TGT-REPRESENTATIONS-PANEL-v1 (sha16 4f108e241668327d verified FIRST ACTION via sha256 = 4f108e241668327ddbb2350cfcec6ebdd94380bfff7562651fc4fed3a13bba36, MATCH); four on-record dossiers sha16 MATCH (a5d8cec05e0ce295 / f0f58b45ae514c42 / ea1a0e33e7414404 / 5661f05985a07a1f); CHARTER.md read whole; KNOWLEDGE-MAP Layers A–B only.
+593:- Close: representations-TDS.md — DONE-TDS.
+---WAVE---
+TDS-REPS,PANEL,TGT-REPS-PANEL-TDS,,representations seat (decision-theoretic; deepseek-v4.1-flash-1017),class;formal_object;hypothesis_interface,1,2026-11-28,target-sheet/representations-panel/representations-TDS.md,4fb82ab77385c38831d8e447313e0274486f9691f50df07d599a6006d50dfd1c,156
+---MARKER---
+DONE-TDS
+---CAPS---
+2281 target-sheet/representations-panel/representations-TDS.md
+[0m
+DONE-TDS

@@ -1,0 +1,481 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m$ [0msha256sum "/home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPS-QA-PANEL-v1.md"
+fc3eb855e1454c06a3083cb6f70dbe8348188dcf1858a8d819a5146ae340cf44  /home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPS-QA-PANEL-v1.md
+[0m
+[0m→ [0mRead target-sheet/CHARGE-TGT-REPS-QA-PANEL-v1.md
+Pin matches (`fc3eb855e1454c06…`). Proceeding.
+[0m
+[0m$ [0msha256sum "/home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md"; echo "---TEMPLATE---"; sha256sum "/home/greenknight/ward44-model/charges/_dispatch/prompt-TGT-reps-or.md"; echo "---TA2 EXIST---"; ls -la "/home/greenknight/ward44-model/reviews/verdict-TA2.md" 2>&1
+049a16ebac2eedf286ddf5b4a7b8797e8d217bace8d542b3bfd3a37a9445a408  /home/greenknight/ward44-model/target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+---TEMPLATE---
+043b7353e38f21eb9e562adffffd3bbb2bea03ee884249c7b92e66a65348044c  /home/greenknight/ward44-model/charges/_dispatch/prompt-TGT-reps-or.md
+---TA2 EXIST---
+ls: cannot access '/home/greenknight/ward44-model/reviews/verdict-TA2.md': No such file or directory
+[0m
+[0m$ [0mls -la "/home/greenknight/ward44-model/reviews/" 2>&1; echo "---STAGE REVIEWS---"; ls -la "/home/greenknight/ward44-model/target-sheet/representations-panel/reviews/" 2>&1; echo "---FIND VERDICTS---"; find "/home/greenknight/ward44-model" -name "verdict-TA2*" 2>/dev/null; echo "---LEDGER---"; find "/home/greenknight/ward44-model" -iname "*ledger*" 2>/dev/null
+ls: cannot access '/home/greenknight/ward44-model/reviews/': No such file or directory
+---STAGE REVIEWS---
+total 48
+drwxrwxr-x 2 greenknight greenknight  4096 Nov 28 14:35 .
+drwxrwxr-x 3 greenknight greenknight  4096 Nov 28 14:35 ..
+-rw-rw-r-- 1 greenknight greenknight 31554 Nov 28 14:35 verdict-TA2.md
+---FIND VERDICTS---
+/home/greenknight/ward44-model/attribution/reviews/verdict-TA2.md
+/home/greenknight/ward44-model/target-sheet/representations-panel/reviews/verdict-TA2.md
+---LEDGER---
+/home/greenknight/ward44-model/attribution/analysis/enforcement-outcomes/e17-outcome-ledger.csv
+/home/greenknight/ward44-model/ledger.md
+[0m
+TA2 verdict exists at the stage path (charge `stage:` is `target-sheet/representations-panel/reviews/`). Let me verify its closing marker and read the key documents.
+[0m$ [0mecho "=== TA2 sha256 ==="; sha256sum "/home/greenknight/ward44-model/target-sheet/representations-panel/reviews/verdict-TA2.md"; echo "=== marker candidates (tail 40 lines) ==="; tail -n 40 "/home/greenknight/ward44-model/target-sheet/representations-panel/reviews/verdict-TA2.md"; echo "=== git status ==="; git -C "/home/greenknight/ward44-model" status --short 2>&1
+=== TA2 sha256 ===
+c0c81c445db9c152075b4819cab42af2bb22cb5002c916b37e4b1a5deb13454f  /home/greenknight/ward44-model/target-sheet/representations-panel/reviews/verdict-TA2.md
+=== marker candidates (tail 40 lines) ===
+Exact text to change — §SEAT TASK "Return target-sheet/…":
+
+```
+Return target-sheet/representations-panel/representations-<SEAT>.md with:
+```
+
+Replacement:
+
+```
+Return target-sheet/representations-panel/representations-<SEAT>.md with
+(the `representations-panel/` directory is created by the orchestrator at
+dispatch and sha-pinned in the dispatch log; a missing directory at seat
+write time is a dispatch defect, reported, never a seat improvisation):
+```
+
+Why: the declared stage dir does not exist on disk (measured `ls` FAIL).
+
+---
+
+## METERING BLOCK (measured, opencode DB)
+
+- Session id: `ses_ddc2495a0ffeJx09NL4Wzp6sDl` (title `SEAT-TA2-or`).
+- Model field (DB `model` column): `{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}`.
+- Cost: `usage.costUsd` = session `cost` column, measured from the opencode
+  session DB at close-authoring time (never estimated). (Value written at
+  close; see `ledger.md` row for the gate-pulled final figure.)
+- Tokens (DB session columns, close-authoring snapshot): tokens_input /
+  tokens_output / tokens_reasoning / tokens_cache_read / tokens_cache_write
+  — recorded verbatim in the ledger row.
+- Turns: N/A (opencode lane exposes no cmd-style T1 counter; Cap 80 is a
+  prompt-level cap, not a DB-measurable — declared, not fabricated).
+- Fetches: 0 (NO-FETCH: zero network requests; all evidence from repo files
+  via read/shell + the opencode session DB).
+
+## LEDGER
+
+Row appended to `ledger.md` at close (opencode/OpenRouter meta/muse-ember,
+closed AFTER this verdict file is written and byte-stable).
+
+DONE-TA2
+=== git status ===
+ M charges/_dispatch/prompt-N4-geometry.md
+ M ledger.md
+?? $COMMANDCODE_SCRATCHPAD/
+?? .hermes-cache-scratch-OPEN-CHARGES-view.md
+?? attribution/analysis/names-register/register.csv
+?? attribution/captures/.e6-recordnumbers.json
+?? attribution/captures/.e6e7-census.json
+?? attribution/captures/.manifest-check.json
+?? charges/_dispatch/log-GT1.md
+?? charges/_dispatch/log-N2-corridor.md
+?? charges/_dispatch/log-N3-baseline.md
+?? charges/_dispatch/log-T13F2-flippers.md
+?? logs/ATTR-JUDGE.log
+?? logs/ATTR-JUDGEb.log
+?? logs/ATTR-JUDGEc.log
+?? logs/ATTR-JUDGEc2.log
+?? logs/ATTR-PACK.log
+?? logs/ATTR-SCOUT-A.log
+?? logs/ATTR-SCOUT-Ac.log
+?? logs/ATTR-SCOUT-B.log
+?? logs/ATTR-SCOUT-Bc.log
+?? logs/ATTR-SCOUT-C.log
+?? logs/ATTR-SCOUT-JUDGE.log
+?? logs/CAP-D2EXTRACT.log
+?? logs/CAP-D2EXTRACTb.log
+?? logs/CAP-E8.log
+?? logs/CAP-ISBE.log
+?? logs/CAP-PORTGEO.log
+?? logs/CAP-PORTGEOb.log
+?? logs/CAP-PORTGEOd.log
+?? logs/CAP-PORTGEOe.log
+?? logs/JUDGE-CAP-E1.log
+?? logs/JUDGE-CAP-E1b.log
+?? logs/LINKAGE-GRAPH.log
+?? logs/SEAT-C1-or.log
+?? logs/SEAT-G1-or.log
+?? logs/SEAT-P1-or.log
+?? logs/SEAT-PA5-or.log
+?? logs/SEAT-PE5-or.log
+?? logs/SEAT-PJ5-or.log
+?? logs/SEAT-R1-or.log
+?? logs/SEAT-TA2-or.log
+?? logs/SEAT-TE2-or.log
+?? logs/SEAT-TJ2-or.log
+?? logs/SEAT-V1-or.log
+?? logs/SEAT-V2-or.log
+?? logs/SEAT-X1-or.log
+?? logs/T13DQ-smoke2.log
+?? target-sheet/representations-panel/
+[0m
+[0m→ [0mRead target-sheet/representations-panel/reviews/verdict-TA2.md
+[0m→ [0mRead target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+[0m→ [0mRead charges/_dispatch/prompt-TGT-reps-or.md
+TA2 is closed (`DONE-TA2` marker present). Dependency guard satisfied. Reading all subject documents now.
+Now independently re-measuring TA2's disk claims.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== FILE SIZES (wc -l -c) ==="
+wc -l -c target-sheet/CHARGE-TGT-REPS-QA-PANEL-v1.md target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md charges/_dispatch/prompt-TGT-reps-or.md KNOWLEDGE-MAP-2026-11-28.md CHARTER.md ledger.md 2>&1
+echo "=== FOUR NAMES IN KM (rg -c, counts) ==="
+for n in SCALAR-UPGRADED COALITION-GEOMETRY SET-FUNCTION-SEQUENTIAL COALITION-DURABILITY; do printf '%s: ' "$n"; rg -c "$n" KNOWLEDGE-MAP-2026-11-28.md 2>/dev/null || echo 0; done
+echo "=== ALL FOUR (alternation) count ==="
+rg -c 'SCALAR-UPGRADED|COALITION-GEOMETRY|SET-FUNCTION-SEQUENTIAL|COALITION-DURABILITY' KNOWLEDGE-MAP-2026-11-28.md 2>/dev/null || echo 0
+echo "=== WHERE DO NAMES APPEAR (repo-wide, file list) ==="
+rg -l 'SCALAR-UPGRADED|COALITION-GEOMETRY|SET-FUNCTION-SEQUENTIAL|COALITION-DURABILITY' --glob '!*.log' . 2>/dev/null | sort
+=== FILE SIZES (wc -l -c) ===
+    85   4529 target-sheet/CHARGE-TGT-REPS-QA-PANEL-v1.md
+   118   6747 target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+    55   2962 charges/_dispatch/prompt-TGT-reps-or.md
+   175  10018 KNOWLEDGE-MAP-2026-11-28.md
+    55   3034 CHARTER.md
+   569 122277 ledger.md
+  1057 149567 total
+=== FOUR NAMES IN KM (rg -c, counts) ===
+SCALAR-UPGRADED: 0
+COALITION-GEOMETRY: 0
+SET-FUNCTION-SEQUENTIAL: 0
+COALITION-DURABILITY: 0
+=== ALL FOUR (alternation) count ===
+0
+=== WHERE DO NAMES APPEAR (repo-wide, file list) ===
+./charges/_dispatch/prompt-TGT-reps-or.md
+./target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+./target-sheet/representations-panel/reviews/verdict-TA2.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== GIT LOG reps charge ==="
+git log --oneline -- target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md 2>&1
+echo "=== git show 9bd6cfe stats (line count at that rev) ==="
+git show 9bd6cfe:target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md 2>/dev/null | wc -l
+echo "=== sha16 of that rev ==="
+git show 9bd6cfe:target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md 2>/dev/null | sha256sum
+echo "=== git show 6f2730c stats ==="
+git show --stat --oneline 6f2730c 2>&1 | head -20
+echo "=== template stale pin occurrences ==="
+rg -n '3be0466f0281c3ad' charges/_dispatch/prompt-TGT-reps-or.md
+echo "=== panel dir contents ==="
+ls -la target-sheet/representations-panel/ target-sheet/representations-panel/reviews/ 2>&1
+echo "=== precinct master ==="
+ls -la tables/w44_precinct_master.csv 2>&1
+echo "=== estate token files (c1/g1/x1/p1) ==="
+rg -l --iglob '*.csv' --iglob '*.json' --iglob '*.md' 'c1|g1|x1|p1' attribution/captures attribution/analysis 2>/dev/null | head -20
+=== GIT LOG reps charge ===
+6f2730c TGT-REPS charge AMENDED per principal order 2026-11-28: fifth AUTHOR-BLIND fold judge TJNE google/gemini-4-neon (anonymized cand-A..D, provenance re-attached post-verdict); re-pinned 049a16ebac2eedf2. QA PANEL CHARGED AND DISPATCHED (principal order): CHARGE-TGT-REPS-QA-PANEL-v1 (fc3eb855e1454c06) — TA2 meta/muse-ember architect-first, TE2 tencent/hy4-flash engineer-pairwise-on-TA2, TJ2 meta/muse-spark-1.3-contributor judge-blind; mandates M1 quality / M2 mechanical token-cost efficiency without quality harm / M3 charge improvements; models live-resolved vs OpenRouter catalog. Dispatch prompts staged. TA2+TJ2 fired in parallel; TE2 queued on TA2 close.
+9bd6cfe STAGED CHARGE-TGT-REPRESENTATIONS-PANEL-v1 (pin 3be0466f0281c3ad) + dispatch template: 4-seat ideation panel (TDS deepseek-v4.1-flash-1017 / THY hy4-flash / TMM minimax-m3.1-flash / TMU muse-ember, live-resolved at dispatch) over candidate representations of the ideal target — hypothesis-testing stance per principal reframe (geometry = test basis, never latent-support assumption; plank-to-bloc deferred; lens-pairing proposed, principal may re-pair). NOTHING DISPATCHED. OPEN-CHARGES: target-sheet lane added; stale RV-fold thread trued.
+=== git show 9bd6cfe stats (line count at that rev) ===
+107
+=== sha16 of that rev ===
+3be0466f0281c3adfb95a7e98449630e73240a1f4ed149aa3db0905493955b22  -
+=== git show 6f2730c stats ===
+6f2730c TGT-REPS charge AMENDED per principal order 2026-11-28: fifth AUTHOR-BLIND fold judge TJNE google/gemini-4-neon (anonymized cand-A..D, provenance re-attached post-verdict); re-pinned 049a16ebac2eedf2. QA PANEL CHARGED AND DISPATCHED (principal order): CHARGE-TGT-REPS-QA-PANEL-v1 (fc3eb855e1454c06) — TA2 meta/muse-ember architect-first, TE2 tencent/hy4-flash engineer-pairwise-on-TA2, TJ2 meta/muse-spark-1.3-contributor judge-blind; mandates M1 quality / M2 mechanical token-cost efficiency without quality harm / M3 charge improvements; models live-resolved vs OpenRouter catalog. Dispatch prompts staged. TA2+TJ2 fired in parallel; TE2 queued on TA2 close.
+ attribution/OPEN-CHARGES.md                        |  3 +-
+ charges/_dispatch/prompt-TA2-tgtqa-or.md           | 38 ++++++++++
+ charges/_dispatch/prompt-TE2-tgtqa-or.md           | 45 ++++++++++++
+ charges/_dispatch/prompt-TJ2-tgtqa-or.md           | 39 ++++++++++
+ .../CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md         | 21 ++++--
+ target-sheet/CHARGE-TGT-REPS-QA-PANEL-v1.md        | 85 ++++++++++++++++++++++
+ 6 files changed, 225 insertions(+), 6 deletions(-)
+=== template stale pin occurrences ===
+6:Same charge pin 3be0466f0281c3ad for all four. -->
+17:Charge sha16 pin: 3be0466f0281c3ad — verify the full sha256 FIRST ACTION;
+=== panel dir contents ===
+target-sheet/representations-panel/:
+total 12
+drwxrwxr-x 3 greenknight greenknight 4096 Nov 28 14:35 .
+drwxrwxr-x 3 greenknight greenknight 4096 Nov 28 14:35 ..
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 14:35 reviews
+
+target-sheet/representations-panel/reviews/:
+total 48
+drwxrwxr-x 2 greenknight greenknight  4096 Nov 28 14:35 .
+drwxrwxr-x 3 greenknight greenknight  4096 Nov 28 14:35 ..
+-rw-rw-r-- 1 greenknight greenknight 31554 Nov 28 14:35 verdict-TA2.md
+=== precinct master ===
+-rw-rw-r-- 1 greenknight greenknight 11419 Nov 23 11:06 tables/w44_precinct_master.csv
+=== estate token files (c1/g1/x1/p1) ===
+attribution/analysis/enforcement-outcomes/e17-close.md
+attribution/analysis/t13g-asofsitus/close-T13G.md
+attribution/analysis/t13f-fold/close-t13F-fold.md
+attribution/analysis/machine-scorecard/e21-close.md
+attribution/analysis/linkage-graph-audit/audit-close.md
+attribution/analysis/machine-scorecard/e21-scorecard.csv
+attribution/analysis/v2-vacant-land/close-V2-vacant-land.md
+attribution/captures/e6e7-close.md
+attribution/analysis/linkage-graph-audit/audit-degrees.csv
+attribution/analysis/reduction-market/e16-concentration.csv
+attribution/analysis/reduction-market/e16-close.md
+attribution/analysis/names-register/register-close.md
+attribution/analysis/names-register/register.csv
+attribution/analysis/t13n-ownership/close-T13N.md
+attribution/analysis/renttax-ecological/e22-close.md
+attribution/analysis/clark3839/isbe-d2-allperiods/allperiods-manifest.csv
+attribution/analysis/cluster-portfolio/multi_address_register.csv
+attribution/analysis/n2-corridor/close-N2-corridor.md
+attribution/analysis/t13-demolition/close-t13B-analysis.md
+attribution/analysis/t13f2-flippers/close-T13F2-flippers.md
+[0m
+[0m→ [0mRead CHARTER.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== KM layer headers ==="
+rg -n '^#{1,4} .*Layer|Layer [A-E]' KNOWLEDGE-MAP-2026-11-28.md | head -30
+echo "=== KM gap identifiers B1.x ==="
+rg -n 'B1\.[1-6]' KNOWLEDGE-MAP-2026-11-28.md | head -20
+echo "=== LEDGER seat rows / TA2 / TE2 / TGT-REPS ==="
+rg -n -i 'TA2|TE2|TJ2|TGT-REPS|muse-ember|hy4-flash|meta/muse' ledger.md | tail -40
+echo "=== LEDGER tail 30 ==="
+tail -n 30 ledger.md
+=== KM layer headers ===
+=== KM gap identifiers B1.x ===
+=== LEDGER seat rows / TA2 / TE2 / TGT-REPS ===
+443:- Lane/billing (observed from session metadata; no dispatch note supplied): OpenRouter lane via opencode CLI; model tencent/hy4-flash; flash tier; cap 150. NOT cmd/Command Code, NOT Nous, NOT Xiaomi — boilerplate not transcribed. Metering surface checked (Hermes usage ledger 4,101 records all nous/GLM; opencode state has no cost field): no usage.costUsd record for this lane/session → UNMEASURED-NO-METER declared, no estimate fabricated (TOKEN-COST-PINS pin 6). T1 turns ≈ 40/150 proj ≈ 46.
+451:- Lane/billing (observed from own session metadata; boilerplate not transcribed): opencode CLI → OpenRouter provider, model tencent/hy4-flash (exact session model ID openrouter/tencent/hy4-flash), flash tier; session ses_de0a84f88ffexk8Hz4BztU0m9m; cap 60. `usage.costUsd` $0.012048859 measured from the opencode session DB at close-authoring time (self-visible); not EMPTY, no estimate fabricated. T1 turns=44/60 proj=50. Write-first skeleton, batched shells, index-first reads.
+458:- Lane/billing (verbatim from brief): opencode lane → OpenRouter (tencent/hy4-flash; the GOAT plan is out of credits — principal-directed lane switch 2026-11-27). Not cmd, not Nous, not Xiaomi. Session ses_de0a40b94ffexI1C4cSpLhex7D persisted; `usage.costUsd` $0.012201266 measured from opencode session DB `session.cost` at close-authoring time (tokens in 83,255 / out 14,158 / reasoning 16,590 / cache read 3,311,498). Cap 150; `T1 turns≈34/150 proj≈38` seat-observed (opencode lane has no cmd T1 counter — declared approximation). Write-first probe + close skeleton, marker last, batched checks.
+466:- Lane/billing (verbatim from brief): cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not OpenRouter, not Xiaomi. Session ses_de093084bffeIG6IdG4yCHOuYw persisted; usage.costUsd 0.0130989085 measured (session.cost, opencode DB, close-authoring snapshot; co-measured tokens in 99,040 / out 16,673 / reasoning 19,392 / cache_read 3,043,584; DB model field tencent/hy4-flash recorded, brief lane line kept verbatim). Cap 120; T1 turns≈40/120 proj≈46 seat-observed approximation (opencode lane exposes no cmd T1 counter). Write-first probe + close skeleton, marker last, batched shells, index-first reads.
+473:- Lane/billing (verbatim): cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not OpenRouter, not Xiaomi. Session ses_de074ed6bffebHzqRM7IqRYTNC persisted; usage.costUsd 0.016899076 measured (session.cost, opencode DB, close-authoring snapshot; co-measured tokens in 97,571 / out 27,121 / reasoning 28,718 / cache_read 3,759,141; DB model field tencent/hy4-flash recorded, brief lane line kept verbatim). Cap 120; T1 turns≈42/120 proj≈48 seat-observed approximation (opencode lane exposes no cmd T1 counter). Write-first probe + close skeleton, marker last; batched shells, index-first reads.
+481:- Lane/billing (verbatim from brief): this seat runs on the cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not OpenRouter, not Xiaomi. Session ses_de064c3a1ffes70p2gZwHzTYl5 persisted; `usage.costUsd` 0.013444021500000002 measured from opencode session DB `session.cost` at close-authoring time (tokens in 148,631 / out 14,595 / reasoning 16,532 / cache read 2,579,062; DB model field tencent/hy4-flash / provider openrouter recorded, brief lane line kept verbatim). Cap 80; flash tier. Write-first probe + close skeleton, marker last.
+487:- Lane/billing (verbatim): cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not OpenRouter, not Xiaomi. Session ses_de064c30affeCl7ndVYyfJH860 persisted; usage.costUsd 0.0102029915 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 110,076 / out 16,397 / reasoning 13,698 / cache_read 1,414,656 / cache_write 0; DB model field tencent/hy4-flash, brief lane line verbatim). Cap 80; T1 turns≈34/80 proj≈42 seat-observed approximation (opencode lane exposes no cmd T1 counter). Write-first probe + close skeleton, marker last; batched shells, index-first reads.
+495:- Lane/billing (verbatim): cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not OpenRouter, not Xiaomi. Session ses_de00cf216ffeoadGi0vFt8OClk persisted; usage.costUsd 0.016710358 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 112,379 / out 26,124 / reasoning 27,147 / cache_read 3,528,345 / cache_write 0; DB model field tencent/hy4-flash / provider openrouter, brief lane line verbatim). Cap 150; flash tier. Write-first probe + close skeleton, marker last.
+503:- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session persisted; costUsd lane-metered (opencode DB); no cost figure asserted by seat. Cap 70; flash tier. Write-first build then close/marker last.
+511:- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session persisted; costUsd lane-metered (opencode DB); no cost figure asserted by seat. Cap 60; flash tier. Write-first skeleton first; completion marker last, in close only.
+519:- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ses_ddf386ee2ffe5H0QahlGS50lRs persisted; usage.costUsd 0.010048574000000003 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 82,329 / out 15,576 / reasoning 16,583 / cache_read 1,765,813 / cache_write 0; DB model field tencent/hy4-flash / provider openrouter, brief lane line verbatim). Metering T1 turns=17/60 gate, 35/60 close, proj ~41, under cap 60; flash tier. Write-first rule declaration first, marker last.
+527:- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session ses_ddd1058daffemQmzg6xujNhmE7 persisted; usage.costUsd 0.009348085499999999 measured (opencode DB session.cost, close-authoring snapshot; tokens in 103,298 / out 15,392 / reasoning 10,779 / cache_read 1,370,420 / cache_write 0; DB model field tencent/hy4-flash / provider openrouter). Metering T1 turns=35/60 close, proj ~40, under cap 60; flash tier. Write-first declaration first, marker last.
+535:- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session ses_ddd105ff4ffeQkF60cepOSTpzY (title SEAT-C1-or) persisted; usage.costUsd 0.015419987999999999 measured (opencode DB session.cost, close-authoring snapshot; tokens in 173,797 / out 17,113 / reasoning 21,237 / cache_read 2,632,612 / cache_write 0; DB model field tencent/hy4-flash / provider openrouter). Metering T1 turns≈34/100 gate/close proj≈38, under cap 100; flash tier.
+544:- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session ses_ddd105e95ffe0Oq8AW7XnGcGzD persisted; usage.costUsd $0.0180724785 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 189,275 / out 20,206 / reasoning 19,156 / cache read 3,944,995 / cache write 0; DB model field tencent/hy4-flash / provider openrouter). Cap 100; T1 turns≈42/100 proj≈48 seat-observed approximation; write-first probe + close skeleton, marker last, batched shells.
+552:- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session ses_ddd1063e6ffeadRylP2RAJZNgi persisted; usage.costUsd 0.02059622 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 126,103 / out 26,419 / reasoning 33,899 / cache_read 5,138,624 / cache_write 0; DB model tencent/hy4-flash / provider openrouter, brief lane line verbatim). Metering T1 turns=41/100 probe gate, 62/100 bulk/build gate, 78/100 close, proj≈82, under cap 100; flash tier. Write-first probe + close skeleton, marker last.
+558:## Attribution wave — dispatch cost metering, opencode/OpenRouter tencent/hy4-flash (2026-11-28)
+565:## TGT-REPS QA panel — TA2 architect-first verdict (2026-11-28)
+566:- Seat TA2 — CHARGE-TGT-REPS-QA-PANEL-v1 (charge sha256 fc3eb855e1454c06a3083cb6f70dbe8348188dcf1858a8d819a5146ae340cf44, pin fc3eb855e1454c06 verified FIRST ACTION); UNDER-REVIEW reps charge sha256 049a16ebac2eedf286ddf5b4a7b8797e8d217bace8d542b3bfd3a37a9445a408 (pin 049a16ebac2eedf2 MATCH); dispatch template sha256 043b7353e38f21eb9e562adffffd3bbb2bea03ee884249c7b92e66a65348044c RECORDED — internal pin 3be0466f0281c3ad STALE (hashes superseded 107-line charge; blocking S1-A1).
+567:- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model meta/muse-ember (live-resolved 2026-11-28 against the OpenRouter catalog). Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ses_ddc2495a0ffeJx09NL4Wzp6sDl persisted; usage.costUsd 0.06255642 measured (opencode DB session.cost, close-authoring snapshot; tokens in 470,812 / out 13,826 / reasoning 8,407 / cache_read 1,089,680 / cache_write 0; DB model meta/muse-ember / provider openrouter). Cap 80 (prompt-level; opencode lane exposes no cmd T1 counter — declared, not fabricated).
+568:- DELIVERABLE: target-sheet/representations-panel/reviews/verdict-TA2.md (611 lines; sha256 c0c81c445db9c152075b4819cab42af2bb22cb5002c916b37e4b1a5deb13454f, byte-stable; marker DONE-TA2 last line). Header verdict: S1 CHARGE-TGT-REPRESENTATIONS-PANEL-v1 SOUND-WITH-AMENDMENTS — BLOCKING S1-A1 (stale template pin), S1-A2 (four on-record representations premised on KNOWLEDGE-MAP-2026-11-28.md which names none — measured grep -c 0), S1-A3 (no length caps); advisory S1-A4–A9 (ranking sentence, closed class list, convergence rule, anonymization log, GAP line, stage dir).
+569:- M2: 6 mechanical proposals (field 120w / seat 4,500w caps; turn-40 checkpoint; read scoping vs 120KB ledger; redundancy elimination; fold discipline; in-gate metering check) each with mechanical form + named quality protection; zero fetches. Parent artifacts (reps charge, QA charge, template, KNOWLEDGE-MAP, CHARTER) byte-unchanged. Close: reviews/verdict-TA2.md — DONE-TA2.
+=== LEDGER tail 30 ===
+
+
+## Attribution wave — X1 tax delinquency + scavenger sale capture (2026-11-28) — CHARGE-ATTR-X1-TAX-DELINQUENCY-CAPTURE-v1 SEAT X1 — DONE-X1
+- Charge sha256 7ddfa3bb979f05dd0f291c41aec30bb99e11de0fe1c692bbb4a3d55bd21daf1a (sha16 pin 7ddfa3bb979f05dd verified FIRST ACTION); frozen input 1 n2 axis bd462753…54049c588a79 and frozen input 2 e22 panel 1c9dc8fc…52d9 (charge-pinned attribution/analysis/renttax-ecological/ path; brief's e22-renttax-ecological/ absent on disk — path finding recorded) verified first and re-measured at close (3/3 MATCH, 0 drift); parents byte-unchanged.
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session ses_ddd105e95ffe0Oq8AW7XnGcGzD persisted; usage.costUsd $0.0180724785 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 189,275 / out 20,206 / reasoning 19,156 / cache read 3,944,995 / cache write 0; DB model field tencent/hy4-flash / provider openrouter). Cap 100; T1 turns≈42/100 proj≈48 seat-observed approximation; write-first probe + close skeleton, marker last, batched shells.
+- DELIVERABLE: attribution/captures/tax-delinquency-v1/ — x1-source-probe.md (157 lines, sha f2f69aab…4390da, written first byte-stable), x1-delinquency-panel.csv (1,368 rows, sha db06717a…77d652), x1-scavenger-record.csv (1,368 rows, sha 5cbcb269…fe93b), x1-census.json (10 sources), chunk-log.csv (73 fetch rows, sha 81719016…c16cbe2), build_x1.py + verify_x1.py, 10 bulk/*.csv raw, close-X1-tax-delinquency.md (sha 985630ad…2dc4e772c). Eight X1-* rows appended to wave-manifest.csv.
+- SOURCE: sole host datacatalog.cookcountyil.gov; 10 Treasurer rungs resolved at probe (55ju-2fs9 annual tax sale 200,915 rows/2011–2014; ydgz-vkrp scavenger tax sale 5,609/2007–2015 sale yrs, from_year 1987→to_year 2013; 59pv-ew92, iydd-mh8u forfeited; v5vh-4ezv, ae8r-hsd6 annual sold; srx8-x3i5, z5gk-rh7u scavenger no-bid; wsmt-5pai, qr56-3n7b scavenger sold). Axis-prefix band {1420,1421,1428,1429} = exact prefix set of all 5,133 axis pin10; no countywide table, no foreign host. pin10=digits(pin)[:10]; row_ordinal dedup declared before count. All 10 prefix-band bulk pulls CAPTURED; 6 FAILED = two 3-retry HTTP-400 display-name year queries declared, corrected fieldName re-runs.
+- FINDINGS (facts only): 1,368 raw = 487 axis + 881 OUT-OF-UNIVERSE (counted, retained with label, never dropped); distinct (pin10,year,source) 1,009, 359 repeats retained under row-ordinal rule; 546 distinct pin10 / 945 (pin10,year). Mechanisms ANNUAL-TAX-SALE 1,148 / SCAVENGER-SALE 205 / FORFEITURE 15, never merged; TAX-JUDGMENT EMPTY (no open dataset) and 2016–2026 / pre-source-era EMPTY declared. Outcomes raw: annual sold_at_sale true 583 / false 27, scavenger true 15, historic SOLD-PIN-LIST 546 / NO-BID 182 / FORFEITED 15. Amounts as-published (tax-only / penalty / tax+penalty / paid / forfeited), 758 blank-offered + 770 blank-paid kept BLANK never 0, no interest recompute. e22 USED: 284 axis rows joined to WARD44_ONLY geoid means, 203 no assigned geoid, 881 N/A; 598 buyer-name rows / 112 distinct raw names are RECURRING-NAME facts (R-B3, never identities); sale_date EMPTY day-level.
+- ACCEPTANCE: all 4 charge falsifiers PASS — probe precedes bulk byte-stable; conservation 1,368=487+881 with 0 gap; determinism two builds byte-identical (2 derived shas, 0 drift); chunk-log gate sha 0ae01b39…b64 is an exact byte-stable prefix of close sha 81719016…be2 (10 appended rows, 0 recorded-row drift, 0 foreign hosts). Independent verify_x1.py INDEPENDENT-PASS CLEAN — 0 failures. No narrative, no tax-bill computation, no purchaser identity; defect ledger 1–3 honored. Close: attribution/captures/tax-delinquency-v1/close-X1-tax-delinquency.md — DONE-X1.
+
+## Attribution wave — G1 demographic time panel (2026-11-28) — CHARGE-ATTR-G1-DEMOGRAPHIC-PANEL-v1 SEAT G1 — DONE-G1
+- Charge sha256 d6219dbf1a052b3abf6f79fccfef017581ce6db6591d4a3d9286018e345d5f91 (sha16 pin d6219dbf1a052b3a verified FIRST ACTION). Frozen inputs M4 cccea265…6029ff56 and e22 1c9dc8fc…389f52d9 verified FIRST ACTION and re-measured at close (3/3 MATCH, 0 drift); probe byte-stable f575c43b…252accfc gate=close; chunk-log 930b8fd3…092a160 gate=close (0 drift). Parents byte-unchanged.
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session ses_ddd1063e6ffeadRylP2RAJZNgi persisted; usage.costUsd 0.02059622 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 126,103 / out 26,419 / reasoning 33,899 / cache_read 5,138,624 / cache_write 0; DB model tencent/hy4-flash / provider openrouter, brief lane line verbatim). Metering T1 turns=41/100 probe gate, 62/100 bulk/build gate, 78/100 close, proj≈82, under cap 100; flash tier. Write-first probe + close skeleton, marker last.
+- DELIVERABLE: attribution/captures/demographic-panel-v1/ — g1-source-probe.md (byte-stable before bulk), g1-demographic-panel.csv (3,000 rows, sha 507ca9d5…7999c), g1-boundary-crosswalk.md (ERA-SPLIT), chunk-log.csv (649 rows), g1_fetch.py / g1_spec.py / probe rounds 1–6 / bulk_g1.py / build_g1.py / verify_g1.py, close (sha 160faeb3…86dac). Ten G1-* rows appended to wave-manifest.csv.
+- METHOD: universe enumerated FIRST = 23 M4 ward-44 tracts × 12 metrics × {1990,2000} + 51 e22 ward-44 BGs × 12 metrics × {2010,2020,ACS2019,ACS2024} = 3,000 cells. Ward-44 scoped only: 2000 SF1/SF3 via 4-digit tract code; 2010 SF1 / 2020 PL / ACS 5-year via block-group within pinned tract; 1990 API 404 measured → all EMPTY. Income nominal + real 2023 (BLS CPI-U pinned; real = nominal×304.702/CPI(year)). ACS MOE columns carried. ERA-SPLIT boundary handling; no crosswalk resolved.
+- FINDINGS (facts only): 3,000/3,000 cells conserved (2,343 OK / 657 EMPTY), 0 missing/duplicate/wrong-grain; EMPTY reasons: 276 unreachable-1990, 24 unreachable-2000-tract-code-204, 51 no-income-2010-sf1, 51 no-education-2010-sf1, 51 no-income-2020-pl, 153 no-tenure-2020-pl, 51 no-education-2020-pl. Two out-of-ward BG rows per BG source excluded by pinned-set intersection. Census key read from ~/.census_api_key at call time, never logged/written. First bulk pass mis-sliced tract code (0310/0318); detected by geography assertion before any derived row, discarded and re-fetched; 0 wrong-geography rows in panel.
+- ACCEPTANCE: all charge falsifiers PASS — probe byte-stable before bulk; conservation 3,000/3,000 with reason-coded EMPTY and zero wrong-grain; determinism byte-identical re-runs (panel sha 507ca9d5…7999c, 0 drift); independent verify_g1.py INDEPENDENT-PASS 16/16; chunk-log 649 rows, 215 CAPTURED / 290 EMPTY-204 / 108 FAILED-AFTER-3 / 36 FAILED, all api.census.gov only, 0 foreign events, retries bounded at 3, 20,066,843 bytes; dual income basis on every income row; ACS MOE carried; R-B3 facts only; no causal/narrative claims. Close: attribution/captures/demographic-panel-v1/close-G1-demographic-panel.md — DONE-G1.
+
+## Attribution wave — dispatch cost metering, opencode/OpenRouter tencent/hy4-flash (2026-11-28)
+- P1 ses_ddd1058daffemQmzg6xujNhmE7 costUsd 0.011650315 (tokens in 116,146 / out 20,937) — DONE-P1, gate f7386f8.
+- C1 ses_ddd105ff4ffeQkF60cepOSTpzY costUsd 0.019007203 (tokens in 188,745 / out 24,573) — DONE-C1, gate 5a33fa4.
+- X1 ses_ddd105e95ffe0Oq8AW7XnGcGzD costUsd 0.021267756 (tokens in 200,957 / out 26,873) — DONE-X1, gate 7dd7503.
+- G1 ses_ddd1063e6ffeadRylP2RAJZNgi costUsd 0.024030594 (tokens in 137,929 / out 32,512) — DONE-G1, gate 439b17a.
+- Wave total (4 seats): $0.075955868 measured, opencode session DB, final per-session figures pulled 2026-11-28 by orchestrator.
+
+## TGT-REPS QA panel — TA2 architect-first verdict (2026-11-28)
+- Seat TA2 — CHARGE-TGT-REPS-QA-PANEL-v1 (charge sha256 fc3eb855e1454c06a3083cb6f70dbe8348188dcf1858a8d819a5146ae340cf44, pin fc3eb855e1454c06 verified FIRST ACTION); UNDER-REVIEW reps charge sha256 049a16ebac2eedf286ddf5b4a7b8797e8d217bace8d542b3bfd3a37a9445a408 (pin 049a16ebac2eedf2 MATCH); dispatch template sha256 043b7353e38f21eb9e562adffffd3bbb2bea03ee884249c7b92e66a65348044c RECORDED — internal pin 3be0466f0281c3ad STALE (hashes superseded 107-line charge; blocking S1-A1).
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model meta/muse-ember (live-resolved 2026-11-28 against the OpenRouter catalog). Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ses_ddc2495a0ffeJx09NL4Wzp6sDl persisted; usage.costUsd 0.06255642 measured (opencode DB session.cost, close-authoring snapshot; tokens in 470,812 / out 13,826 / reasoning 8,407 / cache_read 1,089,680 / cache_write 0; DB model meta/muse-ember / provider openrouter). Cap 80 (prompt-level; opencode lane exposes no cmd T1 counter — declared, not fabricated).
+- DELIVERABLE: target-sheet/representations-panel/reviews/verdict-TA2.md (611 lines; sha256 c0c81c445db9c152075b4819cab42af2bb22cb5002c916b37e4b1a5deb13454f, byte-stable; marker DONE-TA2 last line). Header verdict: S1 CHARGE-TGT-REPRESENTATIONS-PANEL-v1 SOUND-WITH-AMENDMENTS — BLOCKING S1-A1 (stale template pin), S1-A2 (four on-record representations premised on KNOWLEDGE-MAP-2026-11-28.md which names none — measured grep -c 0), S1-A3 (no length caps); advisory S1-A4–A9 (ranking sentence, closed class list, convergence rule, anonymization log, GAP line, stage dir).
+- M2: 6 mechanical proposals (field 120w / seat 4,500w caps; turn-40 checkpoint; read scoping vs 120KB ledger; redundancy elimination; fold discipline; in-gate metering check) each with mechanical form + named quality protection; zero fetches. Parent artifacts (reps charge, QA charge, template, KNOWLEDGE-MAP, CHARTER) byte-unchanged. Close: reviews/verdict-TA2.md — DONE-TA2.
+[0m
+Let me verify the KM layer/gap naming claims, which my regex searches didn't confirm.
+[0m→ [0mRead KNOWLEDGE-MAP-2026-11-28.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+p='KNOWLEDGE-MAP-2026-11-28.md'
+b=open(p,'rb').read()
+lines=b.split(b'\n')
+ab=b'\n'.join(lines[:111])+b'\n'
+rest=b'\n'.join(lines[111:])
+print('total bytes',len(b))
+print('lines 1-111 (header+A+B) bytes',len(ab),'pct',round(100*len(ab)/len(b),1))
+print('lines 112-175 (C+D+E+audit) bytes',len(rest),'pct',round(100*len(rest)/len(b),1))
+PY
+echo "=== 9bd6cfe TJNE/FOLD presence ==="
+git show 9bd6cfe:target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md 2>/dev/null | rg -n 'TJNE|FOLD PLAN|FIFTH|AUTHOR-BLIND|049a16eb' || echo "NONE"
+echo "=== current TJNE/FOLD lines ==="
+rg -n 'TJNE|FOLD PLAN|FIFTH|AUTHOR-BLIND' target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md
+echo "=== ledger arithmetic ==="
+python3 - <<'PY'
+print('pre-append lines 563 + TA2 section 6 =',563+6)
+print('pre-append bytes 120182 + delta =',122277-120182)
+PY
+total bytes 10018
+lines 1-111 (header+A+B) bytes 5976 pct 59.7
+lines 112-175 (C+D+E+audit) bytes 4042 pct 40.3
+=== 9bd6cfe TJNE/FOLD presence ===
+98:## FOLD PLAN (post-completion, orchestrator, principal-gated)
+=== current TJNE/FOLD lines ===
+11:  plus a fifth AUTHOR-BLIND adjudication seat at fold (TJNE — principal
+101:## FOLD PLAN (post-completion, orchestrator, principal-gated)
+102:After all four seats close, a FIFTH AUTHOR-BLIND judge seat (TJNE,
+104:- AUTHOR-BLIND means it reads all four representations-*.md files with
+112:  formal-object class, attaches the TJNE ranking to the de-anonymized
+=== ledger arithmetic ===
+pre-append lines 563 + TA2 section 6 = 569
+pre-append bytes 120182 + delta = 2095
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== 9bd6cfe FOLD PLAN + PINS (lines 96-107) ==="
+git show 9bd6cfe:target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md 2>/dev/null | sed -n '96,107p'
+echo "=== resolve my session id ==="
+python3 - <<'PY'
+import glob,json,os
+# locate opencode storage db(s)
+paths=glob.glob('/home/greenknight/.local/share/opencode/**/*.sqlite',recursive=True)+glob.glob('/home/greenknight/.local/share/opencode/**/*.db',recursive=True)
+print("DBs:",paths[:10])
+PY
+=== 9bd6cfe FOLD PLAN + PINS (lines 96-107) ===
+principal-gated.
+
+## FOLD PLAN (post-completion, orchestrator, principal-gated)
+After all four seats close: orchestrator cross-reads, deduplicates,
+flags convergence/divergence per formal-object class, and presents the
+merged candidate field to the principal for selection. A judge seat is
+OPTIONAL — principal decides at fold time (prior panels used one; this
+panel's deliverable is ideation, so adjudication may be overkill).
+
+## PINS
+Session persisted; costUsd measured from opencode DB. Tiering: flash tier.
+Cap 60 turns per seat. Write-first (skeleton with marker last).
+=== resolve my session id ===
+DBs: ['/home/greenknight/.local/share/opencode/opencode.db']
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+python3 - <<'PY'
+import sqlite3,json,datetime
+db='/home/greenknight/.local/share/opencode/opencode.db'
+c=sqlite3.connect(db)
+print("TABLES:",[r[0] for r in c.execute("select name from sqlite_master where type='table'")])
+print("session cols:",[r[1] for r in c.execute("pragma table_info(session)")])
+print("---- recent sessions ----")
+for r in c.execute("select id,title,model,cost,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write,time_created from session order by time_created desc limit 12"):
+    print(r)
+PY
+TABLES: ['workspace', 'data_migration', 'account_state', 'account', 'control_account', 'credential', 'event_sequence', 'event', 'permission', 'project_directory', 'project', 'message', 'part', 'session_context_epoch', 'session_input', 'session_message', 'session', 'todo', 'session_share', 'migration']
+session cols: ['id', 'project_id', 'workspace_id', 'parent_id', 'slug', 'directory', 'path', 'title', 'version', 'share_url', 'summary_additions', 'summary_deletions', 'summary_files', 'summary_diffs', 'metadata', 'cost', 'tokens_input', 'tokens_output', 'tokens_reasoning', 'tokens_cache_read', 'tokens_cache_write', 'revert', 'permission', 'agent', 'model', 'time_created', 'time_updated', 'time_compacting', 'time_archived']
+---- recent sessions ----
+('ses_ddc205ec9ffeTW238yYdUus62C', 'SEAT-TE2-or', '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 0.0033968935, 46940, 2515, 7556, 226012, 0, 1795898188086)
+('ses_ddc2495a0ffeJx09NL4Wzp6sDl', 'SEAT-TA2-or', '{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}', 0.06715404, 486845, 15318, 8415, 1650760, 0, 1795897911903)
+('ses_ddc2496adffe9z3BxJpsZBxi8y', 'SEAT-TJ2-or', '{"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}', 0.04399691400000001, 388670, 8709, 12504, 443657, 0, 1795897911634)
+('ses_ddd1058daffemQmzg6xujNhmE7', 'SEAT-P1-or', '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 0.011650314999999998, 116146, 20937, 12149, 1957748, 0, 1795882460966)
+('ses_ddd105e95ffe0Oq8AW7XnGcGzD', 'SEAT-X1-or', '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 0.0212677555, 200957, 26873, 21703, 4939555, 0, 1795882459498)
+('ses_ddd105ff4ffeQkF60cepOSTpzY', 'SEAT-C1-or', '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 0.019007202499999997, 188745, 24573, 24140, 3704634, 0, 1795882459147)
+('ses_ddd1063e6ffeadRylP2RAJZNgi', 'SEAT-G1-or', '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 0.024030594, 137929, 32512, 36030, 6381952, 0, 1795882458137)
+('ses_ddf386ee2ffe5H0QahlGS50lRs', 'Seat V2 Vacant Land Inventory Execution', '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 0.013287928000000003, 94850, 22846, 18914, 2733932, 0, 1795846279453)
+('ses_ddf891ab1ffe0Mte2rRPVyGzMG', 'Engineer review of staged capture charges S1–S5', '{"id":"xiaomi/mimo-v2.6-pro","providerID":"openrouter","variant":"default"}', 0.1492186992, 164824, 27174, 45074, 4073472, 0, 1795840992590)
+('ses_ddf8eb00bffevg4DXA1pptHf2X', 'Independent review of capture charges S1–S5', '{"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}', 0.019803697999999995, 154656, 13150, 4328, 421249, 0, 1795840626676)
+('ses_ddf8eb0fbffeXOK03ph8KGDOL6', 'Architect review of staged capture charges S1-S5', '{"id":"deepseek/deepseek-v4.1-flash","providerID":"openrouter","variant":"default"}', 0.07113822899999998, 309193, 24983, 24591, 1514496, 0, 1795840626436)
+('ses_ddfd0cdf6ffeC6Os59zs64DoZD', 'Seat V1 commercial value and tax basis execution', '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', 0.0147632145, 107136, 23133, 21576, 3154560, 0, 1795836293641)
+[0m
+[0m← [0mWrite target-sheet/representations-panel/reviews/verdict-TE2.md
+Wrote file successfully.
+[0m
+I have all measurements. Creating the write-first skeleton (marker last) at the stage reviews path.
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== reps charge: any length caps? (measured) ==="
+rg -n '120 words|4,500|word cap|length cap|≤.*words' target-sheet/CHARGE-TGT-REPRESENTATIONS-PANEL-v1.md || echo "NONE — no length caps in charge"
+echo "=== TE2 metering snapshot ==="
+python3 - <<'PY'
+import sqlite3,json
+c=sqlite3.connect('/home/greenknight/.local/share/opencode/opencode.db')
+r=c.execute("select id,title,model,cost,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write from session where title='SEAT-TE2-or'").fetchone()
+for k,v in zip(['id','title','model','costUsd','tokens_in','tokens_out','tokens_reasoning','tokens_cache_read','tokens_cache_write'],r): print(k,'=',v)
+PY
+=== reps charge: any length caps? (measured) ===
+NONE — no length caps in charge
+=== TE2 metering snapshot ===
+id = ses_ddc205ec9ffeTW238yYdUus62C
+title = SEAT-TE2-or
+model = {"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}
+costUsd = 0.0041673325
+tokens_in = 49714
+tokens_out = 3083
+tokens_reasoning = 10767
+tokens_cache_read = 320945
+tokens_cache_write = 0
+[0m
+[0m→ [0mRead target-sheet/representations-panel/reviews/verdict-TE2.md
+[0m
+[0m← [0mWrite target-sheet/representations-panel/reviews/verdict-TE2.md
+Wrote file successfully.
+[0m
+Verdict written. Measuring byte-stable file and appending ledger row.
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== TE2 verdict metrics ==="
+wc -l -c target-sheet/representations-panel/reviews/verdict-TE2.md
+sha256sum target-sheet/representations-panel/reviews/verdict-TE2.md
+echo "=== last line ==="
+tail -n 1 target-sheet/representations-panel/reviews/verdict-TE2.md
+echo "=== ledger last line (exact) ==="
+tail -n 1 ledger.md
+=== TE2 verdict metrics ===
+  261 15705 target-sheet/representations-panel/reviews/verdict-TE2.md
+c6f1c41b0792368f2c7de83f06c8fe9c647551fad9b9900328d5e362789a6ae1  target-sheet/representations-panel/reviews/verdict-TE2.md
+=== last line ===
+DONE-TE2
+=== ledger last line (exact) ===
+- DELIVERABLE: target-sheet/representations-panel/reviews/verdict-TJ2.md (374 lines; sha256 873c815d1f2dd344e21f32b0fa620dd848e2713e393a8db2c87a1f20c2762ba4, byte-stable; marker last line). Section 1 blind pass: M1 SOUND-WITH-AMENDMENTS (BLOCKING S3-A1 unresolvable four on-record names, S4-A2 unresolvable DATA BINDING paths; advisories S5-A3..S7-A6 + A7..A9); M2 six mechanical proposals E1..E6 with mechanical form + named quality protection; M3 blocking A1/A2, advisories A3..A9. Section 2 meta-verdict: TA2 PRESENT (611 lines, sha c0c81c44…34f) — CONCUR header + all three blocking (V1 stale pin adopt TA2 patch, V2 dossiers adopt TA2 form, V3 length caps concur-substance/dissent-calibration + A10); V4/V5 extensions; V6 TE2 NOT-YET-CLOSED (absent at Section 2 write time). Zero fetches. Parent artifacts byte-unchanged. Close: reviews/verdict-TJ2.md — DONE-TJ2.
+[0m
+[0m← [0mEdit ledger.md
+Index: /home/greenknight/ward44-model/ledger.md
+===================================================================
+--- /home/greenknight/ward44-model/ledger.md
++++ /home/greenknight/ward44-model/ledger.md
+@@ -571,4 +571,10 @@
+ ## TGT-REPS QA panel — TJ2 independent-blind judge verdict (2026-11-28)
+ - Seat TJ2 — CHARGE-TGT-REPS-QA-PANEL-v1 (charge sha256 fc3eb855e1454c06a3083cb6f70dbe8348188dcf1858a8d819a5146ae340cf44, pin fc3eb855e1454c06 verified FIRST ACTION); UNDER-REVIEW reps charge sha256 049a16ebac2eedf286ddf5b4a7b8797e8d217bace8d542b3bfd3a37a9445a408 (pin 049a16ebac2eedf2 MATCH); dispatch template sha256 043b7353e38f21eb9e562adffffd3bbb2bea03ee884249c7b92e66a65348044c recorded at first read.
+ - Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model meta/muse-spark-1.3-contributor (live-resolved 2026-11-28 against the OpenRouter catalog). Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ses_ddc2496adffe9z3BxJpsZBxi8y persisted; usage.costUsd 0.061262462 measured (opencode DB session.cost, final close snapshot; tokens in 530,844 / out 16,172 / reasoning 12,792 / cache_read 1,192,631 / cache_write 0; DB model field meta/muse-spark-1.3-contributor / provider openrouter). Cap 80, flash tier; write-first skeleton, marker last.
+ - DELIVERABLE: target-sheet/representations-panel/reviews/verdict-TJ2.md (374 lines; sha256 873c815d1f2dd344e21f32b0fa620dd848e2713e393a8db2c87a1f20c2762ba4, byte-stable; marker last line). Section 1 blind pass: M1 SOUND-WITH-AMENDMENTS (BLOCKING S3-A1 unresolvable four on-record names, S4-A2 unresolvable DATA BINDING paths; advisories S5-A3..S7-A6 + A7..A9); M2 six mechanical proposals E1..E6 with mechanical form + named quality protection; M3 blocking A1/A2, advisories A3..A9. Section 2 meta-verdict: TA2 PRESENT (611 lines, sha c0c81c44…34f) — CONCUR header + all three blocking (V1 stale pin adopt TA2 patch, V2 dossiers adopt TA2 form, V3 length caps concur-substance/dissent-calibration + A10); V4/V5 extensions; V6 TE2 NOT-YET-CLOSED (absent at Section 2 write time). Zero fetches. Parent artifacts byte-unchanged. Close: reviews/verdict-TJ2.md — DONE-TJ2.
++
++## TGT-REPS QA panel — TE2 engineer pairwise-on-TA2 verdict (2026-11-28)
++- Seat TE2 — CHARGE-TGT-REPS-QA-PANEL-v1 (qa pin fc3eb855e1454c06 verified FIRST ACTION, MATCH); UNDER-REVIEW reps charge 049a16ebac2eedf2 MATCH; template 043b7353… recorded (internal pin stale, concur S1-A1); TA2 verdict c0c81c44… marker DONE-TA2 — DEPENDENCY GUARD SATISFIED. Independent re-measure: 85/4,529; 118/6,747; 55/2,962; KM 175/10,018; four on-record names rg -c 0; 9bd6cfe 107 lines sha16 3be0466f…; template stale pins lines 6/17; CHARTER rule 6 cost law; ledger pre-append 563/120,182 → 569/122,277 (TA2 row).
++- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model tencent/hy4-flash (live-resolved 2026-11-28 against the OpenRouter catalog). Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ses_ddc205ec9ffeTW238yYdUus62C persisted; usage.costUsd 0.0041673325 measured (opencode DB session.cost, close-authoring snapshot; tokens in 49,714 / out 3,083 / reasoning 10,767 / cache_read 320,945 / cache_write 0; DB model tencent/hy4-flash / provider openrouter). Cap 80 (prompt-level; opencode lane exposes no cmd T1 counter — declared, not fabricated).
++- DELIVERABLE: target-sheet/representations-panel/reviews/verdict-TE2.md (261 lines; sha256 c6f1c41b0792368f2c7de83f06c8fe9c647551fad9b9900328d5e362789a6ae1, byte-stable; marker DONE-TE2 last line). PAIRWISE: CONCUR-WITH-CORRECTIONS on TA2 SOUND-WITH-AMENDMENTS; adopts BLOCKING S1-A1/A2/A3; advisories S2-A1 (measured dissent: KM Layers A+B = 5,976/10,018 B = 59.7%, not TA2's ≈70%), S2-A2 (9bd6cfe already had FOLD PLAN at line 98; TJNE made mandatory at 6f2730c), S2-A3 (class-count falsifier weaker than the ≥3 requirement), S2-A4 (charge/template close-obligation mismatch), S2-A5 (TJNE live-resolution logging). M2: three TE2 proposals S2-M2-1..3, each mechanical form + named quality protection.
++- METHOD: zero fetches; TJ2 verdict not read (blind panel rule); parent artifacts byte-unchanged. Close: reviews/verdict-TE2.md — DONE-TE2.
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model
+echo "=== verdict sha (must match ledger c6f1c41b…) ==="
+sha256sum target-sheet/representations-panel/reviews/verdict-TE2.md
+wc -l -c target-sheet/representations-panel/reviews/verdict-TE2.md
+tail -n 1 target-sheet/representations-panel/reviews/verdict-TE2.md
+echo "=== ledger tail ==="
+tail -n 5 ledger.md
+echo "=== ledger lines ==="
+wc -l ledger.md
+=== verdict sha (must match ledger c6f1c41b…) ===
+c6f1c41b0792368f2c7de83f06c8fe9c647551fad9b9900328d5e362789a6ae1  target-sheet/representations-panel/reviews/verdict-TE2.md
+  261 15705 target-sheet/representations-panel/reviews/verdict-TE2.md
+DONE-TE2
+=== ledger tail ===
+## TGT-REPS QA panel — TE2 engineer pairwise-on-TA2 verdict (2026-11-28)
+- Seat TE2 — CHARGE-TGT-REPS-QA-PANEL-v1 (qa pin fc3eb855e1454c06 verified FIRST ACTION, MATCH); UNDER-REVIEW reps charge 049a16ebac2eedf2 MATCH; template 043b7353… recorded (internal pin stale, concur S1-A1); TA2 verdict c0c81c44… marker DONE-TA2 — DEPENDENCY GUARD SATISFIED. Independent re-measure: 85/4,529; 118/6,747; 55/2,962; KM 175/10,018; four on-record names rg -c 0; 9bd6cfe 107 lines sha16 3be0466f…; template stale pins lines 6/17; CHARTER rule 6 cost law; ledger pre-append 563/120,182 → 569/122,277 (TA2 row).
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model tencent/hy4-flash (live-resolved 2026-11-28 against the OpenRouter catalog). Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ses_ddc205ec9ffeTW238yYdUus62C persisted; usage.costUsd 0.0041673325 measured (opencode DB session.cost, close-authoring snapshot; tokens in 49,714 / out 3,083 / reasoning 10,767 / cache_read 320,945 / cache_write 0; DB model tencent/hy4-flash / provider openrouter). Cap 80 (prompt-level; opencode lane exposes no cmd T1 counter — declared, not fabricated).
+- DELIVERABLE: target-sheet/representations-panel/reviews/verdict-TE2.md (261 lines; sha256 c6f1c41b0792368f2c7de83f06c8fe9c647551fad9b9900328d5e362789a6ae1, byte-stable; marker DONE-TE2 last line). PAIRWISE: CONCUR-WITH-CORRECTIONS on TA2 SOUND-WITH-AMENDMENTS; adopts BLOCKING S1-A1/A2/A3; advisories S2-A1 (measured dissent: KM Layers A+B = 5,976/10,018 B = 59.7%, not TA2's ≈70%), S2-A2 (9bd6cfe already had FOLD PLAN at line 98; TJNE made mandatory at 6f2730c), S2-A3 (class-count falsifier weaker than the ≥3 requirement), S2-A4 (charge/template close-obligation mismatch), S2-A5 (TJNE live-resolution logging). M2: three TE2 proposals S2-M2-1..3, each mechanical form + named quality protection.
+- METHOD: zero fetches; TJ2 verdict not read (blind panel rule); parent artifacts byte-unchanged. Close: reviews/verdict-TE2.md — DONE-TE2.
+=== ledger lines ===
+580 ledger.md
+[0m
+DONE-TE2

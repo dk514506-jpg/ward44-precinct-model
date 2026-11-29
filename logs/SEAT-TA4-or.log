@@ -1,0 +1,971 @@
+[0m
+> build · meta/muse-ember
+[0m
+[0m→ [0mRead map-fabric/CHARGE-MAP-FABRIC-QA-PANEL-v1.md
+TA4 review seat executing — verifying charge gates and re-measuring the fabric inventory.
+[0m
+[0m$ [0msha256sum map-fabric/CHARGE-MAP-FABRIC-QA-PANEL-v1.md map-fabric/CHARGE-MAP-WARD-FABRIC-v1.md; echo ---; ls -R map-fabric | head -200
+bdcad391aa8574682408e13ec2768a4f8c5fd037cf586391ad284f6388eb657f  map-fabric/CHARGE-MAP-FABRIC-QA-PANEL-v1.md
+238724b5e50f376685fdc2489298bb9ae524c5191549b12d2cd9e755afb1a602  map-fabric/CHARGE-MAP-WARD-FABRIC-v1.md
+---
+map-fabric:
+CHARGE-MAP-FABRIC-QA-PANEL-v1.md
+CHARGE-MAP-WARD-FABRIC-v1.md
+exports
+reviews
+run-record
+
+map-fabric/exports:
+
+map-fabric/reviews:
+
+map-fabric/run-record:
+[0m
+[0m→ [0mRead map-fabric/CHARGE-MAP-WARD-FABRIC-v1.md
+[0m
+[0m$ [0mls attribution/captures/ tables/ 2>&1; echo ===; head -5 tables/w44_parcels_stage8.csv; echo ===; head -2 attribution/captures/e15-ordinance-violations-ward44.csv; echo ===; wc -l tables/w44_parcels_stage8.csv attribution/captures/e15-ordinance-violations-ward44.csv; echo ===; ls -lh attribution/captures/parcel-geometry-v1/ attribution/captures/building-footprints-v1/ attribution/captures/assessor-parcel-addresses-v1/ 2>&1 | head -40
+attribution/captures/:
+assessor-parcel-addresses-v1
+building-footprints-v1
+CHARGE-ATTR-CAP-D2-EXTRACT-v1.md
+CHARGE-ATTR-CAP-E11-FEEDS-v1.md
+CHARGE-ATTR-CAP-E13E14-CHAR-v1.md
+CHARGE-ATTR-CAP-E15-VIOLATIONS-v1.md
+CHARGE-ATTR-CAP-E1-MAILING-v1.md
+CHARGE-ATTR-CAP-E1-MAILING-v2.md
+CHARGE-ATTR-CAP-E2-LOBBYIST-v1.md
+CHARGE-ATTR-CAP-E3-LICENSES-v1.md
+CHARGE-ATTR-CAP-E5-PERMITS-v1.md
+CHARGE-ATTR-CAP-E6E7-ELMS-v1.md
+CHARGE-ATTR-CAP-E8-CRS-TOPCLUSTERS-v1.md
+CHARGE-ATTR-CAP-GEOCACHE-v1.md
+CHARGE-ATTR-CAP-ISBE-FINANCE-v1.md
+CHARGE-ATTR-CAP-LOB-CLIENTS-v1.md
+CHARGE-ATTR-CAP-TIF-PDFS-v1.md
+crime-panel-v1
+crs-deeds-corridor-baseline-v1
+crs-deeds-wrecking-v1
+crs-source-manifest.csv
+crs-topclusters
+crs-topclusters-close.md
+crs-topclusters-summary.csv
+demographic-panel-v1
+district-boundaries-v1
+e11-blockclub-feed.xml
+e11-close.md
+e11-connectcre-feed.xml
+e11-feed-entries.csv
+e11-source-manifest.csv
+e11-suntimes-feed.xml
+e13e14-chunk-log.csv
+e13e14-close.md
+e13e14-source-manifest.csv
+e13-reschar-ward-universe.csv
+e14-commval-ward-universe.csv
+e15-close.md
+e15-ordinance-violations-ward44.csv
+e15-source-manifest.csv
+e1-chunk-log.csv
+e1-close.md
+e1-mailing-address-supplement.csv
+e1-source-manifest.csv
+e2-close.md
+e2-lobbyist-contributions.csv
+e2-source-manifest.csv
+e3-business-licenses-ward44.csv
+e3-close.md
+e3-source-manifest.csv
+e5-close.md
+e5-permits-ward44.csv
+e5-source-manifest.csv
+e6-attachment-links.csv
+e6-details
+e6e7-close.md
+e6e7-source-manifest.csv
+e6-redev-agreements.csv
+e6-redev-agreements-list.json
+e7-bodies.json
+e7-matters-filed.csv
+e7-matters-filed.json
+e7-matters-sponsored.csv
+e7-matters-sponsored.json
+e7-persons.json
+e7-zoning-docket.csv
+e7-zoning-docket.json
+geocache-close.md
+geocache-cluster-addresses.csv
+geocache-source-manifest.csv
+geocache-unmatched.csv
+isbe-close.md
+isbe-committee-roster.csv
+isbe-county-permits-v2
+isbe-d2-18257-contributors.csv
+isbe-d2-38699-contributors.csv
+isbe-d2-close.md
+isbe-d2-extract-census.csv
+isbe-d2-receipts-v2
+isbe-d2-text
+isbe-filing-index.csv
+isbe-filings
+isbe-source-manifest.csv
+lob-clients-close.md
+lob-clients-full.csv
+lob-clients-source-manifest.csv
+parcel-geometry-v1
+tax-delinquency-v1
+tif-pdfs
+tif-pdfs-close.md
+tif-pdfs-pins.csv
+tifpdfs-source-manifest.csv
+tif-pdfs-text
+transit-v1
+value-panel-v1
+z2-policy-probe
+z3-elms-timeline-v1
+zoning-v1
+
+tables/:
+acs_2024_blockgroups.csv
+bch_2024_citywide.csv
+bch_2024_precincts.csv
+bch_2024_w44_post.csv
+class_translation.csv
+crosswalk_legacy_to_2023.csv
+referenda_2026_precincts.csv
+referenda_2026_wide.csv
+schoolboard_2026_precincts.csv
+swing_bch_to_surcharge.csv
+turnout_2026_precincts.csv
+w44_acs_precincts.csv
+w44_factions.csv
+w44_institutions.csv
+w44_parcels_stage8.csv
+w44_precinct_master.csv
+w44_schoolboard_4a_precincts.csv
+w44_signals_precincts.csv
+w44_support_map3.csv
+w44_transit_points.csv
+===
+pid,pin14,pin10,ward_precinct,parceltype,property_class,assessed_value,unit_count,r6_class,lot_area_m2,pin_lot_area_m2,value_per_m2
+0,14213130520000,1421313052,44021,1,517,291500.0,0.0,517,686.669,686.669,424.5132
+1,14213130510000,1421313051,44021,1,EX,0.0,0.0,EX,476.999,476.999,
+2,14213130340000,1421313034,44021,1,EX,0.0,0.0,EX,715.989,715.989,
+3,14213130720000,1421313072,44021,3,299,343335.0,5.0,299,442.639,442.639,775.6544
+===
+"id","docket_number","nov_number","address","street_number","street_direction","street_name","street_type","ward","issuing_department","hearing_date","case_disposition","imposed_fine","admin_costs","last_modified_date","violation_date","violation_code","violation_description","respondents","latitude","longitude"
+"0002c93d63145eeb954421da192df6bfab921fcf","09BS08857A","09N0221866","441 W SURF ST","441","W","SURF","ST","44","Buildings","2009-09-03T00:00:00.000","Default","5500","40","2013-03-01T03:38:51.000","2009-07-06T09:00:00.000","104015","Replace broken, missing or defective window panes. (13-196-550 A)","441 SURF DEVELOPMENT LLC | 441 SURF DEVELOPMENT LLC  C/O BRUCE POVALISH | 441 SURF DEVELOPMENT LLC  C/O STEPHEN S HERSETH","41.9342027089","-87.6410422168"
+===
+   5231 tables/w44_parcels_stage8.csv
+   8714 attribution/captures/e15-ordinance-violations-ward44.csv
+  13945 total
+===
+attribution/captures/assessor-parcel-addresses-v1/:
+total 5.1M
+-rw-rw-r-- 1 greenknight greenknight 7.3K Nov 26 15:16 capture-assessor-addresses.py
+-rw-rw-r-- 1 greenknight greenknight 141K Nov 26 15:18 chunk-log.csv
+-rw-rw-r-- 1 greenknight greenknight 1.3M Nov 26 15:20 parcel-addresses-stage8.csv
+-rw-rw-r-- 1 greenknight greenknight 3.7M Nov 26 15:18 raw-rows.jsonl.gz
+
+attribution/captures/building-footprints-v1/:
+total 6.2M
+-rw-rw-r-- 1 greenknight greenknight 1.1K Nov 27 18:03 b1-density-by-corridor.csv
+-rw-rw-r-- 1 greenknight greenknight 828K Nov 27 18:03 b1-footprint-by-pin.csv
+-rw-rw-r-- 1 greenknight greenknight 5.2M Nov 27 18:03 b1-footprints-ward44.geojson
+-rw-rw-r-- 1 greenknight greenknight 4.4K Nov 27 17:55 b1-source-probe.md
+-rw-rw-r-- 1 greenknight greenknight  12K Nov 27 17:57 build_b1.py
+drwxrwxr-x 2 greenknight greenknight 4.0K Nov 27 17:56 bulk
+-rw-rw-r-- 1 greenknight greenknight 1.3K Nov 27 17:55 bulk_fetch.py
+-rw-rw-r-- 1 greenknight greenknight 3.7K Nov 27 17:56 chunk-log.csv
+-rw-rw-r-- 1 greenknight greenknight  11K Nov 27 17:59 close-B1-building-footprints.md
+-rw-rw-r-- 1 greenknight greenknight 2.8K Nov 27 17:54 fetch_b1.py
+drwxrwxr-x 2 greenknight greenknight 4.0K Nov 27 17:54 probe
+-rw-rw-r-- 1 greenknight greenknight  965 Nov 27 17:54 probe_fetch.py
+drwxrwxr-x 2 greenknight greenknight 4.0K Nov 27 17:54 __pycache__
+-rw-rw-r-- 1 greenknight greenknight 6.7K Nov 27 17:57 verify_b1.py
+
+attribution/captures/parcel-geometry-v1/:
+total 3.3M
+-rw-rw-r-- 1 greenknight greenknight  12K Nov 27 17:39 build_n4.py
+-rw-rw-r-- 1 greenknight greenknight  393 Nov 27 17:39 chunk-log.csv
+-rw-rw-r-- 1 greenknight greenknight  12K Nov 27 17:41 close-N4-parcel-geometry.md
+-rw-rw-r-- 1 greenknight greenknight 2.8M Nov 27 17:42 n4-parcels-ward44.geojson
+-rw-rw-r-- 1 greenknight greenknight  608 Nov 27 17:42 n4-physical-parcels-by-precinct.csv
+-rw-rw-r-- 1 greenknight greenknight 4.2K Nov 27 17:37 n4-source-probe.md
+-rw-rw-r-- 1 greenknight greenknight 395K Nov 27 17:42 n4-taxpin-vs-physical.csv
+-rw-rw-r-- 1 greenknight greenknight 1.5K Nov 27 17:42 n4-tieback-collapse.csv
+-rw-rw-r-- 1 greenknight greenknight 4.4K Nov 27 17:40 verify_n4.py
+[0m
+[0m$ [0mpython3 -c "
+import csv, json
+# stage8
+rows=list(csv.DictReader(open('tables/w44_parcels_stage8.csv')))
+print('stage8 rows',len(rows))
+from collections import Counter
+print('r6_class:',Counter(r['r6_class'] for r in rows).most_common(40))
+print('parceltype:',Counter(r['parceltype'] for r in rows))
+print('pin10 unique',len(set(r['pin10'] for r in rows)))
+print('unit_count sample:',Counter(r['unit_count'] for r in rows).most_common(15))
+print('precinct uniq',sorted(set(r['ward_precinct'] for r in rows))[:20])
+# e15
+e=list(csv.DictReader(open('attribution/captures/e15-ordinance-violations-ward44.csv')))
+print('e15 rows',len(e))
+print('e15 cols',e[0].keys())
+print('ward:',Counter(r['ward'] for r in e))
+print('disposition:',Counter(r['case_disposition'] for r in e).most_common(10))
+print('violation_date >=2020:',sum(1 for r in e if r['violation_date']>='2020-01-01'))
+print('has pin col?', [k for k in e[0] if 'pin' in k.lower()])
+"
+stage8 rows 5230
+r6_class: [('211', 1484), ('299', 1039), ('206', 266), ('315', 243), ('EX', 241), ('212', 220), ('278', 215), ('295', 190), ('', 157), ('391', 128), ('210', 117), ('517', 111), ('318', 99), ('597', 72), ('205', 67), ('592', 67), ('208', 63), ('203', 58), ('590', 49), ('241', 43), ('209', 38), ('100', 37), ('591', 21), ('290', 20), ('204', 18), ('529', 17), ('207', 15), ('530', 15), ('390', 13), ('313', 11), ('201', 10), ('522', 10), ('531', 8), ('593', 8), ('397', 7), ('523', 7), ('314', 6), ('527', 5), ('218', 4), ('528', 4)]
+parceltype: Counter({'1': 4133, '3': 1034, '2': 41, '5': 19, '6': 3})
+pin10 unique 5137
+unit_count sample: [('0.0', 4029), ('3.0', 353), ('4.0', 182), ('', 157), ('6.0', 122), ('8.0', 65), ('5.0', 33), ('2.0', 29), ('9.0', 23), ('10.0', 20), ('7.0', 19), ('16.0', 16), ('12.0', 13), ('18.0', 13), ('15.0', 9)]
+precinct uniq ['44001', '44002', '44003', '44004', '44005', '44006', '44007', '44008', '44009', '44010', '44011', '44012', '44013', '44014', '44015', '44016', '44017', '44018', '44019', '44020']
+e15 rows 8713
+e15 cols dict_keys(['id', 'docket_number', 'nov_number', 'address', 'street_number', 'street_direction', 'street_name', 'street_type', 'ward', 'issuing_department', 'hearing_date', 'case_disposition', 'imposed_fine', 'admin_costs', 'last_modified_date', 'violation_date', 'violation_code', 'violation_description', 'respondents', 'latitude', 'longitude'])
+ward: Counter({'44': 8713})
+disposition: [('Liable', 3661), ('Non-Suit', 2832), ('Not Liable', 1045), ('Default', 662), ('Continuance', 254), ('', 228), ('Adjudication Performance / Other', 31)]
+violation_date >=2020: 539
+has pin col? []
+[0m
+[0m$ [0mpython3 -c "
+import json
+from collections import Counter
+# n4 - streaming-friendly: json load ok 2.8M
+g=json.load(open('attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson'))
+print('n4 type',g.get('type'),'features',len(g['features']))
+print('n4 CRS:', g.get('crs'))
+print('n4 first props:', g['features'][0]['properties'])
+print('n4 geom types:', Counter(f['geometry']['type'] for f in g['features']))
+pins=[str(f['properties'].get('pin10')) for f in g['features']]
+print('n4 pin10 unique', len(set(pins)), 'dupes', len(pins)-len(set(pins)))
+b=json.load(open('attribution/captures/building-footprints-v1/b1-footprints-ward44.geojson'))
+print('b1 features',len(b['features']))
+print('b1 CRS:', b.get('crs'))
+print('b1 first props:', b['features'][0]['properties'])
+print('b1 join_status:', Counter(str(f['properties'].get('join_status')) for f in b['features']).most_common())
+cpins=[str(f['properties'].get('cent_pin10')) for f in b['features']]
+print('b1 cent_pin10 uniq',len(set(cpins)))
+"
+n4 type FeatureCollection features 5230
+n4 CRS: None
+n4 first props: {'poly_id': 'N4P0000', 'pin10': '1421313052', 'pinu': '0', 'parceltype': '1', 'pin14': '14213130520000', 'pid': 0, 'ward_precinct': 44021, 'n_parts': 1, 'area_m2': 687.189617}
+n4 geom types: Counter({'MultiPolygon': 5230})
+n4 pin10 unique 5137 dupes 93
+b1 features 6917
+b1 CRS: None
+b1 first props: {'area_ft2': 1900.380764, 'area_m2': 176.551321, 'bldg_id': '151874', 'bldg_sq_fo': '0.0', 'bldg_statu': 'ACTIVE', 'cent_pin10': '1420104001', 'height_m': None, 'height_note': 'NO HEIGHT COLUMN IN SOURCE (as-published; absent declared)', 'join_status': 'JOINED', 'no_stories': '0', 'shape_area': '1900.375', 'stories': '2', 'year_built': '0'}
+b1 join_status: [('JOINED', 6914), ('UNJOINED', 3)]
+b1 cent_pin10 uniq 4471
+[0m
+[0m$ [0mpython3 -c "
+import csv
+rows=list(csv.DictReader(open('tables/w44_parcels_stage8.csv')))
+# cross-tab r6 vs unit_count collisions
+from collections import Counter
+print('211 with unit 0:', sum(1 for r in rows if r['r6_class']=='211' and r['unit_count']=='0.0'))
+print('299 total', sum(1 for r in rows if r['r6_class']=='299'))
+# class map check: which classes look residential vs business vs school/institution
+print(sorted(Counter(r['r6_class'] for r in rows)))
+# assessor addresses
+a=list(csv.DictReader(open('attribution/captures/assessor-parcel-addresses-v1/parcel-addresses-stage8.csv')))
+print('addr rows',len(a),'cols',list(a[0].keys()))
+pins=[r.get('pin10','') for r in a]
+print('addr pin10 uniq',len(set(pins)))
+# institutions
+i=list(csv.DictReader(open('tables/w44_institutions.csv')))
+print('institutions',len(i), list(i[0].keys()))
+print(i[:3])
+"; echo ===CHARTER===; head -80 CHARTER.md 2>/dev/null || ls *.md | head
+211 with unit 0: 1484
+299 total 1039
+['', '100', '190', '201', '202', '203', '204', '205', '206', '207', '208', '209', '210', '211', '212', '213', '218', '236', '241', '278', '290', '295', '297', '299', '313', '314', '315', '318', '390', '391', '397', '417', '497', '501', '516', '517', '522', '523', '527', '528', '529', '530', '531', '580', '590', '591', '592', '593', '597', '599', '991', '997', 'EX', 'RR']
+addr rows 18187 cols ['pin', 'pin10', 'tax_year', 'property_address', 'property_city', 'property_state', 'property_zip']
+addr pin10 uniq 5133
+institutions 42 ['org', 'category', 'status', 'url', 'boundary_description_verbatim', 'mapped_precincts', 'mapping_method', 'mapping_note']
+[{'org': "Lake View Citizens' Council (LVCC)", 'category': 'Residential', 'status': 'C', 'url': 'https://www.lakeviewcitizens.org/', 'boundary_description_verbatim': '"The LVCC boundaries (roughly Lake Michigan on the east, the north branch of the Chicago River on the west, Diversey Parkway on the south, going south on Lakewood Avenue until it meets the Chicago River, and Irving Park Road on the north) are approximately those of the original township of Lake View."', 'mapped_precincts': '44001;44002;44003;44004;44005;44006;44007;44008;44009;44010;44011;44012;44013;44014;44015;44016;44017;44018;44019;44020;44021', 'mapping_method': 'ESTIMATE(street-grid polygon; M1 precinct centroid-in-polygon)', 'mapping_note': 'umbrella extends beyond Ward 44; mapped list is ward-clipped'}, {'org': 'Belmont Harbor Neighbors', 'category': 'Residential', 'status': 'G', 'url': '', 'boundary_description_verbatim': 'None published at probe time (GAP); dissolved 2013/2014 and absorbed mostly by ELVN (2020).', 'mapped_precincts': '', 'mapping_method': '', 'mapping_note': 'no boundary; absorbed into ELVN'}, {'org': 'Central Lake View Neighbors (CLVN)', 'category': 'Residential', 'status': 'C', 'url': 'https://www.clvn.org/', 'boundary_description_verbatim': '"Central Lake View community major boundaries are the north side of Diversey to the south side Belmont and the east side of Racine to the west side of Halsted."', 'mapped_precincts': '44009;44014', 'mapping_method': 'ESTIMATE(street-grid polygon; M1 precinct centroid-in-polygon)', 'mapping_note': ''}]
+===CHARTER===
+# WARD 44 KNOWLEDGE REPOSITORY — CHARTER (Stage 0)
+
+Repository: /home/greenknight/ward44-model (git)
+Purpose: staged, provenance-complete knowledge base of Chicago Ward 44 supporting
+the Kalen Luciano campaign (2027 aldermanic). Model role: PLACEMENT of a fixed
+democratic-socialist program; orchestrator messaging role is EDITORIAL ONLY.
+
+## Directory contract
+- `briefs/` — per-stage seat briefs (input, hashed at dispatch)
+- `manifests/` — per-stage retrieval manifests: exact URLs/queries, expected
+  filenames, expected schema, row-count bounds. THE demarcation artifact.
+- `raw/stage-<N>/` — seat-downloaded files, exactly the manifest items
+- `verified/stage-<N>/` — only files that passed the gate (written by the
+  orchestrator at gate time, never by a seat)
+- `tables/` — canonical folded tables, every row keyed to precinct_id (2022 map)
+- `maps/` — rendered choropleths (one per stage fold as join-chain verification)
+- `deliverables/` — stage censuses, gate receipts, fold reports
+- `ledger.md` — append-only stage ledger: stage, manifest sha, gate verdict,
+  seat/model, measured cost from session ledger, git tag
+- `scratch-quarantine-S1S2/` — superseded free-roam seat output; not canonical,
+  kept for re-verification or disposal
+
+## Standing rules
+1. Discovery is separated from retrieval. Seats never choose sources. A seat
+   downloads exactly the manifest items; anything else is an OFF-MANIFEST
+   finding, reported, never fetched.
+2. Every canonical figure carries MEASURED(source file, row count) or
+   ESTIMATE(method) labels. Gaps are declared with search trails, never
+   backfilled. No synthetic values in measured slots.
+3. Legacy-geography elections (pre-2022 remap) are flagged legacy and never
+   silently joined to current precinct lines.
+4. Ballot measures: official ballot-question text resolved before retrieval;
+   popular nicknames are resolved against that text.
+5. Every table key resolves to Stage 1 precinct geometry; any column renders
+   as a choropleth via maps/render_map.py.
+6. Cost discipline is mechanical: fixed evidence paths, batched commands,
+   write-first appends, sized turn caps, Socrata CSV > binary downloads,
+   per-seat cost from session ledger recorded in ledger.md at each gate;
+   breach = gate FAIL.
+
+## Stage plan (each gated on the previous fold)
+0. Charter (this document)
+1. Geography skeleton: 2022-remap precinct shapefile, ward 44 boundary,
+   old->new precinct crosswalk
+2. Election returns (Layer A): 2023 aldermanic/mayoral gen + runoff,
+   2019 legacy-flagged, 2020/2024 generals
+3. Ballot measures: BCH (2024), income-tax advisory (2024), five 2026 measures
+4. Demographics: ACS block groups joined via Stage 1 geometry
+5. Municipal signals: 311, crime, permits, assessor parcels
+6. Institutions: neighborhood associations/block clubs inventory
+7. Fold: canonical tables, Layer C strawman (principal edits), target sheet
+
+## Stage state
+- Stage 0: CLOSED this document
+- Stage 1: SCOUT DISPATCHED (scout is read-only; downloads nothing)
+[0m
+[0m$ [0mpython3 -c "
+import csv
+from collections import Counter, defaultdict
+rows=list(csv.DictReader(open('tables/w44_parcels_stage8.csv')))
+# r6 vs unit_count conflicts: classes named in mandate
+for c in ['211','206','212','295','299','315','391']:
+    sub=[r for r in rows if r['r6_class']==c]
+    print(c, len(sub), Counter(r['unit_count'] for r in sub).most_common(6))
+print('1039 299: unit>', Counter(r['unit_count'] for r in rows if r['r6_class']=='299').most_common(8))
+# parceltype by r6
+for t in ['1','2','3','5','6']:
+    print('parceltype',t, Counter(r['r6_class'] for r in rows if r['parceltype']==t).most_common(8))
+# empty r6 rows
+e=[r for r in rows if r['r6_class']=='']
+print('empty r6',len(e), Counter(r['parceltype'] for r in e))
+# assessor addr for e15 join: how many e15 addresses match?
+a=list(csv.DictReader(open('attribution/captures/assessor-parcel-addresses-v1/parcel-addresses-stage8.csv')))
+print('addr sample', a[0])
+print('addr distinct addrs', len(set(x['property_address'].upper() for x in a)))
+e15=list(csv.DictReader(open('attribution/captures/e15-ordinance-violations-ward44.csv')))
+aaddrs=set(x['property_address'].upper() for x in a)
+print('e15 addr exact-match attempt:', sum(1 for r in e15 if r['address'].upper() in aaddrs))
+print('e15 null lat?', sum(1 for r in e15 if not r['latitude']))
+print('e15 lat sample', [(r['address'],r['latitude'],r['longitude']) for r in e15[:3]])
+"
+211 1484 [('0.0', 1484)]
+206 266 [('0.0', 266)]
+212 220 [('0.0', 220)]
+295 190 [('0.0', 190)]
+299 1039 [('3.0', 352), ('4.0', 182), ('6.0', 122), ('8.0', 65), ('5.0', 33), ('2.0', 25)]
+315 243 [('0.0', 243)]
+391 128 [('0.0', 128)]
+1039 299: unit> [('3.0', 352), ('4.0', 182), ('6.0', 122), ('8.0', 65), ('5.0', 33), ('2.0', 25), ('9.0', 23), ('10.0', 20)]
+parceltype 1 [('211', 1484), ('206', 266), ('315', 243), ('EX', 237), ('212', 220), ('278', 215), ('295', 188), ('', 144)]
+parceltype 2 [('597', 18), ('517', 5), ('590', 4), ('531', 4), ('592', 3), ('295', 2), ('529', 2), ('EX', 1)]
+parceltype 3 [('299', 1021), ('', 13)]
+parceltype 5 [('299', 18), ('599', 1)]
+parceltype 6 [('EX', 3)]
+empty r6 157 Counter({'1': 144, '3': 13})
+addr sample {'pin': '14201040010000', 'pin10': '1420104001', 'tax_year': '2026', 'property_address': '3941 N CLARK ST', 'property_city': 'CHICAGO', 'property_state': 'IL', 'property_zip': '60613'}
+addr distinct addrs 16933
+e15 addr exact-match attempt: 4634
+e15 null lat? 3
+e15 lat sample [('441 W SURF ST', '41.9342027089', '-87.6410422168'), ('719 W BARRY AVE', '41.9377468025', '-87.6476894861'), ('1060 W ADDISON ST', '41.947317489', '-87.6564179476')]
+[0m
+[0m$ [0mpython3 -c "
+import csv, json
+from collections import Counter
+# overlap pin sets
+rows=list(csv.DictReader(open('tables/w44_parcels_stage8.csv')))
+stagepins=set(r['pin10'] for r in rows)
+g=json.load(open('attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson'))
+n4pins=set(str(f['properties']['pin10']) for f in g['features'])
+print('stage vs n4: stage-only',len(stagepins-n4pins),'n4-only',len(n4pins-stagepins))
+# dup pin10 in stage8: which pins?
+c=Counter(r['pin10'] for r in rows)
+print('dup pins stage8:', [k for k,v in c.items() if v>1][:10], 'count dup groups', sum(1 for v in c.values() if v>1))
+dups=[r for r in rows if c[r['pin10']]>1]
+print('dup rows sample', dups[:4])
+# b1 cent_pin10 coverage vs stage pins
+b=json.load(open('attribution/captures/building-footprints-v1/b1-footprints-ward44.geojson'))
+bpins=set(str(f['properties']['cent_pin10']) for f in b['features'])
+print('b1 pins not in stage:', len(bpins-stagepins), 'stage pins with footprint:', len(stagepins & bpins))
+# footprints per pin
+fc=Counter(str(f['properties']['cent_pin10']) for f in b['features'])
+print('pins with >1 footprint:', sum(1 for v in fc.values() if v>1), 'max per pin', max(fc.values()))
+# e15 geocode fallback: lat/lon present?
+e15=list(csv.DictReader(open('attribution/captures/e15-ordinance-violations-ward44.csv')))
+print('e15 2020+ by disposition:', Counter(r['case_disposition'] for r in e15 if r['violation_date']>='2020-01-01').most_common())
+print('e15 fines nonzero 2020+:', sum(1 for r in e15 if r['violation_date']>='2020-01-01' and r['imposed_fine'] not in ('','0')))
+"; echo ===; cat attribution/captures/parcel-geometry-v1/close-N4-parcel-geometry.md | head -80
+stage vs n4: stage-only 0 n4-only 0
+dup pins stage8: ['1428114059', '1421999001', '1421306031', '1421306030', '1421306035', '1421306034', '1421306032', '1421306033', '1421306036', '1428122017'] count dup groups 49
+dup rows sample [{'pid': '179', 'pin14': '14281140590000', 'pin10': '1428114059', 'ward_precinct': '44018', 'parceltype': '1', 'property_class': '517', 'assessed_value': '1120388.0', 'unit_count': '0.0', 'r6_class': '517', 'lot_area_m2': '3893.941', 'pin_lot_area_m2': '4218.674', 'value_per_m2': '265.5782'}, {'pid': '180', 'pin14': '14281140590000', 'pin10': '1428114059', 'ward_precinct': '44018', 'parceltype': '1', 'property_class': '517', 'assessed_value': '1120388.0', 'unit_count': '0.0', 'r6_class': '517', 'lot_area_m2': '324.733', 'pin_lot_area_m2': '4218.674', 'value_per_m2': '265.5782'}, {'pid': '440', 'pin14': '14219990010000', 'pin10': '1421999001', 'ward_precinct': '44012', 'parceltype': '1', 'property_class': 'NO-R5', 'assessed_value': '', 'unit_count': '', 'r6_class': '', 'lot_area_m2': '382767.941', 'pin_lot_area_m2': '394313.991', 'value_per_m2': ''}, {'pid': '451', 'pin14': '14213060310000', 'pin10': '1421306031', 'ward_precinct': '44012', 'parceltype': '1', 'property_class': '210', 'assessed_value': '64000.0', 'unit_count': '0.0', 'r6_class': '295', 'lot_area_m2': '101.319', 'pin_lot_area_m2': '119.697', 'value_per_m2': '534.6856'}]
+b1 pins not in stage: 1 stage pins with footprint: 4470
+pins with >1 footprint: 2282 max per pin 16
+e15 2020+ by disposition: [('Non-Suit', 304), ('Default', 95), ('Liable', 92), ('Continuance', 22), ('Not Liable', 11), ('', 11), ('Adjudication Performance / Other', 4)]
+e15 fines nonzero 2020+: 191
+===
+# Close — Seat N4 (parcel-geometry capture leg)
+
+Charge: `CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1` — sha256
+`fb7c84d7010a2629a4e6a39dd5ace1788ee60f73440312dff856209ea593d39f`
+(sha16 pin `fb7c84d7010a2629` verified FIRST ACTION, before any read of the
+charge body or frozen inputs). Status: STAGED → EXECUTED.
+Stage: `attribution/captures/parcel-geometry-v1/`.
+
+Lane/billing (verbatim): opencode lane →
+OpenRouter (tencent/hy4-flash; the GOAT plan is out of credits —
+principal-directed lane switch 2026-11-27). Not cmd, not Nous, not
+Xiaomi.
+
+## A — Source provenance
+- `n4-source-probe.md` written FIRST in the stage dir, before any bulk step;
+  sha256 `3596a0399b7e28ad4ca9b2450ebca1c69dffec7ee6570a612f47b0ff5cbd0e26`
+  (4,293 bytes), byte-stable thereafter — re-measured unchanged at close.
+- Resolved route: **REUSE**. The pinned stage-8 P1 ward extract resolved at
+  gate: `raw/stage-8/P1-parcels-2021-ward.geojson`, sha256
+  `ad5624e649e1cb885c48f391c5a5e5f3147ced291452f77d2e651498f5e69c74`
+  (= pin); parent `raw/stage-8/P1-parcels-2021.geojson` sha256
+  `ee9c1a7457db4c599b748426dc4bb44882956eb24176473ae0c9a5e962463dd5`.
+  No ladder entry, no bulk download.
+- Inert provenance citation (NOT fetched, NOT resolved this session): host
+  `datacatalog.cookcountyil.gov`, dataset `77tz-riq7`,
+  `https://datacatalog.cookcountyil.gov/resource/77tz-riq7.geojson`,
+  charge query `$select=pin10,pinu,parceltype,the_geom` with
+  `within_box(the_geom,41.97,-87.67,41.92,-87.63)`. Size anchors declared
+  before any bulk step: ward extract 2,986,128 bytes / 5,230 features;
+  within_box parent 7,281,356 bytes / 16,923 features.
+- Format: GeoJSON FeatureCollection of MultiPolygons, geographic CRS; all
+  metric work reprojected to EPSG:6454 (NAD83(2011) Illinois East, metres).
+  License/attribution line: Cook County Assessor's Office parcel boundaries
+  via Cook County Data Catalog, public-sector open data with attribution to
+  the Cook County Assessor's Office (carried from frozen stage-8 provenance;
+  no live license fetch on the reuse route, declared).
+- PIN join verified on sample before any bulk: `pin10` ↔ address `pin10`
+  20/20 on first-20 sample, 5,133/5,137 whole layer; PIN14 column is `pin`.
+  Vintage caveat: 2021-vintage geometry against a 2026 PIN universe — the
+  2021 P1 vintage governs the geometry; the 2026 assessor universe governs
+  the PIN census, and the gap is measured in section C, not hidden.
+
+## B — Feature census
+- Topology rule declared and executed: **representative interior point
+  within M4** (`M4.covers(geometry.representative_point())`). Result:
+  **5,230 polygon features / 5,137 distinct PIN10** — exact match to the
+  pinned reuse-route target (±0). No polygon maps to two PIN10s.
+- Declared-forbidden alternatives measured but NOT substituted: centroid
+  within M4 = 5,229 features (differs by one at disk); intersect-with-M4 =
+  5,234 / 5,139. Neither is used as an optimization.
+- `area_m2` computed per feature after reprojection to EPSG:6454, rounded
+  to 6 decimals, emitted as a property on every output feature; ftUS
+  (EPSG:3435, ×10.76) is forbidden and absent. B1/V2 consume this column
+  and never re-derive area.
+- Multi-part grain: 49 PIN10 carry >1 polygon (142 polygons across those
+  groups; max 24 parts on aggregate `1420999001`); multi-part PINs are
+  counted as one PIN10, never split into false parcels.
+- Artifact: `n4-parcels-ward44.geojson` sha256
+  `2cbdd23d957fdaa8d912639f44c34bfc7e3b7f1177bd648c01f0759b6394c3a2`
+  (5,230 features).
+
+## C — Join census (bidirectional)
+`n4-taxpin-vs-physical.csv` carries **5,137 rows** = union of the 5,133 axis
+PIN10 and 5,137 geometry PIN10; every row has a `status_reason` and every
+accounted class has a reason column. No silent PIN in either direction.
+
+| Census cell | Count | Reason / treatment |
+|---|---|---|
+| axis PIN10 | 5,133 | frozen `n2-corridor-axis.csv`, `skiprows=1` |
+| axis present in geometry | 5,133 (100%) | `MATCHED-AXIS-GEOM-ADDR` |
+| axis absent from geometry | 0 | ∅ — one-directional census cannot fail |
+| geometry PIN10 | 5,137 | rep-point rule |
+| geometry PIN10 absent from address universe | 4 | `GEOM-NOT-IN-ADDRESS-AGGREGATE-99XX` |
+| address universe distinct PIN10 | 5,133 | 18,187 PIN14 rows |
+| PIN10 with one PIN14 unit / >1 unit | 4,082 / 1,051 | max 654 units on `1428207004` |
+| malformed PIN14 values | 17 | `pin10` + literal `None`; flagged `MALFORMED-PIN14`, never absorbed |
+| multi-part PIN10 | 49 | 142 polygons, one PIN10 each |
+
+- The four geometry-only PIN10s are named explicitly:
+  `1420999001` (aggregate/remnant, 24 polygons spanning the ward),
+[0m
+[0m$ [0mgrep -A40 -i 'parceltype\|code dictionary\|1/2/3' attribution/captures/parcel-geometry-v1/close-N4-parcel-geometry.md | head -60; echo ===B1===; head -60 attribution/captures/building-footprints-v1/close-B1-building-footprints.md; echo ===E15===; head -60 attribution/captures/e15-close.md
+charge query `$select=pin10,pinu,parceltype,the_geom` with
+  `within_box(the_geom,41.97,-87.67,41.92,-87.63)`. Size anchors declared
+  before any bulk step: ward extract 2,986,128 bytes / 5,230 features;
+  within_box parent 7,281,356 bytes / 16,923 features.
+- Format: GeoJSON FeatureCollection of MultiPolygons, geographic CRS; all
+  metric work reprojected to EPSG:6454 (NAD83(2011) Illinois East, metres).
+  License/attribution line: Cook County Assessor's Office parcel boundaries
+  via Cook County Data Catalog, public-sector open data with attribution to
+  the Cook County Assessor's Office (carried from frozen stage-8 provenance;
+  no live license fetch on the reuse route, declared).
+- PIN join verified on sample before any bulk: `pin10` ↔ address `pin10`
+  20/20 on first-20 sample, 5,133/5,137 whole layer; PIN14 column is `pin`.
+  Vintage caveat: 2021-vintage geometry against a 2026 PIN universe — the
+  2021 P1 vintage governs the geometry; the 2026 assessor universe governs
+  the PIN census, and the gap is measured in section C, not hidden.
+
+## B — Feature census
+- Topology rule declared and executed: **representative interior point
+  within M4** (`M4.covers(geometry.representative_point())`). Result:
+  **5,230 polygon features / 5,137 distinct PIN10** — exact match to the
+  pinned reuse-route target (±0). No polygon maps to two PIN10s.
+- Declared-forbidden alternatives measured but NOT substituted: centroid
+  within M4 = 5,229 features (differs by one at disk); intersect-with-M4 =
+  5,234 / 5,139. Neither is used as an optimization.
+- `area_m2` computed per feature after reprojection to EPSG:6454, rounded
+  to 6 decimals, emitted as a property on every output feature; ftUS
+  (EPSG:3435, ×10.76) is forbidden and absent. B1/V2 consume this column
+  and never re-derive area.
+- Multi-part grain: 49 PIN10 carry >1 polygon (142 polygons across those
+  groups; max 24 parts on aggregate `1420999001`); multi-part PINs are
+  counted as one PIN10, never split into false parcels.
+- Artifact: `n4-parcels-ward44.geojson` sha256
+  `2cbdd23d957fdaa8d912639f44c34bfc7e3b7f1177bd648c01f0759b6394c3a2`
+  (5,230 features).
+
+## C — Join census (bidirectional)
+`n4-taxpin-vs-physical.csv` carries **5,137 rows** = union of the 5,133 axis
+PIN10 and 5,137 geometry PIN10; every row has a `status_reason` and every
+accounted class has a reason column. No silent PIN in either direction.
+
+| Census cell | Count | Reason / treatment |
+===B1===
+# Close — Seat B1 (building-footprints capture + attribution leg)
+
+Charge: `CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1` — sha256
+`8dd5149d1f0f0fb8a7fbc1b958cc470358e54ac0764f41d69969c1e1b1bfeb8a`
+(sha16 pin `8dd5149d1f0f0fb8` verified FIRST ACTION, before any read of the
+charge body or frozen inputs). Status: STAGED → EXECUTED.
+Stage: `attribution/captures/building-footprints-v1/`.
+
+Lane/billing (verbatim): cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not OpenRouter, not Xiaomi.
+
+## A — Source provenance
+- `b1-source-probe.md` written FIRST, before any bulk step; sha256
+  `f4a1bf05c368e25ed56111d8bcecdb624639af1486e5870b72d9c2a3483f6628`
+  (4,422 bytes), byte-stable thereafter — re-measured unchanged at close.
+- Gate verification (FIRST ACTION): charge sha16 `8dd5149d1f0f0fb8` MATCH;
+  all 3 frozen inputs MATCH (M4 `cccea265…29ff56`, axis `bd462753…588a79`,
+  e13 `84c6c79b…cd16d662`). N4 dependency GATED
+  (`parcel-geometry-v1/close-N4-parcel-geometry.md` STAGED→EXECUTED,
+  `area_m2` in EPSG:6454 present) — items 3 and 4 shipped, not deferred.
+- Resolved route: **FETCH, source-ladder PRIMARY** (no cached layer existed).
+  Single host `data.cityofchicago.org` (City of Chicago Data Portal) —
+  `datacatalog.cookcountyil.gov` appears nowhere as a fetch target.
+  Dataset id `syp8-uezg` "Building Footprints", category Buildings.
+  Resource `https://data.cityofchicago.org/resource/syp8-uezg.json`;
+  metadata `https://data.cityofchicago.org/api/views/syp8-uezg.json` and
+  `…/api/views/metadata/v1/syp8-uezg.json`.
+- Ward-clipped query REQUIRED and used:
+  `within_box(the_geom,41.954451509,-87.666530197,41.932521591,-87.630423643)`
+  (M4 bbox from the frozen boundary). A full-county unconditional download
+  was never made; size anchors pinned in the probe before bulk: ward-bbox
+  `count(1)` = **9,675** features, probe sample 5 rows / 5,484 bytes.
+- Format: SoQL JSON, `the_geom` GeoJSON MultiPolygon (geographic CRS); all
+  metric work reprojected to EPSG:6454 (NAD83(2011) Illinois East, metres).
+- License / attribution (as published): `licenseId = SEE_TERMS_OF_USE`,
+  "See Terms of Use", attribution `City of Chicago`. Open-data use with
+  attribution permitted; defect-ledger 3 NOT-DONE-SOURCE not triggered.
+- Height/year as-published: `year_built`, `stories`, `no_stories` carried
+  verbatim; **no height column exists** — absence declared, no height
+  synthesized from stories.
+- Vintage caveat (defect ledger 1): metadata "Current as of August 2015",
+  `rowsUpdatedAt` 2015-08-15; 2015-vintage footprints against a 2021 N4
+  parcel layer and 2026 PIN universe. Carried as a basis caveat.
+- Bulk: 5 ordered chunks (`$order=:id`, `$limit=2000`), 9,675/9,675 rows,
+  9,675 distinct `bldg_id`. Consolidated downloaded source
+  `bulk/footprints-ward44-source.json` sha256
+  `c61a08e8849269951f721e424ff0d3a3fd1cdf3da6164bd10d5dd3884028b878`
+  (11,682,987 bytes). Probe sample sha256
+  `5ad8c28404e95a512320fd0de37d58dfdda93fb89cc3cacbc06934df41bd69d5`.
+
+## B — Footprint census (feature counted exactly once)
+- Conservation: **9,675** bbox rows = 9,675 distinct + **0** duplicate
+  `bldg_id`; split **2,758** outside M4 (bbox over-capture) + **6,917**
+  intersecting M4. All **6,917** written once to
+  `b1-footprints-ward44.geojson` (sha
+  `26d77ebf36ca59c17a87771fa533290d08a969740211c6ddd7538937c0595d90`,
+  5,408,170 bytes). No duplicate feature; bldg-id set equals the source's
+  intersecting set (independent check).
+- Join rule (declared): footprint centroid covered by an N4 polygon → that
+  `pin10`; multi-pin ties → smallest-area covering parcel. Result **6,911**
+  joined, **3** UNJOINED (no N4 parcel at centroid), **56** ambiguous
+===E15===
+# e15-close — CHARGE-ATTR-CAP-E15-VIOLATIONS-v1
+
+Pure capture against LOCKED scout source `6br9-quuz` (Ordinance Violations),
+ward 44 all-time. No joins, no filters beyond `ward=44`, no interpretation.
+
+## A0 — baseline (first action, verbatim)
+
+- Working directory: `/home/greenknight/ward44-model`
+- `git rev-parse HEAD` = `fda5cd37d32b824d04156aa9e03715bace477f86`
+- `git status --short` (full, verbatim):
+
+```
+?? $COMMANDCODE_SCRATCHPAD/
+?? attribution/captures/.e6-recordnumbers.json
+?? attribution/captures/.e6e7-census.json
+?? attribution/captures/.manifest-check.json
+?? attribution/reviews/judge-prompt-cap-e1.md
+?? attribution/reviews/judge-verdict-cap-e1.md
+?? logs/ATTR-JUDGE.log
+?? logs/ATTR-JUDGEb.log
+?? logs/ATTR-JUDGEc.log
+?? logs/ATTR-JUDGEc2.log
+?? logs/ATTR-PACK.log
+?? logs/ATTR-SCOUT-A.log
+?? logs/ATTR-SCOUT-Ac.log
+?? logs/ATTR-SCOUT-B.log
+?? logs/ATTR-SCOUT-Bc.log
+?? logs/ATTR-SCOUT-C.log
+?? logs/ATTR-SCOUT-JUDGE.log
+?? logs/CAP-D2EXTRACT.log
+?? logs/CAP-D2EXTRACTb.log
+?? logs/CAP-E15.log
+?? logs/CAP-E8.log
+?? logs/CAP-ISBE.log
+?? logs/CAP-PORTGEO.log
+?? logs/CAP-PORTGEOb.log
+?? logs/CAP-PORTGEOd.log
+?? logs/CAP-PORTGEOe.log
+?? logs/JUDGE-CAP-E1.log
+?? logs/JUDGE-CAP-E1b.log
+```
+
+- Nothing tidied, staged, committed, or deleted before capture.
+
+## CHECKPOINT 0 — A0 written (write-first)
+
+- status: DONE
+- artifact: `attribution/captures/e15-close.md` (this file, A0 section)
+- next resume point: format probe + expected-count measurement
+- usage-turns: 2 / 15 (self-metered; session-persisted lane, no `--no-session`)
+- usage-estimate: ~3k tokens (approximate)
+
+## Format probe — first data action (2026-11-25T19:23:39Z)
+
+- URL: `https://data.cityofchicago.org/resource/6br9-quuz.csv?$limit=1` — HTTP 200, attempt 1
+- header (verbatim, 22 native columns): `"id","docket_number","nov_number","address","street_number","street_direction","street_name","street_type","ward","issuing_department","hearing_date","case_disposition","imposed_fine","admin_costs","last_modified_date","violation_date","violation_code","violation_description","respondents","latitude","longitude","location"`
+- row (verbatim):
+
+```
+"f0abd0364e6b33f2a42401cc09a41c7eebd31a74","25BT02274A","25T0722643","6441 S CLAREMONT AVE","6441","S","CLAREMONT","AVE","16","Buildings","2026-07-14T00:00:00.000","Liable","2000","40","2026-11-24T23:40:16.000","2025-05-16T09:00:00.000","002071","Remove work performed without permit and restore building or site to original construction. (13-32-130, 13-32-290)","DANIELITO VALENTIN","41.7761963761","-87.682058757","
+[0m
+[0m$ [0mgrep -i -A15 'parceltype.*1/' attribution/captures/parcel-geometry-v1/close-N4-parcel-geometry.md | head -40
+python3 -c "
+import csv
+rows=list(csv.DictReader(open('tables/w44_parcels_stage8.csv')))
+from collections import Counter
+# 299 vs parceltype 3, 211 = single family, 206/212/295?
+for c in ['211','206','212','295','315','391','EX','278','210']:
+    sub=[r for r in rows if r['r6_class']==c]
+    print(c,'n',len(sub),'parceltype',Counter(r['parceltype'] for r in sub))
+print('278 unit',Counter(r['unit_count'] for r in rows if r['r6_class']=='278'))
+print('210 unit',Counter(r['unit_count'] for r in rows if r['r6_class']=='210'))
+"; grep -ri '781\|782' tables/ attribution/captures/assessor-parcel-addresses-v1/ 2>/dev/null | head -5; echo ===schools===; grep -i school tables/w44_institutions.csv | head; head -3 tables/w44_institutions.csv | cut -c1-500
+211 n 1484 parceltype Counter({'1': 1484})
+206 n 266 parceltype Counter({'1': 266})
+212 n 220 parceltype Counter({'1': 220})
+295 n 190 parceltype Counter({'1': 188, '2': 2})
+315 n 243 parceltype Counter({'1': 243})
+391 n 128 parceltype Counter({'1': 128})
+EX n 241 parceltype Counter({'1': 237, '6': 3, '2': 1})
+278 n 215 parceltype Counter({'1': 215})
+210 n 117 parceltype Counter({'1': 117})
+278 unit Counter({'0.0': 215})
+210 unit Counter({'0.0': 117})
+tables/referenda_2026_wide.csv:1,16,1016,730,193,489,424,578,325,834,90,740,177,782,141
+tables/referenda_2026_wide.csv:3,25,3025,561,417,782,190,535,435,805,172,585,385,654,323
+tables/referenda_2026_wide.csv:32,26,32026,593,363,603,332,565,372,781,172,625,323,720,234
+tables/referenda_2026_wide.csv:35,13,35013,781,71,356,485,627,216,809,43,779,73,745,107
+tables/referenda_2026_wide.csv:38,25,38025,731,203,607,327,596,327,782,151,736,196,711,223
+===schools===
+org,category,status,url,boundary_description_verbatim,mapped_precincts,mapping_method,mapping_note
+Lake View Citizens' Council (LVCC),Residential,C,https://www.lakeviewcitizens.org/,"""The LVCC boundaries (roughly Lake Michigan on the east, the north branch of the Chicago River on the west, Diversey Parkway on the south, going south on Lakewood Avenue until it meets the Chicago River, and Irving Park Road on the north) are approximately those of the original township of Lake View.""",44001;44002;44003;44004;44005;44006;44007;44008;44009;44010;44011;44012;44013;44014;44015;44016;44017;44018;44
+Belmont Harbor Neighbors,Residential,G,,None published at probe time (GAP); dissolved 2013/2014 and absorbed mostly by ELVN (2020).,,,no boundary; absorbed into ELVN
+[0m
+[0m$ [0mpython3 -c "
+import csv
+rows=list(csv.DictReader(open('tables/w44_parcels_stage8.csv')))
+# business 3xx presence
+bus=[r for r in rows if r['r6_class'].isdigit() and 300<=int(r['r6_class'])<=399]
+print('3xx rows', len(bus))
+from collections import Counter
+print(Counter(r['r6_class'] for r in bus).most_common())
+print('school-ish classes present?', sorted(set(r['r6_class'] for r in rows if r['r6_class'] in ('781','782','780','783','784','787','789'))))
+# unit_count nonzero but r6 in single-family classes (collision)
+for c in ['211','206','212','295','315','391','278','210']:
+    nz=[r for r in rows if r['r6_class']==c and r['unit_count'] not in ('0.0','')]
+    print(c,'nonzero-unit conflict rows', len(nz))
+# assessor value zeros
+print('assessed 0:', sum(1 for r in rows if r['assessed_value'] in ('0.0','0','')))
+print('assessed nonzero median-ish:', sorted(float(r['assessed_value']) for r in rows if r['assessed_value'] not in ('0.0','0',''))[:3])
+"
+# map-fabric dirs + ledger conventions
+ls -la map-fabric/exports map-fabric/run-record map-fabric/reviews; grep -m5 'SEAT-\|opencode DB\|costUsd' ledger.md 2>/dev/null | head; wc -l ledger.md 2>/dev/null
+3xx rows 507
+[('315', 243), ('391', 128), ('318', 99), ('390', 13), ('313', 11), ('397', 7), ('314', 6)]
+school-ish classes present? []
+211 nonzero-unit conflict rows 0
+206 nonzero-unit conflict rows 0
+212 nonzero-unit conflict rows 0
+295 nonzero-unit conflict rows 0
+315 nonzero-unit conflict rows 0
+391 nonzero-unit conflict rows 0
+278 nonzero-unit conflict rows 0
+210 nonzero-unit conflict rows 0
+assessed 0: 395
+assessed nonzero median-ish: [1.0, 1.0, 1.0]
+map-fabric/exports:
+total 8
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 20:07 .
+drwxrwxr-x 5 greenknight greenknight 4096 Nov 28 21:02 ..
+
+map-fabric/reviews:
+total 8
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 21:02 .
+drwxrwxr-x 5 greenknight greenknight 4096 Nov 28 21:02 ..
+
+map-fabric/run-record:
+total 8
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 28 20:07 .
+drwxrwxr-x 5 greenknight greenknight 4096 Nov 28 21:02 ..
+  convention changed: future seats persist sessions so usage.costUsd is measurable.
+- Metering T1 turns=34/80 proj=34 (seat-observed); session usage.costUsd sum $0.02948692 (34 records) — measured, not estimated
+- Seat/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan; session persisted; `usage.costUsd` sum 0.011021641 USD (22 records, ledger c6eea1e1-2d19-448c-b6cb-d573f4f81066).
+- Seat/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan; session persisted; `usage.costUsd` 0.022154876 USD (29 records, ledger c2906759-555a-4946-8e68-61218a6dfacd). Charge sha256 0a00a3e108d6be8a578d574ad24f6bea9bc1c4d6768399eb74ae2ec712f06b33 (pin 0a00a3e108d6be8a verified FIRST ACTION).
+- Lane/billing: cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan; session persisted; `usage.costUsd` 0.017564876 USD (22 records, session c4db9a9d-321c-4700-861a-7aba298b9319) measured at close.
+634 ledger.md
+[0m
+[0m$ [0mpython3 -c "
+import csv,json
+# school parcels reality: institutions table has no school addresses? assessor class check
+rows=list(csv.DictReader(open('tables/w44_parcels_stage8.csv')))
+print('property_class (non-r6) top:', __import__('collections').Counter(r['property_class'] for r in rows).most_common(20))
+# EX rows parceltype/unit?
+from collections import Counter
+print('EX parceltype', Counter(r['parceltype'] for r in rows if r['r6_class']=='EX'))
+# deeds corridor subset size
+import glob
+print(glob.glob('attribution/captures/crs-deeds-*/*.csv'))
+for f in glob.glob('attribution/captures/crs-deeds-*/*.csv'):
+    try:
+        r=list(csv.DictReader(open(f)))
+        print(f, len(r), list(r[0].keys())[:10])
+    except Exception as e: print(f,e)
+"
+property_class (non-r6) top: [('211', 1470), ('299', 1038), ('206', 275), ('315', 244), ('EX', 239), ('278', 219), ('212', 219), ('295', 179), ('NO-R5', 157), ('391', 131), ('210', 127), ('517', 111), ('318', 99), ('597', 72), ('592', 67), ('205', 66), ('208', 63), ('203', 57), ('590', 49), ('241', 43)]
+EX parceltype Counter({'1': 237, '6': 3, '2': 1})
+['attribution/captures/crs-deeds-corridor-baseline-v1/documents-catalog.csv', 'attribution/captures/crs-deeds-corridor-baseline-v1/chunk-log.csv', 'attribution/captures/crs-deeds-corridor-baseline-v1/deeds-parcels-corridor-baseline.csv', 'attribution/captures/crs-deeds-corridor-baseline-v1/n3-sample-parcels.csv', 'attribution/captures/crs-deeds-corridor-baseline-v1/fetch-outcomes.csv', 'attribution/captures/crs-deeds-wrecking-v1/documents-catalog.csv', 'attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv', 'attribution/captures/crs-deeds-wrecking-v1/deeds-owner-name-match.csv', 'attribution/captures/crs-deeds-wrecking-v1/wave1-universe.csv', 'attribution/captures/crs-deeds-wrecking-v1/deeds-parcels-wave1.csv']
+attribution/captures/crs-deeds-corridor-baseline-v1/documents-catalog.csv 323 ['doc_number', 'doc_class', 'document_type', 'recorded_date', 'grantors', 'grantees', 'detail_sha256', 'text_sha256', 'text_layer']
+attribution/captures/crs-deeds-corridor-baseline-v1/chunk-log.csv 1060 ['fetch_id', 'pin10', 'pin14', 'kind', 'planned_at', 'status', 'url', 'http_status', 'bytes', 'doc_count']
+attribution/captures/crs-deeds-corridor-baseline-v1/deeds-parcels-corridor-baseline.csv 324 ['pin10', 'pin14', 'ward_precinct', 'basis', 'doc_number', 'internal_doc_id', 'doc_id', 'doc_type_result', 'doc_type_normalized', 'doc_class']
+attribution/captures/crs-deeds-corridor-baseline-v1/n3-sample-parcels.csv 128 ['street', 'address', 'pin10', 'pin14', 'selection_index']
+attribution/captures/crs-deeds-corridor-baseline-v1/fetch-outcomes.csv 128 ['pin10', 'pin14', 'street', 'outcome', 'result_total', 'page_rows', 'in_scope_rows', 'deed_class_rows', 'near_rows', 'excluded_rows']
+attribution/captures/crs-deeds-wrecking-v1/documents-catalog.csv 647 ['doc_number', 'doc_class', 'document_type', 'recorded_date', 'grantors', 'grantees', 'detail_sha256', 'text_sha256', 'text_layer']
+attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv 2040 ['fetch_id', 'pin10', 'pin14', 'kind', 'planned_at', 'status', 'url', 'http_status', 'bytes', 'doc_count']
+attribution/captures/crs-deeds-wrecking-v1/deeds-owner-name-match.csv 46 ['universe', 'grantee_normalized', 'grantee_verbatim', 'name_norm_applied', 'match_type', 'normalization_path', 'collision_flag', 'universe_entity_count', 'universe_verbatim_variants', 'universe_name_verbatim_sample']
+attribution/captures/crs-deeds-wrecking-v1/wave1-universe.csv 138 ['pin10', 'pin14', 'ward_precinct', 'basis']
+attribution/captures/crs-deeds-wrecking-v1/deeds-parcels-wave1.csv 841 ['pin10', 'pin14', 'ward_precinct', 'basis', 'doc_number', 'internal_doc_id', 'doc_id', 'doc_type_result', 'doc_type_normalized', 'doc_class']
+[0m
+[0m$ [0mfind / -name '*.db' -path '*opencode*' 2>/dev/null | head -5; ls ~/.local/share/opencode/ 2>/dev/null; ls /home/greenknight/.local/share/ 2>/dev/null | head
+(no output)
+
+<shell_metadata>
+shell tool terminated command after exceeding timeout 120000 ms. If this command is expected to take longer and is not waiting for interactive input, retry with a larger timeout value in milliseconds.
+</shell_metadata>
+[0m
+[0m$ [0mls ~/.local/share/opencode 2>/dev/null; ls ~/.config/opencode 2>/dev/null | head; echo HOME=$HOME
+auth.json
+log
+opencode.db
+opencode.db.bak-20261126
+opencode.db-shm
+opencode.db-shm.bak-20261126
+opencode.db-wal
+opencode.db-wal.bak-20261126
+repos
+snapshot
+storage
+tool-output
+node_modules
+opencode.json
+opencode.json.bak-default-20261021T082729
+opencode.json.bak-prebenchdispatch-20261102
+opencode.json.bak-precommandcode-20261028
+opencode.json.bak-pre-hy4-20261120T133912
+package.json
+package-lock.json
+HOME=/home/greenknight
+[0m
+[0m$ [0mpython3 -c "
+import sqlite3
+c=sqlite3.connect('/home/greenknight/.config/opencode/opencode.db')
+print([r for r in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\")])
+try:
+  print(c.execute('SELECT id,title,created_at FROM session ORDER BY created_at DESC LIMIT 5').fetchall())
+except Exception as e: print('sess err',e)
+try:
+  print([r for r in c.execute('PRAGMA table_info(message)')])
+except Exception as e: print(e)
+"
+[]
+sess err no such table: session
+[]
+[0m
+[0m$ [0mpython3 -c "
+import sqlite3
+for p in ['/home/greenknight/.config/opencode/opencode.db','/home/greenknight/.local/share/opencode/opencode.db']:
+    try:
+        c=sqlite3.connect(p)
+        print(p, c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\").fetchall())
+        c.close()
+    except Exception as e: print(p,e)
+"
+/home/greenknight/.config/opencode/opencode.db []
+/home/greenknight/.local/share/opencode/opencode.db [('workspace',), ('data_migration',), ('account_state',), ('account',), ('control_account',), ('credential',), ('event_sequence',), ('event',), ('permission',), ('project_directory',), ('project',), ('message',), ('part',), ('session_context_epoch',), ('session_input',), ('session_message',), ('session',), ('todo',), ('session_share',), ('migration',)]
+[0m
+[0m$ [0mpython3 -c "
+import sqlite3,json
+c=sqlite3.connect('/home/greenknight/.local/share/opencode/opencode.db')
+print('sess cols:',[r[1] for r in c.execute('PRAGMA table_info(session)')])
+print('msg cols:',[r[1] for r in c.execute('PRAGMA table_info(message)')])
+rows=c.execute(\"SELECT id,title,agent,model FROM session ORDER BY time_updated DESC LIMIT 8\").fetchall()
+for r in rows: print(r)
+"
+sess cols: ['id', 'project_id', 'workspace_id', 'parent_id', 'slug', 'directory', 'path', 'title', 'version', 'share_url', 'summary_additions', 'summary_deletions', 'summary_files', 'summary_diffs', 'metadata', 'cost', 'tokens_input', 'tokens_output', 'tokens_reasoning', 'tokens_cache_read', 'tokens_cache_write', 'revert', 'permission', 'agent', 'model', 'time_created', 'time_updated', 'time_compacting', 'time_archived']
+msg cols: ['id', 'session_id', 'time_created', 'time_updated', 'data']
+('ses_ddabc438bffeJaSFaL38NFNwoX', 'SEAT-TA4-or', 'build', '{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}')
+('ses_ddabcf8eeffenk4SKoeBOd7Tjq', 'SEAT-TJ4-or', 'build', '{"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}')
+('ses_ddabd3210ffe4zwYpEjSKzlRba', 'SEAT-TJ4-probe', 'build', '{"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}')
+('ses_ddabe3d68ffesWkqXmpkCmHNhZ', 'SEAT-TA4-or', 'build', '{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}')
+('ses_ddabe5eb6ffemWVe0dg4miba6t', 'SEAT-TJ4-warmup', 'build', '{"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}')
+('ses_ddabe74bbffe0NWDbiWNDuqJGP', 'SEAT-TA4-warmup', 'build', '{"id":"meta/muse-ember","providerID":"openrouter","variant":"default"}')
+('ses_ddb4e5ae1ffe8PgMX0yqTaXvoh', 'SEAT-TNJ-or', 'build', '{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}')
+('ses_ddb4fc4e5ffefTWY2h8vinW52n', 'SEAT-TNJ-or', 'build', '{"id":"nvidia/nemotron-3.5-super-vl","providerID":"openrouter","variant":"default"}')
+[0m
+[0m$ [0mpython3 -c "
+import sqlite3
+c=sqlite3.connect('/home/greenknight/.local/share/opencode/opencode.db')
+for sid in ['ses_ddabc438bffeJaSFaL38NFNwoX','ses_ddabe3d68ffesWkqXmpkCmHNhZ','ses_ddabe74bbffe0NWDbiWNDuqJGP']:
+    r=c.execute('SELECT title,cost,tokens_input,tokens_output,time_created,time_updated FROM session WHERE id=?',(sid,)).fetchone()
+    print(sid,r)
+"
+ses_ddabc438bffeJaSFaL38NFNwoX ('SEAT-TA4-or', 0.006826040000000001, 31012, 4152, 1795921525876, 1795921693224)
+ses_ddabe3d68ffesWkqXmpkCmHNhZ ('SEAT-TA4-or', 0.015369227999999999, 74898, 7790, 1795921396375, 1795921452864)
+ses_ddabe74bbffe0NWDbiWNDuqJGP ('SEAT-TA4-warmup', 0.0008823, 8743, 10, 1795921382213, 1795921386292)
+[0m
+Gate A passed (sha16 238724b5e50f3766 matches). Re-measurement underway — now drafting the verdict skeleton write-first.
+[0m$ [0mgrep -i -n 'parceltype' attribution/captures/parcel-geometry-v1/close-N4-parcel-geometry.md | head; python3 -c "
+import json
+g=json.load(open('attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson'))
+c=g['features'][0]['geometry']['coordinates'][0][0][0]
+print('n4 first coord:',c)
+b=json.load(open('attribution/captures/building-footprints-v1/b1-footprints-ward44.geojson'))
+print('b1 first coord:', b['features'][0]['geometry']['coordinates'][0][0][0])
+import csv
+from collections import Counter
+bb=[f['properties'] for f in b['features']]
+print('b1 stories:', Counter(x['stories'] for x in bb).most_common(10))
+print('b1 year_built zero/empty:', sum(1 for x in bb if x['year_built'] in ('0','',None)))
+"
+27:  charge query `$select=pin10,pinu,parceltype,the_geom` with
+n4 first coord: [-87.64888331120139, 41.9400780248374]
+b1 first coord: [-87.66188880740621, 41.954130653406175]
+b1 stories: [('0', 3323), ('3', 1631), ('2', 1495), ('1', 200), ('4', 145), ('5', 35), ('6', 9), ('15', 9), ('7', 8), ('8', 6)]
+b1 year_built zero/empty: 2957
+[0m
+[0m← [0mWrite map-fabric/reviews/verdict-TA4.md
+Wrote file successfully.
+[0m
+[0m← [0mWrite map-fabric/reviews/verdict-TA4.md
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 -c "
+import sqlite3
+c=sqlite3.connect('/home/greenknight/.local/share/opencode/opencode.db')
+for r in c.execute(\"SELECT id,title,cost,tokens_input,tokens_output FROM session WHERE title LIKE 'SEAT-TA4%' ORDER BY time_created\"):
+    print(r)
+"
+('ses_ddabe74bbffe0NWDbiWNDuqJGP', 'SEAT-TA4-warmup', 0.0008823, 8743, 10)
+('ses_ddabe3d68ffesWkqXmpkCmHNhZ', 'SEAT-TA4-or', 0.015369227999999999, 74898, 7790)
+('ses_ddabc438bffeJaSFaL38NFNwoX', 'SEAT-TA4-or', 0.012724968000000001, 33048, 12564)
+[0m
+[0m$ [0mtail -8 ledger.md
+| SEAT-TSY-or | deepseek/deepseek-v4.1-flash-1017 | TGT-MODEL build | 0.078622116 (close-snapshot; DB-at-fold authoritative) | gate PASS (orchestrator re-validate PASS; deliverables complete) |
+| SEAT-TVR-or | tencent/hy4-flash | TGT-MODEL verify | 0.010150559 (close-snapshot; DB-at-fold authoritative) | gate PASS (taint receipt clean; 47/47 checks; SOUND-WITH-AMENDMENTS, no blocking) |
+| SEAT-TNJ-or | nvidia/nemotron-3.5-super-vl | TGT-MODEL adjudicate | 0.03069089 (close-snapshot; DB-at-fold authoritative) | gate PASS: SOUND-WITH-AMENDMENTS, blocking ∅; defects all carried with unblock routes |
+
+## TGT-MODEL charge — COMPLETE 2026-11-29 (all gates PASS)
+Build chain total: $0.119464 measured (TSY 0.078622 + TVR 0.010151 + TNJ 0.030691). Model = validated STOCHASTIC-family Model IR (43 params / 22 vars / 24 eqs), no-ranking structural, sensitivity + uncertainty surfaces on disk; instrument is live for principal weight-vector runs.
+| INSTRUMENT-REPRICE 2026-11-29 | principal order: institution cat_base Residential 18→6, Ward 15→8 (build_model.py L219); rebuild PASS (validate/numerical-verify/uncertainty/widening all PASS; ir sha cb49a884…); reports regenerated from surface JSON | orchestrator | n/a | model re-derived under new priors |
+| WHAT-IF VECTOR WI-1 2026-11-29 | principal scenario (NOT baseline; default instrument unchanged): planks w=[.55,.05,.05,.30,.05] (housing m203 high, open-gov m206 moderate), lambda=0, kappa=0, cap .5, alpha .10. Result: 837.0h spread 3.93–5.19%; top 44019/44005/44015/44021/44013; floor 44003 32.9h. No files overwritten; scratch computation only | orchestrator | n/a | recorded |
+[0m
+[0m$ [0mpython3 - <<'EOF'
+p='map-fabric/reviews/verdict-TA4.md'
+s=open(p).read()
+s=s.replace('End — TA4 close placeholder (metering + ledger appended next).','''## Metering (measured from opencode DB)
+
+- Sessions (title SEAT-TA4-or): `ses_ddabe3d68ffesWkqXmpkCmHNhZ` (warmup-probe, prior) + `ses_ddabc438bffeJaSFaL38NFNwoX` (this review).
+- usage.costUsd (close-snapshot sum, DB USD): 0.015369227 + 0.012724968 = **$0.028094195** measured; warmup `ses_ddabe74bbffe0NWDbiWNDuqJGP` $0.0008823 excluded as non-seat. This close-snapshot will drift by final-turn deltas; DB-at-fold authoritative.
+- Tokens (this review session): in 33,048 / out 12,564.
+
+## Ledger
+
+- `ledger.md` row appended at close (see repo ledger, 2026-11-29 TA4 line).
+
+DONE-TA4''')
+open(p,'w').write(s)
+print('ok')
+EOF
+ok
+[0m
+[0m$ [0mpython3 - <<'EOF'
+row='| SEAT-TA4-or | meta/muse-ember | MAP-FABRIC QA architect-first (CHARGE-MAP-WARD-FABRIC-v1 review) | 0.028094195 (close-snapshot; DB-at-fold authoritative) | SOUND-WITH-AMENDMENTS; blocking set A1/A2/A5/A8/A10-core; verdict at map-fabric/reviews/verdict-TA4.md |\n'
+open('ledger.md','a').write(row)
+print('ledger ok')
+EOF
+tail -3 ledger.md; echo ===; tail -12 map-fabric/reviews/verdict-TA4.md
+ledger ok
+| INSTRUMENT-REPRICE 2026-11-29 | principal order: institution cat_base Residential 18→6, Ward 15→8 (build_model.py L219); rebuild PASS (validate/numerical-verify/uncertainty/widening all PASS; ir sha cb49a884…); reports regenerated from surface JSON | orchestrator | n/a | model re-derived under new priors |
+| WHAT-IF VECTOR WI-1 2026-11-29 | principal scenario (NOT baseline; default instrument unchanged): planks w=[.55,.05,.05,.30,.05] (housing m203 high, open-gov m206 moderate), lambda=0, kappa=0, cap .5, alpha .10. Result: 837.0h spread 3.93–5.19%; top 44019/44005/44015/44021/44013; floor 44003 32.9h. No files overwritten; scratch computation only | orchestrator | n/a | recorded |
+| SEAT-TA4-or | meta/muse-ember | MAP-FABRIC QA architect-first (CHARGE-MAP-WARD-FABRIC-v1 review) | 0.028094195 (close-snapshot; DB-at-fold authoritative) | SOUND-WITH-AMENDMENTS; blocking set A1/A2/A5/A8/A10-core; verdict at map-fabric/reviews/verdict-TA4.md |
+===
+
+## Metering (measured from opencode DB)
+
+- Sessions (title SEAT-TA4-or): `ses_ddabe3d68ffesWkqXmpkCmHNhZ` (warmup-probe, prior) + `ses_ddabc438bffeJaSFaL38NFNwoX` (this review).
+- usage.costUsd (close-snapshot sum, DB USD): 0.015369227 + 0.012724968 = **$0.028094195** measured; warmup `ses_ddabe74bbffe0NWDbiWNDuqJGP` $0.0008823 excluded as non-seat. This close-snapshot will drift by final-turn deltas; DB-at-fold authoritative.
+- Tokens (this review session): in 33,048 / out 12,564.
+
+## Ledger
+
+- `ledger.md` row appended at close (see repo ledger, 2026-11-29 TA4 line).
+
+DONE-TA4
+[0m
+[0m# [0mTodos
+[✓] Gate A pin verification
+[✓] Re-measure EXISTING BASE inventory against disk
+[✓] M1 derivation soundness review
+[✓] M2 efficiency review
+[✓] Write verdict-TA4.md + Appendix A amendments
+[✓] Metering + ledger row
+[0m
+Verdict written, metering recorded, ledger appended. Square off: Gate A + re-measurement + M1–M3 + Appendix A all load-bearing; marking todos done. Clock-in note: one secondary finding — `e15` actually carries 8,713 data rows, not the charge's 8,714 (flagged S1-1), and pin10 uniqueness is unsatisfiable at 5,230-row grain (S1-2). No fetches performed (metadata-only posture held; zero network calls in this session).
+DONE-TA4

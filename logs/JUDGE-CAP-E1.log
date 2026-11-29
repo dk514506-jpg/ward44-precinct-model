@@ -1,0 +1,10 @@
+Verdict written incrementally to `attribution/reviews/judge-verdict-cap-e1.md`; charge untouched (sha still 3607…aaff), nothing else modified.
+
+**Overall: DISPATCH-READY-WITH-AMENDMENTS.** The charge is executable and its headline value is triple-pinned (source_manifest row, census.md, and my fresh disk recount all give 457,565 rows); all three provenance shas match. Two amendments are preconditions:
+
+- **A-PIN10 (major)** — CAPTURE-CLEAN demands `distinct pin10 == 5,137`, but the charge's own precedent falsifies it: SLICE-B over this exact dataset/universe has distinct pin10 = **5,133** (I recounted the file: 457,565 rows, 5,133 distinct; census.md L59 agrees). The 4 absent pins are 1420999001/1421999001/1428999001/1429999001. It's an *internal contradiction* — the charge's "same filter → same rows" logic forces SLICE-B's exact row set, so 5,137 is unreachable, and no verdict token covers "rows right, pin10 short."
+- **A-ORDER (major)** — `$order=:id` appears only in the cited template, not the execution steps. It's load-bearing: SLICE-B chunks 5/6/7/8 returned 56,603/82,235/59,696/106,557 rows (2–3 pages each), and census.md L153 records the precedent fetched every chunk with a stable order. Without it, offset paging on multi-page chunks can duplicate/drop rows → spurious ROW-DELTA-STOP.
+
+Two minor: **A-CWD** (relative paths, cwd never bound) and **A-PREFIX-WORDING** (status line claims "begins with alphanumeric"; first byte is `#`, harmless since it isn't `---`).
+
+L3 (attribution), L4 (boundary/A0/shared rules) passed clean at disk; spot-checks used 5/5.

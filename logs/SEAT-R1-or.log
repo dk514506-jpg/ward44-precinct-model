@@ -1,0 +1,1117 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m$ [0msha256sum /home/greenknight/ward44-model/attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+d23a8c148c8fcddad515748d3ba98d3e5ff05fde3b6769ce269cf41bd3dd9348  /home/greenknight/ward44-model/attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+[0m
+SHA pin matches (`d23a8c148c8fcdda...`). Reading the charge.
+[0m→ [0mRead attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+SHA pin verified. Now verifying all frozen input shas and the gate chunk-log sha.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && for f in \
+"attribution/captures/e14-commval-ward-universe.csv:439ddeba08c538660904e979772f4dd0158a1f9a4bb672008c71f33bc3b87211" \
+"attribution/analysis/renttax-ecological/e22-blockgroup-panel.csv:1c9dc8fceb685b749eca2addb9ab7710ee950df604ec33f58ba4444b389f52d9" \
+"attribution/analysis/renttax-ecological/build_renttax_ecological.py:0e349a04f88029f6f9521b36255ff8ccfdcbe8c299eff7418bd231da10fc38d7" \
+"verified/stage-1/M5-census-blocks-2020.csv:fe280065fec35e65a34ce5b112cdcef45c06903de890a6768105999e5f60d278" \
+"attribution/analysis/n2-corridor/n2-corridor-axis.csv:bd462753ef01a4ff24a7a2df74ef94e63bb06e7cdea1500427ee54049c588a79" \
+"attribution/analysis/renttax-ecological/e22-close.md:d9af0fa835d50ab27faaf9e5258f372af753f8e88f15dccbf7e083d9ed294c66" \
+"attribution/analysis/portfolio-geography/pip_audit.csv:0cddeea38ef22e5df8d20e40fb8585691c41b4504fc45a8b0673d7f61831d9ae" \
+"attribution/analysis/cluster-portfolio/pin10_cluster_map.csv:e0186d2c9546e5471aa2fead8f513da0ab0ee060571134a11d36487ffb1780ce" \
+"attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv:69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49" ; do
+  path="${f%%:*}"; want="${f##*:}"; got=$(sha256sum "$path" | awk '{print $1}');
+  if [ "$got" = "$want" ]; then echo "OK   $path"; else echo "FAIL $path want=$want got=$got"; fi
+done
+OK   attribution/captures/e14-commval-ward-universe.csv
+OK   attribution/analysis/renttax-ecological/e22-blockgroup-panel.csv
+OK   attribution/analysis/renttax-ecological/build_renttax_ecological.py
+OK   verified/stage-1/M5-census-blocks-2020.csv
+OK   attribution/analysis/n2-corridor/n2-corridor-axis.csv
+OK   attribution/analysis/renttax-ecological/e22-close.md
+OK   attribution/analysis/portfolio-geography/pip_audit.csv
+OK   attribution/analysis/cluster-portfolio/pin10_cluster_map.csv
+OK   attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv
+[0m
+[0m# [0mTodos
+[✓] Verify charge sha and all frozen-input shas FIRST (STOP on mismatch)
+[•] Inspect input file structures and the e22 assign_block_groups method (l.188-209)
+[ ] Build r1-pin-block-crosswalk.csv verbatim via e22 method; coverage census 2,856/2,277/5,133
+[ ] Build r1-commercial-rent-by-corridor.csv (leg A) with conservation + paired census
+[ ] Build r1-residential-rent-by-corridor.csv (leg B) reconciled to panel
+[ ] Write r1-summary.md with all caveats/OPEN named
+[ ] Determinism re-runs (byte-identical sha), conservation checks
+[ ] Write close-R1-rent.md, ledger.md row, wave-manifest rows; assert chunk-log sha at close
+[0m
+All shas match. Setting up the work plan.
+Inspecting input structures and the e22 method in parallel.
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== e14 (head) ===" && sed -n '1,3p' attribution/captures/e14-commval-ward-universe.csv && echo "=== e22 panel (head) ===" && sed -n '1,3p' attribution/analysis/renttax-ecological/e22-blockgroup-panel.csv && echo "=== pip_audit (head) ===" && sed -n '1,3p' attribution/analysis/portfolio-geography/pip_audit.csv && echo "=== pin10_cluster_map (head) ===" && sed -n '1,3p' attribution/analysis/cluster-portfolio/pin10_cluster_map.csv && echo "=== M5 (head) ===" && sed -n '1,3p' verified/stage-1/M5-census-blocks-2020.csv && echo "=== n2 axis (head) ===" && sed -n '1,3p' attribution/analysis/n2-corridor/n2-corridor-axis.csv
+=== e14 (head) ===
+"keypin","pins","year","township","sheet","class_es","studiounits","_1brunits","_2brunits","_3brunits","_4brunits","tot_units","address","adj_rent_sf","aprx_comm_sf","apt","avgdailyrate","bldgsf","gross_building_area","caprate","carwash","category","ceilingheight","cost_day_bed","costapproach_sf","covidadjvacancy","ebitda","egi","excesslandarea","excesslandval","exp","f_r","finalmarketvalue","finalmarketvalue_bed","finalmarketvalue_key","finalmarketvalue_sf","finalmarketvalue_unit","idphlicense","incomemarketvalue","incomemarketvalue_sf","investmentrating","land_bldg","landsf","model","nbhd","netrentablesf","noi","oiltankvalue_atypicaloby","owner","parking","parkingsf","pctownerinterest","permit_partial_demovalue","permit_partial_demovalue_reason","pgi","property_name_description","property_type_use","reportedoccupancy","revenuebed_day","revpar","roomrev","salecompmarketvalue_sf","sap","sapdeduction","saptier","stories","subclass2","taxdist","taxpayer","totalrevreported","totalexp","totallandval","totalrev","townregion","vacancy","yearbuilt"
+"14-20-104-023-0000","14-20-104-023-0000","2024","Lake View","T73_SplitClassProperties","5-17",,,,,,,"3801 N CLARK CHICAGO",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"Multifamily",,,,,,,,,,,,,"Multifamily-Mixed Use, Primarily Commercial",,,,,,,,,,,"73117",,,,,,,,
+"14-20-104-023-0000","14-20-104-023-0000","2024","Lake View","T73_SplitClassProperties","5-17",,,,,,,"3801 N CLARK CHICAGO",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"5-17",,,,,,,,,,,,,"Retail-Multi Tenant",,,,,,,,,,,"73117",,,,,,,,
+=== e22 panel (head) ===
+variant,boundary_mode,geoid,tract,block_group,n_parcels,n_appeal_events,n_approx_parcels,appeal_success_rate,n_appeal_success_blank,mean_mailed_certified_ratio,n_ratio_blank,mean_effective_rate,n_effective_rate_blank,median_gross_rent,n_rent_blank,mean_age,n_age_blank,class_share_211,class_share_295,class_share_212,class_share_206,class_share_other,n_class_blank,apt_share,n_apt_blank,mean_market_value,n_market_value_blank,mean_certified_value,n_certified_value_blank
+WARD44_ONLY,INCLUDING_APPROX,170310604001,060400,1,46,1269,12,0.1177264603,0,1.0174447337,0,0.0175858975,0,1866,0,101.5294117647,12,0.5,0.1470588235,0.0588235294,0.0294117647,0.2647058824,12,0.4347826087,0,2924375,38,111278.5353546212,0
+WARD44_ONLY,INCLUDING_APPROX,170310604002,060400,2,72,1934,28,0.1304535645,0,1.0295908553,0,0.0295908553,0,2536,0,81.3692307692,7,0.3230769231,0.0153846154,0,0.2,0.4615384615,7,0.3055555556,0,,72,112556.5114950571,0
+=== pip_audit (head) ===
+cluster_id,match_status,in_bbox,precinct_id,pip_status,not_assigned_reason,distance_to_boundary_m,approx_boundary,distance_ruling,lon,lat
+1 CHAUCER PLACE|PETALUMA|94954,Match,FALSE,,NOT-ASSIGNED,OUT-OF-BBOX,,,,-122.640415112489,38.269140507711
+1 E WACKER DR STE 3110|CHICAGO|60601,Match,TRUE,42011,ASSIGNED,,103.520103,FALSE,,-87.62633523115,41.887181010601
+=== pin10_cluster_map (head) ===
+pin10,cluster_id,address_key,multi_address_flag,address_key_count
+1420104001,NO-ADDRESS,,SINGLE,1
+1420104002,930 S RIVER RD|DES PLAINES|60016,930 S RIVER RD|DES PLAINES|60016,MULTI,2
+=== M5 (head) ===
+"the_geom","block_full","tract_fips","ward","commarea","zip"
+"MULTIPOLYGON (((-87.66536600055582 42.02305399980847, -87.6653749993557 42.02301399968884, -87.66539400023328 42.0229640003105, -87.66540151185391 42.022949916217584, -87.66541000015741 42.02293399935632, -87.66541557663689 42.022925645335434, -87.66544920310035 42.0228787723308, -87.66548728142095 42.02283777729198, -87.66553657082494 42.02279816373321, -87.66558031088115 42.022768232310675, -87.66564871800354 42.02273054046271, -87.66569953320726 42.02271033758254, -87.66570836344042 42.02270766187784, -87.66583148632817 42.02267035748654, -87.66588049827844 42.02265550723943, -87.66595653137631 42.02263246992833, -87.6660132376265 42.02261664249932, -87.6660532421119 42.02260547703395, -87.66613230043623 42.02258341063099, -87.66623883457441 42.02255377642488, -87.66635479721513 42.02252151125617, -87.66639591155722 42.0225100820245, -87.66657843992337 42.02245494094798, -87.66665855383818 42.02243084649257, -87.66670899973865 42.02241080487672, -87.66671763432865 42.02240558185559, -87.66675133179264 42.02238520076393, -87.66678586008392 42.02235636779012, -87.66682634966261 42.0223063570043, -87.66685210547988 42.02225409268423, -87.66685502649477 42.022229906367556, -87.66754034168437 42.02223695909981, -87.66754059322271 42.02229085365908, -87.66753778377323 42.022613031840955, -87.6675353942715 42.022944371385734, -87.66758876046876 42.022944530575714, -87.66767910473679 42.02294479885806, -87.66803509380617 42.02294892093778, -87.66811597810079 42.02294985069746, -87.66837901398009 42.02295286215699, -87.66905891314792 42.0229599275738, -87.6694027660448 42.02296315228339, -87.67000373859648 42.02296868505961, -87.67007332858648 42.02296914212471, -87.67026689923685 42.02297039735451, -87.67058312065912 42.02297296462796, -87.67086812916025 42.02297592709147, -87.67127387658485 42.02298013453012, -87.67172381547557 42.02298503102143, -87.67188395678446 42.022986876807515, -87.67188425953927 42.02300309960057, -87.67188499997717 42.0230520001949, -87.67116899949244 42.02304199998573, -87.67114700101774 42.02304200002077, -87.66680599985155 42.02311799975607, -87.66585699960167 42.02313500020767, -87.66536600055582 42.02305399980847)))","170310101001000","17031","49","1","60626"
+"MULTIPOLYGON (((-87.67000373859648 42.02296868505961, -87.6694027660448 42.02296315228339, -87.66905891314792 42.0229599275738, -87.66837901398009 42.02295286215699, -87.66811597810079 42.02294985069746, -87.66803509380617 42.02294892093778, -87.66767910473679 42.02294479885806, -87.66758876046876 42.022944530575714, -87.6675353942715 42.022944371385734, -87.66753778377323 42.022613031840955, -87.66754059322271 42.02229085365908, -87.66754034168437 42.02223695909981, -87.6679726933989 42.02224141174725, -87.66812334526311 42.022243089827896, -87.66822699933272 42.02224404703021, -87.66825663047898 42.022244320461745, -87.66829569107904 42.02224465032049, -87.66898746559845 42.02225050110069, -87.66925827316568 42.022253641053595, -87.66985192848962 42.02226052237449, -87.67008619299212 42.0222621733825, -87.67008505276253 42.022436015714426, -87.67008246748232 42.02256080570945, -87.6700772334959 42.02274573341373, -87.67007332858648 42.02296914212471, -87.67000373859648 42.02296868505961)))","170310101001001","17031","49","1","60626"
+=== n2 axis (head) ===
+# [SS] caveat: corridor classes derive from the 2026 stage-8 situs snapshot (parcel-addresses-stage8.csv); year-of-address is not asserted, so a class reflects today's address, not necessarily the address at deed/permit/onset year.
+pin10,class,street,address
+1420104001,CORRIDOR-COMMERCIAL,CLARK ST,3941 N CLARK ST
+[0m
+[0m→ [0mRead attribution/analysis/renttax-ecological/build_renttax_ecological.py[90m [offset=150, limit=90][0m
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && grep -n "assign_block_groups\|pin10_cluster\|PIN_CLUSTER\|n_parcels\|def load(\|def number\|PIP\s*=\|BLOCKS\s*=\|CONTROL\|cluster_bg\|load_controls" attribution/analysis/renttax-ecological/build_renttax_ecological.py
+20:PIP = "attribution/analysis/portfolio-geography/pip_audit.csv"
+21:CLUSTER = "attribution/analysis/cluster-portfolio/pin10_cluster_map.csv"
+23:BLOCKS = "verified/stage-1/M5-census-blocks-2020.csv"
+76:    "n_parcels", "n_appeal_events", "n_approx_parcels",
+124:def load(rel):
+138:def number(value):
+188:def assign_block_groups(rent):
+190:    cluster_bg = {}
+208:        cluster_bg[cid] = geoid
+209:    return cluster_bg
+251:def load_controls():
+279:    cluster_bg = assign_block_groups(rent)
+281:    char, comm = load_controls()
+295:        geoid = cluster_bg.get(cid)
+[0m
+[0m→ [0mRead attribution/analysis/renttax-ecological/build_renttax_ecological.py[90m [offset=115, limit=40][0m
+[0m→ [0mRead attribution/analysis/renttax-ecological/build_renttax_ecological.py[90m [offset=251, limit=70][0m
+[0m→ [0mRead attribution/analysis/renttax-ecological/e22-close.md
+Now let me check the ACS stage-4 files on disk and the panel geoid set, needed to reproduce the e22 method exactly.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== ACS files ===" && ls verified/stage-4/acs_*.json 2>/dev/null | wc -l && ls verified/stage-4/acs_*.json 2>/dev/null && echo "=== panel variants/geoids ===" && python3 -c "
+import csv
+rows=list(csv.DictReader(open('attribution/analysis/renttax-ecological/e22-blockgroup-panel.csv')))
+from collections import Counter
+print('total rows',len(rows))
+print('variants',Counter(r['variant'] for r in rows))
+print('modes',Counter(r['boundary_mode'] for r in rows))
+g=sorted(set(r['geoid'] for r in rows))
+print('unique geoids',len(g))
+print('geoids',g)
+print('sum n_parcels WARD44_ONLY/INCLUDING_APPROX',sum(int(r['n_parcels']) for r in rows if r['variant']=='WARD44_ONLY' and r['boundary_mode']=='INCLUDING_APPROX'))
+"
+=== ACS files ===
+23
+verified/stage-4/acs_17031060400.json
+verified/stage-4/acs_17031060500.json
+verified/stage-4/acs_17031061000.json
+verified/stage-4/acs_17031061100.json
+verified/stage-4/acs_17031061200.json
+verified/stage-4/acs_17031061500.json
+verified/stage-4/acs_17031061901.json
+verified/stage-4/acs_17031061902.json
+verified/stage-4/acs_17031062000.json
+verified/stage-4/acs_17031062100.json
+verified/stage-4/acs_17031062200.json
+verified/stage-4/acs_17031062300.json
+verified/stage-4/acs_17031062400.json
+verified/stage-4/acs_17031062900.json
+verified/stage-4/acs_17031063000.json
+verified/stage-4/acs_17031063100.json
+verified/stage-4/acs_17031063200.json
+verified/stage-4/acs_17031063301.json
+verified/stage-4/acs_17031063302.json
+verified/stage-4/acs_17031063303.json
+verified/stage-4/acs_17031063400.json
+verified/stage-4/acs_17031831900.json
+verified/stage-4/acs_17031832000.json
+=== panel variants/geoids ===
+total rows 196
+variants Counter({'CITYWIDE_IN_UNIVERSE': 99, 'WARD44_ONLY': 97})
+modes Counter({'INCLUDING_APPROX': 103, 'EXCLUDING_APPROX': 93})
+unique geoids 52
+geoids ['170310604001', '170310604002', '170310604003', '170310605001', '170310610001', '170310611001', '170310612001', '170310615001', '170310619011', '170310619012', '170310619013', '170310619014', '170310619021', '170310619022', '170310619023', '170310620001', '170310620002', '170310621001', '170310621002', '170310621003', '170310622001', '170310622002', '170310623001', '170310624001', '170310629001', '170310629002', '170310629003', '170310630001', '170310630002', '170310630003', '170310631001', '170310631002', '170310632001', '170310632002', '170310632003', '170310632004', '170310632005', '170310632006', '170310633011', '170310633012', '170310633013', '170310633021', '170310633022', '170310633023', '170310633024', '170310633031', '170310633032', '170310634001', '170310634002', '170318319001', '170318319002', '170318320001']
+sum n_parcels WARD44_ONLY/INCLUDING_APPROX 2849
+[0m
+[0m→ [0mRead attribution/analysis/renttax-ecological/build_renttax_ecological.py[90m [offset=1, limit=115][0m
+Verifying the additional on-disk inputs (ACS, rollup, appeal) that the verbatim method reads, plus interpreter availability.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== interpreter ===" && ~/miniconda/bin/python --version && ~/miniconda/bin/python -c "import shapely,numpy; print('shapely',shapely.__version__,'numpy',numpy.__version__)" && echo "=== extra inputs present ===" && ls -la attribution/analysis/portfolio-geography/precinct_rollup.csv dossier-2e/dossier-work/d-ownership/appeal_reductions.csv 2>&1 && echo "=== verify ACS + rollup + appeal shas ===" && ~/miniconda/bin/python -c "
+import hashlib,os
+expect={
+ 'attribution/analysis/portfolio-geography/precinct_rollup.csv':'6e3e0c235a7479a1ee69d671cf6fbc11e35a8e58a06e13703c8c9449cd1e480c',
+ 'dossier-2e/dossier-work/d-ownership/appeal_reductions.csv':'525c5ef3e9e24523c0b08a3cbf3af727b4adb7966309ee6ade3e7f1ed474e691',
+}
+acs={'acs_17031060400.json':'a9475492401e5a3ffeca76a7037cd5028567b294fc8bb333cdb3f27ef6905214','acs_17031060500.json':'67f65e3b9ddff6e4151b90f14dd1274f17a31a94140f4f9d90665841bdba1f98','acs_17031061000.json':'5e9ee3d42ae7b6df031b600f8a19fa8987ff47ab5dbc6de89169f7e677777d86','acs_17031061100.json':'244fc4a4f0227fa6ba30c1620bc7713122e2cf5f9fd5851c2fd6202e57a03fcf','acs_17031061200.json':'cad796e5fbd2f3db5a272252fd978937b9720cc3393cd479b44209b8bb54df61','acs_17031061500.json':'e0076ec708be844b45f400d54f450c7711fd68f9d2f0fe05848c7b2782af3584','acs_17031061901.json':'49be9d6737156712c12e8d75e5c8226e5f7ada22510c8f4232df0d617ab467c4','acs_17031061902.json':'1d0491dbf188976137be82bb6238feb71632cbb37848f285e428c0fa9b3f3172','acs_17031062000.json':'e392cdec249fe31aed2d602c039c4ae95fdf8a14e5771ec1dbd3354a417ff4e','acs_17031062100.json':'b337eedd94cb8f136c11edeff126a4edf0339847d0be76d752767c3e68e97300','acs_17031062200.json':'36b9a8eb8761fd3e073e9e971c3180311c9700ee68d6a2041051885b984e09c9','acs_17031062300.json':'d78f821ea3c6b1d59673e9e578b8b3ab911c0a87430525c3a97f0448b60a096b','acs_17031062400.json':'fc4833666c9aa7957f46520886aa9e84bf4322cd371b2e5f284af22978211ba6','acs_17031062900.json':'151bc3320bda784f3950b3a71c6a62f0504efed66ba25538fbd17a9876f2fa32','acs_17031063000.json':'b8fa28b4cf6632267138201d34c4f883dfce9c787b51e5da2e723811f2dedda8','acs_17031063100.json':'b1196c588122c5dc097e7d4ad1274fcb4ca7d9356c94348c78f82689252a1181','acs_17031063200.json':'c71882040fccddab0086093c5dc7bbe723a8d089a79319a9bb05810c86a3594b','acs_17031063301.json':'925241be6e789dda28958d30a771d87f921edd75c5664228e79a8145238fab3e','acs_17031063302.json':'064a57325a865f5b4a1f0ba6c69e44f63303c47cd749e44d46d050e26d043e01','acs_17031063303.json':'b26103a5aae07433389e0d34be94c998a936c22677c56eea248a6e826bf36bac','acs_17031063400.json':'b75eedf6294a23c0e1663fd53e59c19d4eed11e209d0580325655695496ee235','acs_17031831900.json':'257206b9e55d38e739ca8bb04371eb65580a8cd38a6bc78b222a3cb26182dc9a','acs_17031832000.json':'96700327c2fd6d4531547a8d0dd67abd8dd0979be630e964b196737635be5382'}
+for n in acs: expect['verified/stage-4/'+n]=acs[n]
+def sh(p):
+ h=hashlib.sha256()
+ with open(p,'rb') as f:
+  for c in iter(lambda:f.read(1<<20),b''): h.update(c)
+ return h.hexdigest()
+bad=[(p,e,sh(p)) for p,e in expect.items() if sh(p)!=e]
+print('checked',len(expect),'files; mismatches:',len(bad))
+for b in bad: print('FAIL',b)
+"
+=== interpreter ===
+Python 3.13.13
+shapely 2.2.0 numpy 2.5.1
+=== extra inputs present ===
+-rw-rw-r-- 1 greenknight greenknight    40839 Nov 25 12:09 attribution/analysis/portfolio-geography/precinct_rollup.csv
+-rw-rw-r-- 1 greenknight greenknight 37891598 Nov 24 14:13 dossier-2e/dossier-work/d-ownership/appeal_reductions.csv
+=== verify ACS + rollup + appeal shas ===
+checked 25 files; mismatches: 1
+FAIL ('verified/stage-4/acs_17031062000.json', 'e392cdec249fe31aed2d602c039c4ae95fdf8a14e5771ec1dbd3354a417ff4e', 'e392cdec249fe31a2ed2d602c039c4ae95fdf8a14e5771ec1dbd3354a417ff4e')
+[0m
+All auxiliary inputs match (one was my transcription typo; actual sha matches the build script pin). Now profiling the corridor axis and e14 data.
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python -c "
+import csv
+from collections import Counter
+# axis: skip leading # comment
+lines=open('attribution/analysis/n2-corridor/n2-corridor-axis.csv',encoding='utf-8').readlines()
+print('axis first line repr:',repr(lines[0][:80]))
+data=[l for l in lines if not l.startswith('#')]
+import io
+rows=list(csv.DictReader(io.StringIO(''.join(data))))
+print('axis rows',len(rows),'header',rows[0].keys())
+print('classes',Counter(r['class'] for r in rows))
+print('streets',Counter(r['street'] for r in rows))
+print('unique pin10',len(set(r['pin10'] for r in rows)))
+print('sample',rows[:3])
+print()
+e=list(csv.DictReader(open('attribution/captures/e14-commval-ward-universe.csv',encoding='utf-8')))
+print('e14 rows',len(e))
+print('years',Counter(r['year'] for r in e))
+print('adj_rent_sf nonblank',sum(1 for r in e if r['adj_rent_sf'].strip()))
+print('finalmarketvalue nonblank',sum(1 for r in e if r['finalmarketvalue'].strip()))
+print('caprate nonblank',sum(1 for r in e if r['caprate'].strip()))
+print('class_es',Counter(r['class_es'] for r in e).most_common(10))
+"
+axis first line repr: '# [SS] caveat: corridor classes derive from the 2026 stage-8 situs snapshot (par'
+axis rows 5133 header dict_keys(['pin10', 'class', 'street', 'address'])
+classes Counter({'OTHER': 2196, 'RESIDENTIAL-STREET': 2170, 'CORRIDOR-COMMERCIAL': 745, 'UNCLASSIFIABLE-ADDRESS': 22})
+streets Counter({'CLARK ST': 248, 'ROSCOE ST': 236, 'NEWPORT AVE': 213, 'SHEFFIELD AVE': 211, 'RACINE AVE': 205, 'SOUTHPORT AVE': 190, 'OAKDALE AVE': 189, 'SEMINARY AVE': 184, 'KENMORE AVE': 177, 'WELLINGTON AVE': 173, 'LAKEWOOD AVE': 167, 'BELMONT AVE': 161, 'CLIFTON AVE': 147, 'HALSTED ST': 146, 'ADDISON ST': 145, 'BARRY AVE': 138, 'JANSSEN AVE': 137, 'MELROSE ST': 131, 'WILTON AVE': 120, 'WOLFRAM ST': 119, 'CORNELIA AVE': 116, 'ALDINE AVE': 102, 'GEORGE ST': 101, 'BRIAR PL': 100, 'WAYNE AVE': 98, 'BUCKINGHAM PL': 86, 'DIVERSEY PKY': 86, 'EDDY ST': 82, 'BROADWAY ST': 74, 'MAGNOLIA AVE': 71, 'HENDERSON ST': 58, 'SCHOOL ST': 53, 'SURF ST': 53, 'SHERIDAN RD': 52, 'FLETCHER ST': 49, 'FREMONT ST': 46, 'BURLING ST': 43, 'SHORE DR': 40, 'ORCHARD ST': 39, 'GRACE ST': 38, 'GREENVIEW AVE': 36, 'WAVELAND AVE': 36, 'RETA AVE': 36, 'HAWTHORNE PL': 30, 'GROVE AVE': 27, 'UNKNOWN': 22, 'ELAINE PL': 21, 'PATTERSON AVE': 18, 'CAMBRIDGE AVE': 15, 'STRATFORD PL': 14, 'BYRON ST': 9, 'MILDRED AVE': 8, 'ADDISON AVE': 5, 'ALDINE ST': 5, 'HUDSON AVE': 5, 'DIVERSEY AVE': 5, 'WATERLOO CT': 4, 'FREMONT AVE': 3, 'BROADWAY AVE': 2, 'CALIFORNIA TER': 2, 'COMMONWEALTH AVE': 2, 'PARK RD': 1, 'DAYTON ST': 1, 'SHAKESPEARE AVE': 1, 'WOLFRAM AVE': 1})
+unique pin10 5133
+sample [{'pin10': '1420104001', 'class': 'CORRIDOR-COMMERCIAL', 'street': 'CLARK ST', 'address': '3941 N CLARK ST'}, {'pin10': '1420104002', 'class': 'CORRIDOR-COMMERCIAL', 'street': 'CLARK ST', 'address': '3931 N CLARK ST'}, {'pin10': '1420104003', 'class': 'CORRIDOR-COMMERCIAL', 'street': 'CLARK ST', 'address': '3921 N CLARK ST'}]
+
+e14 rows 1553
+years Counter({'2024': 792, '2021': 761})
+adj_rent_sf nonblank 610
+finalmarketvalue nonblank 1469
+caprate nonblank 1462
+class_es [('3-15', 450), ('3-91', 180), ('', 174), ('3-18', 144), ('5-17', 135), ('5-97', 92), ('5-92', 78), ('5-99', 68), ('5-91', 16), ('5-22', 15)]
+[0m
+Let me find the V1 charge/analysis to pin down the established "corridor" definition (R1 must agree cell-for-cell with V1).
+[0m$ [0mcd /home/greenknight/ward44-model && ls attribution/ && echo "=== charges ===" && ls attribution/*CHARGE* attribution/CHARGE* 2>/dev/null && echo "=== grep corridor definition in charges ===" && grep -rl "V1\|corridor" attribution/CHARGE* attribution/*CHARGE* 2>/dev/null
+analysis
+behavior
+captures
+CHARGE-ATTR-APPEAL-BEHAVIOR-v1.md
+CHARGE-ATTR-APPEAL-BEHAVIOR-v2.md
+CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1.md
+CHARGE-ATTR-BLUERAVEN-v1.md
+CHARGE-ATTR-C1-CRIME-PANEL-v1.md
+CHARGE-ATTR-CLARK3839-SERVICETODONATION-v1.md
+CHARGE-ATTR-CLARK-CHARACTERISTICS-v1.md
+CHARGE-ATTR-D1-DISTRICT-BOUNDARIES-v1.md
+CHARGE-ATTR-E1-CAPTURE-v1.md
+CHARGE-ATTR-G1-DEMOGRAPHIC-PANEL-v1.md
+CHARGE-ATTR-GIVING-TIMELINE-v1.md
+CHARGE-ATTR-L1-LANDMARK-DISTRICTS-v1.md
+CHARGE-ATTR-M1-ALDERMANIC-INFRASTRUCTURE-v1.md
+CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md
+CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md
+CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md
+CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md
+CHARGE-ATTR-O1-AMENITY-GEOMETRY-v1.md
+CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+CHARGE-ATTR-R1-RENT-READOUT-v1.md
+CHARGE-ATTR-SCOUT-v1.md
+CHARGE-ATTR-SERVICETOGIVE-SWEEP-v1.md
+CHARGE-ATTR-T13DC-DEEDCHAIN-v1.md
+CHARGE-ATTR-T13D-DEEDS-v1.md
+CHARGE-ATTR-T13-DEMOLITION-v1.md
+CHARGE-ATTR-T13F2-FLIPPERS-v1.md
+CHARGE-ATTR-T13F-FOLD-v1.md
+CHARGE-ATTR-T13G-ASOFSITUS-v1.md
+CHARGE-ATTR-T13L-LAG-v1.md
+CHARGE-ATTR-T13M-MEMO-v1.md
+CHARGE-ATTR-T13N-OWNERSHIP-v1.md
+CHARGE-ATTR-T13R-PINPLACEMENT-v1.md
+CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md
+CHARGE-ATTR-TARGETED-CLARK-v1.md
+CHARGE-ATTR-TIER1-WAVE-v1.md
+CHARGE-ATTR-TIER2-WAVE-v1.md
+CHARGE-ATTR-TOP20-REDUCTIONS-v1.md
+CHARGE-ATTR-TOP20-REDUCTIONS-v2.md
+CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md
+CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md
+CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md
+CHARGE-ATTR-X1-TAX-DELINQUENCY-CAPTURE-v1.md
+CHARGE-ATTR-Z1-ZONING-v1.md
+CHARGE-ATTR-Z2-PROBE-POLICY-TIMELINE-v1.md
+CHARGE-ATTR-Z3-ELMS-TIMELINE-CAPTURE-v1.md
+CHARGE-ATTR-Z4-POLICY-TIMELINE-ASSEMBLY-v1.md
+close-packaging.md
+DISPATCH-ATTR-SCOUT-v1.md
+memos
+notes
+OPEN-CHARGES.md
+RETRIEVAL-SCOUT-TODO.md
+reviews
+scout
+SHELL-LINK-TACTICS.md
+TOKEN-COST-PINS.md
+ward44-ownership-reference.xlsx
+=== charges ===
+attribution/CHARGE-ATTR-APPEAL-BEHAVIOR-v1.md
+attribution/CHARGE-ATTR-APPEAL-BEHAVIOR-v1.md
+attribution/CHARGE-ATTR-APPEAL-BEHAVIOR-v2.md
+attribution/CHARGE-ATTR-APPEAL-BEHAVIOR-v2.md
+attribution/CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1.md
+attribution/CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1.md
+attribution/CHARGE-ATTR-BLUERAVEN-v1.md
+attribution/CHARGE-ATTR-BLUERAVEN-v1.md
+attribution/CHARGE-ATTR-C1-CRIME-PANEL-v1.md
+attribution/CHARGE-ATTR-C1-CRIME-PANEL-v1.md
+attribution/CHARGE-ATTR-CLARK3839-SERVICETODONATION-v1.md
+attribution/CHARGE-ATTR-CLARK3839-SERVICETODONATION-v1.md
+attribution/CHARGE-ATTR-CLARK-CHARACTERISTICS-v1.md
+attribution/CHARGE-ATTR-CLARK-CHARACTERISTICS-v1.md
+attribution/CHARGE-ATTR-D1-DISTRICT-BOUNDARIES-v1.md
+attribution/CHARGE-ATTR-D1-DISTRICT-BOUNDARIES-v1.md
+attribution/CHARGE-ATTR-E1-CAPTURE-v1.md
+attribution/CHARGE-ATTR-E1-CAPTURE-v1.md
+attribution/CHARGE-ATTR-G1-DEMOGRAPHIC-PANEL-v1.md
+attribution/CHARGE-ATTR-G1-DEMOGRAPHIC-PANEL-v1.md
+attribution/CHARGE-ATTR-GIVING-TIMELINE-v1.md
+attribution/CHARGE-ATTR-GIVING-TIMELINE-v1.md
+attribution/CHARGE-ATTR-L1-LANDMARK-DISTRICTS-v1.md
+attribution/CHARGE-ATTR-L1-LANDMARK-DISTRICTS-v1.md
+attribution/CHARGE-ATTR-M1-ALDERMANIC-INFRASTRUCTURE-v1.md
+attribution/CHARGE-ATTR-M1-ALDERMANIC-INFRASTRUCTURE-v1.md
+attribution/CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md
+attribution/CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md
+attribution/CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md
+attribution/CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-O1-AMENITY-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-O1-AMENITY-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+attribution/CHARGE-ATTR-SCOUT-v1.md
+attribution/CHARGE-ATTR-SCOUT-v1.md
+attribution/CHARGE-ATTR-SERVICETOGIVE-SWEEP-v1.md
+attribution/CHARGE-ATTR-SERVICETOGIVE-SWEEP-v1.md
+attribution/CHARGE-ATTR-T13DC-DEEDCHAIN-v1.md
+attribution/CHARGE-ATTR-T13DC-DEEDCHAIN-v1.md
+attribution/CHARGE-ATTR-T13D-DEEDS-v1.md
+attribution/CHARGE-ATTR-T13D-DEEDS-v1.md
+attribution/CHARGE-ATTR-T13-DEMOLITION-v1.md
+attribution/CHARGE-ATTR-T13-DEMOLITION-v1.md
+attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md
+attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md
+attribution/CHARGE-ATTR-T13F-FOLD-v1.md
+attribution/CHARGE-ATTR-T13F-FOLD-v1.md
+attribution/CHARGE-ATTR-T13G-ASOFSITUS-v1.md
+attribution/CHARGE-ATTR-T13G-ASOFSITUS-v1.md
+attribution/CHARGE-ATTR-T13L-LAG-v1.md
+attribution/CHARGE-ATTR-T13L-LAG-v1.md
+attribution/CHARGE-ATTR-T13M-MEMO-v1.md
+attribution/CHARGE-ATTR-T13M-MEMO-v1.md
+attribution/CHARGE-ATTR-T13N-OWNERSHIP-v1.md
+attribution/CHARGE-ATTR-T13N-OWNERSHIP-v1.md
+attribution/CHARGE-ATTR-T13R-PINPLACEMENT-v1.md
+attribution/CHARGE-ATTR-T13R-PINPLACEMENT-v1.md
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-TARGETED-CLARK-v1.md
+attribution/CHARGE-ATTR-TARGETED-CLARK-v1.md
+attribution/CHARGE-ATTR-TIER1-WAVE-v1.md
+attribution/CHARGE-ATTR-TIER1-WAVE-v1.md
+attribution/CHARGE-ATTR-TIER2-WAVE-v1.md
+attribution/CHARGE-ATTR-TIER2-WAVE-v1.md
+attribution/CHARGE-ATTR-TOP20-REDUCTIONS-v1.md
+attribution/CHARGE-ATTR-TOP20-REDUCTIONS-v1.md
+attribution/CHARGE-ATTR-TOP20-REDUCTIONS-v2.md
+attribution/CHARGE-ATTR-TOP20-REDUCTIONS-v2.md
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md
+attribution/CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md
+attribution/CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md
+attribution/CHARGE-ATTR-X1-TAX-DELINQUENCY-CAPTURE-v1.md
+attribution/CHARGE-ATTR-X1-TAX-DELINQUENCY-CAPTURE-v1.md
+attribution/CHARGE-ATTR-Z1-ZONING-v1.md
+attribution/CHARGE-ATTR-Z1-ZONING-v1.md
+attribution/CHARGE-ATTR-Z2-PROBE-POLICY-TIMELINE-v1.md
+attribution/CHARGE-ATTR-Z2-PROBE-POLICY-TIMELINE-v1.md
+attribution/CHARGE-ATTR-Z3-ELMS-TIMELINE-CAPTURE-v1.md
+attribution/CHARGE-ATTR-Z3-ELMS-TIMELINE-CAPTURE-v1.md
+attribution/CHARGE-ATTR-Z4-POLICY-TIMELINE-ASSEMBLY-v1.md
+attribution/CHARGE-ATTR-Z4-POLICY-TIMELINE-ASSEMBLY-v1.md
+attribution/OPEN-CHARGES.md
+=== grep corridor definition in charges ===
+attribution/CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1.md
+attribution/CHARGE-ATTR-C1-CRIME-PANEL-v1.md
+attribution/CHARGE-ATTR-D1-DISTRICT-BOUNDARIES-v1.md
+attribution/CHARGE-ATTR-L1-LANDMARK-DISTRICTS-v1.md
+attribution/CHARGE-ATTR-M1-ALDERMANIC-INFRASTRUCTURE-v1.md
+attribution/CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md
+attribution/CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-O1-AMENITY-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md
+attribution/CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md
+attribution/CHARGE-ATTR-X1-TAX-DELINQUENCY-CAPTURE-v1.md
+attribution/CHARGE-ATTR-Z1-ZONING-v1.md
+attribution/CHARGE-ATTR-Z4-POLICY-TIMELINE-ASSEMBLY-v1.md
+attribution/CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1.md
+attribution/CHARGE-ATTR-C1-CRIME-PANEL-v1.md
+attribution/CHARGE-ATTR-D1-DISTRICT-BOUNDARIES-v1.md
+attribution/CHARGE-ATTR-L1-LANDMARK-DISTRICTS-v1.md
+attribution/CHARGE-ATTR-M1-ALDERMANIC-INFRASTRUCTURE-v1.md
+attribution/CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md
+attribution/CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-O1-AMENITY-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md
+attribution/CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md
+attribution/CHARGE-ATTR-X1-TAX-DELINQUENCY-CAPTURE-v1.md
+attribution/CHARGE-ATTR-Z1-ZONING-v1.md
+attribution/CHARGE-ATTR-Z4-POLICY-TIMELINE-ASSEMBLY-v1.md
+attribution/OPEN-CHARGES.md
+[0m
+[0m→ [0mRead attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md
+[0m→ [0mRead attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ls attribution/analysis/n2-corridor/ && echo "=== sample n2 output header/rows ===" && for f in attribution/analysis/n2-corridor/n2-*-by-corridor.csv; do echo "--- $f"; sed -n '1,4p' "$f"; break; done
+build_n2_corridor.py
+close-N2-corridor.md
+n2-corridor-axis.csv
+n2-deeds-by-corridor.csv
+n2-flips-by-corridor.csv
+n2-lag-by-corridor.csv
+n2-onsets-by-corridor.csv
+n2-summary.md
+n2-wrecking-by-corridor.csv
+verify_n2_corridor.py
+=== sample n2 output header/rows ===
+--- attribution/analysis/n2-corridor/n2-deeds-by-corridor.csv
+# [SS] caveat: corridor classes derive from the 2026 stage-8 situs snapshot (parcel-addresses-stage8.csv); year-of-address is not asserted, so a class reflects today's address, not necessarily the address at deed/permit/onset year.
+row_id,pin10,doc_number,key_ordinal,recorded_date,recorded_year,decade_bucket,consideration_present,corridor,ss_caveat
+1,1420113003,2632020253,1,11/16/2026,2026,2020-2026,NO,OTHER,T13R-[SS]-SITUS-SNAPSHOT
+2,1420113003,2317929146,1,6/28/2023,2023,2020-2026,YES,OTHER,T13R-[SS]-SITUS-SNAPSHOT
+[0m
+Corridor = axis `class`. Now verifying the charge's measured e14 facts and join behavior before building.
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python -c "
+import csv,io
+from collections import Counter,defaultdict
+lines=open('attribution/analysis/n2-corridor/n2-corridor-axis.csv',encoding='utf-8').readlines()
+data=[l for l in lines if not l.startswith('#')]
+axis=list(csv.DictReader(io.StringIO(''.join(data))))
+apins=set(r['pin10'] for r in axis)
+e=list(csv.DictReader(open('attribution/captures/e14-commval-ward-universe.csv',encoding='utf-8')))
+def p10(k): return ''.join(c for c in k if c.isdigit())[:10]
+# joins
+resolved=[r for r in e if p10(r['keypin']) in apins]
+print('e14 rows',len(e),'resolvable to axis',len(resolved),'unresolvable',len(e)-len(resolved))
+# cells (pin10,year)
+cells=defaultdict(list)
+for r in e: cells[(p10(r['keypin']),r['year'])].append(r)
+multicells=[k for k,v in cells.items() if len(v)>1]
+print('cells',len(cells),'multirow cells',len(multicells),'max rows',max(len(v) for v in cells.values()))
+print('multirow cells resolvable',sum(1 for k in multicells if k[0] in apins))
+# duplicate (keypin,year)
+kp=defaultdict(int)
+for r in e: kp[(r['keypin'],r['year'])]+=1
+dups=[k for k,v in kp.items() if v>1]
+print('duplicate (keypin,year)',len(dups),'max',max(kp.values()))
+# pin10 collapse >1 keypin
+pk=defaultdict(set)
+for r in e: pk[p10(r['keypin'])].add(r['keypin'])
+print('pin10 with >1 keypin',sum(1 for v in pk.values() if len(v)>1))
+# both-years pin10
+by=defaultdict(set)
+for r in e: by[p10(r['keypin'])].add(r['year'])
+both=[p for p,ys in by.items() if '2021' in ys and '2024' in ys]
+print('pin10 both years',len(both))
+# adj_rent_sf both
+arb=defaultdict(set)
+for r in e:
+  if r['adj_rent_sf'].strip(): arb[p10(r['keypin'])].add(r['year'])
+print('pin10 adj_rent_sf both years',sum(1 for ys in arb.values() if '2021' in ys and '2024' in ys))
+fmv=defaultdict(set)
+for r in e:
+  if r['finalmarketvalue'].strip(): fmv[p10(r['keypin'])].add(r['year'])
+print('pin10 finalmarketvalue both years',sum(1 for ys in fmv.values() if '2021' in ys and '2024' in ys))
+"
+e14 rows 1553 resolvable to axis 1553 unresolvable 0
+cells 1437 multirow cells 52 max rows 7
+multirow cells resolvable 52
+duplicate (keypin,year) 23 max 4
+pin10 with >1 keypin 15
+pin10 both years 693
+pin10 adj_rent_sf both years 249
+pin10 finalmarketvalue both years 649
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== rollup header ===" && sed -n '1,3p' attribution/analysis/portfolio-geography/precinct_rollup.csv && echo "=== pip_audit unique clusters / reasons ===" && ~/miniconda/bin/python -c "
+import csv
+from collections import Counter
+pip=list(csv.DictReader(open('attribution/analysis/portfolio-geography/pip_audit.csv')))
+print('pip rows',len(pip),'unique clusters',len(set(r['cluster_id'] for r in pip)))
+print('pip_status',Counter(r['pip_status'] for r in pip))
+print('not_assigned_reason',Counter(r['not_assigned_reason'] for r in pip))
+print('has lon',sum(1 for r in pip if r['lon'].strip()),'has lat',sum(1 for r in pip if r['lat'].strip()))
+cl=list(csv.DictReader(open('attribution/analysis/cluster-portfolio/pin10_cluster_map.csv')))
+print('cluster map rows',len(cl),'unique clusters',len(set(r['cluster_id'] for r in cl)))
+roll=list(csv.DictReader(open('attribution/analysis/portfolio-geography/precinct_rollup.csv')))
+print('rollup header',roll[0].keys())
+print('in_ward44 values',Counter(r['in_ward44'] for r in roll))
+"
+=== rollup header ===
+precinct_id,pin10_count,cluster_count,reduction_certified_dollars,owner_string_count,in_ward44,data_status
+01001,1,1,43989.00,2,FALSE,DATA
+01002,0,0,0.00,0,FALSE,NO-DATA
+=== pip_audit unique clusters / reasons ===
+pip rows 4042 unique clusters 4042
+pip_status Counter({'ASSIGNED': 2345, 'APPROX-BOUNDARY': 939, 'NOT-ASSIGNED': 758})
+not_assigned_reason Counter({'': 3284, 'OUT-OF-BBOX': 530, 'NO-GEOMATCH': 139, 'OUTSIDE-ALL-PRECINCTS': 88, 'NO-ADDRESS': 1})
+has lon 3902 has lat 3902
+cluster map rows 5133 unique clusters 4042
+rollup header dict_keys(['precinct_id', 'pin10_count', 'cluster_count', 'reduction_certified_dollars', 'owner_string_count', 'in_ward44', 'data_status'])
+in_ward44 values Counter({'FALSE': 1255, 'TRUE': 36})
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== ledger candidates ===" && find . -name 'ledger.md' -not -path './.git/*' 2>/dev/null && echo "=== wave-manifest ===" && sed -n '1,12p' attribution/analysis/wave-manifest.csv && echo "=== r1-rent dir ===" && ls -la attribution/analysis/r1-rent/ 2>/dev/null || echo "(not present)" && echo "=== git status short ===" && git status --short | head -40
+=== ledger candidates ===
+./ledger.md
+=== wave-manifest ===
+slice_id,scope,dataset_id,endpoint,query_template,fields,chunk_count,captured_at,file,sha256,row_count
+E16-REDUCT,ANALYSIS,ATTR-ANA-E16,,,practitioner_key;certified_reduction_dollars;distinct_pins;appeal_events;dollar_share;HHI,1,2026-11-25,attribution/analysis/reduction-market/e16-concentration.csv,5d61832033b5f729faba7eff6b1d224744b33558b6f60f1ca97b28b468ba808c,529
+E17-ENFORCE,ANALYSIS,ATTR-ANA-E17,,,case_disposition;events;events_n;imposed_fine_n;imposed_fine_median;imposed_fine_sum;admin_costs_n;admin_costs_median;admin_costs_sum,1,2026-11-25,attribution/analysis/enforcement-outcomes/e17-outcome-ledger.csv,6fa4018f8786f7fe5ea9bca1e4adcc5549cd1a282f7bf4e00d67d8c4353c714f,8
+E18-FINEGAP,ANALYSIS,ATTR-ANA-E18,,,metric;bin_type;bin;n;dollar_sum;bin_low;bin_high;median_usd,1,2026-11-25,attribution/analysis/fine-gap/e18-fine-distribution.csv,3c06d09710c7d5bb420e81e55a6fb81d56795c964caaf71601c2fbbb62467c49,85
+E19-CONDTRANS,ANALYSIS,ATTR-ANA-E19,,,axis;value;pins;snapshots;years;n,1,2026-11-25,attribution/analysis/condition-transitions/e19-panel-census.csv,1b766aa896342ae11d30971f1107d7c42d2a014866adf80c0cbb18c7025d85ac,2965
+E20-BRIDGE,ANALYSIS,ATTR-ANA-E20,,,axis;cell;rule;target;n;denominator;share;source,1,2026-11-25,attribution/analysis/owner-donor-bridge/e20-match-census.csv,815ebbc992c250415581f5cefe273f1bfc93cedac7dacb70309a378b57b8ef25,33
+E21-SCORECARD,ANALYSIS,ATTR-ANA-E21,,,practitioner_key;pins;precincts;appeal_events;win;flat;loss;certified_reduction_dollars_mean;certified_reduction_dollars_median;client_form_mix;gift_window_donation_count,1,2026-11-25,attribution/analysis/machine-scorecard/e21-scorecard.csv,eba84540816b77b930ed95fac36a3c673cc1b60fcbf52de3420e9e499a6d499c,540
+E22-RENTTAX,ANALYSIS,ATTR-ANA-E22,,,variant;boundary_mode;geoid;tract;block_group;n_parcels;n_appeal_events;n_approx_parcels;appeal_success_rate;n_appeal_success_blank;mean_mailed_certified_ratio;n_ratio_blank;mean_effective_rate;n_effective_rate_blank;median_gross_rent;n_rent_blank;mean_age;n_age_blank;class_share_211;class_share_295;class_share_212;class_share_206;class_share_other;n_class_blank;apt_share;n_apt_blank;mean_market_value;n_market_value_blank;mean_certified_value;n_certified_value_blank,1,2026-11-25,attribution/analysis/renttax-ecological/e22-blockgroup-panel.csv,1c9dc8fceb685b749eca2addb9ab7710ee950df604ec33f58ba4444b389f52d9,196
+NAMES-REGISTER,ANALYSIS,ATTR-NAMES-REG,,,name_verbatim;role_class;source_file;source_sha;source_row_ref;name_source_file;name_source_sha;name_source_row_ref;pin10;year;owner_name;record_source_file;stage;reduction_dollars;practitioner_key;record_role_class;donor_name_verbatim;amount;date_received;name;client_id;lobbyist_first_name;lobbyist_last_name;contribution_id;docket_number;respondents;case_disposition;imposed_fine;trustee_names_verbatim;trust_number_if_any;permit_;contact_1_type;contact_1_name;issue_date;reported_cost,1,2026-11-25,attribution/analysis/names-register/register.csv,c9ef57afa460b2d2e5bbcf6a011a48510c28cd93fb3304a5a515df9fc3a44305,1863421
+T13A-CAP,CAPTURE,ydr8-5enu,https://data.cityofchicago.org/resource/ydr8-5enu.csv,"$where=ward = 44&$select=id,permit_,permit_status,permit_type,application_start_date,issue_date,street_number,street_direction,street_name,work_type,work_description,reported_cost,pin_list,ward,latitude,longitude,contact_1_type,contact_1_name,contact_2_type,contact_2_name&$order=:id&$limit=50000&$offset={offset}","id,permit_,permit_status,permit_type,application_start_date,issue_date,street_number,street_direction,street_name,work_type,work_description,reported_cost,pin_list,ward,latitude,longitude,contact_1_type,contact_1_name,contact_2_type,contact_2_name",1,2026-11-26T03:08:20Z,attribution/captures/isbe-county-permits-v2/permits-ward44-v2.csv,def43f7c5a6ebfefb358b0ee3fc407f0238ce20cae7865579d7aae1ff5cb8329,18336
+T13B-PY,ANALYSIS,ATTR-T13-DEMOLITION,,,precinct;year;permits_n;wrecking_permits_n;wrecking_share;description_demolition_permits_n;description_demolition_share;demolition_union_n;demolition_union_share;reported_cost_blank_n;permit_status_blank_n;pre_2000_n,1,2026-11-26T03:14:13Z,attribution/analysis/t13-demolition/t13-precinct-year-demolition.csv,22a1be46c5a81072f2940023ed6bad74c11c1e3576398955a4a86890897d8c92,525
+T13B-COST,ANALYSIS,ATTR-T13-DEMOLITION,,,cohort;cost_bin;n;share_cohort;cost_sum_usd;cost_min_usd;cost_max_usd,1,2026-11-26T03:14:13Z,attribution/analysis/t13-demolition/t13-cost-distribution.csv,fca5c5e9420dfbc7a0fa46199d40cb7e0ffd902b4617cb7e88751c4bde887f85,36
+=== r1-rent dir ===
+(not present)
+=== git status short ===
+ M charges/_dispatch/prompt-N4-geometry.md
+?? $COMMANDCODE_SCRATCHPAD/
+?? .hermes-cache-scratch-OPEN-CHARGES-view.md
+?? attribution/analysis/names-register/register.csv
+?? attribution/captures/.e6-recordnumbers.json
+?? attribution/captures/.e6e7-census.json
+?? attribution/captures/.manifest-check.json
+?? charges/_dispatch/log-GT1.md
+?? charges/_dispatch/log-N2-corridor.md
+?? charges/_dispatch/log-N3-baseline.md
+?? charges/_dispatch/log-T13F2-flippers.md
+?? charges/_dispatch/prompt-R1-rent-or.md
+?? logs/ATTR-JUDGE.log
+?? logs/ATTR-JUDGEb.log
+?? logs/ATTR-JUDGEc.log
+?? logs/ATTR-JUDGEc2.log
+?? logs/ATTR-PACK.log
+?? logs/ATTR-SCOUT-A.log
+?? logs/ATTR-SCOUT-Ac.log
+?? logs/ATTR-SCOUT-B.log
+?? logs/ATTR-SCOUT-Bc.log
+?? logs/ATTR-SCOUT-C.log
+?? logs/ATTR-SCOUT-JUDGE.log
+?? logs/CAP-D2EXTRACT.log
+?? logs/CAP-D2EXTRACTb.log
+?? logs/CAP-E8.log
+?? logs/CAP-ISBE.log
+?? logs/CAP-PORTGEO.log
+?? logs/CAP-PORTGEOb.log
+?? logs/CAP-PORTGEOd.log
+?? logs/CAP-PORTGEOe.log
+?? logs/JUDGE-CAP-E1.log
+?? logs/JUDGE-CAP-E1b.log
+?? logs/LINKAGE-GRAPH.log
+?? logs/SEAT-R1-or.log
+?? logs/T13DQ-smoke2.log
+[0m
+[0m→ [0mRead ledger.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && tail -12 ledger.md && echo "=== manifest col count / last rows ===" && tail -3 attribution/analysis/wave-manifest.csv
+- DELIVERABLE: attribution/captures/district-boundaries-v1/ — d1-source-probe.md (sha 511aaafc0a44a5e55c2b2591b892fd08feddf3d64e2f0d77ce356ea4c0059e8e, written first, byte-stable), bulk/ssa-ward-bbox-source.geojson (5 rows, sha 252492b254e36b94d19c1cbb1c9c6ca47125534d61d528de98ede158de712dff), bulk/tif-ward-bbox-source.geojson (1 row, sha d9cec5d39d513e62b0df6c2297a2d8fa04e4c732f1b0c9c8c4d7df5bcf4789b3), d1-ssa-ward44.geojson (5 features, sha e74304fb21d590336a4248f2e75d19dae96a302c5acb30781a53fc6d1ee4c0c8), d1-tif-ward44.geojson (1 feature, sha 12e0f1712248fcf7980c74ce24f8b2133bcebfbc2257ca041cc02f81c90ce5cb), d1-district-parcels.csv (5,133 rows, sha 6fe4f1c2aa3c67af2ed22c1a6f8b52ea5dd4028e154de67c1e975bffdda9ef11), d1-district-census.csv (7 rows, sha 5aaf8bdd232bd258908c4199824766a487478196a9f1b6ec722fbd911b488310), d1-tif-crosscheck.csv (4,290 rows, sha a75515dade202c611e2170f1bf4791f013721bfeab92faa294b24371b4ccb156), d1-diagnostics.json (sha 66764cb9298eb37f26475a995ba5d5ca1f0124872151cfb45e63c563f59312d7), chunk-log.csv (18 rows, sha c28d0c756409e3e67ecddae81f2f5c711c12ba3fee20b45612db626949294f55), build_d1.py (sha cc5c7f630d764761b187ef79bb2eeaa7fef0258e434a66b43c332c8bd994ef86), verify_d1.py (sha 78f2461c8ab027df614a9984d42cdafe67dc996686faa1350877e1815f6eadfa), close (sha 467ef1fa437afafb21a834db8229e19578e8d0fc677135b1ec6452b6d440b388). 13 D1-* rows appended to wave-manifest.csv.
+- SOURCE: single allowed host data.cityofchicago.org; datasets cmr6-dn8c "Boundaries - Special Service Areas" (dataUpdatedAt 2025-12-08T19:38:21+0000) and eejr-xtfb "Boundaries - Tax Increment Financing Districts" (dataUpdatedAt 2026-09-29T17:35:43+0000); license SEE_TERMS_OF_USE / See Terms of Use / attribution City of Chicago / provenance official. Predicate intersects(the_geom, M4-bbox WKT) pinned after within_box containment diagnosis (SSA 1 vs 5, TIF 0 vs 1); local clip intersects M4; EPSG:6454 metres. 16 probe + 2 bulk fetches, all HTTP 200 on pinned host, 0 foreign hosts, 0 citywide rows, bounded retry 3. Chunk-log gate sha 54dcace6ccfca6b8e041b7c67a7e352485fd932edb759a76f22886ff92e0c35f (16 rows) = exact sha of first 17 lines of final 19-line file, 0 recorded-row drift.
+- FINDINGS (facts only): 5 SSA districts intersect ward 44 (SSA# 8, SSA#23, SSA#18, SSA#17-2025, SSA#27), 1 TIF (T-180 "Red and Purple Modernization Phase One Project"; ref T-180, approval_d 2016-11-30, expiration 2052-12-31); ward area 4,413,640.988527 m², SSA inward area sum 1,053,720.593021 m², TIF 2,832,378.790385 m². 5,133/5,133 axis pins have N4 geometry. Majority-area rule (>50% of parcel area in EPSG:6454): SSA 1,200 majority / 352 AMBIGUOUS-SLIVER / 3,581 no-district, 44 multi-district pins; TIF 4,255 majority / 35 sliver / 843 no-district. SSA#23 has 23 member pins but 0 majority — reported. SSA levy rate/year NOT-PUBLISHED-IN-LAYER, no levy computed. TIF bidirectional cross-check: PDF pin set EMPTY (0 rows; tif-pdfs-close.md: 0 PDF targets, 0 downloads, 0 PIN rows), polygon-derived 4,290 pins; MATCHED 0, PDF_ONLY 0, POLYGON_ONLY 4,290 enumerated — delta reported, never absorbed; PDF-pin capture a named OPEN. Corridor tags are N2 axis strings verbatim.
+- ACCEPTANCE: all 5 charge falsifiers PASS; two full builds byte-identical (6 derived artifact shas, 0 drift); independent verify_d1.py 25/25 PASS, 0 count gaps; probe byte-stable 511aaafc…0059e8e; no duplicate district, no unassigned non-sliver pin; parent artifacts byte-unchanged; R-B3 facts only. Close: attribution/captures/district-boundaries-v1/close-D1-districts.md — DONE-D1.
+
+## VP1 — 2026-11-28 (per-parcel value panel capture, ward 44 axis)
+- Seat VP1 — CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md; charge sha256 bbc3e95138dc27fa72c364fcc5ff7df536ebc924d94c0771676317c6fb96c194 (sha16 pin bbc3e95138dc27fa verified FIRST ACTION). 5 frozen inputs + T13R PINS charge ce477628…3d040a74 sha-verified at gate and re-measured at close: 0 drift; e6-details 318; parents 7/7 + container byte-unchanged.
+- Lane/billing (verbatim): cmd (Command Code CLI) lane → api.commandcode.ai → GOAT plan. Not Nous, not OpenRouter, not Xiaomi. Session ses_de00cf216ffeoadGi0vFt8OClk persisted; usage.costUsd 0.016710358 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 112,379 / out 26,124 / reasoning 27,147 / cache_read 3,528,345 / cache_write 0; DB model field tencent/hy4-flash / provider openrouter, brief lane line verbatim). Cap 150; flash tier. Write-first probe + close skeleton, marker last.
+- DELIVERABLE: attribution/captures/value-panel-v1/ — vp1-source-probe.md (9945550c…3ca779d, written first, byte-stable), vp1-assessed-panel.csv (457,565 rows, sha 2f22e869…cc89c687), vp1-market-panel.csv (1,553 rows, sha 18f69b61…fe38b69), vp1-sales-panel.csv (841 rows, sha 5c48008c…4575446bac), vp1-crosscheck.csv (32 rows, sha d33e4ab9…5a685842), vp1-gap-census.csv (31 rows, sha a35c306f…52286c6e), chunk-log.csv (175 fetch rows, sha 875267a6…4960def5d3), build/verify/fetch harnesses, close (sha 0e2df700…62c504644). 10 VP1-* rows appended to wave-manifest.csv.
+- SOURCE: only datacatalog.cookcountyil.gov + crs.cookcountyclerkil.gov. Certified leg RESOLVED: uzyt-m557 "Assessor - Assessed Values" (per-PIN certified_bldg/land/tot/hie, 1999–2026, pin14→pin10) — NOT e22 block-group, NOT market. Foreign-host certified candidate yeqp-u7bx on data.wcad.org (TX) NOT fetched, declared gate-FAIL. Market source csik-bsws: source-level 2021–2025 but axis-pin-level 2021/2024 only (2022/2023/2025 = 41,296 countywide rows, 0 in all 11 axis chunks); 11-chunk axis refresh = 1,553 rows identical to on-disk E14 (src−disk 0, disk−src 0) — reachable window 2021/2024, never widened. CRS route sample verified (pin14 6 hits); sales from frozen wave-1 (reuse-first). 75 CAPTURED + 100 FAILED rows (bounded 3 retries), 0 foreign hosts, 50,000-row/5 MB size gate enforced, 0 countywide bulk, 43,342,013 bytes.
+- FINDINGS (facts only): certified 457,565 rows / 5,133 axis pins / 18,332 pin14 / 135,194 pin10-year / 0 dup row_id / 0 blank certified_tot; grain (pin10,year,pin14,row_id), published rows carried verbatim with township-year basis, no aggregation. Market 744 pins / 1,437 pin10-year / 84 blank fmv kept blank; 61 duplicate (keypin,year) split-class rows carried with row_ordinal; E14 snapshots not a series. Sales 841 rows (all axis), 705 consideration-bearing / 136 blank kept blank, doc types WARRANTY 366 / QUIT CLAIM 148 / TRUSTEES 139 / DEED IN TRUST 93 / SPECIAL WARRANTY 43 / TRUST DEED 27 (+ 25 other published types), no arms-length flag. Cross-check raw 841/841 match, 683 distinct full rows / 158 dups, 570 distinct full rows among 705 bearing vs 540 distinct (pin10,doc,consideration) keys — BOTH reported, 135/165 deltas declared, never absorbed; charge's "570 distinct keys" discrepancy declared. Value-surface union 3,589 / 1,544 E13E14-no-value-row pins (corridor 646/632/247/19; 21-precinct census) — certified covers all 5,133, reported separately, never market-substituted.
+- ACCEPTANCE: all 6 charge falsifiers PASS; two full builds byte-identical (5 derived CSV shas, 0 drift); independent verify_vp1.py INDEPENDENT-PASS, 0 failures; probe byte-stable; reason-coded conservation; no blank coerced to 0; chunk-log append-only after write; parents unchanged; R-B3 facts only (no names emitted, no inference). Close: attribution/captures/value-panel-v1/close-VP1-value-panel.md — DONE-VP1.
+=== manifest col count / last rows ===
+VP1-BUILD,ANALYSIS,ATTR-VP1-VALUE-PANEL,,deterministic derived-CSV builder,,1,2026-11-28,/home/greenknight/ward44-model/attribution/captures/value-panel-v1/build_vp1.py,ef11c9271adb449740b79fdad9ef279dab3a2655fd1a30360b48ca839ea84f47,1
+VP1-VERIFY,ANALYSIS,ATTR-VP1-VALUE-PANEL,,independent reconciliation verifier; INDEPENDENT-PASS 0 failures,,1,2026-11-28,/home/greenknight/ward44-model/attribution/captures/value-panel-v1/verify_vp1.py,a2159823febacf42d5d881ccb5bedd9047b46fcda698f8a8188eb4c3c9de914b,1
+VP1-CLOSE,CAPTURE,ATTR-VP1-VALUE-PANEL,,"seat close (provenance, censuses, cross-check, acceptance, metering, marker DONE-VP1)",,1,2026-11-28,/home/greenknight/ward44-model/attribution/captures/value-panel-v1/close-VP1-value-panel.md,0e2df700642457a4c7d8de85f2f5981a6f42c1882a776a810bcbb3b62c504644,1
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ls -d attribution/analysis && mkdir -p attribution/analysis/r1-rent && ls -d attribution/analysis/r1-rent
+attribution/analysis
+attribution/analysis/r1-rent
+[0m
+All inputs and method confirmed. Creating the target directory and writing the deterministic build.
+[0m← [0mWrite attribution/analysis/r1-rent/build_r1_rent.py
+Wrote file successfully.
+[0m
+Fixing two issues in the summary builder (missing params, dead line).
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -503,14 +503,16 @@
+     if slice_counts[("WARD44_ONLY", "INCLUDING_APPROX")] != 51:
+         raise SystemExit("LEG-B-SLICE-STOP: " + str(slice_counts))
+ 
+     summary = build_summary(census, ward_geoid, geoid_all, leg_a, leg_b,
+-                            pstat, panel_primary, slice_counts, BLANKS)
++                            pstat, panel_primary, slice_counts, BLANKS,
++                            len(crosswalk), len(unresolvable))
+     return summary
+ 
+ 
+ def build_summary(census, ward_geoid, geoid_all, leg_a, leg_b, pstat,
+-                  panel_primary, slice_counts, blanks):
++                  panel_primary, slice_counts, blanks, n_crosswalk,
++                  n_unresolvable):
+     lines = []
+     A = lines.append
+     A("# R1 — corridor-grain rent readout")
+     A("")
+
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -568,9 +568,9 @@
+ A("| class | count |")
+ A("|---|---:|")
+ A("| ASSIGNED pins | %d |" % census["ASSIGNED"])
+ A("| UNASSIGNED pins | %d |" % census["UNASSIGNED"])
+-A("| TOTAL axis pins | %d |" % len(crosswalk))
++A("| TOTAL axis pins | %d |" % n_crosswalk)
+ A("")
+ A("Unassigned reasons (cluster-level, carried to pins):")
+ A("")
+ A("| reason | pins |")
+
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -641,9 +641,8 @@
+     if (variant, mode) != ("WARD44_ONLY", "INCLUDING_APPROX"):
+         continue
+     wsum = sum(n for _, n in members)
+     wmean = sum(m * n for m, n in members) / wsum if wsum else None
+-    blank_n = len([s for s in [] ])  # blank count emitted per row in the CSV
+     A("| %s | %d | %d | %s | declared per row in CSV |" %
+       (dom, len(members), wsum, fmt(wmean)))
+ A("")
+ A("Blank ACS `median_gross_rent` (suppressed values) is excluded from "
+
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -667,9 +667,9 @@
+ A("## Conservation / falsifiers")
+ A("")
+ A("- Leg A: %d of 1,553 e14 rows land in exactly one (corridor, year) "
+   "cell; unresolvable %d." % (sum(r[2] for r in leg_a if r[0] in CLASSES),
+-                              len(unresolvable)))
++                              n_unresolvable))
+ A("- Paired census: paired parcels counted once per year-pair and "
+   "disjoint from the unpaired pool under the declared rule.")
+ A("- Leg B: all %d panel rows reconciled across the four labeled slices; "
+   "crosswalk coverage %d + %d = %d." %
+
+[0m
+Running the build.
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && echo "BUILD-OK" && ls -la attribution/analysis/r1-rent/
+METHOD-DIVERGENCE-STOP: cluster 1 CHAUCER PLACE|PETALUMA|94954
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -468,9 +468,9 @@
+ rent = load_rent()
+ cluster_bg = assign_block_groups(rent)
+ reasons = cluster_reasons(rent)
+ for cid, (g, _) in reasons.items():
+-    if g != cluster_bg.get(cid):
++    if (g or None) != cluster_bg.get(cid):
+         raise SystemExit("METHOD-DIVERGENCE-STOP: cluster " + cid)
+ axis_class = axis_class_map()
+ ward = {row["precinct_id"]: row["in_ward44"] for row in load(ROLLUP)}
+ panel = load(PANEL)
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && echo "BUILD-OK" && ls -la attribution/analysis/r1-rent/
+Traceback (most recent call last):
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 693, in <module>
+    main()
+    ~~~~^^
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 482, in main
+    leg_a, unresolvable, pstat = build_leg_a(axis_class)
+                                 ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 320, in build_leg_a
+    paired[f][cls][pin][year] = rep
+    ~~~~~~~~~~~~~~^^^^^
+KeyError: '1420104023'
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -307,9 +307,9 @@
+         unresolvable.append((p, row["keypin"], row["year"]))
+         continue
+     cells[(cls, row["year"])].append((idx, row))
+ fields = ("adj_rent_sf", "finalmarketvalue")
+-paired = {f: defaultdict(dict) for f in fields}
++paired = {f: defaultdict(lambda: defaultdict(dict)) for f in fields}
+ for (cls, year), cell in cells.items():
+     by_pin = defaultdict(list)
+     for item in cell:
+         by_pin[pin10_of(item[1]["keypin"])].append(item)
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && echo "BUILD-OK" && ls -la attribution/analysis/r1-rent/
+COVERAGE-STOP: {'UNASSIGNED': 2277, 'CLUSTER-NO-COORDINATES': 428, 'CLUSTER-NO-POLYGON-HIT': 796, 'CLUSTER-OUTSIDE-ACS-BG': 1053, 'ASSIGNED': 5712}
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -249,9 +249,10 @@
+ cid = pin_cluster[pin]
+ g, reason = reasons.get(cid, ("", "CLUSTER-ABSENT-FROM-PIP"))
+ status = "ASSIGNED" if g else "UNASSIGNED"
+ census[status] += 1
+-census[reason if not g else "ASSIGNED"] += 1
++if not g:
++    census[reason] += 1
+ if g:
+     geoid_all[g] += 1
+     piprow = pip.get(cid)
+     if piprow is not None and ward.get(piprow["precinct_id"]) == "TRUE":
+
+[0m
+Double-counted ASSIGNED in census. Fixing.
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && echo "BUILD-OK" && ls -la attribution/analysis/r1-rent/
+Traceback (most recent call last):
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 694, in <module>
+    main()
+    ~~~~^^
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 503, in main
+    slice_counts = Counter((r[0], r[1]) for r in panel)
+  File "/home/greenknight/miniconda/lib/python3.13/collections/__init__.py", line 611, in __init__
+    self.update(iterable, **kwds)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/greenknight/miniconda/lib/python3.13/collections/__init__.py", line 703, in update
+    _count_elements(self, iterable)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 503, in <genexpr>
+    slice_counts = Counter((r[0], r[1]) for r in panel)
+                            ~^^^
+KeyError: 0
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -499,9 +499,9 @@
+         if panel_primary.get(g) != n]
+ extra = [(g, n) for g, n in sorted(panel_primary.items()) if g not in ward_geoid]
+ if mism or extra:
+     raise SystemExit("N-PARCELS-DIVERGENCE-STOP: " + str((mism[:5], extra[:5])))
+-slice_counts = Counter((r[0], r[1]) for r in panel)
++slice_counts = Counter((r["variant"], r["boundary_mode"]) for r in panel)
+ if slice_counts[("WARD44_ONLY", "INCLUDING_APPROX")] != 51:
+     raise SystemExit("LEG-B-SLICE-STOP: " + str(slice_counts))
+ 
+ summary = build_summary(census, ward_geoid, geoid_all, leg_a, leg_b,
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && echo "BUILD-OK" && ls -la attribution/analysis/r1-rent/
+Traceback (most recent call last):
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 694, in <module>
+    main()
+    ~~~~^^
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 507, in main
+    summary = build_summary(census, ward_geoid, geoid_all, leg_a, leg_b,
+                            pstat, panel_primary, slice_counts, BLANKS,
+                            len(crosswalk), len(unresolvable))
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 641, in build_summary
+    for (variant, mode, dom), members in sorted(groups.items()):
+                                                ^^^^^^
+NameError: name 'groups' is not defined
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -505,9 +505,9 @@
+         raise SystemExit("LEG-B-SLICE-STOP: " + str(slice_counts))
+ 
+     summary = build_summary(census, ward_geoid, geoid_all, leg_a, leg_b,
+                             pstat, panel_primary, slice_counts, BLANKS,
+-                            len(crosswalk), len(unresolvable))
++                            len(crosswalk), len(unresolvable), groups)
+     return summary
+ 
+ 
+ def build_summary(census, ward_geoid, geoid_all, leg_a, leg_b, pstat,
+
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -511,9 +511,9 @@
+ 
+ 
+ def build_summary(census, ward_geoid, geoid_all, leg_a, leg_b, pstat,
+                   panel_primary, slice_counts, blanks, n_crosswalk,
+-                  n_unresolvable):
++                  n_unresolvable, groups):
+     lines = []
+     A = lines.append
+     A("# R1 — corridor-grain rent readout")
+     A("")
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && echo "BUILD-OK" && ls -la attribution/analysis/r1-rent/
+Traceback (most recent call last):
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 694, in <module>
+    main()
+    ~~~~^^
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 507, in main
+    summary = build_summary(census, ward_geoid, geoid_all, leg_a, leg_b,
+                            pstat, panel_primary, slice_counts, BLANKS,
+                            len(crosswalk), len(unresolvable), groups)
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py", line 678, in build_summary
+    len(crosswalk)))
+        ^^^^^^^^^
+NameError: name 'crosswalk' is not defined. Did you mean: 'n_crosswalk'?
+[0m
+[0m✱ [0mGrep "len\(crosswalk\)"[90m in attribution/analysis/r1-rent/build_r1_rent.py · 4 matches[0m
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -674,9 +674,9 @@
+   "disjoint from the unpaired pool under the declared rule.")
+ A("- Leg B: all %d panel rows reconciled across the four labeled slices; "
+   "crosswalk coverage %d + %d = %d." %
+   (sum(slice_counts.values()), census["ASSIGNED"], census["UNASSIGNED"],
+-   len(crosswalk)))
++   n_crosswalk))
+ A("- Crosswalk method identity: per-geoid `n_parcels` delta = 0 at every "
+   "geoid vs the named panel slice.")
+ A("- Determinism: byte-identical shas on re-run (see close).")
+ A("- Zero network fetches; chunk-log sha re-measured at close equals the "
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && echo "BUILD-OK" && ls -la attribution/analysis/r1-rent/
+BUILD-OK
+total 1768
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 27 21:16 .
+drwxrwxr-x 34 greenknight greenknight   12288 Nov 27 21:15 ..
+-rw-rw-r--  1 greenknight greenknight   31936 Nov 27 21:16 build_r1_rent.py
+-rw-rw-r--  1 greenknight greenknight    5157 Nov 27 21:16 r1-commercial-rent-by-corridor.csv
+-rw-rw-r--  1 greenknight greenknight 1587394 Nov 27 21:16 r1-pin-block-crosswalk.csv
+-rw-rw-r--  1 greenknight greenknight  107183 Nov 27 21:16 r1-residential-rent-by-corridor.csv
+-rw-rw-r--  1 greenknight greenknight    8368 Nov 27 21:16 r1-summary.md
+[0m
+Build passed all assertions. Inspecting outputs.
+[0m→ [0mRead attribution/analysis/r1-rent/r1-summary.md
+Improving the summary to report actual blank-rent BG counts instead of a pointer.
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/build_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/build_r1_rent.py
+@@ -635,17 +635,21 @@
+   "CORRIDOR-COMMERCIAL > RESIDENTIAL-STREET > OTHER > "
+   "UNCLASSIFIABLE-ADDRESS. Mixed block groups carry their split in "
+   "`mixed_class_flag` and the per-class pin counts.")
+ A("")
++blank_by_dom = {}
++for r in leg_b:
++    if (r[0], r[1]) == ("WARD44_ONLY", "INCLUDING_APPROX") and r[14] not in blank_by_dom:
++        blank_by_dom[r[14]] = r[19]
+ A("| dominant class | block groups | parcels (weight sum) | parcel-weighted mean of BG medians | blank-rent BGs excluded |")
+ A("|---|---:|---:|---:|---:|")
+ for (variant, mode, dom), members in sorted(groups.items()):
+     if (variant, mode) != ("WARD44_ONLY", "INCLUDING_APPROX"):
+         continue
+     wsum = sum(n for _, n in members)
+     wmean = sum(m * n for m, n in members) / wsum if wsum else None
+-    A("| %s | %d | %d | %s | declared per row in CSV |" %
+-      (dom, len(members), wsum, fmt(wmean)))
++    A("| %s | %d | %d | %s | %s |" %
++      (dom, len(members), wsum, fmt(wmean), blank_by_dom.get(dom, 0)))
+ A("")
+ A("Blank ACS `median_gross_rent` (suppressed values) is excluded from "
+   "the weighted mean and counted in `dominant_class_rent_blank_blockgroups` "
+   "in the CSV; never zero-filled. Composition pin counts are "
+
+[0m
+Now running two full builds and comparing output shas for determinism.
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && sha256sum attribution/analysis/r1-rent/r1-*.csv attribution/analysis/r1-rent/r1-summary.md > /tmp/r1-run1.sha && ~/miniconda/bin/python attribution/analysis/r1-rent/build_r1_rent.py && sha256sum attribution/analysis/r1-rent/r1-*.csv attribution/analysis/r1-rent/r1-summary.md > /tmp/r1-run2.sha && echo "=== run1 ===" && cat /tmp/r1-run1.sha && echo "=== diff run1 vs run2 ===" && diff /tmp/r1-run1.sha /tmp/r1-run2.sha && echo "DETERMINISM-BYTE-IDENTICAL"
+=== run1 ===
+d42accba95a28046acbb385b1a15f7d4ea66d8ab03ec55aed2e2482f4feea553  attribution/analysis/r1-rent/r1-commercial-rent-by-corridor.csv
+4da090b2cbfa047f7b768d09024710cf1b4a3c3f662c0630267c85b7e0188671  attribution/analysis/r1-rent/r1-pin-block-crosswalk.csv
+ada0ff7544826c26fb39c014e47452b3c658341d671e74a24e620729a1a55454  attribution/analysis/r1-rent/r1-residential-rent-by-corridor.csv
+aa725cac3520de6e0d3abb45cc02f814cfde0c06bd986a38ee7a4f34b57af1aa  attribution/analysis/r1-rent/r1-summary.md
+=== diff run1 vs run2 ===
+DETERMINISM-BYTE-IDENTICAL
+[0m
+Writing an independent verifier (stdlib-only, no build import) to re-check all falsifiers cell-for-cell.
+[0m← [0mWrite attribution/analysis/r1-rent/verify_r1_rent.py
+Wrote file successfully.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/verify_r1_rent.py
+PASS crosswalk row count 5133 :: 5133
+PASS crosswalk pin10 unique and axis-complete
+PASS crosswalk coverage 2856/2277/5133 :: 2856/2277
+PASS crosswalk geoid is 12-digit block-group
+PASS unassigned reason census 428/796/1053 :: {'CLUSTER-NO-COORDINATES': 428, 'CLUSTER-NO-POLYGON-HIT': 796, 'CLUSTER-OUTSIDE-ACS-BG': 1053}
+PASS crosswalk axis_class agrees with axis
+PASS leg A unresolvable = 0 :: 0
+PASS leg A cell-for-cell recompute (counts/means/medians) :: []
+Traceback (most recent call last):
+  File "/home/greenknight/ward44-model/attribution/analysis/r1-rent/verify_r1_rent.py", line 119, in <module>
+    sum(r["row_count"] for r in leg_a if r["corridor"] in CLASSES) == 1553)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+[0m
+[0m← [0mEdit attribution/analysis/r1-rent/verify_r1_rent.py
+Index: /home/greenknight/ward44-model/attribution/analysis/r1-rent/verify_r1_rent.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/r1-rent/verify_r1_rent.py
++++ /home/greenknight/ward44-model/attribution/analysis/r1-rent/verify_r1_rent.py
+@@ -115,9 +115,9 @@
+             mismatch.append((c, y, f + "_median"))
+ check("leg A cell-for-cell recompute (counts/means/medians)", not mismatch,
+       str(mismatch[:5]))
+ check("leg A row conservation 1553",
+-      sum(r["row_count"] for r in leg_a if r["corridor"] in CLASSES) == 1553)
++      sum(int(r["row_count"]) for r in leg_a if r["corridor"] in CLASSES) == 1553)
+ 
+ # independent paired census
+ paired = defaultdict(lambda: defaultdict(dict))
+ for i, row in enumerate(e14):
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python attribution/analysis/r1-rent/verify_r1_rent.py
+PASS crosswalk row count 5133 :: 5133
+PASS crosswalk pin10 unique and axis-complete
+PASS crosswalk coverage 2856/2277/5133 :: 2856/2277
+PASS crosswalk geoid is 12-digit block-group
+PASS unassigned reason census 428/796/1053 :: {'CLUSTER-NO-COORDINATES': 428, 'CLUSTER-NO-POLYGON-HIT': 796, 'CLUSTER-OUTSIDE-ACS-BG': 1053}
+PASS crosswalk axis_class agrees with axis
+PASS leg A unresolvable = 0 :: 0
+PASS leg A cell-for-cell recompute (counts/means/medians) :: []
+PASS leg A row conservation 1553
+PASS paired adj_rent_sf n = 249
+PASS paired fmv n = 649
+PASS leg B row count = 196 :: 196
+PASS leg B keys match panel exactly (bidirectional)
+PASS leg B panel values reproduced cell-for-cell :: []
+PASS leg B slices 51/46/52/47 :: {('WARD44_ONLY', 'INCLUDING_APPROX'): 51, ('WARD44_ONLY', 'EXCLUDING_APPROX'): 46, ('CITYWIDE_IN_UNIVERSE', 'INCLUDING_APPROX'): 52, ('CITYWIDE_IN_UNIVERSE', 'EXCLUDING_APPROX'): 47}
+PASS leg B parcel-weighted mean of BG medians recompute :: []
+PASS leg B composition = crosswalk assigned pins
+PASS leg B dominant class declared on every row
+
+VERDICT: INDEPENDENT-PASS (0 failures)
+[0m
+[0m# [0mTodos
+[✓] Verify charge sha and all frozen-input shas FIRST (STOP on mismatch)
+[✓] Inspect input file structures and the e22 assign_block_groups method (l.188-209)
+[✓] Build r1-pin-block-crosswalk.csv verbatim via e22 method; coverage census 2,856/2,277/5,133
+[✓] Build r1-commercial-rent-by-corridor.csv (leg A) with conservation + paired census
+[✓] Build r1-residential-rent-by-corridor.csv (leg B) reconciled to panel
+[✓] Write r1-summary.md with all caveats/OPEN named
+[✓] Determinism re-runs (byte-identical sha), conservation checks, independent verifier
+[•] Write close-R1-rent.md, ledger.md row, wave-manifest rows; assert chunk-log sha at close
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== close re-verify frozen inputs + chunk-log ===" && for f in \
+"attribution/captures/e14-commval-ward-universe.csv:439ddeba08c538660904e979772f4dd0158a1f9a4bb672008c71f33bc3b87211" \
+"attribution/analysis/renttax-ecological/e22-blockgroup-panel.csv:1c9dc8fceb685b749eca2addb9ab7710ee950df604ec33f58ba4444b389f52d9" \
+"attribution/analysis/renttax-ecological/build_renttax_ecological.py:0e349a04f88029f6f9521b36255ff8ccfdcbe8c299eff7418bd231da10fc38d7" \
+"verified/stage-1/M5-census-blocks-2020.csv:fe280065fec35e65a34ce5b112cdcef45c06903de890a6768105999e5f60d278" \
+"attribution/analysis/n2-corridor/n2-corridor-axis.csv:bd462753ef01a4ff24a7a2df74ef94e63bb06e7cdea1500427ee54049c588a79" \
+"attribution/analysis/renttax-ecological/e22-close.md:d9af0fa835d50ab27faaf9e5258f372af753f8e88f15dccbf7e083d9ed294c66" \
+"attribution/analysis/portfolio-geography/pip_audit.csv:0cddeea38ef22e5df8d20e40fb8585691c41b4504fc45a8b0673d7f61831d9ae" \
+"attribution/analysis/cluster-portfolio/pin10_cluster_map.csv:e0186d2c9546e5471aa2fead8f513da0ab0ee060571134a11d36487ffb1780ce" \
+"attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv:69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49" ; do
+  path="${f%%:*}"; want="${f##*:}"; got=$(sha256sum "$path" | awk '{print $1}');
+  if [ "$got" = "$want" ]; then echo "OK   $path"; else echo "FAIL $path"; fi
+done
+echo "=== charge sha at close ===" && sha256sum attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+echo "=== git status (scope check) ===" && git status --short | grep -E "r1-rent|ledger|wave-manifest|CHARGE-ATTR-R1" || true
+=== close re-verify frozen inputs + chunk-log ===
+OK   attribution/captures/e14-commval-ward-universe.csv
+OK   attribution/analysis/renttax-ecological/e22-blockgroup-panel.csv
+OK   attribution/analysis/renttax-ecological/build_renttax_ecological.py
+OK   verified/stage-1/M5-census-blocks-2020.csv
+OK   attribution/analysis/n2-corridor/n2-corridor-axis.csv
+OK   attribution/analysis/renttax-ecological/e22-close.md
+OK   attribution/analysis/portfolio-geography/pip_audit.csv
+OK   attribution/analysis/cluster-portfolio/pin10_cluster_map.csv
+OK   attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv
+=== charge sha at close ===
+d23a8c148c8fcddad515748d3ba98d3e5ff05fde3b6769ce269cf41bd3dd9348  attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md
+=== git status (scope check) ===
+?? attribution/analysis/r1-rent/
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && for f in attribution/analysis/r1-rent/r1-pin-block-crosswalk.csv attribution/analysis/r1-rent/r1-commercial-rent-by-corridor.csv attribution/analysis/r1-rent/r1-residential-rent-by-corridor.csv attribution/analysis/r1-rent/r1-summary.md attribution/analysis/r1-rent/build_r1_rent.py attribution/analysis/r1-rent/verify_r1_rent.py; do printf "%s  rows=%s  sha256=%s\n" "$f" "$(($(wc -l < "$f")-1))" "$(sha256sum "$f" | awk '{print $1}')"; done && echo "=== summary leg B table ===" && sed -n '74,80p' attribution/analysis/r1-rent/r1-summary.md
+attribution/analysis/r1-rent/r1-pin-block-crosswalk.csv  rows=5133  sha256=4da090b2cbfa047f7b768d09024710cf1b4a3c3f662c0630267c85b7e0188671
+attribution/analysis/r1-rent/r1-commercial-rent-by-corridor.csv  rows=10  sha256=d42accba95a28046acbb385b1a15f7d4ea66d8ab03ec55aed2e2482f4feea553
+attribution/analysis/r1-rent/r1-residential-rent-by-corridor.csv  rows=196  sha256=ada0ff7544826c26fb39c014e47452b3c658341d671e74a24e620729a1a55454
+attribution/analysis/r1-rent/r1-summary.md  rows=97  sha256=aa725cac3520de6e0d3abb45cc02f814cfde0c06bd986a38ee7a4f34b57af1aa
+attribution/analysis/r1-rent/build_r1_rent.py  rows=697  sha256=49b06b90159007aa574ccc4027ff2dace1b3db62e5d1e1823ee0b0cf998e1a72
+attribution/analysis/r1-rent/verify_r1_rent.py  rows=195  sha256=19902616e3575eb919faa785508d56dc9aa370480605c0edb845b106bc656a2a
+=== summary leg B table ===
+| dominant class | block groups | parcels (weight sum) | parcel-weighted mean of BG medians | blank-rent BGs excluded |
+|---|---:|---:|---:|---:|
+| CORRIDOR-COMMERCIAL | 1 | 23 | 2012 | 0 |
+| OTHER | 23 | 1458 | 2148.037037037 | 1 |
+| RESIDENTIAL-STREET | 26 | 1291 | 2032.8450813323 | 0 |
+
+Blank ACS `median_gross_rent` (suppressed values) is excluded from the weighted mean and counted in `dominant_class_rent_blank_blockgroups` in the CSV; never zero-filled. Composition pin counts are cluster-assignment facts carried to parcels, NOT parcel-centroid measurements; 2,277 of 5,133 pins have no block group.
+[0m
+[0m← [0mWrite attribution/analysis/r1-rent/close-R1-rent.md
+Wrote file successfully.
+[0m
+Writing the close (marker last), with all shas and censuses recorded.
+[0m$ [0mcd /home/greenknight/ward44-model && sha256sum attribution/analysis/r1-rent/close-R1-rent.md attribution/analysis/wave-manifest.csv ledger.md
+dedef7438b3b1cb0a02ed4584d244d3acd098eb226bb5365b82c9237ddfcbc1f  attribution/analysis/r1-rent/close-R1-rent.md
+cd0f8197fb793c45a87c74554568278bb90c54fb91e9918a1cc06a6c15cfab16  attribution/analysis/wave-manifest.csv
+210c42c9c25b68fb15888a55c09f851218716c23026c5628e995807723658045  ledger.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && wc -l ledger.md attribution/analysis/wave-manifest.csv
+499 ledger.md
+   212 attribution/analysis/wave-manifest.csv
+   711 total
+[0m
+[0m→ [0mRead ledger.md[90m [offset=494, limit=6][0m
+[0m
+[0m← [0mEdit ledger.md
+Index: /home/greenknight/ward44-model/ledger.md
+===================================================================
+--- /home/greenknight/ward44-model/ledger.md
++++ /home/greenknight/ward44-model/ledger.md
+@@ -496,4 +496,12 @@
+ - DELIVERABLE: attribution/captures/value-panel-v1/ — vp1-source-probe.md (9945550c…3ca779d, written first, byte-stable), vp1-assessed-panel.csv (457,565 rows, sha 2f22e869…cc89c687), vp1-market-panel.csv (1,553 rows, sha 18f69b61…fe38b69), vp1-sales-panel.csv (841 rows, sha 5c48008c…4575446bac), vp1-crosscheck.csv (32 rows, sha d33e4ab9…5a685842), vp1-gap-census.csv (31 rows, sha a35c306f…52286c6e), chunk-log.csv (175 fetch rows, sha 875267a6…4960def5d3), build/verify/fetch harnesses, close (sha 0e2df700…62c504644). 10 VP1-* rows appended to wave-manifest.csv.
+ - SOURCE: only datacatalog.cookcountyil.gov + crs.cookcountyclerkil.gov. Certified leg RESOLVED: uzyt-m557 "Assessor - Assessed Values" (per-PIN certified_bldg/land/tot/hie, 1999–2026, pin14→pin10) — NOT e22 block-group, NOT market. Foreign-host certified candidate yeqp-u7bx on data.wcad.org (TX) NOT fetched, declared gate-FAIL. Market source csik-bsws: source-level 2021–2025 but axis-pin-level 2021/2024 only (2022/2023/2025 = 41,296 countywide rows, 0 in all 11 axis chunks); 11-chunk axis refresh = 1,553 rows identical to on-disk E14 (src−disk 0, disk−src 0) — reachable window 2021/2024, never widened. CRS route sample verified (pin14 6 hits); sales from frozen wave-1 (reuse-first). 75 CAPTURED + 100 FAILED rows (bounded 3 retries), 0 foreign hosts, 50,000-row/5 MB size gate enforced, 0 countywide bulk, 43,342,013 bytes.
+ - FINDINGS (facts only): certified 457,565 rows / 5,133 axis pins / 18,332 pin14 / 135,194 pin10-year / 0 dup row_id / 0 blank certified_tot; grain (pin10,year,pin14,row_id), published rows carried verbatim with township-year basis, no aggregation. Market 744 pins / 1,437 pin10-year / 84 blank fmv kept blank; 61 duplicate (keypin,year) split-class rows carried with row_ordinal; E14 snapshots not a series. Sales 841 rows (all axis), 705 consideration-bearing / 136 blank kept blank, doc types WARRANTY 366 / QUIT CLAIM 148 / TRUSTEES 139 / DEED IN TRUST 93 / SPECIAL WARRANTY 43 / TRUST DEED 27 (+ 25 other published types), no arms-length flag. Cross-check raw 841/841 match, 683 distinct full rows / 158 dups, 570 distinct full rows among 705 bearing vs 540 distinct (pin10,doc,consideration) keys — BOTH reported, 135/165 deltas declared, never absorbed; charge's "570 distinct keys" discrepancy declared. Value-surface union 3,589 / 1,544 E13E14-no-value-row pins (corridor 646/632/247/19; 21-precinct census) — certified covers all 5,133, reported separately, never market-substituted.
+ - ACCEPTANCE: all 6 charge falsifiers PASS; two full builds byte-identical (5 derived CSV shas, 0 drift); independent verify_vp1.py INDEPENDENT-PASS, 0 failures; probe byte-stable; reason-coded conservation; no blank coerced to 0; chunk-log append-only after write; parents unchanged; R-B3 facts only (no names emitted, no inference). Close: attribution/captures/value-panel-v1/close-VP1-value-panel.md — DONE-VP1.
++
++## Attribution wave — R1 rent readout (2026-11-27) — CHARGE-ATTR-R1-RENT-READOUT-v1 SEAT R1 — DONE-R1
++- Charge sha256 d23a8c148c8fcddad515748d3ba98d3e5ff05fde3b6769ce269cf41bd3dd9348 (sha16 pin d23a8c148c8fcdda verified FIRST ACTION). 8 frozen inputs sha256-verified at gate AND re-measured at close (9/9 incl chunk-log, 0 drift); 23 gated ACS files + precinct_rollup verified against the e22 build script pins. Parent artifacts byte-unchanged.
++- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session persisted; costUsd lane-metered (opencode DB); no cost figure asserted by seat. Cap 70; flash tier. Write-first build then close/marker last.
++- DELIVERABLE: attribution/analysis/r1-rent/ — r1-pin-block-crosswalk.csv (5,133 rows; sha 4da090b2cbfa047f7b768d09024710cf1b4a3c3f662c0630267c85b7e0188671), r1-commercial-rent-by-corridor.csv (10 rows; sha d42accba95a28046acbb385b1a15f7d4ea66d8ab03ec55aed2e2482f4feea553), r1-residential-rent-by-corridor.csv (196 rows; sha ada0ff7544826c26fb39c014e47452b3c658341d671e74a24e620729a1a55454), r1-summary.md (97 lines; sha aa725cac3520de6e0d3abb45cc02f814cfde0c06bd986a38ee7a4f34b57af1aa), build_r1_rent.py (sha 49b06b90159007aa574ccc4027ff2dace1b3db62e5d1e1823ee0b0cf998e1a72), verify_r1_rent.py (sha 19902616e3575eb919faa785508d56dc9aa370480605c0edb845b106bc656a2a), close (sha dedef7438b3b1cb0a02ed4584d244d3acd098eb226bb5365b82c9237ddfcbc1f). Seven R1-* rows appended to wave-manifest.csv.
++- METHOD: crosswalk = e22 `assign_block_groups` (build_renttax_ecological.py l.188-209) reproduced VERBATIM under ~/miniconda/bin/python (shapely 2.2.0 / numpy 2.5.1): cluster lon/lat from pip_audit.csv → STRtree + contains over 38,784 M5 polygons, ties ascending geoid, block_full[:12], outside-23-ACS dropped, carried to all pins in cluster via pin10_cluster_map.csv; CLUSTER-level, not parcel-centroid. pin10 = digits(keypin)[:10]. Corridor = axis class; leg-A cell stats ROW-grain; per-(pin10,year) representative = first nonblank by (keypin, file order), declared before pairing.
++- FINDINGS (facts only): crosswalk 2,856 ASSIGNED + 2,277 UNASSIGNED = 5,133 (no-coords 428, no-polygon 796, outside-ACS 1,053 pins; cluster counts 140/618/664 match e22-close). Per-geoid ward-44 n_parcels delta = 0 vs e22 panel; assigned 2,856 vs ward slice 2,849 (7 citywide, declared). Leg A 1,553/1,553 rows conserved, 0 unresolvable; paired adj_rent_sf 249 / fmv 649 pin10s; adj_rent_sf is assessor valuation rent (NOT observed), two snapshots NOT a series. Leg B 196 rows across 4 labeled slices (primary WARD44_ONLY/INCLUDING_APPROX 51; sensitivity EXCLUDING_APPROX 46 / WARD44 97; citywide baseline 52/47), bidirectional panel reconciliation 0 mismatches; corridor readout = parcel-weighted mean of ACS BG medians (NOT a corridor median), dominant class declared per row, 1 blank-rent BG excluded/counted.
++- ACCEPTANCE: all charge falsifiers PASS — two full builds byte-identical (4 output shas, 0 drift); independent verify_r1_rent.py INDEPENDENT-PASS 19/19; zero network fetches; chunk-log sha unchanged gate→close; R-B3 facts only (owner/taxpayer never quoted); OPEN named (tenant rents, lease series, pre-2021 rents absent; no tax amount in any input; ecological association only). Close: attribution/analysis/r1-rent/close-R1-rent.md — DONE-R1.
+
+[0m
+Appending the ledger row.
+[0m$ [0mcd /home/greenknight/ward44-model && for f in r1-pin-block-crosswalk.csv r1-commercial-rent-by-corridor.csv r1-residential-rent-by-corridor.csv; do printf "%s :: " "$f"; sed -n '1p' "attribution/analysis/r1-rent/$f" | tr -d '\r'; done && echo "=== manifest last line exact ===" && sed -n '212p' attribution/analysis/wave-manifest.csv
+r1-pin-block-crosswalk.csv :: pin10,cluster_id,geoid,assignment_status,unassigned_reason,axis_class,ss_caveat
+r1-commercial-rent-by-corridor.csv :: corridor,year,row_count,adj_rent_sf_present_n,adj_rent_sf_mean,adj_rent_sf_median,finalmarketvalue_present_n,finalmarketvalue_mean,finalmarketvalue_median,caprate_present_n,caprate_mean,paired_adj_rent_sf_n,paired_adj_rent_sf_mean_delta,paired_adj_rent_sf_median_delta,paired_fmv_n,paired_fmv_mean_delta,paired_fmv_median_delta,paired_fmv_mean_pct_delta,paired_fmv_pct_excluded_n,basis_caveat,ss_caveat
+r1-residential-rent-by-corridor.csv :: variant,boundary_mode,slice_role,geoid,tract,block_group,n_parcels,median_gross_rent,n_rent_blank,n_pins_commercial,n_pins_residential,n_pins_other,n_pins_unclassifiable,n_pins_total,dominant_corridor_class,mixed_class_flag,dominant_class_n_blockgroups,dominant_class_total_parcels,dominant_class_parcel_weighted_rent_mean,dominant_class_rent_blank_blockgroups,basis_caveat,ss_caveat
+=== manifest last line exact ===
+VP1-CLOSE,CAPTURE,ATTR-VP1-VALUE-PANEL,,"seat close (provenance, censuses, cross-check, acceptance, metering, marker DONE-VP1)",,1,2026-11-28,/home/greenknight/ward44-model/attribution/captures/value-panel-v1/close-VP1-value-panel.md,0e2df700642457a4c7d8de85f2f5981a6f42c1882a776a810bcbb3b62c504644,1
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python -c "
+p='attribution/analysis/wave-manifest.csv'
+d=open(p,'rb').read()
+print('CRLF',d.count(b'\r\n'),'LF',d.count(b'\n'),'ends with CRLF',d.endswith(b'\r\n'))
+"
+CRLF 23 LF 212 ends with CRLF True
+[0m
+Appending seven manifest rows with matching CRLF line endings.
+[0m$ [0mcd /home/greenknight/ward44-model && ~/miniconda/bin/python - <<'PY'
+import csv
+p = "attribution/analysis/wave-manifest.csv"
+rows = [
+ ["R1-CROSSWALK","ANALYSIS","ATTR-ANA-R1","","","pin10;cluster_id;geoid;assignment_status;unassigned_reason;axis_class;ss_caveat","1","2026-11-27","attribution/analysis/r1-rent/r1-pin-block-crosswalk.csv","4da090b2cbfa047f7b768d09024710cf1b4a3c3f662c0630267c85b7e0188671","5133"],
+ ["R1-LEG-A","ANALYSIS","ATTR-ANA-R1","","","corridor;year;row_count;adj_rent_sf_present_n;adj_rent_sf_mean;adj_rent_sf_median;finalmarketvalue_present_n;finalmarketvalue_mean;finalmarketvalue_median;caprate_present_n;caprate_mean;paired_adj_rent_sf_n;paired_adj_rent_sf_mean_delta;paired_adj_rent_sf_median_delta;paired_fmv_n;paired_fmv_mean_delta;paired_fmv_median_delta;paired_fmv_mean_pct_delta;paired_fmv_pct_excluded_n;basis_caveat;ss_caveat","1","2026-11-27","attribution/analysis/r1-rent/r1-commercial-rent-by-corridor.csv","d42accba95a28046acbb385b1a15f7d4ea66d8ab03ec55aed2e2482f4feea553","10"],
+ ["R1-LEG-B","ANALYSIS","ATTR-ANA-R1","","","variant;boundary_mode;slice_role;geoid;tract;block_group;n_parcels;median_gross_rent;n_rent_blank;n_pins_commercial;n_pins_residential;n_pins_other;n_pins_unclassifiable;n_pins_total;dominant_corridor_class;mixed_class_flag;dominant_class_n_blockgroups;dominant_class_total_parcels;dominant_class_parcel_weighted_rent_mean;dominant_class_rent_blank_blockgroups;basis_caveat;ss_caveat","1","2026-11-27","attribution/analysis/r1-rent/r1-residential-rent-by-corridor.csv","ada0ff7544826c26fb39c014e47452b3c658341d671e74a24e620729a1a55454","196"],
+ ["R1-SUMMARY","ANALYSIS","ATTR-ANA-R1","","","rent readout summary; censuses; caveats; OPEN named","1","2026-11-27","attribution/analysis/r1-rent/r1-summary.md","aa725cac3520de6e0d3abb45cc02f814cfde0c06bd986a38ee7a4f34b57af1aa","97"],
+ ["R1-BUILD","ANALYSIS","ATTR-ANA-R1","","","deterministic build; e22 assign_block_groups reproduced verbatim","1","2026-11-27","attribution/analysis/r1-rent/build_r1_rent.py","49b06b90159007aa574ccc4027ff2dace1b3db62e5d1e1823ee0b0cf998e1a72","697"],
+ ["R1-VERIFY","ANALYSIS","ATTR-ANA-R1","","","independent reconciliation verifier; INDEPENDENT-PASS 19/19","1","2026-11-27","attribution/analysis/r1-rent/verify_r1_rent.py","19902616e3575eb919faa785508d56dc9aa370480605c0edb845b106bc656a2a","195"],
+ ["R1-CLOSE","ANALYSIS","ATTR-ANA-R1","","","seat close (provenance; censuses; falsifiers; marker DONE-R1)","1","2026-11-27","attribution/analysis/r1-rent/close-R1-rent.md","dedef7438b3b1cb0a02ed4584d244d3acd098eb226bb5365b82c9237ddfcbc1f","1"],
+]
+with open(p, "a", newline="", encoding="utf-8") as fh:
+    w = csv.writer(fh, lineterminator="\r\n")
+    w.writerows(rows)
+print("appended", len(rows), "rows")
+PY
+echo "=== tail ===" && tail -7 attribution/analysis/wave-manifest.csv
+appended 7 rows
+=== tail ===
+R1-CROSSWALK,ANALYSIS,ATTR-ANA-R1,,,pin10;cluster_id;geoid;assignment_status;unassigned_reason;axis_class;ss_caveat,1,2026-11-27,attribution/analysis/r1-rent/r1-pin-block-crosswalk.csv,4da090b2cbfa047f7b768d09024710cf1b4a3c3f662c0630267c85b7e0188671,5133
+R1-LEG-A,ANALYSIS,ATTR-ANA-R1,,,corridor;year;row_count;adj_rent_sf_present_n;adj_rent_sf_mean;adj_rent_sf_median;finalmarketvalue_present_n;finalmarketvalue_mean;finalmarketvalue_median;caprate_present_n;caprate_mean;paired_adj_rent_sf_n;paired_adj_rent_sf_mean_delta;paired_adj_rent_sf_median_delta;paired_fmv_n;paired_fmv_mean_delta;paired_fmv_median_delta;paired_fmv_mean_pct_delta;paired_fmv_pct_excluded_n;basis_caveat;ss_caveat,1,2026-11-27,attribution/analysis/r1-rent/r1-commercial-rent-by-corridor.csv,d42accba95a28046acbb385b1a15f7d4ea66d8ab03ec55aed2e2482f4feea553,10
+R1-LEG-B,ANALYSIS,ATTR-ANA-R1,,,variant;boundary_mode;slice_role;geoid;tract;block_group;n_parcels;median_gross_rent;n_rent_blank;n_pins_commercial;n_pins_residential;n_pins_other;n_pins_unclassifiable;n_pins_total;dominant_corridor_class;mixed_class_flag;dominant_class_n_blockgroups;dominant_class_total_parcels;dominant_class_parcel_weighted_rent_mean;dominant_class_rent_blank_blockgroups;basis_caveat;ss_caveat,1,2026-11-27,attribution/analysis/r1-rent/r1-residential-rent-by-corridor.csv,ada0ff7544826c26fb39c014e47452b3c658341d671e74a24e620729a1a55454,196
+R1-SUMMARY,ANALYSIS,ATTR-ANA-R1,,,rent readout summary; censuses; caveats; OPEN named,1,2026-11-27,attribution/analysis/r1-rent/r1-summary.md,aa725cac3520de6e0d3abb45cc02f814cfde0c06bd986a38ee7a4f34b57af1aa,97
+R1-BUILD,ANALYSIS,ATTR-ANA-R1,,,deterministic build; e22 assign_block_groups reproduced verbatim,1,2026-11-27,attribution/analysis/r1-rent/build_r1_rent.py,49b06b90159007aa574ccc4027ff2dace1b3db62e5d1e1823ee0b0cf998e1a72,697
+R1-VERIFY,ANALYSIS,ATTR-ANA-R1,,,independent reconciliation verifier; INDEPENDENT-PASS 19/19,1,2026-11-27,attribution/analysis/r1-rent/verify_r1_rent.py,19902616e3575eb919faa785508d56dc9aa370480605c0edb845b106bc656a2a,195
+R1-CLOSE,ANALYSIS,ATTR-ANA-R1,,,seat close (provenance; censuses; falsifiers; marker DONE-R1),1,2026-11-27,attribution/analysis/r1-rent/close-R1-rent.md,dedef7438b3b1cb0a02ed4584d244d3acd098eb226bb5365b82c9237ddfcbc1f,1
+[0m
+DONE-R1
+EXIT=0

@@ -1,0 +1,1312 @@
+[0m
+> build · tencent/hy4-flash
+[0m
+[0m$ [0msha256sum /home/greenknight/ward44-model/attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+a70c5252dab0ce4e4d1f6aeadf8415f6b2e9b2be100f3972b8946f004e7fc9ad  /home/greenknight/ward44-model/attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+[0m
+Hash matches the pin prefix. Now reading the full charge.
+[0m→ [0mRead attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && sha256sum attribution/captures/e5-permits-ward44.csv attribution/analysis/n2-corridor/n2-corridor-axis.csv attribution/analysis/t13-demolition/t13-year-contrast.csv attribution/analysis/t13-demolition/t13-precinct-year-demolition.csv
+554c8289ea13ba2d29d8f5af0caa0419b74fec782c7d7e5c8e15f0284897a66e  attribution/captures/e5-permits-ward44.csv
+bd462753ef01a4ff24a7a2df74ef94e63bb06e7cdea1500427ee54049c588a79  attribution/analysis/n2-corridor/n2-corridor-axis.csv
+0b2901080b296ddca1013999bf6c6ebed740329d9f9a570f6d105aee4008aa16  attribution/analysis/t13-demolition/t13-year-contrast.csv
+22a1be46c5a81072f2940023ed6bad74c11c1e3576398955a4a86890897d8c92  attribution/analysis/t13-demolition/t13-precinct-year-demolition.csv
+[0m
+Verifying frozen-input shas and exploring the stage structure in parallel.
+[0m$ [0mcd /home/greenknight/ward44-model && ls -la attribution/ && echo "---ANALYSIS---" && ls -la attribution/analysis/ 2>/dev/null && echo "---CAPTURES---" && ls -la attribution/captures/ 2>/dev/null && echo "---P1 STAGE---" && ls -la attribution/analysis/p1-construction-series/ 2>/dev/null || echo "P1 stage not created yet"
+total 5160
+drwxrwxr-x  9 greenknight greenknight   16384 Nov 28 10:13 .
+drwxrwxr-x 17 greenknight greenknight    4096 Nov 27 21:38 ..
+drwxrwxr-x 36 greenknight greenknight   12288 Nov 28 00:13 analysis
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 24 17:57 behavior
+drwxrwxr-x 21 greenknight greenknight   20480 Nov 27 20:20 captures
+-rw-rw-r--  1 greenknight greenknight    9432 Nov 24 16:53 CHARGE-ATTR-APPEAL-BEHAVIOR-v1.md
+-rw-rw-r--  1 greenknight greenknight   11216 Nov 24 17:16 CHARGE-ATTR-APPEAL-BEHAVIOR-v2.md
+-rw-rw-r--  1 greenknight greenknight    7096 Nov 27 12:54 CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1.md
+-rw-rw-r--  1 greenknight greenknight    5939 Nov 25 20:25 CHARGE-ATTR-BLUERAVEN-v1.md
+-rw-rw-r--  1 greenknight greenknight    5279 Nov 27 23:46 CHARGE-ATTR-C1-CRIME-PANEL-v1.md
+-rw-rw-r--  1 greenknight greenknight    9197 Nov 25 20:25 CHARGE-ATTR-CLARK3839-SERVICETODONATION-v1.md
+-rw-rw-r--  1 greenknight greenknight    6015 Nov 24 23:41 CHARGE-ATTR-CLARK-CHARACTERISTICS-v1.md
+-rw-rw-r--  1 greenknight greenknight    3420 Nov 27 11:24 CHARGE-ATTR-D1-DISTRICT-BOUNDARIES-v1.md
+-rw-rw-r--  1 greenknight greenknight    7582 Nov 24 20:05 CHARGE-ATTR-E1-CAPTURE-v1.md
+-rw-rw-r--  1 greenknight greenknight    5552 Nov 27 23:45 CHARGE-ATTR-G1-DEMOGRAPHIC-PANEL-v1.md
+-rw-rw-r--  1 greenknight greenknight    4091 Nov 25 23:40 CHARGE-ATTR-GIVING-TIMELINE-v1.md
+-rw-rw-r--  1 greenknight greenknight    2590 Nov 27 11:28 CHARGE-ATTR-L1-LANDMARK-DISTRICTS-v1.md
+-rw-rw-r--  1 greenknight greenknight    2628 Nov 27 11:28 CHARGE-ATTR-M1-ALDERMANIC-INFRASTRUCTURE-v1.md
+-rw-rw-r--  1 greenknight greenknight    9134 Nov 27 09:56 CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md
+-rw-rw-r--  1 greenknight greenknight   10277 Nov 27 09:22 CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md
+-rw-rw-r--  1 greenknight greenknight    5149 Nov 27 09:08 CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md
+-rw-rw-r--  1 greenknight greenknight   10603 Nov 27 12:54 CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md
+-rw-rw-r--  1 greenknight greenknight    2697 Nov 27 11:28 CHARGE-ATTR-O1-AMENITY-GEOMETRY-v1.md
+-rw-rw-r--  1 greenknight greenknight    6913 Nov 28 10:12 CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+-rw-rw-r--  1 greenknight greenknight   10099 Nov 27 21:03 CHARGE-ATTR-R1-RENT-READOUT-v1.md
+-rw-rw-r--  1 greenknight greenknight    5003 Nov 24 18:09 CHARGE-ATTR-SCOUT-v1.md
+-rw-rw-r--  1 greenknight greenknight   11458 Nov 25 23:40 CHARGE-ATTR-SERVICETOGIVE-SWEEP-v1.md
+-rw-rw-r--  1 greenknight greenknight   10262 Nov 26 23:40 CHARGE-ATTR-T13DC-DEEDCHAIN-v1.md
+-rw-rw-r--  1 greenknight greenknight   10832 Nov 26 21:22 CHARGE-ATTR-T13D-DEEDS-v1.md
+-rw-rw-r--  1 greenknight greenknight    4621 Nov 25 20:25 CHARGE-ATTR-T13-DEMOLITION-v1.md
+-rw-rw-r--  1 greenknight greenknight    9485 Nov 27 07:47 CHARGE-ATTR-T13F2-FLIPPERS-v1.md
+-rw-rw-r--  1 greenknight greenknight    4934 Nov 26 15:30 CHARGE-ATTR-T13F-FOLD-v1.md
+-rw-rw-r--  1 greenknight greenknight    4253 Nov 26 16:40 CHARGE-ATTR-T13G-ASOFSITUS-v1.md
+-rw-rw-r--  1 greenknight greenknight    4591 Nov 26 16:40 CHARGE-ATTR-T13L-LAG-v1.md
+-rw-rw-r--  1 greenknight greenknight    6109 Nov 26 16:02 CHARGE-ATTR-T13M-MEMO-v1.md
+-rw-rw-r--  1 greenknight greenknight    4026 Nov 26 16:40 CHARGE-ATTR-T13N-OWNERSHIP-v1.md
+-rw-rw-r--  1 greenknight greenknight    7122 Nov 26 14:44 CHARGE-ATTR-T13R-PINPLACEMENT-v1.md
+-rw-rw-r--  1 greenknight greenknight    7185 Nov 27 12:55 CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md
+-rw-rw-r--  1 greenknight greenknight   11875 Nov 24 21:10 CHARGE-ATTR-TARGETED-CLARK-v1.md
+-rw-rw-r--  1 greenknight greenknight    6773 Nov 25 20:25 CHARGE-ATTR-TIER1-WAVE-v1.md
+-rw-rw-r--  1 greenknight greenknight    5552 Nov 25 20:25 CHARGE-ATTR-TIER2-WAVE-v1.md
+-rw-rw-r--  1 greenknight greenknight    6592 Nov 24 20:45 CHARGE-ATTR-TOP20-REDUCTIONS-v1.md
+-rw-rw-r--  1 greenknight greenknight    8420 Nov 24 23:59 CHARGE-ATTR-TOP20-REDUCTIONS-v2.md
+-rw-rw-r--  1 greenknight greenknight    8131 Nov 27 21:03 CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md
+-rw-rw-r--  1 greenknight greenknight    6503 Nov 27 23:46 CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md
+-rw-rw-r--  1 greenknight greenknight    9423 Nov 27 19:35 CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md
+-rw-rw-r--  1 greenknight greenknight    5545 Nov 27 23:46 CHARGE-ATTR-X1-TAX-DELINQUENCY-CAPTURE-v1.md
+-rw-rw-r--  1 greenknight greenknight    4959 Nov 27 14:25 CHARGE-ATTR-Z1-ZONING-v1.md
+-rw-rw-r--  1 greenknight greenknight   14897 Nov 27 15:19 CHARGE-ATTR-Z2-PROBE-POLICY-TIMELINE-v1.md
+-rw-rw-r--  1 greenknight greenknight   19424 Nov 27 16:33 CHARGE-ATTR-Z3-ELMS-TIMELINE-CAPTURE-v1.md
+-rw-rw-r--  1 greenknight greenknight    5132 Nov 27 17:26 CHARGE-ATTR-Z4-POLICY-TIMELINE-ASSEMBLY-v1.md
+-rw-rw-r--  1 greenknight greenknight    3415 Nov 24 16:33 close-packaging.md
+-rw-rw-r--  1 greenknight greenknight    1778 Nov 24 17:45 DISPATCH-ATTR-SCOUT-v1.md
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 27 09:58 memos
+drwxrwxr-x  2 greenknight greenknight    4096 Nov 25 19:04 notes
+-rw-rw-r--  1 greenknight greenknight    5157 Nov 28 10:13 OPEN-CHARGES.md
+-rw-rw-r--  1 greenknight greenknight    4953 Nov 24 18:09 RETRIEVAL-SCOUT-TODO.md
+drwxrwxr-x  2 greenknight greenknight   16384 Nov 27 23:08 reviews
+drwxrwxr-x  3 greenknight greenknight    4096 Nov 25 12:53 scout
+-rw-rw-r--  1 greenknight greenknight    8455 Nov 24 16:16 SHELL-LINK-TACTICS.md
+-rw-rw-r--  1 greenknight greenknight    2337 Nov 25 20:25 TOKEN-COST-PINS.md
+-rw-rw-r--  1 greenknight greenknight 4286959 Nov 24 16:31 ward44-ownership-reference.xlsx
+---ANALYSIS---
+total 452
+drwxrwxr-x 36 greenknight greenknight 12288 Nov 28 00:13 .
+drwxrwxr-x  9 greenknight greenknight 16384 Nov 28 10:13 ..
+-rw-rw-r--  1 greenknight greenknight  3282 Nov 25 13:37 CHARGE-ATTR-ANA-E16-REDUCTION-MARKET-v1.md
+-rw-rw-r--  1 greenknight greenknight  2559 Nov 25 13:37 CHARGE-ATTR-ANA-E17-ENFORCEMENT-OUTCOMES-v1.md
+-rw-rw-r--  1 greenknight greenknight  1900 Nov 25 13:37 CHARGE-ATTR-ANA-E18-FINE-GAP-v1.md
+-rw-rw-r--  1 greenknight greenknight  2722 Nov 25 13:37 CHARGE-ATTR-ANA-E19-CONDITION-TRANSITIONS-v1.md
+-rw-rw-r--  1 greenknight greenknight  3007 Nov 25 13:37 CHARGE-ATTR-ANA-E20-OWNER-DONOR-BRIDGE-v1.md
+-rw-rw-r--  1 greenknight greenknight  3213 Nov 25 13:37 CHARGE-ATTR-ANA-E21-MACHINE-SCORECARD-v1.md
+-rw-rw-r--  1 greenknight greenknight  3621 Nov 25 13:37 CHARGE-ATTR-ANA-E22-RENTTAX-ECOLOGICAL-v1.md
+-rw-rw-r--  1 greenknight greenknight  2687 Nov 25 14:39 CHARGE-ATTR-ANA-GRAPH-AUDIT-v1.md
+-rw-rw-r--  1 greenknight greenknight  9658 Nov 25 09:03 CHARGE-ATTR-CLUSTER-PORTFOLIO-v1.md
+-rw-rw-r--  1 greenknight greenknight  9832 Nov 25 09:16 CHARGE-ATTR-LAWSON-RECORD-v1.md
+-rw-rw-r--  1 greenknight greenknight 14849 Nov 25 14:51 CHARGE-ATTR-LINKAGE-GRAPH-v1.md
+-rw-rw-r--  1 greenknight greenknight  6264 Nov 25 14:41 CHARGE-ATTR-NAMES-REGISTER-v1.md
+-rw-rw-r--  1 greenknight greenknight 10113 Nov 25 11:56 CHARGE-ATTR-PORTFOLIO-GEOGRAPHY-v1.md
+drwxrwxr-x  3 greenknight greenknight  4096 Nov 25 21:11 clark3839
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 24 23:49 clark-characteristics
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 09:15 cluster-portfolio
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 13:54 condition-transitions
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 13:47 enforcement-outcomes
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 13:50 fine-gap
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 23:46 giving-timeline
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 09:35 lawson-record
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 15:56 linkage-graph
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 16:00 linkage-graph-audit
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 14:10 machine-scorecard
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 27 09:32 n2-corridor
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 15:51 names-register
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 14:03 owner-donor-bridge
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 12:11 portfolio-geography
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 27 21:18 r1-rent
+drwxrwxr-x  3 greenknight greenknight  4096 Nov 25 13:43 reduction-market
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 14:16 renttax-ecological
+drwxrwxr-x  3 greenknight greenknight  4096 Nov 25 21:23 servicetogive
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 26 23:47 t13dc-deed-chain
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 21:16 t13-demolition
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 27 07:57 t13f2-flippers
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 26 15:50 t13f-fold
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 26 17:05 t13g-asofsitus
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 26 17:02 t13l-lag
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 26 17:04 t13n-ownership
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 26 15:21 t13r-pin-placement
+drwxrwxr-x  2 greenknight greenknight 16384 Nov 24 23:14 targeted-clark
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 24 21:24 targeted-clark-quarantine
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 24 20:49 top20-reductions
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 25 07:39 top20-reductions-v2
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 27 21:29 v1-commval-tax
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 28 00:15 v2-vacant-land
+-rw-rw-r--  1 greenknight greenknight 69449 Nov 28 00:15 wave-manifest.csv
+drwxrwxr-x  2 greenknight greenknight  4096 Nov 27 17:34 z4-policy-timeline
+---CAPTURES---
+total 105520
+drwxrwxr-x 21 greenknight greenknight    20480 Nov 27 20:20 .
+drwxrwxr-x  9 greenknight greenknight    16384 Nov 28 10:13 ..
+drwxrwxr-x  2 greenknight greenknight     4096 Nov 26 15:21 assessor-parcel-addresses-v1
+drwxrwxr-x  5 greenknight greenknight     4096 Nov 27 17:57 building-footprints-v1
+-rw-rw-r--  1 greenknight greenknight     5200 Nov 25 11:42 CHARGE-ATTR-CAP-D2-EXTRACT-v1.md
+-rw-rw-r--  1 greenknight greenknight     5766 Nov 25 08:20 CHARGE-ATTR-CAP-E11-FEEDS-v1.md
+-rw-rw-r--  1 greenknight greenknight     5552 Nov 25 12:39 CHARGE-ATTR-CAP-E13E14-CHAR-v1.md
+-rw-rw-r--  1 greenknight greenknight     4258 Nov 25 13:20 CHARGE-ATTR-CAP-E15-VIOLATIONS-v1.md
+-rw-rw-r--  1 greenknight greenknight     6972 Nov 25 07:46 CHARGE-ATTR-CAP-E1-MAILING-v1.md
+-rw-rw-r--  1 greenknight greenknight     9454 Nov 25 07:52 CHARGE-ATTR-CAP-E1-MAILING-v2.md
+-rw-rw-r--  1 greenknight greenknight     5197 Nov 25 08:17 CHARGE-ATTR-CAP-E2-LOBBYIST-v1.md
+-rw-rw-r--  1 greenknight greenknight     7008 Nov 25 08:37 CHARGE-ATTR-CAP-E3-LICENSES-v1.md
+-rw-rw-r--  1 greenknight greenknight     6574 Nov 25 09:16 CHARGE-ATTR-CAP-E5-PERMITS-v1.md
+-rw-rw-r--  1 greenknight greenknight     8055 Nov 25 08:33 CHARGE-ATTR-CAP-E6E7-ELMS-v1.md
+-rw-rw-r--  1 greenknight greenknight     5836 Nov 25 10:58 CHARGE-ATTR-CAP-E8-CRS-TOPCLUSTERS-v1.md
+-rw-rw-r--  1 greenknight greenknight     4711 Nov 25 09:27 CHARGE-ATTR-CAP-GEOCACHE-v1.md
+-rw-rw-r--  1 greenknight greenknight     5811 Nov 25 10:49 CHARGE-ATTR-CAP-ISBE-FINANCE-v1.md
+-rw-rw-r--  1 greenknight greenknight     4051 Nov 25 09:24 CHARGE-ATTR-CAP-LOB-CLIENTS-v1.md
+-rw-rw-r--  1 greenknight greenknight     4537 Nov 25 09:27 CHARGE-ATTR-CAP-TIF-PDFS-v1.md
+drwxrwxr-x  3 greenknight greenknight   118784 Nov 27 10:47 crs-deeds-corridor-baseline-v1
+drwxrwxr-x  3 greenknight greenknight   241664 Nov 26 22:48 crs-deeds-wrecking-v1
+-rw-rw-r--  1 greenknight greenknight      942 Nov 25 11:04 crs-source-manifest.csv
+drwxrwxr-x  2 greenknight greenknight    36864 Nov 25 11:00 crs-topclusters
+-rw-rw-r--  1 greenknight greenknight    13771 Nov 25 11:04 crs-topclusters-close.md
+-rw-rw-r--  1 greenknight greenknight    44261 Nov 25 11:00 crs-topclusters-summary.csv
+drwxrwxr-x  5 greenknight greenknight     4096 Nov 27 18:52 district-boundaries-v1
+-rw-rw-r--  1 greenknight greenknight   422229 Nov 25 08:28 e11-blockclub-feed.xml
+-rw-rw-r--  1 greenknight greenknight     4028 Nov 25 08:31 e11-close.md
+-rw-rw-r--  1 greenknight greenknight    30575 Nov 25 08:29 e11-connectcre-feed.xml
+-rw-rw-r--  1 greenknight greenknight    20378 Nov 25 08:30 e11-feed-entries.csv
+-rw-rw-r--  1 greenknight greenknight      985 Nov 25 08:31 e11-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight   624643 Nov 25 08:28 e11-suntimes-feed.xml
+-rw-rw-r--  1 greenknight greenknight     2121 Nov 25 12:53 e13e14-chunk-log.csv
+-rw-rw-r--  1 greenknight greenknight   474069 Nov 25 12:54 e13e14-close.md
+-rw-rw-r--  1 greenknight greenknight     2197 Nov 25 12:54 e13e14-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight 31172663 Nov 25 12:54 e13-reschar-ward-universe.csv
+-rw-rw-r--  1 greenknight greenknight   547388 Nov 25 12:54 e14-commval-ward-universe.csv
+-rw-rw-r--  1 greenknight greenknight    16910 Nov 25 13:25 e15-close.md
+-rw-rw-r--  1 greenknight greenknight  4015519 Nov 25 13:24 e15-ordinance-violations-ward44.csv
+-rw-rw-r--  1 greenknight greenknight      923 Nov 25 13:25 e15-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight      756 Nov 25 08:07 e1-chunk-log.csv
+-rw-rw-r--  1 greenknight greenknight     4216 Nov 25 08:08 e1-close.md
+-rw-rw-r--  1 greenknight greenknight 47046313 Nov 25 08:07 e1-mailing-address-supplement.csv
+-rw-rw-r--  1 greenknight greenknight      805 Nov 25 08:08 e1-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight     3384 Nov 25 08:34 e2-close.md
+-rw-rw-r--  1 greenknight greenknight  1639491 Nov 25 08:31 e2-lobbyist-contributions.csv
+-rw-rw-r--  1 greenknight greenknight      636 Nov 25 08:33 e2-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight   442913 Nov 25 08:42 e3-business-licenses-ward44.csv
+-rw-rw-r--  1 greenknight greenknight     2818 Nov 25 08:43 e3-close.md
+-rw-rw-r--  1 greenknight greenknight      924 Nov 25 08:43 e3-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight     6220 Nov 25 09:21 e5-close.md
+-rw-rw-r--  1 greenknight greenknight  9008797 Nov 25 09:20 e5-permits-ward44.csv
+-rw-rw-r--  1 greenknight greenknight     1668 Nov 25 09:21 e5-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight   186754 Nov 25 08:50 e6-attachment-links.csv
+drwxrwxr-x  2 greenknight greenknight    45056 Nov 25 08:50 e6-details
+-rw-rw-r--  1 greenknight greenknight    31034 Nov 25 08:50 .e6e7-census.json
+-rw-rw-r--  1 greenknight greenknight    33615 Nov 25 08:55 e6e7-close.md
+-rw-rw-r--  1 greenknight greenknight     2609 Nov 25 08:51 e6e7-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight     4777 Nov 25 08:43 .e6-recordnumbers.json
+-rw-rw-r--  1 greenknight greenknight    80552 Nov 25 08:43 e6-redev-agreements.csv
+-rw-rw-r--  1 greenknight greenknight   437230 Nov 25 08:43 e6-redev-agreements-list.json
+-rw-rw-r--  1 greenknight greenknight  3699932 Nov 25 08:44 e7-bodies.json
+-rw-rw-r--  1 greenknight greenknight    27542 Nov 25 08:43 e7-matters-filed.csv
+-rw-rw-r--  1 greenknight greenknight   155463 Nov 25 08:43 e7-matters-filed.json
+-rw-rw-r--  1 greenknight greenknight    80234 Nov 25 08:43 e7-matters-sponsored.csv
+-rw-rw-r--  1 greenknight greenknight   440519 Nov 25 08:43 e7-matters-sponsored.json
+-rw-rw-r--  1 greenknight greenknight    80680 Nov 25 08:43 e7-persons.json
+-rw-rw-r--  1 greenknight greenknight   244860 Nov 25 08:43 e7-zoning-docket.csv
+-rw-rw-r--  1 greenknight greenknight  1352901 Nov 25 08:43 e7-zoning-docket.json
+-rw-rw-r--  1 greenknight greenknight     9480 Nov 25 11:10 geocache-close.md
+-rw-rw-r--  1 greenknight greenknight   751059 Nov 25 11:09 geocache-cluster-addresses.csv
+-rw-rw-r--  1 greenknight greenknight      958 Nov 25 11:09 geocache-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight    12764 Nov 25 11:09 geocache-unmatched.csv
+-rw-rw-r--  1 greenknight greenknight    14392 Nov 25 11:04 isbe-close.md
+-rw-rw-r--  1 greenknight greenknight     3796 Nov 25 10:55 isbe-committee-roster.csv
+drwxrwxr-x  2 greenknight greenknight     4096 Nov 25 21:10 isbe-county-permits-v2
+-rw-rw-r--  1 greenknight greenknight      214 Nov 25 11:59 isbe-d2-18257-contributors.csv
+-rw-rw-r--  1 greenknight greenknight    54734 Nov 25 11:59 isbe-d2-38699-contributors.csv
+-rw-rw-r--  1 greenknight greenknight    14473 Nov 25 12:00 isbe-d2-close.md
+-rw-rw-r--  1 greenknight greenknight     2466 Nov 25 11:59 isbe-d2-extract-census.csv
+drwxrwxr-x  4 greenknight greenknight     4096 Nov 25 21:11 isbe-d2-receipts-v2
+drwxrwxr-x  2 greenknight greenknight     4096 Nov 25 11:37 isbe-d2-text
+-rw-rw-r--  1 greenknight greenknight   106530 Nov 25 11:01 isbe-filing-index.csv
+drwxrwxr-x  2 greenknight greenknight     4096 Nov 25 11:01 isbe-filings
+-rw-rw-r--  1 greenknight greenknight     1959 Nov 25 11:59 isbe-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight     3786 Nov 25 10:56 lob-clients-close.md
+-rw-rw-r--  1 greenknight greenknight  3175144 Nov 25 10:55 lob-clients-full.csv
+-rw-rw-r--  1 greenknight greenknight      440 Nov 25 10:56 lob-clients-source-manifest.csv
+-rw-rw-r--  1 greenknight greenknight       30 Nov 25 08:51 .manifest-check.json
+drwxrwxr-x  2 greenknight greenknight     4096 Nov 27 17:40 parcel-geometry-v1
+drwxrwxr-x  2 greenknight greenknight     4096 Nov 25 10:44 tif-pdfs
+-rw-rw-r--  1 greenknight greenknight     8190 Nov 25 10:44 tif-pdfs-close.md
+-rw-rw-r--  1 greenknight greenknight       50 Nov 25 10:44 tif-pdfs-pins.csv
+-rw-rw-r--  1 greenknight greenknight      661 Nov 25 10:44 tifpdfs-source-manifest.csv
+drwxrwxr-x  2 greenknight greenknight     4096 Nov 25 10:44 tif-pdfs-text
+drwxrwxr-x  4 greenknight greenknight     4096 Nov 27 18:47 transit-v1
+drwxrwxr-x  3 greenknight greenknight     4096 Nov 27 20:35 value-panel-v1
+drwxrwxr-x  3 greenknight greenknight     4096 Nov 27 15:44 z2-policy-probe
+drwxrwxr-x  4 greenknight greenknight     4096 Nov 27 16:42 z3-elms-timeline-v1
+drwxrwxr-x  4 greenknight greenknight     4096 Nov 27 18:34 zoning-v1
+---P1 STAGE---
+P1 stage not created yet
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== e5 header + 3 rows ===" && head -n 4 attribution/captures/e5-permits-ward44.csv && echo && echo "=== e5 line count ===" && wc -l attribution/captures/e5-permits-ward44.csv && echo "=== n2 axis header + 5 rows ===" && head -n 6 attribution/analysis/n2-corridor/n2-corridor-axis.csv && echo "=== n2 wc ===" && wc -l attribution/analysis/n2-corridor/n2-corridor-axis.csv
+=== e5 header + 3 rows ===
+"id","permit_","permit_status","permit_type","application_start_date","issue_date","street_number","street_direction","street_name","work_type","work_description","reported_cost","pin_list","ward","latitude","longitude","contact_1_type","contact_1_name","contact_2_type","contact_2_name","contact_3_type","contact_3_name","contact_4_type","contact_4_name","contact_5_type","contact_5_name","contact_6_type","contact_6_name","contact_7_type","contact_7_name","contact_8_type","contact_8_name","contact_9_type","contact_9_name","contact_10_type","contact_10_name","contact_11_type","contact_11_name","contact_12_type","contact_12_name","contact_13_type","contact_13_name","contact_14_type","contact_14_name","contact_15_type","contact_15_name"
+"2535894","100526488",,"PERMIT - ELEVATOR EQUIPMENT","2014-02-05T00:00:00.000","2014-02-05T00:00:00.000","836","W","WELLINGTON AVE",,"INSTALLING NEW DOOR OPERATORS ON (2) 5-STOP, 4500# CAP., PASSENGER ELEVATORS (G & H CARS) & NEW POWER UNIT ON (1) 3-STOP, 10,000# CAP., HYDRAULIC FREIGHT ELEVATOR (#22).  (EV007387)","55500","1429212021","44","41.93645016758182","-87.65055245204128","CONTRACTOR-ELEVATOR","TK ELEVATOR","OWNER","ILLINOIS MASONIC",,,,,,,,,,,,,,,,,,,,,,,,,,
+"2522655","100519647",,"PERMIT - SIGNS","2014-01-08T00:00:00.000","2014-02-03T00:00:00.000","714","W","DIVERSEY PKWY",,"FLAT WOOD SIGN AFFIXED TO FRONT OF BUILDING.  SIGN WILL BE PAINTED WITH THE RESTAURANT'S LOGO","1200",,"44","41.932863882151885","-87.64724608217887","SIGN CONTRACTOR","INFINITY COMMUNICATIONS",,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"2526720","100521914","COMPLETE","PERMIT - RENOVATION/ALTERATION","2014-01-13T00:00:00.000","2014-03-11T00:00:00.000","3750","N","WAYNE AVE",,"NEW BASEMENT CONNECTION BETWEEN  HOUSE AND  GARAGE TO EXISING THREE STORY MASONRY SINGLE FAMILY RESIDENCE  WITH BASEMENT AND THREE  CAR GARAGE  WITH ROOF DECK","20000","1420115020","44","41.95039001454755","-87.66304212297048","OWNER","JOSEPH BROWN","ARCHITECT","BOEHM CHRISTOPHER G","CONTRACTOR-ELECTRICAL","K & A ELECTRIC","EXPEDITOR","GC CONSULTING LLC","CONTRACTOR-GENERAL CONTRACTOR","SPARTAN DEVELOPMENT GROUP, INC.","MASONRY CONTRACTOR","NIERODA CONSTRUCTION, INC.","MASONRY CONTRACTOR","STONE CIRCLE CONCRETE, INC",,,,,,,,,,,,,,,,
+
+=== e5 line count ===
+18337 attribution/captures/e5-permits-ward44.csv
+=== n2 axis header + 5 rows ===
+# [SS] caveat: corridor classes derive from the 2026 stage-8 situs snapshot (parcel-addresses-stage8.csv); year-of-address is not asserted, so a class reflects today's address, not necessarily the address at deed/permit/onset year.
+pin10,class,street,address
+1420104001,CORRIDOR-COMMERCIAL,CLARK ST,3941 N CLARK ST
+1420104002,CORRIDOR-COMMERCIAL,CLARK ST,3931 N CLARK ST
+1420104003,CORRIDOR-COMMERCIAL,CLARK ST,3921 N CLARK ST
+1420104004,CORRIDOR-COMMERCIAL,CLARK ST,3901 N CLARK ST
+=== n2 wc ===
+5135 attribution/analysis/n2-corridor/n2-corridor-axis.csv
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== t13-year-contrast ===" && cat attribution/analysis/t13-demolition/t13-year-contrast.csv && echo "=== t13-precinct-year-demolition (head) ===" && head -n 8 attribution/analysis/t13-demolition/t13-precinct-year-demolition.csv && echo "=== wc ===" && wc -l attribution/analysis/t13-demolition/t13-precinct-year-demolition.csv
+=== t13-year-contrast ===
+year,wrecking_permits_n,description_demolition_permits_n,wrecking_permits_with_pin10_n,renovation_first_yes_pins_n,e19_transitions_n
+1999,0,0,0,403,0
+2000,0,0,0,31,0
+2001,0,0,0,2,0
+2002,0,0,0,4,1
+2003,0,0,0,5,13
+2004,0,0,0,1,0
+2005,0,0,0,2,0
+2006,68,67,0,12,1
+2007,41,42,0,1,1
+2008,46,59,0,0,0
+2009,14,19,0,24,0
+2010,16,23,0,1,1
+2011,16,24,0,0,0
+2012,39,50,0,26,1
+2013,39,48,0,2,0
+2014,54,62,0,2,0
+2015,46,58,0,15,0
+2016,36,47,0,1,0
+2017,18,27,0,1,0
+2018,33,39,0,12,0
+2019,41,54,0,2,0
+2020,22,39,0,0,0
+2021,24,38,0,3,17
+2022,11,20,0,2,6
+2023,26,43,0,1,11
+2024,14,26,0,37,15
+2025,16,24,0,2,15
+2026,33,40,3,8,15
+=== t13-precinct-year-demolition (head) ===
+precinct,year,permits_n,wrecking_permits_n,wrecking_share,description_demolition_permits_n,description_demolition_share,demolition_union_n,demolition_union_share,reported_cost_blank_n,permit_status_blank_n,pre_2000_n
+44001,2006,0,0,0.000000,0,0.000000,0,0.000000,0,0,0
+44001,2007,0,0,0.000000,0,0.000000,0,0.000000,0,0,0
+44001,2008,3,0,0.000000,0,0.000000,0,0.000000,0,3,0
+44001,2009,12,0,0.000000,0,0.000000,0,0.000000,0,8,0
+44001,2010,16,0,0.000000,0,0.000000,0,0.000000,0,13,0
+44001,2011,16,0,0.000000,0,0.000000,0,0.000000,0,12,0
+44001,2012,11,0,0.000000,0,0.000000,0,0.000000,0,7,0
+=== wc ===
+526 attribution/analysis/t13-demolition/t13-precinct-year-demolition.csv
+[0m
+All four shas verified. Now inspecting input structures, conventions, and the gate chunk-log.
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== ledger.md files ===" && find attribution -name ledger.md -type f 2>/dev/null | head -n 20 && echo "=== wave-manifest header + tail ===" && head -n 3 attribution/analysis/wave-manifest.csv && tail -n 5 attribution/analysis/wave-manifest.csv && echo "=== close-packaging ===" && cat attribution/close-packaging.md
+=== ledger.md files ===
+=== wave-manifest header + tail ===
+slice_id,scope,dataset_id,endpoint,query_template,fields,chunk_count,captured_at,file,sha256,row_count
+E16-REDUCT,ANALYSIS,ATTR-ANA-E16,,,practitioner_key;certified_reduction_dollars;distinct_pins;appeal_events;dollar_share;HHI,1,2026-11-25,attribution/analysis/reduction-market/e16-concentration.csv,5d61832033b5f729faba7eff6b1d224744b33558b6f60f1ca97b28b468ba808c,529
+E17-ENFORCE,ANALYSIS,ATTR-ANA-E17,,,case_disposition;events;events_n;imposed_fine_n;imposed_fine_median;imposed_fine_sum;admin_costs_n;admin_costs_median;admin_costs_sum,1,2026-11-25,attribution/analysis/enforcement-outcomes/e17-outcome-ledger.csv,6fa4018f8786f7fe5ea9bca1e4adcc5549cd1a282f7bf4e00d67d8c4353c714f,8
+V2-PARKING,ANALYSIS,ATTR-ANA-V2,,,pin10;corridor;precinct;n4_area_m2;footprint_area_m2_sum;footprint_ratio;below_threshold;threshold;parking_class_anchor;e14_parking_rung;parking_label;reason,1,2026-11-28,attribution/analysis/v2-vacant-land/v2-parking-parcels.csv,26d50ec82e2900b6760f00a1495a74f6f3917363f5df9777e256fbb861935e1c,5133
+V2-SUMMARY,ANALYSIS,ATTR-ANA-V2,,,ward/corridor/precinct counts; demolition cross-tab inputs 5-6; OPEN named,1,2026-11-28,attribution/analysis/v2-vacant-land/v2-summary.md,6edb7602570678aa21a9369fa9d1f8e3144e9bc821de147cdbfe6d14ca03dd94,114
+V2-BUILD,ANALYSIS,ATTR-ANA-V2,,,deterministic stdlib build; 8 frozen shas verified; zero network; 3 re-runs identical,1,2026-11-28,attribution/analysis/v2-vacant-land/build_v2_vacant_land.py,8358603616fcafdec0a0f85ab8d2da8cab38dbdb2ddc17a3198e299ccce6f534,302
+V2-VERIFY,ANALYSIS,ATTR-ANA-V2,,,"independent stdlib verifier; INDEPENDENT-PASS 41/41, 0 failures",1,2026-11-28,attribution/analysis/v2-vacant-land/verify_v2_vacant_land.py,c737ad9daafe284b675cdae0ff58b8389f5de109bd5eb433152eea575a90a683,149
+V2-CLOSE,ANALYSIS,ATTR-ANA-V2,,,seat close (gate; censuses; falsifiers; metering; usage.costUsd; marker DONE-V2),1,2026-11-28,attribution/analysis/v2-vacant-land/close-V2-vacant-land.md,0b754a1693858cf9dc53c78a5d950bb0c2f26f06617d414103d540065c569bf3,1
+=== close-packaging ===
+# close-packaging.md — PACKAGING MICRO-SEAT (principal-directed convenience
+# packaging; labeled ORCHESTRATOR RESCUE on the verification/close leg)
+
+- Deliverable: attribution/ward44-ownership-reference.xlsx (sha256
+  a9846a81d24581a74c1afbaf08568d08822d8023f3c3ae8ad53ccd75fce6da59, 4.29MB).
+- Seat: tencent/hy4-flash, cap 14 — exit 8 AFTER the workbook was fully
+  written; the verification leg died on an openpyxl read-only max_row quirk.
+  The orchestrator completed the interrupted leg (its own gate duty) and
+  authored this file. The workbook was NOT modified after the seat's write
+  (sha measured before verification).
+- Writable scope honored: only the xlsx under attribution/ (+ this rescue
+  file). No git write by the seat; no deletions; no cost figures.
+
+## Per-sheet status vs source (orchestrator verification, exact)
+
+| sheet | source | rows sheet vs source | header match | spot-checks |
+|---|---|---|---|---|
+| README | authored (sources table) | 15 content rows | n/a | lists all 7 source shas + quorum statement |
+| Reduction by Owner | reduction_by_owner.csv (da18bda6…) | 39,209 / 39,209 PASS | PASS (36/36? 18 cols exact) | first+last data row byte-equal vs CSV: PASS |
+| Reduction by Cluster | reduction_by_cluster.csv (5b13d210…) | 5,086 / 5,086 PASS | PASS | — |
+| Clusters | ownership_clusters.csv (3828684e…) | 5,086 / 5,086 PASS | PASS | — |
+| Class Shifts | class_shifts.csv (11b249c4…) | 239 / 239 PASS | PASS | — |
+| Roster | donor_entity_roster.csv (b278f69b…) | 95 / 95 PASS | PASS | — |
+| Per-Year History | quoted, close-D3.md §5 verified table | 28 data rows + title/header | PASS (7 cols) | 1999/2000/2001 rows byte-equal to the gate table |
+| Decision Outcomes | quoted, appendix §6 + close-D4 §7 | 14 data rows | PASS (8 cols) | every value row carries source_file + section + line |
+
+## Verification method (rescue)
+openpyxl read_only iteration for row counts; headers compared cell-for-cell
+to the CSV headers; Reduction by Owner first/last data rows compared
+field-for-field (string-normalized) against the CSV; quoted sheets read in
+full. VERDICT: PASS on all 8 sheets.
+
+## AMBIGUITIES (both readings + reading taken)
+1. Sheet cell typing. Reading A: force numeric conversion on all numeric-
+   looking cells. Reading B: write values as openpyxl received them from the
+   verbatim copy pass. Reading taken: B (the seat wrote clean numerics as
+   numbers where the CSV cell was numeric; verification compared as strings,
+   which is the lossless comparison).
+2. Decision Outcomes "quoted only" scope. Reading A: only the three BOR
+   outcome counts. Reading B: also the Assessor-leg year-coverage lines with
+   named gate-source rows. Reading taken: B — every row names its source
+   file, section, and line, so nothing in the sheet is uncited.
+
+## HANDOFF
+- artifact: attribution/ward44-ownership-reference.xlsx
+- sha256: a9846a81d24581a74c1afbaf08568d08822d8023f3c3ae8ad53ccd75fce6da59
+- per-sheet data rows: README 15 | Reduction by Owner 39,209 |
+  Reduction by Cluster 5,086 | Clusters 5,086 | Class Shifts 239 |
+  Roster 95 | Per-Year History 28 | Decision Outcomes 14
+- Sources all gate-verified artifacts, shas re-verified first action by the
+  seat (its log carries the 7-line sha table, 7/7 MATCH).
+- No derived figures: the only non-verbatim sheets are the two quoted-census
+  sheets, each value carrying its source citation inline.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== v2-vacant-land dir ===" && ls -la attribution/analysis/v2-vacant-land/ && echo "=== all ledger.md in repo ===" && find . -name ledger.md -type f 2>/dev/null && echo "=== close files sample ===" && ls attribution/analysis/v2-vacant-land/*.md 2>/dev/null
+=== v2-vacant-land dir ===
+total 1668
+drwxrwxr-x  2 greenknight greenknight   4096 Nov 28 00:15 .
+drwxrwxr-x 36 greenknight greenknight  12288 Nov 28 00:13 ..
+-rw-rw-r--  1 greenknight greenknight  11881 Nov 28 00:14 build_v2_vacant_land.py
+-rw-rw-r--  1 greenknight greenknight   8134 Nov 28 00:15 close-V2-vacant-land.md
+-rw-rw-r--  1 greenknight greenknight   2178 Nov 28 00:14 v2-class-census.csv
+-rw-rw-r--  1 greenknight greenknight 896258 Nov 28 00:14 v2-parking-parcels.csv
+-rw-rw-r--  1 greenknight greenknight   7076 Nov 28 00:14 v2-rule-declaration.md
+-rw-rw-r--  1 greenknight greenknight   3866 Nov 28 00:14 v2-summary.md
+-rw-rw-r--  1 greenknight greenknight 681252 Nov 28 00:14 v2-vacant-parcels.csv
+-rw-rw-r--  1 greenknight greenknight   7465 Nov 28 00:14 verify_v2_vacant_land.py
+=== all ledger.md in repo ===
+./ledger.md
+=== close files sample ===
+attribution/analysis/v2-vacant-land/close-V2-vacant-land.md
+attribution/analysis/v2-vacant-land/v2-rule-declaration.md
+attribution/analysis/v2-vacant-land/v2-summary.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== P1/chunk-log gate references ===" && grep -rIn "chunk-log" attribution/*.md attribution/analysis/*.md 2>/dev/null | head -n 40 && echo "=== P1 dispatch search ===" && grep -rIn "P1\|construction-series\|CONSTRUCTION-VALUE" attribution/*.md attribution/analysis/*.md 2>/dev/null | head -n 40
+=== P1/chunk-log gate references ===
+attribution/CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1.md:94:      the pinned footprint host; the chunk-log file (path named in the
+attribution/CHARGE-ATTR-B1-BUILDING-FOOTPRINTS-v1.md:96:      unpinned-host fetch, chunk-log sha drift, or derived-CSV sha drift.
+attribution/CHARGE-ATTR-C1-CRIME-PANEL-v1.md:76:- [ ] chunk-log sha recorded and unchanged at gate; no foreign host.
+attribution/CHARGE-ATTR-D1-DISTRICT-BOUNDARIES-v1.md:57:- [ ] chunk-log sha recorded and unchanged at gate; no foreign host.
+attribution/CHARGE-ATTR-G1-DEMOGRAPHIC-PANEL-v1.md:86:- [ ] chunk-log sha recorded and unchanged at gate; no foreign host.
+attribution/CHARGE-ATTR-L1-LANDMARK-DISTRICTS-v1.md:47:- [ ] chunk-log sha recorded and unchanged at gate; no foreign host.
+attribution/CHARGE-ATTR-M1-ALDERMANIC-INFRASTRUCTURE-v1.md:46:- [ ] chunk-log sha recorded and unchanged at gate; no foreign host.
+attribution/CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md:119:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-N1-NARRATIVE-SKELETON-v1.md:122:      fetch/search tool event or any chunk-log sha change.
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md:138:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md:141:      FALSIFIER: any fetch/search tool event or any chunk-log sha
+attribution/CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md:52:- Politeness: serialized requests with delay; chunk-log.csv per the
+attribution/CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md:59:  1980s-90s), failure census, chunk-log sha.
+attribution/CHARGE-ATTR-N3-CORRIDOR-BASELINE-CAPTURE-v1.md:70:- [ ] chunk-log.csv sha recorded in the close AND unchanged at gate
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:104:   per-precinct table, chunk-log sha, `usage.costUsd`.
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:133:      chunk-log.csv records one row per fetch and the sole host is the
+attribution/CHARGE-ATTR-O1-AMENITY-GEOMETRY-v1.md:48:- [ ] chunk-log sha recorded and unchanged at gate; no foreign host.
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md:92:      present in frozen inputs. The chunk-log path + sha are recorded
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md:95:      any fetch/search tool event, any chunk-log sha change, or any
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md:131:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md:134:      FALSIFIER: any fetch/search tool event or any chunk-log sha
+attribution/CHARGE-ATTR-T13DC-DEEDCHAIN-v1.md:33:3. attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-T13DC-DEEDCHAIN-v1.md:67:     mechanically: TRUNCATION-SUSPECT iff the pin has any chunk-log row
+attribution/CHARGE-ATTR-T13DC-DEEDCHAIN-v1.md:136:      Document/Detail|Additional, or the capture chunk-log gains any
+attribution/CHARGE-ATTR-T13D-DEEDS-v1.md:71:  every fetch in chunk-log.csv (PLANNED row → CAPTURED row with doc
+attribution/CHARGE-ATTR-T13D-DEEDS-v1.md:154:Resume contract: a pin with a CAPTURED chunk-log row and sha-verified
+attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md:124:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md:126:      fetch/search tool event or any chunk-log sha change.
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md:96:      chunk-log file (path named in the probe) sha recorded at gate and
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md:97:      close and unchanged. FALSIFIER: any unpinned-host fetch, chunk-log
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md:108:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md:111:      FALSIFIER: any fetch/search tool event, any chunk-log sha
+attribution/CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md:102:- [ ] Zero network fetches; chunk-log sha unchanged. FALSIFIER: any
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md:50:  route of record; chunk-log conventions exist at
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md:134:      chunk-log one row per fetch incl. retries; no >5MB unsized
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md:136:      host, unsized bulk, or chunk-log sha drift.
+attribution/CHARGE-ATTR-X1-TAX-DELINQUENCY-CAPTURE-v1.md:89:- [ ] chunk-log sha recorded and unchanged at gate; no foreign host.
+attribution/CHARGE-ATTR-Z1-ZONING-v1.md:56:   chunk-log sha, `usage.costUsd`.
+attribution/CHARGE-ATTR-Z1-ZONING-v1.md:72:      zoning-polygon host; the chunk-log file (path named in the probe)
+attribution/CHARGE-ATTR-Z1-ZONING-v1.md:74:      unpinned-host fetch event, or chunk-log/derived-CSV sha drift.
+=== P1 dispatch search ===
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:15:per the amendment set). REUSE FIRST: raw/stage-8/P1-parcels-2021-ward.geojson
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:18:raw/stage-8/P1-parcels-2021.geojson 16,923 features sha256
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:21:probe records the reuse route. Only if the pinned P1 layer fails to resolve
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:23:- PRIMARY (only if P1 absent): datacatalog.cookcountyil.gov resource
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:31:  16,923 features / 7,281,356 bytes (the P1 parent); the ward extract is
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:52:6. raw/stage-8/P1-parcels-2021-ward.geojson
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:54:   (P1 cols: pin10, pinu, parceltype, pin14, pid, ward_precinct, geometry)
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:59:   receipt if P1 resolves (with both shas), else the ladder fetch receipt.
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:72:   5,137 distinct PIN10 on the P1-reuse route (5,234 / 5,139 if intersect
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:129:- [ ] Fetch discipline: if the P1 reuse route is taken, ZERO network
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:132:      inert P1 provenance citation. If the ladder route is taken,
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:152:   basis caveat carried in the close (a 2021-vintage P1 layer counted
+attribution/CHARGE-ATTR-N4-PARCEL-GEOMETRY-v1.md:167:10. REUSE-FIRST risk: the pinned P1 layer is 2021 vintage against the
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md:2:charge_id: CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md:9:stage: attribution/analysis/p1-construction-series/
+attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md:38:Under analysis/p1-construction-series/:
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md:7:  from the pinned P1 parcel layer — a geocoder is a rejected unpinned
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md:43:3. raw/stage-8/P1-parcels-2021-ward.geojson
+attribution/CHARGE-ATTR-T1-TRANSIT-GEOMETRY-v1.md:111:   from P1 geometry, not geocoded addresses; 10 axis addresses are
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md:2:charge_id: CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1 (amended per FOLD-VP1-panel)
+attribution/CHARGE-ATTR-VP1-VALUE-PANEL-CAPTURE-v1.md:114:6. close-VP1-value-panel.md (skeleton first, marker last).
+attribution/OPEN-CHARGES.md:12:| N4 | Parcel geometry REUSE-FIRST (P1 2021 layer, all shas pinned) + tax-PIN vs physical dedup on tieback key; per-precinct on M2 base | fb7c84d7010a2629 | 150 | none |
+attribution/OPEN-CHARGES.md:15:| T1 | CTA lines/stations; 5,133-PIN distances in EPSG:6454 from P1 representative points; radius-R station set with roster | 025c33ba81835b70 | 80 | none |
+attribution/OPEN-CHARGES.md:17:| VP1 | Value panel (amended per FOLD-VP1-panel): market value per PIN (E14 refresh) + sales per transfer; certified-value leg HARD-STOP (no per-PIN certified surface at disk — probe resolves before bulk); universe pinned 5,133; raw+distinct cross-check denominators; e22 authority pinned | bbc3e95138dc27fa | 150 | none |
+attribution/OPEN-CHARGES.md:32:| P1 | Construction/renovation value series from e5 permits (declared permit-class mapping; 9-value census + OTHER-CHANNEL class per PA5-S4-A2, folded per principal order) | a70c5252dab0ce4e | 60 | none — STAGED, pending principal dispatch |
+attribution/OPEN-CHARGES.md:51:5. Appreciation analysis charge (needs VP1 gated).
+[0m
+No ledger.md under attribution yet. Let me look at the V2 precedent (most recent seat), find ledger/gate conventions and the P1 dispatch chunk-log.
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== OPEN-CHARGES.md ===" && cat attribution/OPEN-CHARGES.md && echo "=== TOKEN-COST-PINS.md ===" && cat attribution/TOKEN-COST-PINS.md
+=== OPEN-CHARGES.md ===
+# OPEN CHARGES — ward44-model attribution program
+
+Maintained: 2026-11-27. Status: STAGED (authored, sha-pinned, not
+dispatched) unless noted. Dispatch requires explicit principal order.
+Pins are sha16 of the charge file at staging; re-pin after any
+amendment. Gates: every dispatched charge's return is orchestrator-
+re-verified at disk before commit.
+
+## Capture charges (network seats)
+| id | subject | pin | cap | deps |
+|---|---|---|---|---|
+| N4 | Parcel geometry REUSE-FIRST (P1 2021 layer, all shas pinned) + tax-PIN vs physical dedup on tieback key; per-precinct on M2 base | fb7c84d7010a2629 | 150 | none |
+| Z1 | Current zoning polygons only (ward-clipped; rezoning-record leg REMOVED per principal no-citywide directive — ward-44 rezoning history named OPEN for a ward-scoped later charge) | 9370b61ab5e91fa7 | 120 | none |
+| B1 | Building footprints; per-PIN census + e13 per-card cross-check (per-PIN-latest-year rule); items 3 AND 4 gated on N4 | 8dd5149d1f0f0fb8 | 120 | none raw; PIN join + density gated on N4 |
+| T1 | CTA lines/stations; 5,133-PIN distances in EPSG:6454 from P1 representative points; radius-R station set with roster | 025c33ba81835b70 | 80 | none |
+| D1 | SSA + TIF district boundaries; majority-area PIN membership; tif-pdfs-pins bidirectional cross-check | c42ae332c06b3270 | 80 | none |
+| VP1 | Value panel (amended per FOLD-VP1-panel): market value per PIN (E14 refresh) + sales per transfer; certified-value leg HARD-STOP (no per-PIN certified surface at disk — probe resolves before bulk); universe pinned 5,133; raw+distinct cross-check denominators; e22 authority pinned | bbc3e95138dc27fa | 150 | none |
+| G1 | Demographic panel: population/income/race/tenure/vacancy/education, 1990-2026, boundary-vintage handling declared | a3901541a413433d | 100 | none |
+| C1 | Crime incident panel 2001-2026, ward-filtered, tract-year counts; counts/rates only | 345bf1c63ec8e976 | 100 | none |
+| L1 | Landmark/historic-district geometry + designation dates | 8f990994765f5b49 | 80 | none |
+| X1 | Tax-delinquency + scavenger-sale records (R-B3 binds on purchaser names) | 26ae214aeaceaff1 | 100 | none |
+| O1 | Amenity geometry: parks, schools (+ attendance boundaries), libraries; PIN distance census | 16d7d146d4fda3f7 | 80 | none |
+| M1 | Aldermanic menu / capital-program infrastructure record 2010-2026 | dd867162398fc5aa | 100 | none |
+
+## Analysis charges (NO-FETCH seats)
+| id | subject | pin | cap | deps |
+|---|---|---|---|---|
+| R1 | Rent readout (e14 commercial rent/SF 2021/2024 paired delta; e22 gross rent by block group) | d23a8c148c8fcdda | 70 | **DONE-R1** gate pass 2026-11-27 (19/19) |
+| V1 | Commercial value + tax basis (e14 FMV paired deltas; appeal-reduction measure relabeled per V1-A2) | 44f5cd816e611eda | 60 | **DONE-V1** gate pass 2026-11-27 (21/21) |
+| V2 | Vacant land / parking inventory (class-anchored vacancy rule; teardown-lot cohort vs demolition bands) | ccb0921d4f478553 | 60 | **DONE-V2** gate pass 2026-11-27 (41/41) |
+| Z4 | Policy timeline assembly: ZONING-RELATED series 2010-2026 per tenure from the Z3 index (ENACTED/PENDING split, FA-anchor discipline; pre-2010 EMPTY:PRE-ELMS-GAP; classifier reproduction) | 896e30c63889b470 | 60 | Z3 gated |
+| P1 | Construction/renovation value series from e5 permits (declared permit-class mapping; 9-value census + OTHER-CHANNEL class per PA5-S4-A2, folded per principal order) | a70c5252dab0ce4e | 60 | none — STAGED, pending principal dispatch |
+| Z2P | PROBE: policy-timeline feasibility (pinned ELMS seeds + roster enumeration 1990-2026; FEASIBLE/FEASIBLE-WINDOWED/INFEASIBLE verdict; pre-2010 ladder ≤12 sub-budget; text-layer test; amended per FOLD-Z2P-panel) | 3c905359a93e5369 | 40 | none (precedes any policy-timeline capture) |
+| Z3 | ELMS timeline capture: Tunney + Lawson sponsor-scoped matters (filter of record pinned verbatim sponsors/any + filing-sponsor dual route; FA-NULL detail trigger 98/367; MATTER-KEY dedup on legacyRecordNumber; FIXED ≤60 budget with SPLIT-leg rule; amended per FOLD-Z3-panel) | 602217668318be0e | 150 | Z2P receipt (gated) |
+
+## Completed & gated (for reference)
+T13DC deed-chain (DIFFUSE), T13F2 flippers (DIFFUSE both sides),
+N2 corridor axis + re-cuts (5,133-pin axis), N1 narrative skeleton
+(4-phase spine + 8 OPENs), N3 corridor-baseline capture (128 parcels,
+324 deeds, 1983-2026, 87 in the 1990s bucket).
+
+## Pending non-charge threads
+1. RV-fold amendments to R1 + V1 unapplied (fold 866ed0c) — apply,
+   re-pin, then both dispatchable.
+2. N1 memo needs an independent reviewer seat (author-seat only so far).
+3. Baseline-contrast charge (wave-1 vs N3 control deeds, same-decade
+   comparison) — designed in conversation, not yet authored.
+4. Panel over N4/Z1/B1/T1 — principal ordered, then stopped, then
+   profile-correction applied (briefs for R1/V1 panel exist; a fresh
+   brief set for N4/Z1/B1/T1 is required).
+5. Appreciation analysis charge (needs VP1 gated).
+6. Tax-bill series capture (Treasurer) — named in V1's gap statement,
+   not yet authored.
+7. Narrative assembly charge (grand memo) — awaits gated evidence
+   base; principal-gated by design.
+=== TOKEN-COST-PINS.md ===
+# TOKEN-COST-PINS — standing token/cost conventions (2026-11-25)
+
+Grounded in measured wave economics: per-seat cost is pennies ($0.006–$0.04,
+session-ledger measured); the dominant cost driver is RE-DISPATCH after cap
+deaths and convention slips, plus seat turns burned re-reading corpora an
+index already answers. Judge rounds are NOT a cost target — they stay.
+
+## The seven pins (inserted verbatim into every staged charge)
+1. METERING — T1 checkpoint metering: `T1 turns=<n>/<cap> proj=<peak>`;
+   projection breach forces write-first completion, never silent overrun.
+2. READ-ORDERING — indexes/manifests first; raw corpora only via index
+   row-refs (register.csv 1,037MB is disk-only, grep/row-ref access only).
+3. BATCHING — batch shell commands; never a turn on a single wc/sha.
+4. WRITE-FIRST — skeleton first action, append sections, marker last.
+5. TIERING — flash tiers for capture/analysis; Nous FREE lane for advisory
+   judges only with principal approval; routers barred from gated seats.
+6. COST ACCOUNTING — sessions persisted; usage.costUsd recorded in close +
+   ledger.md; estimated cost = authoring defect.
+7. CONTINUATION OVER RE-DISPATCH — cap death with artifacts → micro-
+   continuation scoped to missing sections; never full re-run, never
+   re-submission of fetched data.
+
+## Judge rounds: retained (principal ruling 2026-11-25)
+Every staged charge keeps its judge review before dispatch. Efficiency
+applies to seat execution, not to review independence. Advisory pre-passes
+may run on the Nous FREE lane to keep judge spend flat, but the judge gate
+itself is never skipped to save tokens.
+
+## Navigation layer
+- DATA-MAP.md (repo root) — one-page estate index: what lives where, keyed
+  by layer with row counts. Read FIRST in any new session instead of
+  re-walking the tree.
+- wave-manifest.csv — dataset-level sha/row registry (append-only).
+- register-index.csv — the git-lane name index; use it instead of
+  register.csv whenever possible.
+
+## Application discipline
+- New charges: paste the PINS block verbatim (anchor: before ## NON-GOALS).
+- Existing staged charges: amended in one atomic batch (2026-11-25, 7 files).
+- Gate item: a close report that records no usage.costUsd and no metering
+  trace reads as UNMEASURED — gate FAIL on cost accounting, not a warning.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && echo "=== root ledger.md (head/tail) ===" && head -n 15 ledger.md && echo "..." && tail -n 20 ledger.md && echo "=== wc ===" && wc -l ledger.md && echo "=== chunk-log sha pins in charges ===" && grep -A2 -B1 "crs-deeds-wrecking-v1/chunk-log.csv sha256" attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md attribution/CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md 2>/dev/null
+=== root ledger.md (head/tail) ===
+# Ledger — Ward 44 knowledge repository
+
+## Stage 0 — charter
+- CLOSED 2026-11-23. Commit 69451fb, tag stage-0-charter. Cost: orchestrator, no seat.
+
+## Stage 1 — geography skeleton (retrieval)
+- Manifest: manifests/stage-1-manifest.md sha256 abca7910b012d4740d7d6e9e1d2b9a4fe8fcfebd37e0e182aa86a925395ce29d (committed a170401)
+- Scout: PASS (deliverables/S1-scout.md; orchestrator re-probed counts 21/21/41 + 2025 metadata — all reproduced)
+- Retrieval seat: deepseek/deepseek-v4.1-flash, cmd -p --yolo lane, exit 0, 80-turn cap
+- Gate: PASS — 6/6 sha256 reproduce at disk (M1–M6), counts in bounds
+  (1291/1291/2069 features; W44 21/21/41; M4 =1 feature ward 44; M5 38784 rows + header)
+- Provenance: raw/stage-1/ -> verified/stage-1/ (copied 2026-11-23, orchestrator)
+- Cost: EMPTY — seats ran --no-session so no session ledger exists; dispatch
+  convention changed: future seats persist sessions so usage.costUsd is measurable.
+- Quarantine note: scratch-quarantine-S1S2/ supersedes nothing in verified/stage-1.
+...
+- DELIVERABLE: attribution/analysis/r1-rent/ — r1-pin-block-crosswalk.csv (5,133 rows; sha 4da090b2cbfa047f7b768d09024710cf1b4a3c3f662c0630267c85b7e0188671), r1-commercial-rent-by-corridor.csv (10 rows; sha d42accba95a28046acbb385b1a15f7d4ea66d8ab03ec55aed2e2482f4feea553), r1-residential-rent-by-corridor.csv (196 rows; sha ada0ff7544826c26fb39c014e47452b3c658341d671e74a24e620729a1a55454), r1-summary.md (97 lines; sha aa725cac3520de6e0d3abb45cc02f814cfde0c06bd986a38ee7a4f34b57af1aa), build_r1_rent.py (sha 49b06b90159007aa574ccc4027ff2dace1b3db62e5d1e1823ee0b0cf998e1a72), verify_r1_rent.py (sha 19902616e3575eb919faa785508d56dc9aa370480605c0edb845b106bc656a2a), close (sha dedef7438b3b1cb0a02ed4584d244d3acd098eb226bb5365b82c9237ddfcbc1f). Seven R1-* rows appended to wave-manifest.csv.
+- METHOD: crosswalk = e22 `assign_block_groups` (build_renttax_ecological.py l.188-209) reproduced VERBATIM under ~/miniconda/bin/python (shapely 2.2.0 / numpy 2.5.1): cluster lon/lat from pip_audit.csv → STRtree + contains over 38,784 M5 polygons, ties ascending geoid, block_full[:12], outside-23-ACS dropped, carried to all pins in cluster via pin10_cluster_map.csv; CLUSTER-level, not parcel-centroid. pin10 = digits(keypin)[:10]. Corridor = axis class; leg-A cell stats ROW-grain; per-(pin10,year) representative = first nonblank by (keypin, file order), declared before pairing.
+- FINDINGS (facts only): crosswalk 2,856 ASSIGNED + 2,277 UNASSIGNED = 5,133 (no-coords 428, no-polygon 796, outside-ACS 1,053 pins; cluster counts 140/618/664 match e22-close). Per-geoid ward-44 n_parcels delta = 0 vs e22 panel; assigned 2,856 vs ward slice 2,849 (7 citywide, declared). Leg A 1,553/1,553 rows conserved, 0 unresolvable; paired adj_rent_sf 249 / fmv 649 pin10s; adj_rent_sf is assessor valuation rent (NOT observed), two snapshots NOT a series. Leg B 196 rows across 4 labeled slices (primary WARD44_ONLY/INCLUDING_APPROX 51; sensitivity EXCLUDING_APPROX 46 / WARD44 97; citywide baseline 52/47), bidirectional panel reconciliation 0 mismatches; corridor readout = parcel-weighted mean of ACS BG medians (NOT a corridor median), dominant class declared per row, 1 blank-rent BG excluded/counted.
+- ACCEPTANCE: all charge falsifiers PASS — two full builds byte-identical (4 output shas, 0 drift); independent verify_r1_rent.py INDEPENDENT-PASS 19/19; zero network fetches; chunk-log sha unchanged gate→close; R-B3 facts only (owner/taxpayer never quoted); OPEN named (tenant rents, lease series, pre-2021 rents absent; no tax amount in any input; ecological association only). Close: attribution/analysis/r1-rent/close-R1-rent.md — DONE-R1.
+
+## Attribution wave — V1 commercial value + tax basis (2026-11-27) — CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1 SEAT V1 — DONE-V1
+- Charge sha256 44f5cd816e611edad8e575a6d263f5735265cdf6a9885d77c27f68ade2405acf (sha16 pin 44f5cd816e611eda verified FIRST ACTION). 6 frozen inputs sha256-verified at gate AND re-measured at close (6/6 MATCH, 0 drift); frozen input 7 (R1 crosswalk) present, sha 4da090b2cbfa047f7b768d09024710cf1b4a3c3f662c0630267c85b7e0188671 equal to R1 gate pin, 12-digit block-GROUP grain, R1 gated (DONE-R1) — DEPENDENCY GUARD satisfied; chunk-log sha 69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49 equal gate and close (0 change). Parents byte-unchanged.
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session persisted; costUsd lane-metered (opencode DB); no cost figure asserted by seat. Cap 60; flash tier. Write-first skeleton first; completion marker last, in close only.
+- DELIVERABLE: attribution/analysis/v1-commval-tax/ — v1-write-first.md (23 lines; sha 80180c9d13e587c7483afd179ab27662a6deff9dfe3646688d1f6c2c48426272), v1-commval-by-corridor.csv (10 rows; sha d10f45cb90ed497eac136b794c8f99e60a6c03e24497104e0066a872f6d7799a), v1-tax-basis-by-corridor.csv (196 rows; sha 52b6d61d5e603a8c7e26c551440daa4ecb90c69ba083e0787ee03a39c9c55d78), v1-tax-gap-statement.md (40 lines; sha 5b0468749059a8c6a6cd06538a2561bcbdb2b9c6929eeda0d6835c895828eb80), build_v1_commval_tax.py (477 lines; sha 78c6e85e0e9a44f76e9912503b92399448e8f08cc9ffbc8f433ba78b10b2dc4c), verify_v1_commval_tax.py (253 lines; sha 4226f17412bea0417ad024b9931f58a315418c25cb5f97c2e8ff149f1eba62e0), close (sha 7b461fd0e1a78a21ed9f8683d8f3f21695bc99d1263c55cbd79dbca5d4e54d07). Seven V1-* rows appended to wave-manifest.csv.
+- METHOD: leg A = e14 × corridor (keypin→pin10=digits(keypin)[:10]→n2 axis class) × year; row-grain cell stats; per-(pin10,year) representative = first nonblank by (keypin, file order) declared BEFORE pairing; paired iff both 2021 and 2024 numeric, xor with unpaired; taxpayer counted never quoted. Leg B = e22 12-digit block-GROUP panel × R1 crosswalk corridor composition; APPROX-PRODUCT = mean_certified_value × mean_effective_rate, product of two published panel means, labeled appeal-reduction proxy in every row.
+- FINDINGS (facts only): leg A 1,553/1,553 rows conserved, 0 unresolvable; 693 both-year pin10, 649 paired fmv (xor: 649 paired + 93 single-year fmv = 742 fmv pins, 0 overlap); paired fmv mean delta $1,092,145.23 / median $351,540.63 / mean pct 22.2672160952% (zero-2021 excluded), as-recorded, two snapshots NOT a trend. Leg B 196 rows across four labeled slices (primary WARD44_ONLY/INCLUDING_APPROX 51; sensitivity EXCLUDING_APPROX 46 / WARD44 97; citywide baseline 52/47), bidirectional panel reconciliation 0 mismatches, 0 blank APPROX-PRODUCT (4 rows carry nonzero n_effective_rate_blank declared). Crosswalk 2,856+2,277=5,133, all assigned geoids 12-digit. e22 mean_effective_rate = reduction_dollars/certified_value_sum (e22-close.md l.102) — appeal-reduction fraction, NOT a tax rate; NO tax amount/levy rate in any frozen input; no tax-bill or tax-paid series; reassessment-cycle visibility limits stated.
+- ACCEPTANCE: all charge falsifiers PASS — two full builds byte-identical (3 data-output shas, 0 drift); independent verify_v1_commval_tax.py INDEPENDENT-PASS 21/21, 0 failures; zero network fetches, no host string in any V1 output; chunk-log sha unchanged gate→close; APPROX-PRODUCT label on every leg B row, never restated as bill/rate/burden; R-B3 facts only (taxpayer counted never quoted); parents byte-unchanged. Close: attribution/analysis/v1-commval-tax/close-V1-commval-tax.md — DONE-V1.
+
+## Attribution wave — V2 vacant-land inventory (2026-11-28) — CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1 SEAT V2 — DONE-V2
+- Charge sha256 ab8037a87086f966ce32e5993b29eae5142e141d287eca60752d5c14cb3180cb (sha16 pin ab8037a87086f966 verified FIRST ACTION). 8 frozen inputs sha256-verified at gate AND re-measured at close (8/8 MATCH, 0 drift); N4 + B1 dependency guards gated before seat; chunk-log 69857ced…99a49 equal gate and close (0 change). Parents byte-unchanged.
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi local CLI. Session ses_ddf386ee2ffe5H0QahlGS50lRs persisted; usage.costUsd 0.010048574000000003 measured (session.cost, opencode DB, close-authoring snapshot; tokens in 82,329 / out 15,576 / reasoning 16,583 / cache_read 1,765,813 / cache_write 0; DB model field tencent/hy4-flash / provider openrouter, brief lane line verbatim). Metering T1 turns=17/60 gate, 35/60 close, proj ~41, under cap 60; flash tier. Write-first rule declaration first, marker last.
+- DELIVERABLE: attribution/analysis/v2-vacant-land/ — v2-rule-declaration.md (134 lines; sha 4d4b0bdb…ef97d; written first, byte-stable), v2-class-census.csv (21 rows; sha 2cbe63f1…43ce), v2-vacant-parcels.csv (5,133 rows; sha d475946d…afa3), v2-parking-parcels.csv (5,133 rows; sha 26d50ec8…5e1c), v2-summary.md (114 lines; sha 6edb7602…4d94), build_v2_vacant_land.py (302 lines; sha 83586036…6f534), verify_v2_vacant_land.py (149 lines; sha c737ad9d…0a683), close (sha 0b754a16…69bf3). Eight V2-* rows appended to wave-manifest.csv.
+- METHOD: universe = 5,133 axis PIN10 (0 unmatched); footprint_ratio = B1 footprint_area_m2_sum / N4 sum area_m2 per pin10 (49 multi-part summed), EPSG:6454 ground coverage, threshold pre-registered 0.05 in write-first rule declaration. VACANT anchor EMPTY (no PA5-S5-A2 source; e13 21 classes all 202–297 residential, no 1xx). PARKING anchor EMPTY (no parking-indicative class; e14 rung RETIRED, not frozen, measured parking 0/1,553 + parkingsf 5/1,553). e13 class-year latest rule; precinct = max-area N4 feature, 2 straddlers declared. Cross-tab over frozen inputs 5–6 only.
+- FINDINGS (facts only): statuses BUILT 4,468 / VACANT 0 / PARKING-SUSPECT 0 / UNRESOLVED 665 = 5,133; UNRESOLVED reason NO-FOOTPRINT;NO-VACANT-CLASS-SOURCE;FOOTPRINT-ABSENCE-PROXY = 665 (proxy cohort, never VACANT). Footprint present 4,468 / absent 665; 676 pins ratio < 0.05 (counted, ratio-only, never labeled). Class census 21 classes, 83,588 e13 rows, no vacant-compatible/parking-indicative membership. Wrecking-placement pin10 122 (all axis); teardown-lot cohort (wreck ∩ VACANT) = 0; band years 1999–2026 (28 rows). No causal/use/market language.
+- ACCEPTANCE: all 4 charge falsifiers PASS — every axis PIN once (no silent PIN), vacancy class-anchored (0 VACANT, 0 footprint-absent non-vacant-class labeled VACANT), determinism byte-identical across 3 full builds (4 output shas, 0 drift), zero network fetches + chunk-log unchanged gate→close; independent verify_v2_vacant_land.py INDEPENDENT-PASS 41/41, 0 failures; write-first byte-stable no-marker; e14 retired; R-B3 facts only; OPEN named (no vacant/parking class source, no land-use layer, e19 per-PIN onsets absent). Close: attribution/analysis/v2-vacant-land/close-V2-vacant-land.md — DONE-V2.
+=== wc ===
+523 ledger.md
+=== chunk-log sha pins in charges ===
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md-      (crs.cookcountyclerkil.gov). The seat re-measures
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md-      at gate and at close and asserts equality with
+attribution/CHARGE-ATTR-N2-CORRIDOR-JOIN-v1.md-      69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49.
+--
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md-      text already present in frozen inputs. The seat re-measures
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md-      at gate AND at close and asserts equality with
+attribution/CHARGE-ATTR-R1-RENT-READOUT-v1.md-      69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49.
+--
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md-      already present in frozen inputs. The seat re-measures
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md-      at gate AND close and asserts equality with
+attribution/CHARGE-ATTR-V1-COMMVAL-TAX-BASIS-v1.md-      69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49.
+--
+attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md-      (crs.cookcountyclerkil.gov). The seat re-measures
+attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md:      attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv sha256
+attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md-      at gate and at close and asserts equality. FALSIFIER: any
+attribution/CHARGE-ATTR-T13F2-FLIPPERS-v1.md-      fetch/search tool event or any chunk-log sha change.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && sha256sum attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv && echo "=== V2 close ===" && cat attribution/analysis/v2-vacant-land/close-V2-vacant-land.md
+69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49  attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv
+=== V2 close ===
+# V2 close — vacant-lot / parking-lot inventory (ward 44 axis)
+
+## Gate (first action)
+
+- Charge: `attribution/CHARGE-ATTR-V2-VACANT-LAND-INVENTORY-v1.md`, sha256
+  `ab8037a87086f966ce32e5993b29eae5142e141d287eca60752d5c14cb3180cb`;
+  sha16 pin `ab8037a87086f966` verified FIRST ACTION — MATCH.
+- All 8 frozen-input files sha256-verified BEFORE any computation: 8/8 MATCH,
+  0 mismatches. Re-measured at close: 8/8 MATCH, 0 drift (N4 geojson
+  `2cbdd23d…` + taxpin `f4dc9147…`; B1 by-pin `8ab05abe…` + geojson
+  `26d77ebf…`; n2 axis `bd462753…`; e13 `84c6c79b…`; deeds wave1
+  `b6cfe347…`; t13 year-contrast `0b290108…`).
+- DEPENDENCY GUARDS satisfied: N4 parcel-geometry layer GATED (close-N4
+  present; its two outputs pinned above; N4 area_m2 / EPSG:6454 declared
+  there); B1 building-footprint layer GATED (close-B1 present; its two
+  outputs pinned above; "N4 dependency GATED" recorded there). Both gated
+  before this seat — no partial run.
+- Chunk-log (NO-FETCH seat, no ledger touched):
+  `attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv` sha256
+  `69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49`
+  at gate AND at close — 0 change.
+
+## Lane / billing (verbatim, as directed)
+
+This seat runs on the opencode lane via OpenRouter, model
+openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi
+local CLI.
+
+Session persisted; costUsd measured from the opencode DB. Charge pins:
+Cap 60, flash tier. Write-first rule declaration written first; completion
+marker written last, in this close only.
+
+### Metering
+
+- `T1 turns=17/60 proj=~30` (gate checkpoint, under cap).
+- `T1 turns=35/60 proj=~41` (close checkpoint, under cap; no projection
+  breach, no silent overrun).
+- `usage.costUsd` = `0.010048574000000003` (measured, close-authoring
+  snapshot, opencode DB `session.cost`, session
+  `ses_ddf386ee2ffe5H0QahlGS50lRs`; tokens in 82,329 / out 15,576 /
+  reasoning 16,583 / cache_read 1,765,813 / cache_write 0; DB model field
+  `tencent/hy4-flash`, provider `openrouter`, brief lane line verbatim).
+  Estimated cost is not asserted by this seat.
+
+## Method executed (pre-registered, never re-tuned)
+
+- `v2-rule-declaration.md` written first; threshold `PARKING_RATIO_THRESHOLD
+  = 0.05` and both EMPTY anchors declared there before any counted
+  deliverable; applied as written. Write-first file byte-stable after write
+  (`4d4b0bdb…97d` at first write and at close).
+- Universe = 5,133 axis PIN10 (n2 axis, caveat line skipped); every axis PIN
+  accounted once. B1 and N4 join to axis PIN10 with 0 axis pins unmatched.
+- Ratio = B1 `footprint_area_m2_sum` / N4 sum of `area_m2` per pin10 (49
+  multi-part pins summed, never split), EPSG:6454 ground coverage, not
+  GFA/parcel; ft²/m² never mixed.
+- VACANT anchor EMPTY (`no-vacant-class-source`): no PA5-S5-A2 source
+  reachable at disk; e13 measured 21 distinct classes, all 202–297
+  residential, no 1xx vacant-land class. Footprint-absence universe reported
+  as PROXY cohort only, never labeled VACANT.
+- PARKING anchor EMPTY (`no-parking-class-source`): e13 class census has no
+  parking-indicative class; e14 "parking fields" rung RETIRED (not frozen;
+  measured `parking` nonblank 0/1,553, `parkingsf` 5/1,553). Below-threshold
+  cohort counted, ratio-only, never labeled.
+- e13 class-year rule: latest numeric year per pin14 (card breaks ties),
+  pin14→pin10 = first 10 digits, smallest pin14 across units; blank kept
+  blank. Precinct rule: N4 `ward_precinct` of max-area feature per pin10,
+  ties to lexicographically smallest; 2 straddlers declared.
+- Demolition cross-tab over frozen inputs 5–6 only; no other demolition
+  source read.
+- NO-FETCH LAW held: zero network requests; every input read from disk.
+
+## Deliverables (under attribution/analysis/v2-vacant-land/)
+
+| file | data rows / lines | sha256 | run-1 = run-2 = run-3 |
+|---|---:|---|---|
+| `v2-rule-declaration.md` | 134 lines | `4d4b0bdb5aeb7b4c51df0a03e051340323c359401d097235d782f7e4554ef97d` | — (written first, byte-stable) |
+| `v2-class-census.csv` | 21 rows | `2cbe63f1250babb6885b356d0d7443e449e0bbb36f53a3938d12f31a656943ce` | BYTE-IDENTICAL |
+| `v2-vacant-parcels.csv` | 5,133 rows | `d475946d8961ec130ea109750bbefac643c85e37392d5b947d66c59238e1afa3` | BYTE-IDENTICAL |
+| `v2-parking-parcels.csv` | 5,133 rows | `26d50ec82e2900b6760f00a1495a74f6f3917363f5df9777e256fbb861935e1c` | BYTE-IDENTICAL |
+| `v2-summary.md` | 114 lines | `6edb7602570678aa21a9369fa9d1f8e3144e9bc821de147cdbfe6d14ca03dd94` | BYTE-IDENTICAL |
+| `build_v2_vacant_land.py` | 302 lines | `8358603616fcafdec0a0f85ab8d2da8cab38dbdb2ddc17a3198e299ccce6f534` | — |
+| `verify_v2_vacant_land.py` | 149 lines | `c737ad9daafe284b675cdae0ff58b8389f5de109bd5eb433152eea575a90a683` | — |
+| `close-V2-vacant-land.md` | — | measured after write | — |
+
+Eight `V2-*` rows appended to `attribution/analysis/wave-manifest.csv`; one
+`V2` row appended to `ledger.md`.
+
+## ACCEPTANCE / censuses (falsifier results)
+
+- [PASS] Every axis PIN exactly once: 5,133 unique pin10 in each of
+  `v2-vacant-parcels.csv` and `v2-parking-parcels.csv`, both pin sets equal
+  the 5,133 axis pin set; statuses BUILT 4,468 / VACANT 0 /
+  PARKING-SUSPECT 0 / UNRESOLVED 665 = 5,133. No silent PIN.
+- [PASS] Vacancy class-anchored: VACANT label count 0 under the EMPTY class
+  anchor; 0 footprint-absent non-vacant-class PIN labeled VACANT; EMPTY anchor
+  string carried on every row. UNRESOLVED reason census:
+  `NO-FOOTPRINT;NO-VACANT-CLASS-SOURCE;FOOTPRINT-ABSENCE-PROXY` = 665.
+- [PASS] Parking anchor EMPTY on every row; e14 rung RETIRED on every row;
+  0 PARKING-SUSPECT labels. 676 pins have ratio < 0.05 (counted, ratio-only,
+  never labeled); footprint present 4,468, absent 665.
+- [PASS] Determinism: three consecutive full builds produced byte-identical
+  shas for all four data/summary outputs (0 sha drift); run manifests diff
+  clean. Independent `verify_v2_vacant_land.py` (stdlib, no build import):
+  INDEPENDENT-PASS 41/41 checks, 0 failures — 8 frozen re-measurements +
+  charge + chunk-log, e13 vocabulary, axis/vacant/parking set equality and
+  uniqueness, status domain/conservation, both EMPTY anchors, no-footprint
+  not-VACANT, ratio recompute per pin, below-threshold count, class-census
+  row sum (83,588) and no-vacant/no-parking membership, corridor/precinct
+  conservation, wrecking coverage (122), teardown cohort empty, band years
+  (28), summary tokens, write-first no-marker + byte-stability.
+- [PASS] Zero network fetches; chunk-log sha unchanged gate→close.
+
+## Cross-tab (frozen inputs 5–6 only)
+
+- Wrecking-placement pin10 in `deeds-parcels-wave1.csv`: 122 (all in axis).
+- Teardown-lot cohort = wrecking pin10 labeled VACANT: 0 (VACANT EMPTY);
+  counted, no causal language.
+- `t13-year-contrast.csv` band years 1999–2026 (28 rows) carried with
+  `wrecking_permits_n`, `description_demolition_permits_n`, and
+  `teardown_lot_pins_n` = 0 per year.
+
+## Walls held
+
+- NO-FETCH absolute: zero web fetch/search/curl/HTTP/browser tool events;
+  no network-host string in any V2 output; chunk-log re-measured at close
+  equals the gate pin (0 change).
+- Parent artifacts byte-unchanged: charge + 8 frozen inputs + chunk-log
+  re-measured at close (10/10 MATCH); no parent file was written.
+- R-B3 facts only: every figure is a count/area/ratio/basis, never an
+  identity, owner, intent, use-improvement, or market judgment; no causal
+  language. e14 parking fields retired, never quoted.
+- Class-anchor discipline: footprint absence alone never produced a VACANT
+  or PARKING-SUSPECT label; the EMPTY anchors are declared, not weakened.
+- OPEN named, never narrated: no vacant-class source (PA5-S5-A2) and no
+  parking-class source reachable; e14 parking retired; no land-use layer
+  (parking is a proxy); e19 per-PIN onsets absent at disk (only the
+  aggregate `e19_transitions_n` column of input 6) — named secondary view,
+  not computed; footprint vintage gaps (defect 1) and vacant-class tax lag
+  (defect 3) counted as ambiguity, never resolved by assertion.
+
+_Marker: close-V2-vacant-land.md written last; reply DONE-V2._
+[0m
+[0m# [0mTodos
+[✓] Verify charge/e5/axis/t13/chunk-log shas and inspect data shapes
+[•] Write write-first rule declaration (mapping table + join/year/cost rules) under p1 stage
+[ ] Build deterministic stdlib build script producing census, value-series, summary
+[ ] Run 3 builds, assert byte-identical shas; run independent verifier
+[ ] Append ledger.md row and wave-manifest rows for each output
+[ ] Write close file with gate/censuses/falsifiers/metering; re-measure all shas; DONE-P1
+[0m
+All shas verified (charge, 4 frozen inputs, chunk-log `69857ced…99a49` matches gate pin). Setting up the work plan.
+[0m$ [0mcd /home/greenknight/ward44-model && python3 -c "import sys; print(sys.version)" && ls -la /home/greenknight/.hermes/cache/scratch/opencode/
+3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]
+total 156
+drwxrwxr-x  4 greenknight greenknight   4096 Nov 27 18:54 .
+drwx------ 25 greenknight greenknight 122880 Nov 28 10:14 ..
+-rw-rw-r--  1 greenknight greenknight   9223 Nov 27 18:54 finalize_d1.py
+drwxrwxr-x  2 greenknight greenknight   4096 Nov 27 18:33 z1-try1
+drwxrwxr-x  2 greenknight greenknight   4096 Nov 27 18:33 z1-try2
+[0m
+[0m← [0mWrite /home/greenknight/.hermes/cache/scratch/opencode/p1_explore.py
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 /home/greenknight/.hermes/cache/scratch/opencode/p1_explore.py
+rows 18336
+cols 46
+
+permit_type census (9 distinct):
+'PERMIT – EXPRESS PERMIT PROGRAM' 5456
+'PERMIT - EASY PERMIT PROCESS' 4395
+'PERMIT - RENOVATION/ALTERATION' 3786
+'PERMIT - SIGNS' 1945
+'PERMIT - NEW CONSTRUCTION' 975
+'PERMIT - WRECKING/DEMOLITION' 653
+'PERMIT - ELEVATOR EQUIPMENT' 630
+'PERMIT - SCAFFOLDING' 364
+'PERMIT - REINSTATE REVOKED PMT' 132
+
+blank issue_date 0
+issue years: {'2006': 307, '2007': 348, '2008': 917, '2009': 998, '2010': 1010, '2011': 912, '2012': 1086, '2013': 1052, '2014': 1101, '2015': 1050, '2016': 1173, '2017': 1117, '2018': 1137, '2019': 1040, '2020': 847, '2021': 818, '2022': 801, '2023': 700, '2024': 656, '2025': 647, '2026': 619}
+
+cost blank 752 cost literal-zero 453 present 17584
+pin blank 8901 single 9263 multi 172
+multi pin-count distribution {2: 132, 3: 27, 4: 5, 5: 1, 8: 2, 10: 1, 12: 2, 14: 2}
+sample multi: ['1709400021 | 1709400022', '1420320005 | 1420320006', '1420115012 | 1420115013', '1421303016 | 1421303017', '1428107027 | 1428107059']
+sample single: ['1429212021', '1420115020', '1429212021', '1420413020', '1421307052']
+[0m
+[0m← [0mWrite /home/greenknight/.hermes/cache/scratch/opencode/p1_explore2.py
+Wrote file successfully.
+[0m
+All charge-measured figures reproduced exactly. Now exploring the pin→axis join and class distribution.
+[0m$ [0mpython3 /home/greenknight/.hermes/cache/scratch/opencode/p1_explore2.py
+Traceback (most recent call last):
+  File "/home/greenknight/.hermes/cache/scratch/opencode/p1_explore2.py", line 11, in <module>
+    r = next(csv.DictReader(io.StringIO(line)))
+  File "/home/greenknight/miniconda/lib/python3.13/csv.py", line 178, in __next__
+    row = next(self.reader)
+StopIteration
+[0m
+[0m← [0mEdit /home/greenknight/.hermes/cache/scratch/opencode/p1_explore2.py
+Index: /home/greenknight/.hermes/cache/scratch/opencode/p1_explore2.py
+===================================================================
+--- /home/greenknight/.hermes/cache/scratch/opencode/p1_explore2.py
++++ /home/greenknight/.hermes/cache/scratch/opencode/p1_explore2.py
+@@ -1,15 +1,12 @@
+-import csv, collections, re
++import csv, collections, re, io
+ 
+ ROOT = "/home/greenknight/ward44-model/"
+ e5 = list(csv.DictReader(open(ROOT+"attribution/captures/e5-permits-ward44.csv", newline="", encoding="utf-8")))
+ axis = {}
+ axis_rows = []
+-for line in open(ROOT+"attribution/analysis/n2-corridor/n2-corridor-axis.csv", encoding="utf-8"):
+-    if line.startswith("#"):
+-        continue
+-    import io
+-    r = next(csv.DictReader(io.StringIO(line)))
++axis_text = "".join(l for l in open(ROOT+"attribution/analysis/n2-corridor/n2-corridor-axis.csv", encoding="utf-8") if not l.startswith("#"))
++for r in csv.DictReader(io.StringIO(axis_text)):
+     axis_rows.append(r)
+     axis[r["pin10"]] = r
+ print("axis rows", len(axis_rows), "distinct pin10", len(axis))
+ cls = collections.Counter(r["class"] for r in axis_rows)
+
+[0m
+[0m$ [0mpython3 /home/greenknight/.hermes/cache/scratch/opencode/p1_explore2.py
+axis rows 5133 distinct pin10 5133
+axis classes: {'CORRIDOR-COMMERCIAL': 745, 'OTHER': 2196, 'RESIDENTIAL-STREET': 2170, 'UNCLASSIFIABLE-ADDRESS': 22}
+axis streets (65): {'CLARK ST': 248, 'ROSCOE ST': 236, 'NEWPORT AVE': 213, 'SHEFFIELD AVE': 211, 'RACINE AVE': 205, 'SOUTHPORT AVE': 190, 'OAKDALE AVE': 189, 'SEMINARY AVE': 184, 'KENMORE AVE': 177, 'WELLINGTON AVE': 173, 'LAKEWOOD AVE': 167, 'BELMONT AVE': 161, 'CLIFTON AVE': 147, 'HALSTED ST': 146, 'ADDISON ST': 145, 'BARRY AVE': 138, 'JANSSEN AVE': 137, 'MELROSE ST': 131, 'WILTON AVE': 120, 'WOLFRAM ST': 119, 'CORNELIA AVE': 116, 'ALDINE AVE': 102, 'GEORGE ST': 101, 'BRIAR PL': 100, 'WAYNE AVE': 98, 'BUCKINGHAM PL': 86, 'DIVERSEY PKY': 86, 'EDDY ST': 82, 'BROADWAY ST': 74, 'MAGNOLIA AVE': 71, 'HENDERSON ST': 58, 'SCHOOL ST': 53, 'SURF ST': 53, 'SHERIDAN RD': 52, 'FLETCHER ST': 49, 'FREMONT ST': 46, 'BURLING ST': 43, 'SHORE DR': 40, 'ORCHARD ST': 39, 'GRACE ST': 38, 'GREENVIEW AVE': 36, 'WAVELAND AVE': 36, 'RETA AVE': 36, 'HAWTHORNE PL': 30, 'GROVE AVE': 27, 'UNKNOWN': 22, 'ELAINE PL': 21, 'PATTERSON AVE': 18, 'CAMBRIDGE AVE': 15, 'STRATFORD PL': 14, 'BYRON ST': 9, 'MILDRED AVE': 8, 'ADDISON AVE': 5, 'ALDINE ST': 5, 'HUDSON AVE': 5, 'DIVERSEY AVE': 5, 'WATERLOO CT': 4, 'FREMONT AVE': 3, 'BROADWAY AVE': 2, 'CALIFORNIA TER': 2, 'COMMONWEALTH AVE': 2, 'PARK RD': 1, 'DAYTON ST': 1, 'SHAKESPEARE AVE': 1, 'WOLFRAM AVE': 1}
+
+single/blank join distribution:
+  AXIS:CORRIDOR-COMMERCIAL 1539
+  AXIS:OTHER 3209
+  AXIS:RESIDENTIAL-STREET 2808
+  AXIS:UNCLASSIFIABLE-ADDRESS 5
+  MULTI 172
+  UNASSIGNED-NO-PIN-blank 8901
+  UNASSIGNED-NO-PIN-offaxis 1702
+offaxis examples ['1429225003', '1428113035', '1420320048', '1420106023', '1421200003', '1428101012']
+
+multi resolution:
+  AXIS:CORRIDOR-COMMERCIAL 65
+  AXIS:OTHER 37
+  AXIS:RESIDENTIAL-STREET 17
+  PARTIAL-ONAXIS-SAMECLASS 14
+  UNASSIGNED-MULTI 39
+
+pin anomalies (1 distinct): {"'XXXXXXXXXX'": 1}
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && python3 -c "
+import csv, collections
+from decimal import Decimal, InvalidOperation
+rows=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv',newline='',encoding='utf-8')))
+bad=collections.Counter(); dec=0
+for r in rows:
+    s=r['reported_cost'].strip()
+    if not s: continue
+    try:
+        d=Decimal(s)
+        if d!=d.to_integral_value(): dec+=1
+    except InvalidOperation: bad[s]+=1
+print('non-integer present values:',dec)
+print('unparseable present values:',len(bad), dict(list(bad.items())[:10]))
+import re
+print('issues with non-4digit years:', {r['issue_date'][:4] for r in rows if not re.match(r'^\\d{4}',r['issue_date'])})
+"
+non-integer present values: 49
+unparseable present values: 0 {}
+issues with non-4digit years: set()
+[0m
+[0m← [0mWrite attribution/analysis/p1-construction-series/p1-rule-declaration.md
+Wrote file successfully.
+[0m
+All measured figures confirmed. Writing the write-first rule declaration (mapping table declared before any counted output).
+[0m← [0mEdit attribution/analysis/p1-construction-series/p1-rule-declaration.md
+Index: /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/p1-rule-declaration.md
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/p1-rule-declaration.md
++++ /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/p1-rule-declaration.md
+@@ -1,9 +1,7 @@
+ # P1 rule declaration — construction/renovation value series (ward 44 axis)
+ 
+-Charge: `attribution/CHARGE-ATTR-PTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md`
+-is NOT the path; the binding charge is
+-`attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md`, sha256
++Charge: `attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md`, sha256
+ `a70c5252dab0ce4e4d1f6aeadf8415f6b2e9b2be100f3972b8946f004e7fc9ad`
+ (sha16 pin `a70c5252dab0ce4e` verified FIRST ACTION — MATCH).
+ 
+ This rule declaration is written BEFORE any counted deliverable and is
+
+[0m
+[0m← [0mEdit attribution/analysis/p1-construction-series/p1-rule-declaration.md
+Index: /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/p1-rule-declaration.md
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/p1-rule-declaration.md
++++ /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/p1-rule-declaration.md
+@@ -81,5 +81,5 @@
+ the two year-dimensioned t13 artifacts. The axis year-of-address caveat
+ (class = 2026-situs, not year-of-permit) is inherited in every
+ corridor-year statement.
+ 
+-_Write-first declaration complete; no completion marker is placed in this file._
++Declared before any counted deliverable; applied as written, never re-tuned.
+
+[0m
+[0m← [0mWrite attribution/analysis/p1-construction-series/build_p1_construction_series.py
+Wrote file successfully.
+[0m
+Now writing the deterministic build script.
+[0m← [0mEdit attribution/analysis/p1-construction-series/build_p1_construction_series.py
+Index: /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/build_p1_construction_series.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/build_p1_construction_series.py
++++ /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/build_p1_construction_series.py
+@@ -275,10 +275,12 @@
+                                         r["description_demolition_permits_n"],
+                                         r["e19_transitions_n"]))
+ L.append("")
+ L.append("Band years present in both the e5 year set and the year-dimensioned")
+-L.append("artifacts: %d years (%s–%s). Precinct-year artifact: %d distinct precincts,")
+-L.append("year coverage %s. These are counts only, not a construction/demolition ratio.")
++L.append("artifacts: %d years (%s–%s). Precinct-year artifact: %d distinct precincts," %
++         (len(band_years), band_years[0]["year"], band_years[-1]["year"], len(precincts)))
++L.append("year coverage %s. These are counts only, not a construction/demolition ratio." %
++         (", ".join(p_years)))
+ L.append("")
+ L.append("## OPEN (named, never resolved by assertion)")
+ L.append("")
+ for s in [
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && python3 attribution/analysis/p1-construction-series/build_p1_construction_series.py
+series_rows=356 census_rows=15
+379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88 p1-permit-class-census.csv
+e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789 p1-value-series.csv
+c46626400223d893d2249d5186cc7f41539cc372121d3bb7572227edf21db75a p1-summary.md
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model/attribution/analysis/p1-construction-series && echo "=== census ===" && cat p1-permit-class-census.csv && echo "=== series head ===" && head -n 8 p1-value-series.csv && echo "=== series tail ===" && tail -n 5 p1-value-series.csv && echo "=== line counts ===" && wc -l p1-value-series.csv p1-summary.md p1-rule-declaration.md && echo "=== summary head ===" && head -n 60 p1-summary.md
+=== census ===
+permit_type,class,permit_n,row_kind
+PERMIT - NEW CONSTRUCTION,NEW-CONSTRUCTION,975,VALUE
+PERMIT - RENOVATION/ALTERATION,ALTERATION,3786,VALUE
+PERMIT - WRECKING/DEMOLITION,DEMOLITION-ADJACENT,653,VALUE
+PERMIT – EXPRESS PERMIT PROGRAM,OTHER-CHANNEL,5456,VALUE
+PERMIT - EASY PERMIT PROCESS,OTHER-CHANNEL,4395,VALUE
+PERMIT - SIGNS,OTHER-WORK,1945,VALUE
+PERMIT - ELEVATOR EQUIPMENT,OTHER-WORK,630,VALUE
+PERMIT - SCAFFOLDING,OTHER-WORK,364,VALUE
+PERMIT - REINSTATE REVOKED PMT,OTHER-WORK,132,VALUE
+,NEW-CONSTRUCTION,975,CLASS-TOTAL
+,ALTERATION,3786,CLASS-TOTAL
+,DEMOLITION-ADJACENT,653,CLASS-TOTAL
+,OTHER-WORK,3071,CLASS-TOTAL
+,OTHER-CHANNEL,9851,CLASS-TOTAL
+,TOTAL-ALL,18336,GRAND-TOTAL
+=== series head ===
+year,corridor,permit_class,permit_n,cost_present_n,cost_blank_n,cost_zero_n,cost_sum,cost_mean,street_secondary
+2006,UNASSIGNED-NO-PIN,DEMOLITION-ADJACENT,68,68,0,0,1666026.00,24500.382353,UNASSIGNED
+2006,UNASSIGNED-NO-PIN,OTHER-CHANNEL,239,143,96,0,1409254.99,9854.930000,UNASSIGNED
+2007,UNASSIGNED-NO-PIN,DEMOLITION-ADJACENT,41,41,0,0,714050.00,17415.853659,UNASSIGNED
+2007,UNASSIGNED-NO-PIN,OTHER-CHANNEL,307,227,80,0,1008495.00,4442.709251,UNASSIGNED
+2008,CORRIDOR-COMMERCIAL,ALTERATION,12,12,0,0,3172050.00,264337.500000,BELMONT AVE;CLARK ST;HALSTED ST;SOUTHPORT AVE
+2008,CORRIDOR-COMMERCIAL,NEW-CONSTRUCTION,1,1,0,0,6000.00,6000.000000,CLARK ST
+2008,CORRIDOR-COMMERCIAL,OTHER-CHANNEL,15,15,0,3,261452.00,17430.133333,BELMONT AVE;CLARK ST;HALSTED ST;SOUTHPORT AVE
+=== series tail ===
+2026,UNASSIGNED-NO-PIN,ALTERATION,7,7,0,0,5174601.00,739228.714286,UNASSIGNED
+2026,UNASSIGNED-NO-PIN,DEMOLITION-ADJACENT,30,30,0,0,3536205.00,117873.500000,UNASSIGNED
+2026,UNASSIGNED-NO-PIN,NEW-CONSTRUCTION,25,25,0,0,1453100.00,58124.000000,UNASSIGNED
+2026,UNASSIGNED-NO-PIN,OTHER-CHANNEL,74,5,69,0,223606.00,44721.200000,UNASSIGNED
+2026,UNASSIGNED-NO-PIN,OTHER-WORK,84,84,0,16,792185.00,9430.773810,UNASSIGNED
+=== line counts ===
+  357 p1-value-series.csv
+  149 p1-summary.md
+   85 p1-rule-declaration.md
+  591 total
+=== summary head ===
+# P1 summary — construction/renovation value series (ward 44 axis)
+
+Facts only (R-B3). Declared construction values are applicant-stated;
+no cost-truth claim, no narrative, no cross-corpus join beyond the axis.
+Every corridor-year statement inherits the axis caveat: `class` is the
+2026-situs class, NOT the year-of-permit address class.
+
+## Gate
+
+- Charge `attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md` sha256
+  `a70c5252dab0ce4e4d1f6aeadf8415f6b2e9b2be100f3972b8946f004e7fc9ad`
+  (sha16 pin `a70c5252dab0ce4e` MATCH).
+- 6 frozen/parent files sha256-verified at gate; chunk-log
+  `attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv` sha256
+  `69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49`
+  unchanged gate to close; zero network fetches.
+- 18,336 e5 rows; 9 permit_type values; 0 unmapped; 0 blank issue_dates.
+
+## Census (exact-string mapping applied as written)
+
+| permit_type | class | n |
+|---|---|---:|
+| `PERMIT - NEW CONSTRUCTION` | NEW-CONSTRUCTION | 975 |
+| `PERMIT - RENOVATION/ALTERATION` | ALTERATION | 3786 |
+| `PERMIT - WRECKING/DEMOLITION` | DEMOLITION-ADJACENT | 653 |
+| `PERMIT – EXPRESS PERMIT PROGRAM` | OTHER-CHANNEL | 5456 |
+| `PERMIT - EASY PERMIT PROCESS` | OTHER-CHANNEL | 4395 |
+| `PERMIT - SIGNS` | OTHER-WORK | 1945 |
+| `PERMIT - ELEVATOR EQUIPMENT` | OTHER-WORK | 630 |
+| `PERMIT - SCAFFOLDING` | OTHER-WORK | 364 |
+| `PERMIT - REINSTATE REVOKED PMT` | OTHER-WORK | 132 |
+
+Class totals: NEW-CONSTRUCTION=975 / ALTERATION=3786 / DEMOLITION-ADJACENT=653 / OTHER-WORK=3071 / OTHER-CHANNEL=9851 / UNMAPPED=0; grand total 18,336.
+EXPRESS (en-dash) and EASY are OTHER-CHANNEL process channels, never
+reclassified as construction/alteration from work_description.
+
+## Per-year series readout (caveat: class = 2026-situs, not year-of-permit)
+
+Each year row sums all corridor buckets (incl. UNASSIGNED-*) and all
+permit classes; `cost_present_n` is the mean denominator; blanks and
+present-zero values are never imputed.
+
+| year | permit_n | cost_present_n | cost_blank_n | cost_zero_n | cost_sum | cost_mean |
+|---|---:|---:|---:|---:|---:|---:|
+| 2006 | 307 | 211 | 96 | 0 | 3075280.99 | 14574.791422 |
+| 2007 | 348 | 268 | 80 | 0 | 1722545.00 | 6427.406716 |
+| 2008 | 917 | 892 | 25 | 28 | 107335911.74 | 120331.739619 |
+| 2009 | 998 | 968 | 30 | 34 | 79390761.05 | 82015.249019 |
+| 2010 | 1010 | 999 | 11 | 31 | 39391073.17 | 39430.503674 |
+| 2011 | 912 | 883 | 29 | 31 | 42366456.00 | 47980.131370 |
+| 2012 | 1086 | 1052 | 34 | 30 | 83049947.00 | 78944.816540 |
+| 2013 | 1052 | 1030 | 22 | 26 | 208633567.70 | 202556.861845 |
+| 2014 | 1101 | 1065 | 36 | 35 | 171512109.00 | 161044.233803 |
+| 2015 | 1050 | 1032 | 18 | 20 | 298897918.55 | 289629.766037 |
+| 2016 | 1173 | 1139 | 34 | 20 | 507136858.22 | 445247.461124 |
+| 2017 | 1117 | 1089 | 28 | 35 | 228703247.84 | 210012.165142 |
+| 2018 | 1137 | 1111 | 26 | 34 | 162063715.54 | 145871.931179 |
+| 2019 | 1040 | 1011 | 29 | 22 | 123329497.30 | 121987.633333 |
+| 2020 | 847 | 830 | 17 | 13 | 206098507.44 | 248311.454747 |
+| 2021 | 818 | 809 | 9 | 12 | 102535931.45 | 126744.043820 |
+[0m
+Outputs look correct. Running two more builds to assert byte-identical determinism.
+[0m$ [0mcd /home/greenknight/ward44-model && STAGE=attribution/analysis/p1-construction-series && sha256sum $STAGE/p1-permit-class-census.csv $STAGE/p1-value-series.csv $STAGE/p1-summary.md $STAGE/p1-rule-declaration.md > /tmp/p1_run1.sha && python3 $STAGE/build_p1_construction_series.py > /tmp/p1_run2.out && sha256sum $STAGE/p1-permit-class-census.csv $STAGE/p1-value-series.csv $STAGE/p1-summary.md $STAGE/p1-rule-declaration.md > /tmp/p1_run2.sha && python3 $STAGE/build_p1_construction_series.py > /tmp/p1_run3.out && sha256sum $STAGE/p1-permit-class-census.csv $STAGE/p1-value-series.csv $STAGE/p1-summary.md $STAGE/p1-rule-declaration.md > /tmp/p1_run3.sha && echo "=== run1 ===" && cat /tmp/p1_run1.sha && echo "=== run2 ===" && cat /tmp/p1_run2.sha && echo "=== run3 ===" && cat /tmp/p1_run3.sha && echo "=== diffs (empty = identical) ===" && diff /tmp/p1_run1.sha /tmp/p1_run2.sha && diff /tmp/p1_run2.sha /tmp/p1_run3.sha && echo "DETERMINISM: 3/3 BYTE-IDENTICAL"
+=== run1 ===
+379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88  attribution/analysis/p1-construction-series/p1-permit-class-census.csv
+e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789  attribution/analysis/p1-construction-series/p1-value-series.csv
+c46626400223d893d2249d5186cc7f41539cc372121d3bb7572227edf21db75a  attribution/analysis/p1-construction-series/p1-summary.md
+9756d3ff077dd7d2b648ceef97f69619cd5fa450f1bbfc0cd7a3386bc470d67e  attribution/analysis/p1-construction-series/p1-rule-declaration.md
+=== run2 ===
+379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88  attribution/analysis/p1-construction-series/p1-permit-class-census.csv
+e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789  attribution/analysis/p1-construction-series/p1-value-series.csv
+c46626400223d893d2249d5186cc7f41539cc372121d3bb7572227edf21db75a  attribution/analysis/p1-construction-series/p1-summary.md
+9756d3ff077dd7d2b648ceef97f69619cd5fa450f1bbfc0cd7a3386bc470d67e  attribution/analysis/p1-construction-series/p1-rule-declaration.md
+=== run3 ===
+379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88  attribution/analysis/p1-construction-series/p1-permit-class-census.csv
+e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789  attribution/analysis/p1-construction-series/p1-value-series.csv
+c46626400223d893d2249d5186cc7f41539cc372121d3bb7572227edf21db75a  attribution/analysis/p1-construction-series/p1-summary.md
+9756d3ff077dd7d2b648ceef97f69619cd5fa450f1bbfc0cd7a3386bc470d67e  attribution/analysis/p1-construction-series/p1-rule-declaration.md
+=== diffs (empty = identical) ===
+DETERMINISM: 3/3 BYTE-IDENTICAL
+[0m
+[0m← [0mWrite attribution/analysis/p1-construction-series/verify_p1_construction_series.py
+Wrote file successfully.
+[0m
+Determinism PASS (3/3 identical). Writing the independent verifier.
+[0m$ [0mcd /home/greenknight/ward44-model && python3 attribution/analysis/p1-construction-series/verify_p1_construction_series.py
+INDEPENDENT-PASS 51/52 checks, 1 failures
+FAIL: summary caveat inherited
+[0m
+[0m← [0mEdit attribution/analysis/p1-construction-series/build_p1_construction_series.py
+Index: /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/build_p1_construction_series.py
+===================================================================
+--- /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/build_p1_construction_series.py
++++ /home/greenknight/ward44-model/attribution/analysis/p1-construction-series/build_p1_construction_series.py
+@@ -200,10 +200,10 @@
+ L.append("# P1 summary — construction/renovation value series (ward 44 axis)")
+ L.append("")
+ L.append("Facts only (R-B3). Declared construction values are applicant-stated;")
+ L.append("no cost-truth claim, no narrative, no cross-corpus join beyond the axis.")
+-L.append("Every corridor-year statement inherits the axis caveat: `class` is the")
+-L.append("2026-situs class, NOT the year-of-permit address class.")
++L.append("Every corridor-year statement inherits the axis caveat: class =")
++L.append("2026-situs, not year-of-permit (NOT the year-of-permit address class).")
+ L.append("")
+ L.append("## Gate")
+ L.append("")
+ L.append("- Charge `attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md` sha256")
+
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && STAGE=attribution/analysis/p1-construction-series && python3 $STAGE/build_p1_construction_series.py && sha256sum $STAGE/p1-permit-class-census.csv $STAGE/p1-value-series.csv $STAGE/p1-summary.md $STAGE/p1-rule-declaration.md > /tmp/p1_r1.sha && python3 $STAGE/build_p1_construction_series.py > /dev/null && sha256sum $STAGE/p1-permit-class-census.csv $STAGE/p1-value-series.csv $STAGE/p1-summary.md $STAGE/p1-rule-declaration.md > /tmp/p1_r2.sha && python3 $STAGE/build_p1_construction_series.py > /dev/null && sha256sum $STAGE/p1-permit-class-census.csv $STAGE/p1-value-series.csv $STAGE/p1-summary.md $STAGE/p1-rule-declaration.md > /tmp/p1_r3.sha && diff /tmp/p1_r1.sha /tmp/p1_r2.sha && diff /tmp/p1_r2.sha /tmp/p1_r3.sha && echo "DETERMINISM 3/3 IDENTICAL" && cat /tmp/p1_r3.sha && echo "=== verifier ===" && python3 $STAGE/verify_p1_construction_series.py
+series_rows=356 census_rows=15
+379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88 p1-permit-class-census.csv
+e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789 p1-value-series.csv
+044d8b6e0c13f1c3aae7530613449c3ff22b3b355e3d0bd45aef92cfde3ca71a p1-summary.md
+DETERMINISM 3/3 IDENTICAL
+379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88  attribution/analysis/p1-construction-series/p1-permit-class-census.csv
+e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789  attribution/analysis/p1-construction-series/p1-value-series.csv
+044d8b6e0c13f1c3aae7530613449c3ff22b3b355e3d0bd45aef92cfde3ca71a  attribution/analysis/p1-construction-series/p1-summary.md
+9756d3ff077dd7d2b648ceef97f69619cd5fa450f1bbfc0cd7a3386bc470d67e  attribution/analysis/p1-construction-series/p1-rule-declaration.md
+=== verifier ===
+INDEPENDENT-PASS 52/52 checks, 0 failures
+[0m
+[0m# [0mTodos
+[✓] Verify charge/e5/axis/t13/chunk-log shas and inspect data shapes
+[✓] Write write-first rule declaration (mapping table + join/year/cost rules) under p1 stage
+[✓] Build deterministic stdlib build script producing census, value-series, summary
+[✓] Run 3 builds, assert byte-identical shas; run independent verifier
+[•] Append ledger.md row and wave-manifest rows for each output
+[ ] Write close file with gate/censuses/falsifiers/metering; re-measure all shas; DONE-P1
+[0m
+[0m$ [0mcd /home/greenknight && find . -maxdepth 5 \( -name "*.sqlite" -o -name "*.db" \) -type f 2>/dev/null | head -n 20 && echo "=== opencode config dirs ===" && ls -la ~/.config/opencode/ 2>/dev/null | head -n 20 && ls -la ~/.local/share/opencode/ 2>/dev/null | head -n 20
+./.hermes-seat-judge/state.db
+./.blogwatcher-cli/blogwatcher-cli.db
+./.hermes.state.db
+./research-archive/hermes-legacy-2026-10-21/TREE/kanban.db
+./research-archive/hermes-legacy-2026-10-21/TREE/verification_evidence.db
+./research-archive/hermes-legacy-2026-10-21/TREE/shared-state.db
+./research-archive/hermes-legacy-2026-10-21/TREE/projects.db
+./research-archive/hermes-legacy-2026-10-21/FOLIAGE/state.db
+./.hermes-retired-2026-10-21/kanban.db
+./.hermes-retired-2026-10-21/kanban/boards/vitalizing-element/kanban.db
+./.hermes-retired-2026-10-21/kanban/boards/engraphis/kanban.db
+./.hermes-retired-2026-10-21/kanban/boards/astral-zeitgeist/kanban.db
+./.hermes-retired-2026-10-21/kanban/boards/research-ops/kanban.db
+./.hermes-retired-2026-10-21/kanban/boards/homes-research/kanban.db
+./.hermes-retired-2026-10-21/kanban/boards/astral-sae-audit-v2/kanban.db
+./.hermes-retired-2026-10-21/kanban/boards/poplar-agency/kanban.db
+./.hermes-retired-2026-10-21/verification_evidence.db
+./.hermes-retired-2026-10-21/shared-state.db
+./.hermes-retired-2026-10-21/cron/deliveries.db
+./.hermes-retired-2026-10-21/cron/notepad.db
+=== opencode config dirs ===
+total 160
+drwxrwxr-x  3 greenknight greenknight  4096 Nov 20 13:39 .
+drwxr-xr-x 43 greenknight greenknight 12288 Nov 25 16:32 ..
+-rw-rw-r--  1 greenknight greenknight    63 Sep 11 14:37 .gitignore
+drwxrwxr-x 29 greenknight greenknight  4096 Sep 11 14:37 node_modules
+-rw-------  1 greenknight greenknight  9157 Nov 20 13:39 opencode.json
+-rw-------  1 greenknight greenknight  6871 Oct 20 20:02 opencode.json.bak-default-20261021T082729
+-rw-------  1 greenknight greenknight  8799 Nov  2 07:32 opencode.json.bak-prebenchdispatch-20261102
+-rw-------  1 greenknight greenknight  7576 Oct 28 21:37 opencode.json.bak-precommandcode-20261028
+-rw-------  1 greenknight greenknight  9036 Nov  2 13:01 opencode.json.bak-pre-hy4-20261120T133912
+-rw-rw-r--  1 greenknight greenknight    65 Sep 11 14:37 package.json
+-rw-rw-r--  1 greenknight greenknight 14633 Sep 11 14:37 package-lock.json
+total 3200972
+drwxrwxr-x  7 greenknight greenknight       4096 Nov 27 19:27 .
+drwxr-xr-x 38 greenknight greenknight      12288 Nov 22 21:13 ..
+-rw-------  1 greenknight greenknight         21 Oct 20 19:59 auth.json
+drwxrwxr-x  2 greenknight greenknight       4096 Sep 11 14:37 log
+-rw-r--r--  1 greenknight greenknight 2431422464 Nov 28 10:18 opencode.db
+-rw-r--r--  1 greenknight greenknight  791392256 Nov 26 20:34 opencode.db.bak-20261126
+-rw-r--r--  1 greenknight greenknight      65536 Nov 28 10:18 opencode.db-shm
+-rw-r--r--  1 greenknight greenknight      32768 Nov 26 20:34 opencode.db-shm.bak-20261126
+-rw-r--r--  1 greenknight greenknight   30236712 Nov 28 10:18 opencode.db-wal
+-rw-r--r--  1 greenknight greenknight   24530512 Nov 26 20:34 opencode.db-wal.bak-20261126
+drwxrwxr-x  2 greenknight greenknight       4096 Sep 11 14:36 repos
+drwxrwxr-x  8 greenknight greenknight       4096 Nov 24 07:59 snapshot
+drwxrwxr-x  3 greenknight greenknight       4096 Oct 23 13:38 storage
+drwxrwxr-x  2 greenknight greenknight       4096 Nov 27 18:44 tool-output
+[0m
+[0m$ [0mcd /home/greenknight && python3 -c "
+import sqlite3
+con=sqlite3.connect('file:/home/greenknight/.local/share/opencode/opencode.db?mode=ro',uri=True)
+cur=con.cursor()
+print([r[0] for r in cur.execute(\"SELECT name FROM sqlite_master WHERE type='table' AND name LIKE '%session%'\")])
+cols=[r[1] for r in cur.execute('PRAGMA table_info(session)')]
+print('session cols:',cols)
+rows=cur.execute('SELECT id,title,time_created,cost,providerID,modelID FROM session ORDER BY time_created DESC LIMIT 5').fetchall()
+for r in rows: print(r)
+"
+['session_context_epoch', 'session_input', 'session_message', 'session', 'session_share']
+session cols: ['id', 'project_id', 'workspace_id', 'parent_id', 'slug', 'directory', 'path', 'title', 'version', 'share_url', 'summary_additions', 'summary_deletions', 'summary_files', 'summary_diffs', 'metadata', 'cost', 'tokens_input', 'tokens_output', 'tokens_reasoning', 'tokens_cache_read', 'tokens_cache_write', 'revert', 'permission', 'agent', 'model', 'time_created', 'time_updated', 'time_compacting', 'time_archived']
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    rows=cur.execute('SELECT id,title,time_created,cost,providerID,modelID FROM session ORDER BY time_created DESC LIMIT 5').fetchall()
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: providerID
+[0m
+[0m$ [0mcd /home/greenknight && python3 -c "
+import sqlite3, json
+con=sqlite3.connect('file:/home/greenknight/.local/share/opencode/opencode.db?mode=ro',uri=True)
+cur=con.cursor()
+rows=cur.execute('SELECT id,title,time_created,cost,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write,model,directory FROM session ORDER BY time_created DESC LIMIT 8').fetchall()
+for r in rows: print(r)
+"
+('ses_ddd1058daffemQmzg6xujNhmE7', 'SEAT-P1-or', 1795882460966, 0.008993985999999999, 101655, 15207, 10279, 1236852, 0, '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', '/home/greenknight/ward44-model')
+('ses_ddd105e95ffe0Oq8AW7XnGcGzD', 'SEAT-X1-or', 1795882459498, 0.008720102000000002, 150131, 5388, 6541, 1192995, 0, '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', '/home/greenknight/ward44-model')
+('ses_ddd105ff4ffeQkF60cepOSTpzY', 'SEAT-C1-or', 1795882459147, 0.005414692, 98243, 3174, 8043, 266799, 0, '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', '/home/greenknight/ward44-model')
+('ses_ddd1063e6ffeadRylP2RAJZNgi', 'SEAT-G1-or', 1795882458137, 0.007226074999999999, 70523, 6871, 12381, 1368576, 0, '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', '/home/greenknight/ward44-model')
+('ses_ddf386ee2ffe5H0QahlGS50lRs', 'Seat V2 Vacant Land Inventory Execution', 1795846279453, 0.013287928000000003, 94850, 22846, 18914, 2733932, 0, '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}', '/home/greenknight/ward44-model')
+('ses_ddf891ab1ffe0Mte2rRPVyGzMG', 'Engineer review of staged capture charges S1–S5', 1795840992590, 0.1492186992, 164824, 27174, 45074, 4073472, 0, '{"id":"xiaomi/mimo-v2.6-pro","providerID":"openrouter","variant":"default"}', '/home/greenknight/ward44-model')
+('ses_ddf8eb00bffevg4DXA1pptHf2X', 'Independent review of capture charges S1–S5', 1795840626676, 0.019803697999999995, 154656, 13150, 4328, 421249, 0, '{"id":"meta/muse-spark-1.3-contributor","providerID":"openrouter","variant":"default"}', '/home/greenknight/ward44-model')
+('ses_ddf8eb0fbffeXOK03ph8KGDOL6', 'Architect review of staged capture charges S1-S5', 1795840626436, 0.07113822899999998, 309193, 24983, 24591, 1514496, 0, '{"id":"deepseek/deepseek-v4.1-flash","providerID":"openrouter","variant":"default"}', '/home/greenknight/ward44-model')
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && grep "^V2-" attribution/analysis/wave-manifest.csv
+V2-RULE,ANALYSIS,ATTR-ANA-V2,,,pre-registered rules; threshold 0.05; VACANT+PARKING anchors EMPTY; write-first byte-stable,1,2026-11-28,attribution/analysis/v2-vacant-land/v2-rule-declaration.md,4d4b0bdb5aeb7b4c51df0a03e051340323c359401d097235d782f7e4554ef97d,134
+V2-CENSUS,ANALYSIS,ATTR-ANA-V2,,,e13 class census; 21 classes 202-297; no vacant-land or parking-indicative class,1,2026-11-28,attribution/analysis/v2-vacant-land/v2-class-census.csv,2cbe63f1250babb6885b356d0d7443e449e0bbb36f53a3938d12f31a656943ce,21
+V2-VACANT,ANALYSIS,ATTR-ANA-V2,,,pin10;corridor;precinct;n4_area_m2;footprint_presence;footprint_n;footprint_area_m2_sum;footprint_ratio;class_code;class_basis;vacant_class_anchor;status;reason,1,2026-11-28,attribution/analysis/v2-vacant-land/v2-vacant-parcels.csv,d475946d8961ec130ea109750bbefac643c85e37392d5b947d66c59238e1afa3,5133
+V2-PARKING,ANALYSIS,ATTR-ANA-V2,,,pin10;corridor;precinct;n4_area_m2;footprint_area_m2_sum;footprint_ratio;below_threshold;threshold;parking_class_anchor;e14_parking_rung;parking_label;reason,1,2026-11-28,attribution/analysis/v2-vacant-land/v2-parking-parcels.csv,26d50ec82e2900b6760f00a1495a74f6f3917363f5df9777e256fbb861935e1c,5133
+V2-SUMMARY,ANALYSIS,ATTR-ANA-V2,,,ward/corridor/precinct counts; demolition cross-tab inputs 5-6; OPEN named,1,2026-11-28,attribution/analysis/v2-vacant-land/v2-summary.md,6edb7602570678aa21a9369fa9d1f8e3144e9bc821de147cdbfe6d14ca03dd94,114
+V2-BUILD,ANALYSIS,ATTR-ANA-V2,,,deterministic stdlib build; 8 frozen shas verified; zero network; 3 re-runs identical,1,2026-11-28,attribution/analysis/v2-vacant-land/build_v2_vacant_land.py,8358603616fcafdec0a0f85ab8d2da8cab38dbdb2ddc17a3198e299ccce6f534,302
+V2-VERIFY,ANALYSIS,ATTR-ANA-V2,,,"independent stdlib verifier; INDEPENDENT-PASS 41/41, 0 failures",1,2026-11-28,attribution/analysis/v2-vacant-land/verify_v2_vacant_land.py,c737ad9daafe284b675cdae0ff58b8389f5de109bd5eb433152eea575a90a683,149
+V2-CLOSE,ANALYSIS,ATTR-ANA-V2,,,seat close (gate; censuses; falsifiers; metering; usage.costUsd; marker DONE-V2),1,2026-11-28,attribution/analysis/v2-vacant-land/close-V2-vacant-land.md,0b754a1693858cf9dc53c78a5d950bb0c2f26f06617d414103d540065c569bf3,1
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && STAGE=attribution/analysis/p1-construction-series && sha256sum $STAGE/build_p1_construction_series.py $STAGE/verify_p1_construction_series.py && wc -l $STAGE/build_p1_construction_series.py $STAGE/verify_p1_construction_series.py && python3 -c "
+import sqlite3
+con=sqlite3.connect('file:/home/greenknight/.local/share/opencode/opencode.db?mode=ro',uri=True)
+r=con.execute(\"SELECT id,title,cost,tokens_input,tokens_output,tokens_reasoning,tokens_cache_read,tokens_cache_write,model FROM session WHERE id='ses_ddd1058daffemQmzg6xujNhmE7'\").fetchone()
+print(r)
+"
+1b1b9bd71bf67ec49b72885e9129c714da0ead355bafeef5aac7495b9d12d10b  attribution/analysis/p1-construction-series/build_p1_construction_series.py
+193a68d2ddbae4f31ef0caf8c7a2869a480ffef446a7ea4389caf318814869ba  attribution/analysis/p1-construction-series/verify_p1_construction_series.py
+  314 attribution/analysis/p1-construction-series/build_p1_construction_series.py
+  246 attribution/analysis/p1-construction-series/verify_p1_construction_series.py
+  560 total
+('ses_ddd1058daffemQmzg6xujNhmE7', 'SEAT-P1-or', 0.009348085499999999, 103298, 15392, 10779, 1370420, 0, '{"id":"tencent/hy4-flash","providerID":"openrouter","variant":"default"}')
+[0m
+[0m← [0mWrite attribution/analysis/p1-construction-series/close-P1-construction-series.md
+Wrote file successfully.
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && python3 -c "
+b=open('attribution/analysis/wave-manifest.csv','rb').read()
+print('CRLF',b.count(b'\r\n'),'LF',b.count(b'\n'),'ends',repr(b[-40:]))
+b2=open('ledger.md','rb').read()
+print('ledger CRLF',b2.count(b'\r\n'),'LF',b2.count(b'\n'),'ends',repr(b2[-60:]))
+" && echo "=== close sha ===" && sha256sum attribution/analysis/p1-construction-series/close-P1-construction-series.md && wc -l attribution/analysis/p1-construction-series/close-P1-construction-series.md
+CRLF 45 LF 234 ends b'0bb0c2f26f06617d414103d540065c569bf3,1\r\n'
+ledger CRLF 0 LF 523 ends b'nalysis/v2-vacant-land/close-V2-vacant-land.md \xe2\x80\x94 DONE-V2.\n'
+=== close sha ===
+fb70e96fbae6b0e9ddeccd6e0ed102dc2fa2cb4dc7037b093c4b7cb6682c8640  attribution/analysis/p1-construction-series/close-P1-construction-series.md
+137 attribution/analysis/p1-construction-series/close-P1-construction-series.md
+[0m
+[0m← [0mWrite /home/greenknight/.hermes/cache/scratch/opencode/p1_append_ledger.py
+Wrote file successfully.
+[0m
+[0m$ [0mpython3 /home/greenknight/.hermes/cache/scratch/opencode/p1_append_ledger.py && cd /home/greenknight/ward44-model && echo "=== manifest tail ===" && tail -n 7 attribution/analysis/wave-manifest.csv && echo "=== ledger tail ===" && tail -n 8 ledger.md
+appended 7 P1 manifest rows and 1 ledger row
+P1-RULE 9756d3ff077dd7d2b648ceef97f69619cd5fa450f1bbfc0cd7a3386bc470d67e p1-rule-declaration.md
+P1-CENSUS 379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88 p1-permit-class-census.csv
+P1-SERIES e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789 p1-value-series.csv
+P1-SUMMARY 044d8b6e0c13f1c3aae7530613449c3ff22b3b355e3d0bd45aef92cfde3ca71a p1-summary.md
+P1-BUILD 1b1b9bd71bf67ec49b72885e9129c714da0ead355bafeef5aac7495b9d12d10b build_p1_construction_series.py
+P1-VERIFY 193a68d2ddbae4f31ef0caf8c7a2869a480ffef446a7ea4389caf318814869ba verify_p1_construction_series.py
+P1-CLOSE fb70e96fbae6b0e9ddeccd6e0ed102dc2fa2cb4dc7037b093c4b7cb6682c8640 close-P1-construction-series.md
+=== manifest tail ===
+P1-RULE,ANALYSIS,ATTR-ANA-P1,,,pre-registered rules; 9-value exact-string mapping table; OTHER-CHANNEL for EXPRESS/EASY; write-first byte-stable,1,2026-11-28,attribution/analysis/p1-construction-series/p1-rule-declaration.md,9756d3ff077dd7d2b648ceef97f69619cd5fa450f1bbfc0cd7a3386bc470d67e,85
+P1-CENSUS,ANALYSIS,ATTR-ANA-P1,,,permit_type;class;permit_n;row_kind; 9 values + 5 class totals + grand total,1,2026-11-28,attribution/analysis/p1-construction-series/p1-permit-class-census.csv,379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88,15
+P1-SERIES,ANALYSIS,ATTR-ANA-P1,,,year;corridor;permit_class;permit_n;cost_present_n;cost_blank_n;cost_zero_n;cost_sum;cost_mean;street_secondary,1,2026-11-28,attribution/analysis/p1-construction-series/p1-value-series.csv,e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789,356
+P1-SUMMARY,ANALYSIS,ATTR-ANA-P1,,,year/corridor/class readout; demolition-band cross-ref counts only; axis caveat; OPEN named,1,2026-11-28,attribution/analysis/p1-construction-series/p1-summary.md,044d8b6e0c13f1c3aae7530613449c3ff22b3b355e3d0bd45aef92cfde3ca71a,149
+P1-BUILD,ANALYSIS,ATTR-ANA-P1,,,deterministic stdlib build; 6 parent shas verified; zero network; 3 re-runs identical,1,2026-11-28,attribution/analysis/p1-construction-series/build_p1_construction_series.py,1b1b9bd71bf67ec49b72885e9129c714da0ead355bafeef5aac7495b9d12d10b,314
+P1-VERIFY,ANALYSIS,ATTR-ANA-P1,,,"independent stdlib verifier; INDEPENDENT-PASS 52/52, 0 failures",1,2026-11-28,attribution/analysis/p1-construction-series/verify_p1_construction_series.py,193a68d2ddbae4f31ef0caf8c7a2869a480ffef446a7ea4389caf318814869ba,246
+P1-CLOSE,ANALYSIS,ATTR-ANA-P1,,,seat close (gate; conservation; falsifiers; metering; usage.costUsd; marker DONE-P1),1,2026-11-28,attribution/analysis/p1-construction-series/close-P1-construction-series.md,fb70e96fbae6b0e9ddeccd6e0ed102dc2fa2cb4dc7037b093c4b7cb6682c8640,1
+=== ledger tail ===
+
+## Attribution wave — P1 construction/renovation value series (2026-11-28) — CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1 SEAT P1 — DONE-P1
+- Charge sha256 a70c5252dab0ce4e4d1f6aeadf8415f6b2e9b2be100f3972b8946f004e7fc9ad (sha16 pin a70c5252dab0ce4e verified FIRST ACTION). 6 frozen/parent files sha256-verified at gate AND re-measured at close (6/6 MATCH, 0 drift): e5 554c8289…a66e, n2 axis bd462753…8a79, t13-year-contrast 0b290108…aa16, t13-precinct-year-demolition 22a1be46…d8c92, charge a70c5252…fc9ad, chunk-log 69857ced…99a49 (equal to the N2/R1/V1/V2 gate pin, 0 change). t13-precinct-universe.csv retained only as roster, never a band-year source. Parents byte-unchanged.
+- Lane/billing (verbatim): this seat runs on the opencode lane via OpenRouter, model openrouter/tencent/hy4-flash. Not commandcode/GOAT, not Nous, not Xiaomi. Session ses_ddd1058daffemQmzg6xujNhmE7 persisted; usage.costUsd 0.009348085499999999 measured (opencode DB session.cost, close-authoring snapshot; tokens in 103,298 / out 15,392 / reasoning 10,779 / cache_read 1,370,420 / cache_write 0; DB model field tencent/hy4-flash / provider openrouter). Metering T1 turns=35/60 close, proj ~40, under cap 60; flash tier. Write-first declaration first, marker last.
+- DELIVERABLE: attribution/analysis/p1-construction-series/ — p1-rule-declaration.md (85 lines; sha 9756d3ff…470d67e; written first, byte-stable), p1-permit-class-census.csv (15 rows; sha 379ec5cb…59f8f88), p1-value-series.csv (356 rows; sha e0079b77…f38c789), p1-summary.md (149 lines; sha 044d8b6e…3ca71a), build_p1_construction_series.py (314 lines; sha 1b1b9bd7…d12d10b), verify_p1_construction_series.py (246 lines; sha 193a68d2…814869ba), close (sha fb70e96f…c8640). Seven P1-* rows appended to wave-manifest.csv.
+- METHOD: pre-registered mapping table applied as written, exact-string incl. en-dash EXPRESS (U+2013); EXPRESS/EASY → OTHER-CHANNEL never reclassified from work_description; each of 9 values maps to exactly one class, UNMAPPED retained. YEAR = year(issue_date) (0 blank; 2006=307…2026=619). CORRIDOR = axis class via pin10 = digits(pin)[:10]: blank/single off-axis → UNASSIGNED-NO-PIN, multi all-on-axis-same-class → that class, else UNASSIGNED-MULTI; permit counted once; street secondary only. Cost = Decimal, blank never 0, present zero as-published, cost_present_n mean denominator per cell.
+- FINDINGS (facts only): 18,336 rows conserved in 356 (year×corridor×class) cells, 356 unique keys, 0 duplicate/missing; UNASSIGNED-NO-PIN 10,603 + axis 7,680 + UNASSIGNED-MULTI 53 = 18,336. Census class totals NEW-CONSTRUCTION 975 / ALTERATION 3,786 / DEMOLITION-ADJACENT 653 / OTHER-WORK 3,071 / OTHER-CHANNEL 9,851 / UNMAPPED 0. Cost present 17,584 / blank 752 / present-zero 453; value sums and means as recorded, no imputation. Demolition-band years 2006–2026 (21 rows) carried as counts only from the two year-dimensioned t13 artifacts.
+- ACCEPTANCE: all charge falsifiers PASS — conservation census (per-year sums equal e5 row counts, no double count/bucket gap); determinism across 3 full builds byte-identical (0 drift); independent verify_p1_construction_series.py INDEPENDENT-PASS 52/52, 0 failures; zero network fetches, chunk-log unchanged gate→close; R-B3 facts only; axis year-of-address caveat in every corridor-year statement; OPEN named (declared-value basis, pipelining, blank/zero cost, multi-PIN partial resolution, status not an inclusion basis, no cross-corpus join beyond axis). Close: attribution/analysis/p1-construction-series/close-P1-construction-series.md — DONE-P1.
+[0m
+[0m# [0mTodos
+[✓] Verify charge/e5/axis/t13/chunk-log shas and inspect data shapes
+[✓] Write write-first rule declaration (mapping table + join/year/cost rules) under p1 stage
+[✓] Build deterministic stdlib build script producing census, value-series, summary
+[✓] Run 3 builds, assert byte-identical shas; run independent verifier
+[✓] Append ledger.md row and wave-manifest rows for each output
+[•] Write close file with gate/censuses/falsifiers/metering; re-measure all shas; DONE-P1
+[0m
+[0m$ [0mcd /home/greenknight/ward44-model && STAGE=attribution/analysis/p1-construction-series && echo "=== parent re-measure ===" && sha256sum attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md attribution/captures/e5-permits-ward44.csv attribution/analysis/n2-corridor/n2-corridor-axis.csv attribution/analysis/t13-demolition/t13-year-contrast.csv attribution/analysis/t13-demolition/t13-precinct-year-demolition.csv attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv && echo "=== output re-measure ===" && sha256sum $STAGE/p1-rule-declaration.md $STAGE/p1-permit-class-census.csv $STAGE/p1-value-series.csv $STAGE/p1-summary.md $STAGE/build_p1_construction_series.py $STAGE/verify_p1_construction_series.py $STAGE/close-P1-construction-series.md && echo "=== final verifier ===" && python3 $STAGE/verify_p1_construction_series.py && echo "=== manifest P1 row count ===" && grep -c "^P1-" attribution/analysis/wave-manifest.csv && echo "=== ledger P1 heading ===" && grep -c "SEAT P1 — DONE-P1" ledger.md
+=== parent re-measure ===
+a70c5252dab0ce4e4d1f6aeadf8415f6b2e9b2be100f3972b8946f004e7fc9ad  attribution/CHARGE-ATTR-P1-CONSTRUCTION-VALUE-SERIES-v1.md
+554c8289ea13ba2d29d8f5af0caa0419b74fec782c7d7e5c8e15f0284897a66e  attribution/captures/e5-permits-ward44.csv
+bd462753ef01a4ff24a7a2df74ef94e63bb06e7cdea1500427ee54049c588a79  attribution/analysis/n2-corridor/n2-corridor-axis.csv
+0b2901080b296ddca1013999bf6c6ebed740329d9f9a570f6d105aee4008aa16  attribution/analysis/t13-demolition/t13-year-contrast.csv
+22a1be46c5a81072f2940023ed6bad74c11c1e3576398955a4a86890897d8c92  attribution/analysis/t13-demolition/t13-precinct-year-demolition.csv
+69857cedf04b276ddaad3a47d1c286d7ecf53413a4ac3ac97e2efc808eb99a49  attribution/captures/crs-deeds-wrecking-v1/chunk-log.csv
+=== output re-measure ===
+9756d3ff077dd7d2b648ceef97f69619cd5fa450f1bbfc0cd7a3386bc470d67e  attribution/analysis/p1-construction-series/p1-rule-declaration.md
+379ec5cb485a41d6c87c3c68b0cb06d9c566a78c597c2d142ea868e2859f8f88  attribution/analysis/p1-construction-series/p1-permit-class-census.csv
+e0079b771e9182a200aca99f789d69cbc6a96a27536f2268a8d2ff159f38c789  attribution/analysis/p1-construction-series/p1-value-series.csv
+044d8b6e0c13f1c3aae7530613449c3ff22b3b355e3d0bd45aef92cfde3ca71a  attribution/analysis/p1-construction-series/p1-summary.md
+1b1b9bd71bf67ec49b72885e9129c714da0ead355bafeef5aac7495b9d12d10b  attribution/analysis/p1-construction-series/build_p1_construction_series.py
+193a68d2ddbae4f31ef0caf8c7a2869a480ffef446a7ea4389caf318814869ba  attribution/analysis/p1-construction-series/verify_p1_construction_series.py
+fb70e96fbae6b0e9ddeccd6e0ed102dc2fa2cb4dc7037b093c4b7cb6682c8640  attribution/analysis/p1-construction-series/close-P1-construction-series.md
+=== final verifier ===
+INDEPENDENT-PASS 52/52 checks, 0 failures
+=== manifest P1 row count ===
+7
+=== ledger P1 heading ===
+1
+[0m
+DONE-P1
