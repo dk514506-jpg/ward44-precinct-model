@@ -141,3 +141,5 @@ reproducibly reversible but should be bucket-first per the charge's intent.
 
 Machine-readable results: `map-fabric/mvr-verify-results.json` (30/30 checks
 PASS). Script: `map-fabric/verify_fabric.py`.
+
+DONE-MVR
