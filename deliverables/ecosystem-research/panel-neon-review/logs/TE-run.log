@@ -1,0 +1,921 @@
+[0m
+> build · meta/muse-ember
+[0m
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review/SEAT-TE-PROMPT.md
+Reading your panel prompt — executing the full read-only review.
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review
+[0m→ [0mRead deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+[0m→ [0mRead deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+[0m→ [0mRead charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review/TA-verdict-spark.md
+[0m
+[0m# [0mTodos
+[•] Verify 22 frozen input pins via git hash-object (run, quote raw)
+[ ] Recount from disk all contract counts (parcels, permits, precincts, 4A, transit, etc.)
+[ ] Hunt overturning ground truth + executability gaps (missing files, schema, tools)
+[ ] Pairwise vs TA-verdict-spark.md (CONCUR/DISSENT/EXTEND per finding)
+[ ] Write TE-verdict-ember.md with verdicts, pin table, findings, honesty check
+[0m
+[0m$ [0mls deliverables/ecosystem-research/panel-neon-review/logs/ 2>&1; echo ---; ls deliverables/ecosystem-research/ deliverables/production-run/ site/ tokens/ scripts/ 2>&1 | head -80; echo ---; ls tables/ map-fabric/ verified/stage-1/ raw/stage-8/ maps/ attribution/captures/ 2>&1 | head -100
+TA-run.log
+TE-run.log
+TJ-run.log
+---
+ls: cannot access 'deliverables/production-run/': No such file or directory
+ls: cannot access 'site/': No such file or directory
+ls: cannot access 'tokens/': No such file or directory
+ls: cannot access 'scripts/': No such file or directory
+deliverables/ecosystem-research/:
+ADDENDUM-D2-SUBLATED-SPEC.md
+ADDENDUM-D-RATIFIED.md
+ARCHITECTURE-PUBLIC-LEDGER-v1.md
+CLOSE-1A-W1.md
+CLOSE-1B-W2.md
+CLOSE-2-W3.md
+dispatch
+house-style-proposal.md
+panel
+panel-neon-review
+purpose-inventory.md
+scouted-tool-register.md
+---
+attribution/captures/:
+assessor-parcel-addresses-v1
+building-footprints-v1
+CHARGE-ATTR-CAP-D2-EXTRACT-v1.md
+CHARGE-ATTR-CAP-E11-FEEDS-v1.md
+CHARGE-ATTR-CAP-E13E14-CHAR-v1.md
+CHARGE-ATTR-CAP-E15-VIOLATIONS-v1.md
+CHARGE-ATTR-CAP-E1-MAILING-v1.md
+CHARGE-ATTR-CAP-E1-MAILING-v2.md
+CHARGE-ATTR-CAP-E2-LOBBYIST-v1.md
+CHARGE-ATTR-CAP-E3-LICENSES-v1.md
+CHARGE-ATTR-CAP-E5-PERMITS-v1.md
+CHARGE-ATTR-CAP-E6E7-ELMS-v1.md
+CHARGE-ATTR-CAP-E8-CRS-TOPCLUSTERS-v1.md
+CHARGE-ATTR-CAP-GEOCACHE-v1.md
+CHARGE-ATTR-CAP-ISBE-FINANCE-v1.md
+CHARGE-ATTR-CAP-LOB-CLIENTS-v1.md
+CHARGE-ATTR-CAP-TIF-PDFS-v1.md
+crime-panel-v1
+crs-deeds-corridor-baseline-v1
+crs-deeds-wrecking-v1
+crs-source-manifest.csv
+crs-topclusters
+crs-topclusters-close.md
+crs-topclusters-summary.csv
+demographic-panel-v1
+district-boundaries-v1
+e11-blockclub-feed.xml
+e11-close.md
+e11-connectcre-feed.xml
+e11-feed-entries.csv
+e11-source-manifest.csv
+e11-suntimes-feed.xml
+e13e14-chunk-log.csv
+e13e14-close.md
+e13e14-source-manifest.csv
+e13-reschar-ward-universe.csv
+e14-commval-ward-universe.csv
+e15-close.md
+e15-ordinance-violations-ward44.csv
+e15-source-manifest.csv
+e1-chunk-log.csv
+e1-close.md
+e1-mailing-address-supplement.csv
+e1-source-manifest.csv
+e2-close.md
+e2-lobbyist-contributions.csv
+e2-source-manifest.csv
+e3-business-licenses-ward44.csv
+e3-close.md
+e3-source-manifest.csv
+e5-close.md
+e5-permits-ward44.csv
+e5-source-manifest.csv
+e6-attachment-links.csv
+e6-details
+e6e7-close.md
+e6e7-source-manifest.csv
+e6-redev-agreements.csv
+e6-redev-agreements-list.json
+e7-bodies.json
+e7-matters-filed.csv
+e7-matters-filed.json
+e7-matters-sponsored.csv
+e7-matters-sponsored.json
+e7-persons.json
+e7-zoning-docket.csv
+e7-zoning-docket.json
+geocache-close.md
+geocache-cluster-addresses.csv
+geocache-source-manifest.csv
+geocache-unmatched.csv
+isbe-close.md
+isbe-committee-roster.csv
+isbe-county-permits-v2
+isbe-d2-18257-contributors.csv
+isbe-d2-38699-contributors.csv
+isbe-d2-close.md
+isbe-d2-extract-census.csv
+isbe-d2-receipts-v2
+isbe-d2-text
+isbe-filing-index.csv
+isbe-filings
+isbe-source-manifest.csv
+lob-clients-close.md
+lob-clients-full.csv
+lob-clients-source-manifest.csv
+parcel-geometry-v1
+tax-delinquency-v1
+tif-pdfs
+tif-pdfs-close.md
+tif-pdfs-pins.csv
+tifpdfs-source-manifest.csv
+tif-pdfs-text
+transit-v1
+value-panel-v1
+z2-policy-probe
+z3-elms-timeline-v1
+zoning-v1
+[0m
+[0m$ [0mprintf '%s\n' '9df907cdf9e794be409d6fc759cd83f91cdee8c7  tables/w44_precinct_master.csv' '8d0c5871ad0c80c49ec7dfb29cdd5eef0925f26f  tables/w44_schoolboard_4a_precincts.csv' 'f038b391b2e81f8a375dae030c976085a43d9054  tables/swing_bch_to_surcharge.csv' 'b83641c0d0603756626e90e14b1d6fd7acde90e0  tables/w44_acs_precincts.csv' '2b0ac459cdbcfd5bf659283f8fd29e134ee3b620  tables/w44_signals_precincts.csv' '84a8264fa7044fb1de1ce83118052e43d39c626e  tables/w44_factions.csv' '493914c94870092307a7f229104d76c457d98b0e  tables/w44_transit_points.csv' 'bfdbf21847e0ff1058d393e1795d7466459512b4  verified/stage-1/M1-precincts-2023-2024.zip' 'f0816394a5fa2d9109cc43c59a5e286ca63ff51d  verified/stage-1/M2-precincts-2025.zip' 'f191e4bbf4a539521d0a0a426e350b6e502cceb9  verified/stage-1/M4-ward44-boundary.geojson' 'ef9b02c535b6780b585738565b29ce6f6858df1a  map-fabric/parcel-master.csv' 'f5e2cac41cf3f735958f86691b4eac8642e2e3c9  map-fabric/streets-v1/streets.geojson' '96750cff5567b08bca4dd14284cc1e810aa30234  map-fabric/pin10-collision-register.csv' 'b9eee6aa5f531f6ba7367f94ebd31e9f50f2a49d  map-fabric/unit-count-census.csv' 'c97dd9a811029f1c6715fdbf7556666b0ef1a1e2  map-fabric/unknown-by-band-source.csv' 'b1faae9311d2868759dd2b2628e33488aa27cc02  attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson' '86fda83d60a307972245a023e76590c799e99c0b  attribution/captures/e5-permits-ward44.csv' '6a12da2517d9ce1aaf53e0e9c5cbcb30a5dced16  raw/stage-8/P6-parks-2016-ward.geojson' 'c1c1680c051fc95214307bbb7a45ad0b2b1a1fb6  maps/render_map.py' 'e75a8626dd6e3b93af08d466f36803f682a78fcc  deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md' '348528763d716fd249cc05d1f157eee5a9e17796  deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md' '89401ab6c457aadd05a1146003fff6dece3c4987  deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md' > /tmp/pins.txt; while read h p; do a=$(git hash-object "$p" 2>&1); if [ "$a" = "$h" ]; then echo "MATCH $a  $p"; else echo "MISMATCH charge=$h disk=$a  $p"; fi; done < /tmp/pins.txt; echo "---convénient count---"; while read h p; do a=$(git hash-object "$p" 2>&1); [ "$a" = "$h" ] && echo 1; done < /tmp/pins.txt | wc -l
+MATCH 9df907cdf9e794be409d6fc759cd83f91cdee8c7  tables/w44_precinct_master.csv
+MATCH 8d0c5871ad0c80c49ec7dfb29cdd5eef0925f26f  tables/w44_schoolboard_4a_precincts.csv
+MATCH f038b391b2e81f8a375dae030c976085a43d9054  tables/swing_bch_to_surcharge.csv
+MATCH b83641c0d0603756626e90e14b1d6fd7acde90e0  tables/w44_acs_precincts.csv
+MATCH 2b0ac459cdbcfd5bf659283f8fd29e134ee3b620  tables/w44_signals_precincts.csv
+MATCH 84a8264fa7044fb1de1ce83118052e43d39c626e  tables/w44_factions.csv
+MATCH 493914c94870092307a7f229104d76c457d98b0e  tables/w44_transit_points.csv
+MATCH bfdbf21847e0ff1058d393e1795d7466459512b4  verified/stage-1/M1-precincts-2023-2024.zip
+MATCH f0816394a5fa2d9109cc43c59a5e286ca63ff51d  verified/stage-1/M2-precincts-2025.zip
+MATCH f191e4bbf4a539521d0a0a426e350b6e502cceb9  verified/stage-1/M4-ward44-boundary.geojson
+MATCH ef9b02c535b6780b585738565b29ce6f6858df1a  map-fabric/parcel-master.csv
+MATCH f5e2cac41cf3f735958f86691b4eac8642e2e3c9  map-fabric/streets-v1/streets.geojson
+MATCH 96750cff5567b08bca4dd14284cc1e810aa30234  map-fabric/pin10-collision-register.csv
+MATCH b9eee6aa5f531f6ba7367f94ebd31e9f50f2a49d  map-fabric/unit-count-census.csv
+MATCH c97dd9a811029f1c6715fdbf7556666b0ef1a1e2  map-fabric/unknown-by-band-source.csv
+MATCH b1faae9311d2868759dd2b2628e33488aa27cc02  attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson
+MATCH 86fda83d60a307972245a023e76590c799e99c0b  attribution/captures/e5-permits-ward44.csv
+MATCH 6a12da2517d9ce1aaf53e0e9c5cbcb30a5dced16  raw/stage-8/P6-parks-2016-ward.geojson
+MATCH c1c1680c051fc95214307bbb7a45ad0b2b1a1fb6  maps/render_map.py
+MATCH e75a8626dd6e3b93af08d466f36803f682a78fcc  deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+MATCH 348528763d716fd249cc05d1f157eee5a9e17796  deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+MATCH 89401ab6c457aadd05a1146003fff6dece3c4987  deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+---convénient count---
+22
+[0m
+[0m# [0mTodos
+[✓] Verify 22 frozen input pins via git hash-object (run, quote raw)
+[•] Recount from disk all contract counts (parcels, permits, precincts, 4A, transit, etc.)
+[ ] Hunt overturning ground truth + executability gaps (missing files, schema, tools)
+[ ] Pairwise vs TA-verdict-spark.md (CONCUR/DISSENT/EXTEND per finding)
+[ ] Write TE-verdict-ember.md with verdicts, pin table, honesty check
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+r=list(csv.DictReader(open('map-fabric/parcel-master.csv')))
+print('rows',len(r))
+print('cols',list(r[0].keys()))
+print('unit_band',collections.Counter(x.get('unit_band') for x in r))
+print('class_bucket',collections.Counter(x.get('class_bucket') for x in r))
+print('footprint_vintage',collections.Counter(x.get('footprint_vintage') for x in r))
+print('viol>0',sum(1 for x in r if str(x.get('viol_count_2020p','')).strip() not in ('','0') and float(x.get('viol_count_2020p') or 0)>0))
+print('pin10 collision cert',collections.Counter(x.get('pin10') for x in r).most_common(3))
+"
+echo ===E5===
+~/miniconda/bin/python -c "
+import csv, collections
+r=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv')))
+print('rows',len(r))
+print('cols',list(r[0].keys()))
+print('pt',collections.Counter(x.get('permit_type') for x in r))
+print('wt_blank',sum(1 for x in r if not (x.get('work_type') or '').strip()))
+years=collections.Counter((x.get('issue_date') or '')[:4] for x in r)
+print('issue_year_minmax',min(years),max(years))
+print('pre2010',sum(v for k,v in years.items() if k<'2010'), '2010_2026',sum(v for k,v in years.items() if '2010'<=k<='2026'))
+print('has issue_year?', 'issue_year' in r[0])
+print('appstart_min',min((x.get('application_start_date') or '9999') for x in r))
+# 2010-26 with coords
+f=[x for x in r if '2010'<=(x.get('issue_date') or '')[:4]<='2026' and (x.get('latitude') or '').strip() and (x.get('longitude') or '').strip()]
+print('2010-26 with latlon',len(f), collections.Counter(x.get('permit_type') for x in f))
+# filesize-relevant: any other date cols
+print('issue_date sample',[x.get('issue_date') for x in r[:3]])
+"
+rows 5230
+cols ['poly_id', 'pin10', 'pin14', 'pid', 'ward_precinct', 'parceltype', 'parceltype_meaning', 'class_code', 'class_source_field', 'class_bucket', 'class_ambiguous', 'class_field_collision', 'unit_count', 'unit_count_status', 'unit_band', 'band_source', 'band_rule', 'signal_collision', 'footprint_n', 'footprint_area_m2_sum', 'footprint_stories_max', 'footprint_vintage', 'footprint_inferred', 'business', 'school', 'school_evidence', 'condominium', 'institutional', 'special_flag', 'assessed_value', 'assessment_unknown', 'value_per_m2', 'deed_consideration', 'deed_coverage', 'viol_count_2020p', 'fine_total', 'viol_fine_total_2020p', 'open_case', 'viol_open_case', 'join_method', 'nearest_street', 'nearest_street_type', 'nearest_street_distance_m', 'area_m2', 'n_parts', 'geometry_valid', 'pin10_dup']
+unit_band Counter({'UNKNOWN': 2736, 'single family': 1070, 'three-flat': 749, 'duplex': 613, '4-6': 62})
+class_bucket Counter({'flat_2_6': 1488, 'single_family': 1049, 'condominium': 1044, 'commercial_mixed': 719, 'multifamily_7plus': 400, 'institutional_exempt': 244, 'special_unclear': 172, 'vacant_special': 114})
+footprint_vintage Counter({'': 3785, 'syp8-uezg ~2015; height column ABSENT': 1445})
+viol>0 123
+pin10 collision cert [('1420999001', 24), ('1429999001', 12), ('1428206009', 9)]
+===E5===
+rows 18336
+cols ['id', 'permit_', 'permit_status', 'permit_type', 'application_start_date', 'issue_date', 'street_number', 'street_direction', 'street_name', 'work_type', 'work_description', 'reported_cost', 'pin_list', 'ward', 'latitude', 'longitude', 'contact_1_type', 'contact_1_name', 'contact_2_type', 'contact_2_name', 'contact_3_type', 'contact_3_name', 'contact_4_type', 'contact_4_name', 'contact_5_type', 'contact_5_name', 'contact_6_type', 'contact_6_name', 'contact_7_type', 'contact_7_name', 'contact_8_type', 'contact_8_name', 'contact_9_type', 'contact_9_name', 'contact_10_type', 'contact_10_name', 'contact_11_type', 'contact_11_name', 'contact_12_type', 'contact_12_name', 'contact_13_type', 'contact_13_name', 'contact_14_type', 'contact_14_name', 'contact_15_type', 'contact_15_name']
+pt Counter({'PERMIT – EXPRESS PERMIT PROGRAM': 5456, 'PERMIT - EASY PERMIT PROCESS': 4395, 'PERMIT - RENOVATION/ALTERATION': 3786, 'PERMIT - SIGNS': 1945, 'PERMIT - NEW CONSTRUCTION': 975, 'PERMIT - WRECKING/DEMOLITION': 653, 'PERMIT - ELEVATOR EQUIPMENT': 630, 'PERMIT - SCAFFOLDING': 364, 'PERMIT - REINSTATE REVOKED PMT': 132})
+wt_blank 12880
+issue_year_minmax 2006 2026
+pre2010 2570 2010_2026 15766
+has issue_year? False
+appstart_min 2001-07-30T00:00:00.000
+2010-26 with latlon 15690 Counter({'PERMIT – EXPRESS PERMIT PROGRAM': 4383, 'PERMIT - EASY PERMIT PROCESS': 3775, 'PERMIT - RENOVATION/ALTERATION': 3340, 'PERMIT - SIGNS': 1813, 'PERMIT - NEW CONSTRUCTION': 899, 'PERMIT - ELEVATOR EQUIPMENT': 571, 'PERMIT - WRECKING/DEMOLITION': 484, 'PERMIT - SCAFFOLDING': 304, 'PERMIT - REINSTATE REVOKED PMT': 121})
+issue_date sample ['2014-02-05T00:00:00.000', '2014-02-03T00:00:00.000', '2014-03-11T00:00:00.000']
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+for f in ['tables/w44_precinct_master.csv','tables/w44_schoolboard_4a_precincts.csv','tables/swing_bch_to_surcharge.csv','tables/w44_acs_precincts.csv','tables/w44_signals_precincts.csv','tables/w44_factions.csv','tables/w44_transit_points.csv']:
+    rows=list(csv.DictReader(open(f)))
+    print('===',f,'rows',len(rows))
+    print(' header',list(rows[0].keys())[:40] if rows else [])
+    print(' precinct vals',sorted(set(r.get('ward_precinct') or r.get('precinct') or '' for r in rows))[:30])
+"
+=== tables/w44_precinct_master.csv rows 21
+ header ['ward_precinct', 'ward', 'precinct', 'geom_gen_2023_24', 'geom_gen_2026', 'legacy_flag_2019', 'reg_2024_primary', 'ballots_2024_primary', 'reg_2024_general', 'ballots_2024_general', 'reg_2026', 'ballots_2026', 'ald_2023_ballots', 'runoff_2023_ballots', 'ald_2023_lawson_votes', 'ald_2023_lawson_pct', 'runoff_2023_johnson', 'runoff_2023_vallas', 'runoff_2023_johnson_pct', 'runoff_2023_vallas_pct', 'ge_2024_president_harris', 'ge_2024_president_trump', 'ge_2024_president_harris_pct', 'ge_2024_president_trump_pct', 'ge_2024_usrep_quigley', 'ge_2024_usrep_hanson', 'ge_2024_usrep_quigley_pct', 'ge_2024_usrep_hanson_pct', 'ge_2024_state_rep_contest', 'ge_2024_state_rep_winner', 'ge_2024_state_rep_winner_pct', 'bch_2024_yes', 'bch_2024_no', 'bch_2024_yes_pct', 'bch_2024_no_pct', 'm203_yes', 'm203_no', 'm203_yes_pct', 'm203_no_pct', 'm204_yes']
+ precinct vals ['44001', '44002', '44003', '44004', '44005', '44006', '44007', '44008', '44009', '44010', '44011', '44012', '44013', '44014', '44015', '44016', '44017', '44018', '44019', '44020', '44021']
+=== tables/w44_schoolboard_4a_precincts.csv rows 22
+ header ['# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)']
+ precinct vals ['']
+=== tables/swing_bch_to_surcharge.csv rows 21
+ header ['ward_precinct', 'bch_yes_pct_2024', 'sur_yes_pct_2026', 'amend_yes_pct_2026', 'swing_sur_minus_bch', 'swing_amend_minus_bch', 'ballots_2024', 'ballots_2026', 'flag']
+ precinct vals ['44001', '44002', '44003', '44004', '44005', '44006', '44007', '44008', '44009', '44010', '44011', '44012', '44013', '44014', '44015', '44016', '44017', '44018', '44019', '44020', '44021']
+=== tables/w44_acs_precincts.csv rows 21
+ header ['ward_precinct', 'geom_gen', 'acs_bg_count', 'population_est', 'households_est', 'owner_households_est', 'renter_households_est', 'renter_share_est', 'edu_25plus_est', 'bachelor_plus_est', 'bachelor_plus_share_est', 'median_hh_income_est', 'median_gross_rent_est', 'units_total_est', 'unit_share_1detached_est', 'unit_share_1attached_est', 'unit_share_2units_est', 'unit_share_3to4_est', 'unit_share_5to9_est', 'unit_share_10to19_est', 'unit_share_20to49_est', 'unit_share_50plus_est', 'unit_share_mobile_est', 'unit_share_boat_rv_other_est']
+ precinct vals ['44001', '44002', '44003', '44004', '44005', '44006', '44007', '44008', '44009', '44010', '44011', '44012', '44013', '44014', '44015', '44016', '44017', '44018', '44019', '44020', '44021']
+=== tables/w44_signals_precincts.csv rows 21
+ header ['ward_precinct', 'geom_generation', 'population_est', 's311_count_M1', 's311_count_M2', 's311_count_total', 'crime_count_M1', 'crime_count_M2', 'crime_count_total', 'permit_count_M1', 'permit_count_M2', 'permit_count_total', 'bike_route_m', 's311_rate_per_1000', 'crime_rate_per_1000', 'permit_rate_per_1000']
+ precinct vals ['44001', '44002', '44003', '44004', '44005', '44006', '44007', '44008', '44009', '44010', '44011', '44012', '44013', '44014', '44015', '44016', '44017', '44018', '44019', '44020', '44021']
+=== tables/w44_factions.csv rows 21
+ header ['ward_precinct', 'faction_id', 'faction_label']
+ precinct vals ['44001', '44002', '44003', '44004', '44005', '44006', '44007', '44008', '44009', '44010', '44011', '44012', '44013', '44014', '44015', '44016', '44017', '44018', '44019', '44020', '44021']
+=== tables/w44_transit_points.csv rows 442
+ header ['osm_id', 'type', 'name', 'lines_served', 'lat', 'lon', 'in_ward']
+ precinct vals ['']
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+# master full header + ranges
+r=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+print('master cols',len(r[0]), list(r[0].keys()))
+def rng(col):
+    v=[float(x[col]) for x in r if x[col] not in ('',None)]
+    return (min(v),max(v),sum(1 for x in v if x>50)) if v else None
+for c in ['runoff_2023_johnson_pct','bch_2024_yes_pct','ge_2024_president_harris_pct','sbp_2026_biggs_pct','sbp_2026_dominguez_pct','m203_yes_pct','m204_yes_pct','m205_yes_pct','m206_yes_pct','m207_yes_pct','m208_yes_pct']:
+    if c in r[0]: print(c, rng(c))
+# turnout col existence
+print('turnout-ish cols',[k for k in r[0] if 'turnout' in k])
+print('flag cols',[k for k in r[0] if k.startswith('flag')])
+for k in [k for k in r[0] if k.startswith('flag')]:
+    print(k, collections.Counter(x[k] for x in r))
+print('44008 row reg/ballots', [(x['ward_precinct'],x['reg_2026'],x['ballots_2026']) for x in r if x['ward_precinct']=='44008'])
+"
+echo ===4A-raw===
+head -30 tables/w44_schoolboard_4a_precincts.csv
+echo ===SWING===
+~/miniconda/bin/python -c "
+import csv
+r=list(csv.DictReader(open('tables/swing_bch_to_surcharge.csv')))
+v=[float(x['swing_sur_minus_bch']) for x in r]
+print('swing min max',min(v),max(v))
+print('min precinct',[x['ward_precinct'] for x in r if float(x['swing_sur_minus_bch'])==min(v)])
+print('max precinct',[x['ward_precinct'] for x in r if float(x['swing_sur_minus_bch'])==max(v)])
+print('all>0',all(x>0 for x in v))
+"
+master cols 92 ['ward_precinct', 'ward', 'precinct', 'geom_gen_2023_24', 'geom_gen_2026', 'legacy_flag_2019', 'reg_2024_primary', 'ballots_2024_primary', 'reg_2024_general', 'ballots_2024_general', 'reg_2026', 'ballots_2026', 'ald_2023_ballots', 'runoff_2023_ballots', 'ald_2023_lawson_votes', 'ald_2023_lawson_pct', 'runoff_2023_johnson', 'runoff_2023_vallas', 'runoff_2023_johnson_pct', 'runoff_2023_vallas_pct', 'ge_2024_president_harris', 'ge_2024_president_trump', 'ge_2024_president_harris_pct', 'ge_2024_president_trump_pct', 'ge_2024_usrep_quigley', 'ge_2024_usrep_hanson', 'ge_2024_usrep_quigley_pct', 'ge_2024_usrep_hanson_pct', 'ge_2024_state_rep_contest', 'ge_2024_state_rep_winner', 'ge_2024_state_rep_winner_pct', 'bch_2024_yes', 'bch_2024_no', 'bch_2024_yes_pct', 'bch_2024_no_pct', 'm203_yes', 'm203_no', 'm203_yes_pct', 'm203_no_pct', 'm204_yes', 'm204_no', 'm204_yes_pct', 'm204_no_pct', 'm205_yes', 'm205_no', 'm205_yes_pct', 'm205_no_pct', 'm206_yes', 'm206_no', 'm206_yes_pct', 'm206_no_pct', 'm207_yes', 'm207_no', 'm207_yes_pct', 'm207_no_pct', 'm208_yes', 'm208_no', 'm208_yes_pct', 'm208_no_pct', 'sbp_2026_dominguez', 'sbp_2026_dominguez_pct', 'sbp_2026_biggs', 'sbp_2026_biggs_pct', 'sbp_2026_revuluri', 'sbp_2026_revuluri_pct', 'sbp_2026_henderson', 'sbp_2026_henderson_pct', 'sbp_2026_total_candidate_votes', 'legacy_2019_ald_total_est', 'legacy_2019_ald_tunney_pct_est', 'legacy_2019_ald_baidas_pct_est', 'legacy_2019_ald_shydlowski_pct_est', 'legacy_2019_mayor_total_est', 'legacy_2019_mayor_joyce_pct_est', 'legacy_2019_mayor_vallas_pct_est', 'legacy_2019_mayor_wilson_pct_est', 'legacy_2019_mayor_preckwinkle_pct_est', 'legacy_2019_mayor_daley_pct_est', 'legacy_2019_mayor_mccarthy_pct_est', 'legacy_2019_mayor_chico_pct_est', 'legacy_2019_mayor_mendoza_pct_est', 'legacy_2019_mayor_enyia_pct_est', 'legacy_2019_mayor_ford_pct_est', 'legacy_2019_mayor_sales_griffin_pct_est', 'legacy_2019_mayor_lightfoot_pct_est', 'legacy_2019_mayor_fioretti_pct_est', 'legacy_2019_mayor_kozl_pct_est', 'flag_recut_2025', 'flag_44008_reg_ballots_anomaly', 'flag_2026_ballots_gt_registered', 'flag_2024ge_ballots_gt_registered', 'flag_2024primary_ballots_gt_registered']
+runoff_2023_johnson_pct (33.65, 64.31, 13)
+bch_2024_yes_pct (34.83, 64.69, 13)
+ge_2024_president_harris_pct (82.71, 93.98, 21)
+sbp_2026_biggs_pct (53.18, 66.44, 21)
+sbp_2026_dominguez_pct (19.62, 33.75, 0)
+m203_yes_pct (65.55, 83.5, 21)
+m204_yes_pct (55.02, 76.24, 21)
+m205_yes_pct (52.02, 65.39, 21)
+m206_yes_pct (81.59, 92.65, 21)
+m207_yes_pct (68.53, 84.19, 21)
+m208_yes_pct (73.0, 85.34, 21)
+turnout-ish cols []
+flag cols ['flag_recut_2025', 'flag_44008_reg_ballots_anomaly', 'flag_2026_ballots_gt_registered', 'flag_2024ge_ballots_gt_registered', 'flag_2024primary_ballots_gt_registered']
+flag_recut_2025 Counter({'N': 19, 'Y': 2})
+flag_44008_reg_ballots_anomaly Counter({'N': 20, 'Y': 1})
+flag_2026_ballots_gt_registered Counter({'N': 20, 'Y': 1})
+flag_2024ge_ballots_gt_registered Counter({'N': 17, 'Y': 4})
+flag_2024primary_ballots_gt_registered Counter({'N': 21})
+44008 row reg/ballots [('44008', '736', '1220')]
+===4A-raw===
+# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)
+# Source: tables/schoolboard_2026_precincts.csv (UNOFFICIAL until proclamation)
+# ESTIMATE(vote-share arithmetic on precinct 4A ballots); 3 W44 precincts (3, 9, 12)
+#   are outside 4A (Subdistrict 4B only) and are absent, not imputed.
+ward_precinct,precinct,contest_id,contest_label,total_4a_votes,leader,leader_share_pct,runner_up,runner_up_share_pct,gap_pp,alvarez_votes,sherratt_votes,zaccor_votes,alvarez_share_pct,sherratt_share_pct,zaccor_share_pct
+44001,1,128,"Member, Board of Education, Subdistrict 4A",1027,Ellen Sherratt,45.4722,Karen Zaccor,36.7089,8.7634,183,467,377,17.8189,45.4722,36.7089
+44002,2,128,"Member, Board of Education, Subdistrict 4A",362,Ellen Sherratt,48.6188,Karen Zaccor,39.2265,9.3923,44,176,142,12.1547,48.6188,39.2265
+44004,4,128,"Member, Board of Education, Subdistrict 4A",692,Karen Zaccor,40.7514,Ellen Sherratt,40.3179,0.4335,131,279,282,18.9306,40.3179,40.7514
+44005,5,128,"Member, Board of Education, Subdistrict 4A",946,Karen Zaccor,45.5603,Ellen Sherratt,41.5433,4.0169,122,393,431,12.8964,41.5433,45.5603
+44006,6,128,"Member, Board of Education, Subdistrict 4A",832,Ellen Sherratt,46.9952,Karen Zaccor,36.7788,10.2163,135,391,306,16.226,46.9952,36.7788
+44007,7,128,"Member, Board of Education, Subdistrict 4A",890,Karen Zaccor,44.0449,Ellen Sherratt,38.6517,5.3933,154,344,392,17.3034,38.6517,44.0449
+44008,8,128,"Member, Board of Education, Subdistrict 4A",209,Karen Zaccor,44.9761,Ellen Sherratt,37.799,7.177,36,79,94,17.2249,37.799,44.9761
+44010,10,128,"Member, Board of Education, Subdistrict 4A",707,Ellen Sherratt,45.8274,Karen Zaccor,39.1796,6.6478,106,324,277,14.9929,45.8274,39.1796
+44011,11,128,"Member, Board of Education, Subdistrict 4A",815,Ellen Sherratt,46.8712,Karen Zaccor,37.9141,8.9571,124,382,309,15.2147,46.8712,37.9141
+44013,13,128,"Member, Board of Education, Subdistrict 4A",1064,Karen Zaccor,45.9586,Ellen Sherratt,37.594,8.3647,175,400,489,16.4474,37.594,45.9586
+44014,14,128,"Member, Board of Education, Subdistrict 4A",1035,Karen Zaccor,46.57,Ellen Sherratt,38.6473,7.9227,153,400,482,14.7826,38.6473,46.57
+44015,15,128,"Member, Board of Education, Subdistrict 4A",1089,Ellen Sherratt,47.0156,Karen Zaccor,38.6593,8.3563,156,512,421,14.3251,47.0156,38.6593
+44016,16,128,"Member, Board of Education, Subdistrict 4A",1094,Ellen Sherratt,50.0914,Karen Zaccor,38.0256,12.0658,130,548,416,11.883,50.0914,38.0256
+44017,17,128,"Member, Board of Education, Subdistrict 4A",1238,Ellen Sherratt,47.7383,Karen Zaccor,37.4798,10.2585,183,591,464,14.7819,47.7383,37.4798
+44018,18,128,"Member, Board of Education, Subdistrict 4A",769,Karen Zaccor,44.9935,Ellen Sherratt,39.0117,5.9818,123,300,346,15.9948,39.0117,44.9935
+44019,19,128,"Member, Board of Education, Subdistrict 4A",1089,Karen Zaccor,43.9853,Ellen Sherratt,41.3223,2.663,160,450,479,14.6924,41.3223,43.9853
+44020,20,128,"Member, Board of Education, Subdistrict 4A",699,Karen Zaccor,48.6409,Ellen Sherratt,37.0529,11.588,100,259,340,14.3062,37.0529,48.6409
+44021,21,128,"Member, Board of Education, Subdistrict 4A",1115,Karen Zaccor,43.9462,Ellen Sherratt,39.9103,4.0359,180,445,490,16.1435,39.9103,43.9462
+===SWING===
+swing min max 7.97 39.05
+min precinct ['44008']
+max precinct ['44004']
+all>0 True
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+r=list(csv.DictReader(open('tables/w44_transit_points.csv')))
+print('transit rows',len(r), collections.Counter(x['in_ward'] for x in r), collections.Counter(x['type'] for x in r))
+print('in_ward true rail',sum(1 for x in r if x['in_ward'].lower()=='true' and x['type']=='station'), 'bus',sum(1 for x in r if x['in_ward'].lower()=='true' and x['type']!='station'))
+for f in ['map-fabric/pin10-collision-register.csv','map-fabric/unit-count-census.csv','map-fabric/unknown-by-band-source.csv','map-fabric/violations-join-detail-2020p.csv','map-fabric/violations-unmatched-2020p.csv']:
+    try:
+        rows=list(csv.DictReader(open(f)))
+        print(f,len(rows), list(rows[0].keys())[:8] if rows else [])
+    except Exception as e: print(f,'ERR',e)
+"
+echo ===n4-parcels===
+~/miniconda/bin/python -c "
+import json
+d=json.load(open('attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson'))
+print(type(d), list(d.keys()) if isinstance(d,dict) else len(d))
+feats=d.get('features') if isinstance(d,dict) else d
+print('n features',len(feats))
+print('props0',list(feats[0]['properties'].keys()))
+import collections; print('geom types',collections.Counter(f['geometry']['type'] for f in feats))
+"
+echo ===streets-parks-m4===
+~/miniconda/bin/python -c "
+import json
+for f in ['map-fabric/streets-v1/streets.geojson','raw/stage-8/P6-parks-2016-ward.geojson','verified/stage-1/M4-ward44-boundary.geojson']:
+    d=json.load(open(f)); feats=d.get('features',[])
+    print(f,'features',len(feats),'types',__import__('collections').Counter(x['geometry']['type'] for x in feats))
+"
+echo ===M1-M2 zips===
+~/miniconda/bin/python -c "
+import zipfile
+for f in ['verified/stage-1/M1-precincts-2023-2024.zip','verified/stage-1/M2-precincts-2025.zip']:
+    z=zipfile.ZipFile(f); print(f, z.namelist())
+"
+transit rows 442 Counter({'False': 324, 'True': 118}) Counter({'bus': 433, 'rail': 9})
+in_ward true rail 0 bus 118
+map-fabric/pin10-collision-register.csv 49 ['pin10', 'n_polygons', 'excess_polygons', 'poly_ids', 'precincts', 'unit_counts', 'bands', 'class_codes']
+map-fabric/unit-count-census.csv 3 ['unit_count_status', 'n_rows']
+map-fabric/unknown-by-band-source.csv 7 ['unit_band', 'band_source', 'n_rows']
+map-fabric/violations-join-detail-2020p.csv 539 ['id', 'docket_number', 'address', 'violation_date', 'case_disposition', 'imposed_fine', 'admin_costs', 'fine_total']
+map-fabric/violations-unmatched-2020p.csv 101 ['id', 'docket_number', 'address', 'violation_date', 'case_disposition', 'join_method', 'address_candidates']
+===n4-parcels===
+<class 'dict'> ['type', 'name', 'features']
+n features 5230
+props0 ['poly_id', 'pin10', 'pinu', 'parceltype', 'pin14', 'pid', 'ward_precinct', 'n_parts', 'area_m2']
+geom types Counter({'MultiPolygon': 5230})
+===streets-parks-m4===
+map-fabric/streets-v1/streets.geojson features 767 types Counter({'MultiLineString': 767})
+raw/stage-8/P6-parks-2016-ward.geojson features 9 types Counter({'Polygon': 8, 'MultiPolygon': 1})
+verified/stage-1/M4-ward44-boundary.geojson features 1 types Counter({'MultiPolygon': 1})
+===M1-M2 zips===
+verified/stage-1/M1-precincts-2023-2024.zip ['geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.dbf', 'geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.cpg', 'geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.shp', 'geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.shx', 'geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.prj']
+verified/stage-1/M2-precincts-2025.zip ['geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.dbf', 'geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.cpg', 'geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.shp', 'geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.shx', 'geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.prj']
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+r=list(csv.DictReader(open('tables/w44_transit_points.csv')))
+print(collections.Counter((x['in_ward'],x['type']) for x in r))
+# type distinct values case?
+for x in r:
+    if x['type'].lower()=='station': print(x)
+    if x['type'] not in ('bus','rail'): print('OTHER',x)
+t=[x for x in r if x['in_ward']=='True']
+print('in_ward True type counter',collections.Counter(x['type'] for x in t))
+print('rail all',[x for x in r if x['type']=='rail'])
+"
+echo ===4A counts===
+~/miniconda/bin/python -c "
+import csv, collections
+r=[x for x in csv.DictReader(open('tables/w44_schoolboard_4a_precincts.csv')) if x['ward_precinct']]
+print(len(r)); print(collections.Counter(x['leader'] for x in r)); print('44004 gap',[x['gap_pp'] for x in r if x['ward_precinct']=='44004'])
+print('precincts',sorted(x['ward_precinct'] for x in r))
+"
+echo ===ACS-e13e14===
+~/miniconda/bin/python -c "
+import csv
+for f in ['attribution/captures/e13-reschar-ward-universe.csv','attribution/captures/e14-commval-ward-universe.csv']:
+    rows=list(csv.DictReader(open(f)))
+    print(f,len(rows),[c for c in rows[0] if 'yrblt' in c or 'year' in c.lower() or 'yearbuilt' in c][:10], list(rows[0].keys())[:8])
+"
+Counter({('False', 'bus'): 319, ('True', 'bus'): 114, ('False', 'rail'): 5, ('True', 'rail'): 4})
+in_ward True type counter Counter({'bus': 114, 'rail': 4})
+rail all [{'osm_id': '252683058', 'type': 'rail', 'name': 'Addison', 'lines_served': '', 'lat': '41.9475136', 'lon': '-87.6536254', 'in_ward': 'True'}, {'osm_id': '252683064', 'type': 'rail', 'name': 'Belmont', 'lines_served': '', 'lat': '41.9397786', 'lon': '-87.653334', 'in_ward': 'True'}, {'osm_id': '7758320419', 'type': 'rail', 'name': 'Diversey', 'lines_served': '', 'lat': '41.9325905', 'lon': '-87.6531259', 'in_ward': 'False'}, {'osm_id': '389151453', 'type': 'rail', 'name': 'Fullerton', 'lines_served': '', 'lat': '41.9251961', 'lon': '-87.6528026', 'in_ward': 'False'}, {'osm_id': '734512775', 'type': 'rail', 'name': 'Lawrence', 'lines_served': '', 'lat': '41.9693473', 'lon': '-87.6584674', 'in_ward': 'False'}, {'osm_id': '252643632', 'type': 'rail', 'name': 'Sheridan', 'lines_served': '', 'lat': '41.9538893', 'lon': '-87.6552485', 'in_ward': 'False'}, {'osm_id': '7758320417', 'type': 'rail', 'name': 'Southport', 'lines_served': '', 'lat': '41.9438271', 'lon': '-87.6636284', 'in_ward': 'True'}, {'osm_id': '7758320418', 'type': 'rail', 'name': 'Wellington', 'lines_served': '', 'lat': '41.9364321', 'lon': '-87.6532711', 'in_ward': 'True'}, {'osm_id': '734512771', 'type': 'rail', 'name': 'Wilson', 'lines_served': '', 'lat': '41.9647782', 'lon': '-87.6579209', 'in_ward': 'False'}]
+===4A counts===
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    r=[x for x in csv.DictReader(open('tables/w44_schoolboard_4a_precincts.csv')) if x['ward_precinct']]
+                                                                                     ~^^^^^^^^^^^^^^^^^
+KeyError: 'ward_precinct'
+===ACS-e13e14===
+attribution/captures/e13-reschar-ward-universe.csv 83588 ['year', 'char_yrblt'] ['pin', 'year', 'card', 'class', 'township_code', 'tieback_key_pin', 'tieback_proration_rate', 'card_proration_rate']
+attribution/captures/e14-commval-ward-universe.csv 1553 ['year', 'yearbuilt'] ['keypin', 'pins', 'year', 'township', 'sheet', 'class_es', 'studiounits', '_1brunits']
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+rows=[]
+with open('tables/w44_schoolboard_4a_precincts.csv') as f:
+    for line in f:
+        if line.startswith('#'): continue
+        rows.append(line)
+r=list(csv.DictReader(rows))
+print(len(r)); print(collections.Counter(x['leader'] for x in r)); print('44004 gap',[x['gap_pp'] for x in r if x['ward_precinct']=='44004'])
+print('precincts',sorted(x['ward_precinct'] for x in r))
+"
+echo ===e5-len-checks===
+~/miniconda/bin/python -c "
+import csv
+r=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv')))
+# EXPRESS claim: D2 says EXPRESS/EASY 9851 = sum of two permit_type values; check exact strings
+from collections import Counter
+c=Counter(x['permit_type'] for x in r)
+for k,v in c.items(): print(repr(k),v)
+print('express_easy sum',c['PERMIT – EXPRESS PERMIT PROGRAM']+c['PERMIT - EASY PERMIT PROCESS'])
+# parcel count parceltype?
+"
+echo ===n4-vs-parcelmaster-join===
+~/miniconda/bin/python -c "
+import json, csv
+g=json.load(open('attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson'))
+pm=list(csv.DictReader(open('map-fabric/parcel-master.csv')))
+print('n4',len(g['features']),'pm',len(pm))
+print('pm poly_id unique',len(set(x['poly_id'] for x in pm)),'n4 poly_id unique',len(set(x['properties']['poly_id'] for x in g['features'])))
+print('ward_precinct n4',sorted(set(x['properties']['ward_precinct'] for x in g['features'])))
+print('parcel precip counts sample', {k: sum(1 for x in g['features'] if x['properties']['ward_precinct']==k) for k in ['44001','44002']})
+"
+18
+Counter({'Karen Zaccor': 10, 'Ellen Sherratt': 8})
+44004 gap ['0.4335']
+precincts ['44001', '44002', '44004', '44005', '44006', '44007', '44008', '44010', '44011', '44013', '44014', '44015', '44016', '44017', '44018', '44019', '44020', '44021']
+===e5-len-checks===
+'PERMIT - ELEVATOR EQUIPMENT' 630
+'PERMIT - SIGNS' 1945
+'PERMIT - RENOVATION/ALTERATION' 3786
+'PERMIT - EASY PERMIT PROCESS' 4395
+'PERMIT - WRECKING/DEMOLITION' 653
+'PERMIT - NEW CONSTRUCTION' 975
+'PERMIT - SCAFFOLDING' 364
+'PERMIT – EXPRESS PERMIT PROGRAM' 5456
+'PERMIT - REINSTATE REVOKED PMT' 132
+express_easy sum 9851
+===n4-vs-parcelmaster-join===
+n4 5230 pm 5230
+pm poly_id unique 5230 n4 poly_id unique 5230
+ward_precinct n4 [44001, 44002, 44003, 44004, 44005, 44006, 44007, 44008, 44009, 44010, 44011, 44012, 44013, 44014, 44015, 44016, 44017, 44018, 44019, 44020, 44021]
+parcel precip counts sample {'44001': 0, '44002': 0}
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import json, collections
+g=json.load(open('attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson'))
+print(collections.Counter(x['properties']['ward_precinct'] for x in g['features']))
+print('types',collections.Counter(type(x['properties']['ward_precinct']).__name__ for x in g['features']))
+print('sample',g['features'][0]['properties'])
+print('coords sample',g['features'][0]['geometry']['coordinates'][0][0][:2])
+print('coord decimals',[len(str(c).split('.')[-1]) if '.' in str(c) else 0 for c in g['features'][0]['geometry']['coordinates'][0][0][:2]])
+"
+echo ===PMTILES-TOOLCHAIN===
+which pmtiles 2>&1; ~/miniconda/bin/python -c "import importlib.util as u; print('pmtiles',u.find_spec('pmtiles')); print('geopandas',u.find_spec('geopandas')); print('pandas',u.find_spec('pandas')); print('PIL',u.find_spec('PIL'))"; node --version 2>&1; npm --version 2>&1
+Counter({44016: 540, 44019: 523, 44009: 515, 44002: 417, 44011: 411, 44010: 384, 44014: 345, 44013: 337, 44021: 306, 44018: 277, 44020: 254, 44005: 175, 44006: 153, 44017: 135, 44008: 87, 44015: 79, 44012: 75, 44007: 71, 44004: 61, 44001: 45, 44003: 40})
+types Counter({'int': 5230})
+sample {'poly_id': 'N4P0000', 'pin10': '1421313052', 'pinu': '0', 'parceltype': '1', 'pin14': '14213130520000', 'pid': 0, 'ward_precinct': 44021, 'n_parts': 1, 'area_m2': 687.189617}
+coords sample [[-87.64888331120139, 41.9400780248374], [-87.6491487210979, 41.940074502489246]]
+coord decimals [14, 16]
+===PMTILES-TOOLCHAIN===
+pmtiles None
+geopandas ModuleSpec(name='geopandas', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7b09272519a0>, origin='/home/greenknight/miniconda/lib/python3.13/site-packages/geopandas/__init__.py', submodule_search_locations=['/home/greenknight/miniconda/lib/python3.13/site-packages/geopandas'])
+pandas ModuleSpec(name='pandas', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7b09272519a0>, origin='/home/greenknight/miniconda/lib/python3.13/site-packages/pandas/__init__.py', submodule_search_locations=['/home/greenknight/miniconda/lib/python3.13/site-packages/pandas'])
+PIL ModuleSpec(name='PIL', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7b09272865f0>, origin='/home/greenknight/miniconda/lib/python3.13/site-packages/PIL/__init__.py', submodule_search_locations=['/home/greenknight/miniconda/lib/python3.13/site-packages/PIL'])
+v24.18.0
+11.16.0
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+# ACS ranges for P3 examples; check renter_share / median bounds
+r=list(csv.DictReader(open('tables/w44_acs_precincts.csv')))
+for c in ['renter_share_est','median_hh_income_est']:
+    v=[float(x[c]) for x in r if x[c]]; print(c,min(v),max(v))
+# signals/factions sanity — signals is pinned but unused in docs? check doc mention
+" 
+grep -n "signals\\|factions\\|w44_signals\\|w44_factions" deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md charges/CHARGE-PRODUCTION-MAP-RUN-v1.md 2>&1
+echo ===CMDFILE===
+grep -n "e5.*permit_count\\|permit_count" tables/w44_signals_precincts.csv | head -2; ~/miniconda/bin/python -c "
+import csv
+r=list(csv.DictReader(open('tables/w44_signals_precincts.csv')))
+print(sum(int(x['permit_count_total']) for x in r))
+"
+renter_share_est 0.375527 0.881203
+median_hh_income_est 74003.0 250001.0
+deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md:76:Political fills stay intact; physical/institutional signals render as **point/outline glyphs with `0.8 px #ffffff` halos**, never competing polygon fills:
+deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md:298:| `site/data/precincts.geojson` | `M1`/`M2` + `w44_precinct_master.csv` + `w44_schoolboard_4a_precincts.csv` + `swing_bch_to_surcharge.csv` + `w44_acs_precincts.csv` + `w44_factions.csv` + `e5` yearly rollup | `21` features; `ward_precinct` key (`44001`–`44021`); 6dp coordinates; sorted JSON keys; null (never `0`) on `44003/44009/44012` 4A fields | `<= 250 KB` |
+charges/CHARGE-PRODUCTION-MAP-RUN-v1.md:40:2b0ac459cdbcfd5bf659283f8fd29e134ee3b620  tables/w44_signals_precincts.csv
+charges/CHARGE-PRODUCTION-MAP-RUN-v1.md:41:84a8264fa7044fb1de1ce83118052e43d39c626e  tables/w44_factions.csv
+===CMDFILE===
+1:ward_precinct,geom_generation,population_est,s311_count_M1,s311_count_M2,s311_count_total,crime_count_M1,crime_count_M2,crime_count_total,permit_count_M1,permit_count_M2,permit_count_total,bike_route_m,s311_rate_per_1000,crime_rate_per_1000,permit_rate_per_1000
+1303
+[0m
+[0m$ [0mls deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md deliverables/ecosystem-research/house-style-proposal.md 2>&1; du -sh attribution/captures/ 2>&1; du -sh attribution/captures/e5-permits-ward44.csv attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson map-fabric/parcel-master.csv 2>&1; ls deliverables/ecosystem-research/panel-neon-review/*.md 2>&1
+echo ===exhibit checks===
+ls maps/f5c_swing_surcharge_minus_bch.png map-fabric/exports/plates/plate-combined.png maps/render_map.py 2>&1
+~/miniconda/bin/python -c "
+from PIL import Image
+import collections
+for f in ['map-fabric/exports/plates/plate-combined.png','maps/f5c_swing_surcharge_minus_bch.png']:
+    try:
+        im=Image.open(f); print(f, im.size, im.mode)
+    except Exception as e: print(f,'ERR',e)
+"
+deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+deliverables/ecosystem-research/house-style-proposal.md
+444M	attribution/captures/
+8.7M	attribution/captures/e5-permits-ward44.csv
+2.8M	attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson
+1.4M	map-fabric/parcel-master.csv
+deliverables/ecosystem-research/panel-neon-review/SEAT-TA-PROMPT.md
+deliverables/ecosystem-research/panel-neon-review/SEAT-TE-PROMPT.md
+deliverables/ecosystem-research/panel-neon-review/SEAT-TJ-PROMPT.md
+deliverables/ecosystem-research/panel-neon-review/TA-verdict-spark.md
+===exhibit checks===
+map-fabric/exports/plates/plate-combined.png
+maps/f5c_swing_surcharge_minus_bch.png
+maps/render_map.py
+map-fabric/exports/plates/plate-combined.png (3600, 2400) RGBA
+maps/f5c_swing_surcharge_minus_bch.png (1333, 1076) RGBA
+[0m
+[0m$ [0mgrep -n "c62828\\|d62728" maps/render_map.py 2>&1 | head -20
+echo ===token-claim quick check===
+~/miniconda/bin/python -c "
+def lum(h):
+    h=h.lstrip('#'); r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+    f=lambda c: c/12.92 if c<=0.03928 else ((c+0.055)/1.055)**2.4
+    return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b)
+def cr(a,b):
+    la,lb=lum(a),lum(b); l1,l2=max(la,lb),min(la,lb); return (l1+0.05)/(l2+0.05)
+print('ink/canvas',round(cr('#161614','#faf8f4'),2),'ink/panel',round(cr('#161614','#f2efe9'),2),'ink/paper',round(cr('#161614','#ffffff'),2),'activeText/activeFill',round(cr('#faf8f4','#161614'),2),'unofficialInk/Fill',round(cr('#9a5b13','#fef3c7'),2))
+print('ratio precinct/parcel',2.2/0.35)
+chrome={'#161614','#faf8f4','#2563eb','#ffffff','#e8e5de'}
+status={'#fef3c7','#9a5b13','#d97706','#8a857c','#e6e3dc','#ebe8e1'}
+data={'#8c3f22','#bd6d40','#d9a77e','#ecd1b8','#f4f1ea','#bfd4d6','#7faab0','#417c86','#1d525c','#cde0de','#8ebbb8','#4b8e8b','#1f5c5a','#edd5bf','#d9a477','#bd6f3b','#8c441c','#d5e1cf','#9ebb94','#658e5b','#395e32','#dfd0df','#b795b7','#895f8a','#5c375e','#cfe0db','#8db6ae','#4c867e','#1f534e','#f6efe4','#e7c697','#d2904c','#a85420','#6e2d10','#7a2039','#c4841d','#475569','#94a3b8','#8fa89b','#d4b483','#a89bb3','#c48a78','#c99c63','#c5ccd0','#ddd9cf','#b91c1c'}
+print('chrome∪status ∩ data =', sorted((chrome|status)&data))
+print('in data but in chrome:', sorted(chrome&data), 'status&data:', sorted(status&data))
+"
+echo ===e5 PII + deploy-relevant===
+~/miniconda/bin/python -c "
+import csv
+r=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv')))
+print('contact name cols',[c for c in r[0] if 'contact' in c][:4],'...')
+print('nonempty contact_1_name',sum(1 for x in r if (x.get('contact_1_name') or '').strip()))
+print('permit_ field sample',set(x['permit_'] for x in r[:200]))
+"
+echo ===f5c-precinct-logic===
+ls deliverables/ecosystem-research/panel-neon-review/logs/; cat deliverables/ecosystem-research/panel-neon-review/logs/TE-run.log 2>&1 | head -20
+99:    ax.scatter(rail.lon, rail.lat, s=52, marker='s', c='#d62728',
+114:               markerfacecolor='#d62728', markeredgecolor='white', label='rail'),
+===token-claim quick check===
+ink/canvas 17.08 ink/panel 15.79 ink/paper 18.12 activeText/activeFill 17.08 unofficialInk/Fill 4.86
+ratio precinct/parcel 6.2857142857142865
+chrome∪status ∩ data = []
+in data but in chrome: [] status&data: []
+===e5 PII + deploy-relevant===
+contact name cols ['contact_1_type', 'contact_1_name', 'contact_2_type', 'contact_2_name'] ...
+nonempty contact_1_name 18260
+permit_ field sample {'B100146115', '100516479', '100522107', 'B100174586', '100523592', 'B100351176', '100521922', '100528142', '100526711', '100514618', '100540542', 'B100355455', '100540955', 'B100225153', '100521139', '100522939', '100601215', '100534946', '100514837', 'B100111748', '100519541', '100521740', '100517596', '100533940', '100519398', '100518052', '100514336', '100523599', '100524113', '100523593', '100526717', '100528131', '100534342', '100519623', '100523302', '100528006', '100526765', '100516594', '100527922', '100518484', '100532670', 'B100239459', '100528134', '100535335', '100513914', '100524080', '100534114', '100515229', '100515008', '100529959', '100521787', 'B100080498', '100539374', '100516846', '100527924', '100532611', '100524559', '100517991', '100523596', '100526699', '100536794', '100530566', '100524176', '100514794', '100523595', '100526991', '100527510', '100538499', '100526240', '100526488', '100526708', '100526623', '100524801', '100521017', '100521866', '100540573', '100535322', '100517273', '100514999', '100520743', '100520130', '100524173', '100524565', '100514656', '100525347', 'B100094851', '100526241', '100522906', '100513820', '100518850', '100532671', '100523597', '100526696', '100527144', '100528654', '100533517', '100517634', '100523591', '100518910', '100526543', '100514232', '100513972', '100520406', 'B100185119', '100521573', '100526992', '100526618', '100519627', '100526704', '100518689', '100531467', 'B100149472', '100533287', '100532400', '100538178', '100528975', '100532222', '100535310', '100521288', '100541872', '100523884', '100516507', '100517733', '100517790', '100519796', '100750617', '100538697', '100528483', '100517220', '100518918', 'B100093344', '100517715', '100518852', '100537887', '100523601', '100523598', '100518911', '100515228', '100521251', '100526986', '100520898', 'B100093425', '100514831', '100520064', '100535645', '100515496', '100519442', '100519647', '100517999', '100522483', '100518068', '100527926', '100523748', '100531878', '100515513', '100521914', '100523988', '100520934', '100526405', '100515611', '100513799', '100525625', '100520730', '100513834', '100542864', '100526691', '100523174', '100516424', '100526983', '100522321', '100519625', '100529371', '100528492', '100538449', '100516284', '100534672', '100528416', '100521665', '100528620', '100519889', '100526989', '100518860', '100521712', '100525393', '100541105', '100538091', '100530432', '100520947', 'B100061767', '100528795', '100526714', '100518748', '100518846', 'B100233436', '100525803', '100521051', '100514881', '100540763', 'B100163282', '100526622'}
+===f5c-precinct-logic===
+TA-run.log
+TE-run.log
+TJ-run.log
+[0m
+> build · meta/muse-ember
+[0m
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review/SEAT-TE-PROMPT.md
+Reading your panel prompt — executing the full read-only review.
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review
+[0m→ [0mRead deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+[0m→ [0mRead deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+[0m→ [0mRead charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review/TA-verdict-spark.md
+[0m
+[0m# [0mTodos
+[•] Verify 22 frozen input pins via git hash-object (run, quote raw)
+[ ] Recount from disk all contract counts (parcels, permits, precincts, 4A, transit, etc.)
+[ ] Hunt overturning ground truth + executability gaps (missing files, schema, tools)
+[ ] Pairwise vs TA-verdict-spark.md (CONCUR/DISSENT/EXTEND per finding)
+[ ] Write TE-verdict-ember.md with verdicts, pin table, findings, honesty check
+[0m
+[0m$ [0mls deliverables/ecosystem-research/panel-neon-review/logs/ 2>&1; echo ---; ls deliverables/ecosystem-research/ deliverables/production-run/ site/ tokens/ scripts/ 2>&1 | head -80; echo ---; ls tables/ map-fabric/ verified/stage-1/ raw/stage-8/ maps/ attribution/captures/ 2>&1 | head -100
+TA-run.log
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv
+# precise: e5 year counts around 2010; latlon blank rate; which years
+import collections
+r=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv')))
+print('years',sorted(collections.Counter((x['issue_date'] or '')[:4] for x in r).items()))
+print('blank lat in 2010-26',sum(1 for x in r if '2010'<=(x['issue_date'] or '')[:4]<='2026' and not (x['latitude'] or '').strip()))
+print('blank lon in 2010-26',sum(1 for x in r if '2010'<=(x['issue_date'] or '')[:4]<='2026' and not (x['longitude'] or '').strip()))
+print('2010-26 categories WITH coords:', collections.Counter(x['permit_type'] for x in r if '2010'<=(x['issue_date'] or '')[:4]<='2026' and (x['latitude'] or '').strip() and (x['longitude'] or '').strip()))
+"
+echo ===4A gap all check===
+~/miniconda/bin/python -c "
+import csv
+lines=[l for l in open('tables/w44_schoolboard_4a_precincts.csv') if not l.startswith('#')]
+r=list(csv.DictReader(lines))
+for x in r: print(x['ward_precinct'], x['leader'], x['gap_pp'], x['total_4a_votes'])
+"
+echo ===m203-208 exact===
+~/miniconda/bin/python -c "
+import csv
+r=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+for c in ['m203_yes_pct','m204_yes_pct','m205_yes_pct','m206_yes_pct','m207_yes_pct','m208_yes_pct']:
+    v=[float(x[c]) for x in r]; print(c, min(v), max(v))
+"
+years [('2006', 307), ('2007', 348), ('2008', 917), ('2009', 998), ('2010', 1010), ('2011', 912), ('2012', 1086), ('2013', 1052), ('2014', 1101), ('2015', 1050), ('2016', 1173), ('2017', 1117), ('2018', 1137), ('2019', 1040), ('2020', 847), ('2021', 818), ('2022', 801), ('2023', 700), ('2024', 656), ('2025', 647), ('2026', 619)]
+blank lat in 2010-26 76
+blank lon in 2010-26 76
+2010-26 categories WITH coords: Counter({'PERMIT – EXPRESS PERMIT PROGRAM': 4383, 'PERMIT - EASY PERMIT PROCESS': 3775, 'PERMIT - RENOVATION/ALTERATION': 3340, 'PERMIT - SIGNS': 1813, 'PERMIT - NEW CONSTRUCTION': 899, 'PERMIT - ELEVATOR EQUIPMENT': 571, 'PERMIT - WRECKING/DEMOLITION': 484, 'PERMIT - SCAFFOLDING': 304, 'PERMIT - REINSTATE REVOKED PMT': 121})
+===4A gap all check===
+44001 Ellen Sherratt 8.7634 1027
+44002 Ellen Sherratt 9.3923 362
+44004 Karen Zaccor 0.4335 692
+44005 Karen Zaccor 4.0169 946
+44006 Ellen Sherratt 10.2163 832
+44007 Karen Zaccor 5.3933 890
+44008 Karen Zaccor 7.177 209
+44010 Ellen Sherratt 6.6478 707
+44011 Ellen Sherratt 8.9571 815
+44013 Karen Zaccor 8.3647 1064
+44014 Karen Zaccor 7.9227 1035
+44015 Ellen Sherratt 8.3563 1089
+44016 Ellen Sherratt 12.0658 1094
+44017 Ellen Sherratt 10.2585 1238
+44018 Karen Zaccor 5.9818 769
+44019 Karen Zaccor 2.663 1089
+44020 Karen Zaccor 11.588 699
+44021 Karen Zaccor 4.0359 1115
+===m203-208 exact===
+m203_yes_pct 65.55 83.5
+m204_yes_pct 55.02 76.24
+m205_yes_pct 52.02 65.39
+m206_yes_pct 81.59 92.65
+m207_yes_pct 68.53 84.19
+m208_yes_pct 73.0 85.34
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv
+# ETL cardinality depth: permits geojson row estimate vs size ceilings; parcel polygons coord volume
+# Check E5 contact leakage: which columns must be dropped per ARCH (contact_*_name) — also 'permit_' field contains IDs?
+r=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv')))
+print([c for c in r[0]])
+# streets geojson props
+import json
+s=json.load(open('map-fabric/streets-v1/streets.geojson'))
+print('streets props', list(s['features'][0]['properties'].keys())[:15], s['features'][0]['properties'])
+p=json.load(open('raw/stage-8/P6-parks-2016-ward.geojson'))
+print('parks props', list(p['features'][0]['properties'].keys())[:15])
+m=json.load(open('verified/stage-1/M4-ward44-boundary.geojson'))
+print('m4 props', list(m['features'][0]['properties'].keys())[:15] if m['features'][0].get('properties') else 'none')
+# check charge claim: E5 yearly rollup into precincts? signals permit_count_total=1303 vs e5 ward total?
+"
+echo ===plate-geometry-charge===
+grep -n "3600" charges/CHARGE-PRODUCTION-MAP-RUN-v1.md deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+echo ===size math===
+~/miniconda/bin/python -c "
+# rough: 15690 permits * ~80 bytes/geojson point feat? ARCH ceiling 2.5MB
+print(15690*120/1e6,'MB at 120B/feat')
+print(5230*600/1e6,'MB parcels at 600B avg ring?')
+"
+['id', 'permit_', 'permit_status', 'permit_type', 'application_start_date', 'issue_date', 'street_number', 'street_direction', 'street_name', 'work_type', 'work_description', 'reported_cost', 'pin_list', 'ward', 'latitude', 'longitude', 'contact_1_type', 'contact_1_name', 'contact_2_type', 'contact_2_name', 'contact_3_type', 'contact_3_name', 'contact_4_type', 'contact_4_name', 'contact_5_type', 'contact_5_name', 'contact_6_type', 'contact_6_name', 'contact_7_type', 'contact_7_name', 'contact_8_type', 'contact_8_name', 'contact_9_type', 'contact_9_name', 'contact_10_type', 'contact_10_name', 'contact_11_type', 'contact_11_name', 'contact_12_type', 'contact_12_name', 'contact_13_type', 'contact_13_name', 'contact_14_type', 'contact_14_name', 'contact_15_type', 'contact_15_name']
+streets props ['ewns_dir', 'l_parity', 'oneway_dir', 'logiclf', 'street_nam', 'street_typ', 'r_t_add', 'l_censusbl', 'r_parity', 'r_zip', 'edit_type', 'tiered', 'tnode_id', 'edit_date', 'create_tim'] {'ewns_dir': 'N', 'l_parity': 'O', 'oneway_dir': None, 'logiclf': '821', 'street_nam': 'BELMONT', 'street_typ': 'AVE', 'r_t_add': '832', 'l_censusbl': '170310630001000', 'r_parity': 'E', 'r_zip': '60657', 'edit_type': None, 'tiered': 'N', 'tnode_id': '25922', 'edit_date': '0', 'create_tim': '1999-01-01T00:00:00.000Z', 'suf_dir': None, 'logicrf': '820', 't_cross': '3200|N|CLARK|ST|', 'update_tim': '1999-01-01T00:00:00.000Z', 'ewns': '3200', 'objectid': '108', 'l_fips': '14000', 'pre_dir': 'W', 'logicrt': '836', 'status_dat': '1999-01-01T00:00:00.000Z', 'f_zlev': '0', 'l_f_add': '821', 'r_f_add': '820', 'streetname': '2052', 'flag_strin': None, 'dir_travel': 'B', 'ewns_coord': '3200', 'status': 'N', 'l_zip': '60657', 't_cross_st': '432', 'f_cross': '819|W|||', 'l_t_add': '829', 't_zlev': '0', 'class': '2', 'length': '165.17126379', 'f_cross_st': '0', 'fnode_id': '25736', 'create_use': 'EXISTING', 'logiclt': '835', 'r_fips': '14000', 'r_censusbl': '170310621001015', 'update_use': 'EXISTING', 'shape_len': '165.171294635', 'trans_id': '104730'}
+parks props ['OBJECTID', 'label', 'location', 'zip', 'ward', 'park_class', 'acres', 'beach', 'boat_lau_1', 'boat_launc', 'boat_slips', 'community', 'conservato', 'cultural_c', 'dog_friend']
+m4 props ['ward_id', 'st_area_sh', 'st_length_', 'edit_date', 'objectid', 'globalid', 'ward']
+===plate-geometry-charge===
+charges/CHARGE-PRODUCTION-MAP-RUN-v1.md:19:2. **27 High-Resolution Static Print Plates (Phase 1A)**: Render 6 core ward political plates (covering all 4 statistical topologies) + all 21 individual precinct ledger plates (`44001`–`44021`) at `3600×2400 px` (`12×8 in @ 300 DPI`) reading the shared token contract.
+charges/CHARGE-PRODUCTION-MAP-RUN-v1.md:75:#### Seat 1A — Static Print Plates Renderer (27 Plates @ 3600×2400 px, 300 DPI)
+charges/CHARGE-PRODUCTION-MAP-RUN-v1.md:128:   - *Falsifier*: Run PIL/Python inspection over `deliverables/production-run/plates/`: count != `27` (`6` ward + `21` precinct), ANY file dimensions != `(3600, 2400)`, ANY blank/single-color image, OR ANY 2026 ward plate lacking its `UNOFFICIAL` badge = `FAIL`.
+deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md:33:        PRN["render_plates_d2.py -> 27 Print Plates (3600x2400 @ 300 DPI)"]
+deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md:116:5. **Print-Plate Parity (`3600×2400 px`, `12×8 in @ 300 DPI`)**: Both `render_plates_d2.py` and the MapLibre web app read the identical `tokens/public-ledger.tokens.json` contract.
+===size math===
+1.8828 MB at 120B/feat
+3.138 MB parcels at 600B avg ring?
+[0m
+[0m# [0mTodos
+[✓] Verify 22 frozen input pins via git hash-object (run, quote raw)
+[✓] Recount from disk all contract counts (parcels, permits, precincts, 4A, transit, etc.)
+[•] Hunt overturning ground truth + executability gaps (missing files, schema, tools)
+[ ] Pairwise vs TA-verdict-spark.md (CONCUR/DISSENT/EXTEND per finding)
+[ ] Write TE-verdict-ember.md with verdicts, pin table, honesty check
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+# deeper executability hunts
+# 1. e5 contact leakage vs ARCH compact props: addr field — no 'addr' col; which field?
+r=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv')))
+print('e5 addr-like',[c for c in r[0] if 'addr' in c or 'street' in c or 'work' in c])
+# 2. reported_cost parse
+print('cost blank',sum(1 for x in r if not (x['reported_cost'] or '').strip()))
+# 3. id uniqueness
+print('id unique',len(set(x['id'] for x in r)), 'rows',len(r))
+# 4. ward values
+print('ward',collections.Counter(x['ward'] for x in r))
+# 5. parcel-master ward_precinct absent col? exists? n4 int vs pm string — join note
+pm=list(csv.DictReader(open('map-fabric/parcel-master.csv')))
+print('pm ward_precinct type sample',[x['ward_precinct'] for x in pm[:3]])
+"
+echo ===turnout-derivation-check===
+~/miniconda/bin/python -c "
+import csv
+r=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+for x in r:
+    if x['ward_precinct'] in ('44008','44004'):
+        print(x['ward_precinct'],x['reg_2026'],x['ballots_2026'],x['flag_2026_ballots_gt_registered'],x['flag_2024ge_ballots_gt_registered'],x['flag_recut_2025'])
+"
+echo ===legacy2019-check===
+~/miniconda/bin/python -c "
+import csv
+r=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+print([k for k in r[0] if k.startswith('legacy')])
+" | head -5
+e5 addr-like ['street_number', 'street_direction', 'street_name', 'work_type', 'work_description']
+cost blank 752
+id unique 18336 rows 18336
+ward Counter({'44': 18336})
+pm ward_precinct type sample ['44021', '44021', '44021']
+===turnout-derivation-check===
+44004 1613 1264 N N Y
+44008 736 1220 Y N Y
+===legacy2019-check===
+['legacy_flag_2019', 'legacy_2019_ald_total_est', 'legacy_2019_ald_tunney_pct_est', 'legacy_2019_ald_baidas_pct_est', 'legacy_2019_ald_shydlowski_pct_est', 'legacy_2019_mayor_total_est', 'legacy_2019_mayor_joyce_pct_est', 'legacy_2019_mayor_vallas_pct_est', 'legacy_2019_mayor_wilson_pct_est', 'legacy_2019_mayor_preckwinkle_pct_est', 'legacy_2019_mayor_daley_pct_est', 'legacy_2019_mayor_mccarthy_pct_est', 'legacy_2019_mayor_chico_pct_est', 'legacy_2019_mayor_mendoza_pct_est', 'legacy_2019_mayor_enyia_pct_est', 'legacy_2019_mayor_ford_pct_est', 'legacy_2019_mayor_sales_griffin_pct_est', 'legacy_2019_mayor_lightfoot_pct_est', 'legacy_2019_mayor_fioretti_pct_est', 'legacy_2019_mayor_kozl_pct_est']
+[0m
+[0m$ [0mecho ===PMTiles toolchain deeper===
+~/miniconda/bin/python -c "import importlib.util as u; print('shapely',u.find_spec('shapely')); print('matplotlib',u.find_spec('matplotlib'))"
+ls ~/miniconda/bin/python* 2>&1; which node npm npx 2>&1; npm ls -g pmtiles 2>&1 | head -5
+echo ===windows heredoc for CHARGE lane claims===
+grep -n "miniconda\\|deepseek\\|mimo\\|opencode" charges/CHARGE-PRODUCTION-MAP-RUN-v1.md | head -20
+echo ===pmtiles generation wall===
+~/miniconda/bin/python -c "
+import json
+g=json.load(open('attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson'))
+tot=0
+for f in g['features']:
+    tot+=len(f['geometry']['coordinates'][0][0])
+print('total parcel ring vertices',tot)
+"
+echo ===4A P2 candidates Alvarez check===
+~/miniconda/bin/python -c "
+import csv, collections
+lines=[l for l in open('tables/w44_schoolboard_4a_precincts.csv') if not l.startswith('#')]
+r=list(csv.DictReader(lines))
+print('alvarez wins?',sum(1 for x in r if x['leader']=='Elias Alvarez'))
+print(collections.Counter(x['leader'] for x in r))
+print('cand3/4 columns exist alvarez share?', list(r[0].keys()))
+"
+===PMTiles toolchain deeper===
+shapely ModuleSpec(name='shapely', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7260dee517c0>, origin='/home/greenknight/miniconda/lib/python3.13/site-packages/shapely/__init__.py', submodule_search_locations=['/home/greenknight/miniconda/lib/python3.13/site-packages/shapely'])
+matplotlib ModuleSpec(name='matplotlib', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7260dee517c0>, origin='/home/greenknight/miniconda/lib/python3.13/site-packages/matplotlib/__init__.py', submodule_search_locations=['/home/greenknight/miniconda/lib/python3.13/site-packages/matplotlib'])
+/home/greenknight/miniconda/bin/python
+/home/greenknight/miniconda/bin/python3
+/home/greenknight/miniconda/bin/python3.1
+/home/greenknight/miniconda/bin/python3.13
+/home/greenknight/miniconda/bin/python3.13-config
+/home/greenknight/miniconda/bin/python3-config
+/home/greenknight/.nvm/versions/node/v24.18.0/bin/node
+/home/greenknight/.nvm/versions/node/v24.18.0/bin/npm
+/home/greenknight/.nvm/versions/node/v24.18.0/bin/npx
+/home/greenknight/.nvm/versions/node/v24.18.0/lib
+└── (empty)
+
+===windows heredoc for CHARGE lane claims===
+65:- **Lane/Model**: `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash` (NO `--plan`; `~/miniconda/bin/python` only; 2-same-shape-silent-death pivot rule to `opencode`).
+76:- **Lane/Model**: `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash` (or principal-assigned).
+89:- **Lane/Model (Principal-Owned Decision)**: Recommended `xiaomi/mimo-v2.6-pro` via local `mimo` CLI (`-m xiaomi/mimo-v2.6-pro` per `USER.md` coding-build tiering) OR `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash` (with 2-same-shape-silent-death pivot rule).
+100:- **Lane/Model**: `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash` (with pivot rule).
+116:   - *Falsifier*: Run `~/miniconda/bin/python scripts/validate_tokens.py tokens/public-ledger.tokens.json`. Exit code != `0`, OR `(hex(chrome) ∪ hex(status)) ∩ (hex(politicalRamps) ∪ hex(contextLenses)) != ∅`, OR `precinctBoundaryPx / parcelEdgePx < 5.0`, OR presence of `#c62828` / `#d62728` = `FAIL`.
+121:     - Run `~/miniconda/bin/python scripts/build_ecosystem_data.py` twice consecutively and compare `(cd site/data && sha256sum * | sort | sha256sum)`: any diff = `FAIL`.
+144:  - Python interpreter: `~/miniconda/bin/python` exclusively.
+146:  - **2-Failure Silent-Death Pivot Rule**: If a `cmd` seat exits `0` without writing its per-seat close-file marker twice with the same failure shape, pivot that seat to `opencode` (or principal-designated lane).
+159:| **3** | **Seat 1B Model Assignment** | `xiaomi/mimo-v2.6-pro` via local `mimo` CLI (coding-build tier) vs `cmd/deepseek-v4.1-flash` | Name Seat 1B model |
+===pmtiles generation wall===
+total parcel ring vertices 39848
+===4A P2 candidates Alvarez check===
+alvarez wins? 0
+Counter({'Karen Zaccor': 10, 'Ellen Sherratt': 8})
+cand3/4 columns exist alvarez share? ['ward_precinct', 'precinct', 'contest_id', 'contest_label', 'total_4a_votes', 'leader', 'leader_share_pct', 'runner_up', 'runner_up_share_pct', 'gap_pp', 'alvarez_votes', 'sherratt_votes', 'zaccor_votes', 'alvarez_share_pct', 'sherratt_share_pct', 'zaccor_share_pct']
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import csv, collections
+# P2 tier distribution — gap_pp tiers <5,5-10,10-20,>=20?
+lines=[l for l in open('tables/w44_schoolboard_4a_precincts.csv') if not l.startswith('#')]
+r=list(csv.DictReader(lines))
+g=[float(x['gap_pp']) for x in r]
+print('gap min/max',min(g),max(g))
+print('tiers <5:',sum(1 for x in g if x<5),'5-10:',sum(1 for x in g if 5<=x<10),'10-20:',sum(1 for x in g if 10<=x<20),'>=20:',sum(1 for x in g if x>=20))
+# P4 stops vs thirds
+v=[float(x['swing_sur_minus_bch']) for x in csv.DictReader(open('tables/swing_bch_to_surcharge.csv'))]
+print('swing tiers <15:',sum(1 for x in v if x<15),'15-20:',sum(1 for x in v if 15<=x<20),'20-25:',sum(1 for x in v if 20<=x<25),'25-30:',sum(1 for x in v if 25<=x<30),'>=30:',sum(1 for x in v if x>=30))
+# e5 full-file category counts vs lens text: SIGNS/ELEVATOR/SCAFFOLD = 'other'?
+r2=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv')))
+c=collections.Counter(x['permit_type'] for x in r2)
+print('other total',sum(v for k,v in c.items() if k not in ('PERMIT – EXPRESS PERMIT PROGRAM','PERMIT - EASY PERMIT PROCESS','PERMIT - RENOVATION/ALTERATION','PERMIT - WRECKING/DEMOLITION','PERMIT - NEW CONSTRUCTION')))
+"
+echo ===M1-M2 precinct count (shapefile read via geopandas?)===
+~/miniconda/bin/python -c "
+import geopandas as gpd, zipfile
+for f in ['verified/stage-1/M1-precincts-2023-2024.zip','verified/stage-1/M2-precincts-2025.zip']:
+    try:
+        d=gpd.read_file(f)
+        print(f, len(d), list(d.columns)[:10])
+    except Exception as e: print(f,'ERR',e)
+"
+gap min/max 0.4335 12.0658
+tiers <5: 4 5-10: 10 10-20: 4 >=20: 0
+swing tiers <15: 1 15-20: 2 20-25: 3 25-30: 11 >=30: 4
+other total 3071
+/bin/bash: -c: line 17: syntax error near unexpected token `('
+/bin/bash: -c: line 17: `echo ===M1-M2 precinct count (shapefile read via geopandas?)==='
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import geopandas as gpd
+for f in ['verified/stage-1/M1-precincts-2023-2024.zip','verified/stage-1/M2-precincts-2025.zip']:
+    try:
+        d=gpd.read_file(f)
+        print(f, len(d), list(d.columns)[:12])
+        print(d.head(2).to_dict('records'))
+    except Exception as e: print(f,'ERR',e)
+"
+verified/stage-1/M1-precincts-2023-2024.zip 1291 ['shape_leng', 'shape_area', 'ward_preci', 'ward', 'precinct', 'geometry']
+[{'shape_leng': 0.717858701513, 'shape_area': 0.0310408676071, 'ward_preci': '02015', 'ward': 2.0, 'precinct': 15.0, 'geometry': <POLYGON ((-87.633 41.908, -87.633 41.908, -87.633 41.908, -87.633 41.908, -...>}, {'shape_leng': 0.837840197993, 'shape_area': 0.0355913220285, 'ward_preci': '02016', 'ward': 2.0, 'precinct': 16.0, 'geometry': <POLYGON ((-87.629 41.908, -87.63 41.908, -87.63 41.908, -87.631 41.908, -87...>}]
+verified/stage-1/M2-precincts-2025.zip 1291 ['ward_preci', 'ward', 'precinct', 'geometry']
+[{'ward_preci': '01001', 'ward': 1.0, 'precinct': 1.0, 'geometry': <POLYGON ((-87.705 41.928, -87.705 41.928, -87.705 41.928, -87.706 41.928, -...>}, {'ward_preci': '01002', 'ward': 1.0, 'precinct': 2.0, 'geometry': <POLYGON ((-87.697 41.925, -87.698 41.925, -87.698 41.925, -87.698 41.925, -...>}]
+[0m
+[0m$ [0m~/miniconda/bin/python -c "
+import geopandas as gpd
+for f in ['verified/stage-1/M1-precincts-2023-2024.zip','verified/stage-1/M2-precincts-2025.zip']:
+    d=gpd.read_file(f)
+    w=d[d['ward']==44]
+    print(f,'total',len(d),'ward44',len(w),'precincts',sorted(w['precinct'].astype(int).unique()))
+"
+verified/stage-1/M1-precincts-2023-2024.zip total 1291 ward44 21 precincts [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(12), np.int64(13), np.int64(14), np.int64(15), np.int64(16), np.int64(17), np.int64(18), np.int64(19), np.int64(20), np.int64(21)]
+verified/stage-1/M2-precincts-2025.zip total 1291 ward44 21 precincts [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(12), np.int64(13), np.int64(14), np.int64(15), np.int64(16), np.int64(17), np.int64(18), np.int64(19), np.int64(20), np.int64(21)]
+[0m
+[0m# [0mTodos
+[✓] Verify 22 frozen input pins via git hash-object (run, quote raw)
+[✓] Recount from disk all contract counts (parcels, permits, precincts, 4A, transit, etc.)
+[✓] Hunt overturning ground truth + executability gaps (missing files, schema, tools)
+[•] Pairwise vs TA-verdict-spark.md (CONCUR/DISSENT/EXTEND per finding)
+[ ] Write TE-verdict-ember.md with verdicts, pin table, honesty check
+[0m
+[0m← [0mWrite deliverables/ecosystem-research/panel-neon-review/TE-verdict-ember.md
+Wrote file successfully.
+[0m
+[0m# [0mTodos
+[✓] Verify 22 frozen input pins via git hash-object (run, quote raw)
+[✓] Recount from disk all contract counts (parcels, permits, precincts, 4A, transit, etc.)
+[✓] Hunt overturning ground truth + executability gaps (missing files, schema, tools)
+[✓] Pairwise vs TA-verdict-spark.md (CONCUR/DISSENT/EXTEND per finding)
+[✓] Write TE-verdict-ember.md with verdicts, pin table, honesty check
+[0m
+[0m$ [0mls -la deliverables/ecosystem-research/panel-neon-review/TE-verdict-ember.md && head -30 deliverables/ecosystem-research/panel-neon-review/TE-verdict-ember.md
+-rw-rw-r-- 1 greenknight greenknight 21231 Nov 30 07:27 deliverables/ecosystem-research/panel-neon-review/TE-verdict-ember.md
+# PANEL-NEON — SEAT TE (ENGINEER) VERDICT
+Lane: `openrouter/meta/muse-ember` via opencode. Read-only review; nothing edited except this verdict file.
+Subjects: `deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md` (D2) · `deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md` (ARCH) · `charges/CHARGE-PRODUCTION-MAP-RUN-v1.md` (CHARGE).
+
+## 1. VERDICT
+- ADDENDUM-D2-SUBLATED-SPEC.md: **SOUND-WITH-AMENDMENTS**
+- ARCHITECTURE-PUBLIC-LEDGER-v1.md: **SOUND-WITH-AMENDMENTS**
+- CHARGE-PRODUCTION-MAP-RUN-v1.md: **SOUND-WITH-AMENDMENTS**
+- Set overall: **SOUND-WITH-AMENDMENTS** (buildable; pins clean; four executability gaps and one type/join trap must be closed before dispatch).
+
+## 2. SCORES (0–5)
+- ADDENDUM-D2-SUBLATED-SPEC.md: **4** — counts I recounted all verify; docked 1 for unimplementable `issue_year` field name, undated `2010–2026` span wording, and the P2 `Candidate 3/4` hues that 4A data can never invoke.
+- ARCHITECTURE-PUBLIC-LEDGER-v1.md: **4** — token/layer/ETL contract is executable; docked 1 for missing PMTiles toolchain pin, ambiguous `addr`/`e5 yearly rollup` derivations, and a size ceiling that cannot be falsified from the stated contract.
+- CHARGE-PRODUCTION-MAP-RUN-v1.md: **4** — phases, falsifiers, and pins are executable; docked 1 for the same year-span/field wording, a Biggs window with a dead top class, and two unused pins (`signals`, `factions`) with no consumption rule.
+
+## 3. KERNEL (strengths — preserve)
+1. **Pins are real.** All 22 `git hash-object` checks MATCH (see §4 table). No pin is stale.
+2. **Headline counts verify from disk.** Parcels 5,230 · UNKNOWN 2,736 (52.3%) · class_bucket 8 cats sum 5,230 · footprint blank/`~2015` 3,785/1,445 · viol>0 123 · permits 18,336 with category counts 3,786/975/653/9,851 · precinct lists 21 · swing +7.97…+39.05 all-positive · Biggs 53.18–66.44 · 4A 18 rows Zaccor 10/Sherratt 8 · transit 118 (4 rail + 114 bus) · m203–m208 all >50%.
+3. **Token invariant holds as tested.** Independent WCAG recomputation: ink/canvas 17.08, ink/panel 15.79, ink/paper 18.12, activeText/activeFill 17.08, unofficialInk/Fill 4.86 (all ≥4.5); 2.2/0.35 = 6.29 ≥ 5.0; `(chrome∪status)∩(ramps∪lenses)` = ∅; `#c62828`/`#d62728` absent from proposed sets.
+4. **Join web is closed.** `n4` GeoJSON (5,230 MultiPolygons, unique `poly_id`) ↔ `parcel-master.csv` (5,230 rows, unique `poly_id`) join on `poly_id`; M1/M2 zips each contain 1,291 citywide precincts with Ward 44 = 21 precincts (1–21).
+5. **Public/internal boundary is well-formed** (`site/` vs `maps/site/`); PII surface is named (`contact_*_name`).
+
+## 4. PIN VERIFICATION (own pass — `git hash-object <path>`, raw output)
+Count: **22 MATCH / 22** (loop over CHARGE §2 pins; `MISMATCH` would print `charge=… disk=…`; none did).
+```
+MATCH 9df907cdf9e794be409d6fc759cd83f91cdee8c7  tables/w44_precinct_master.csv
+MATCH 8d0c5871ad0c80c49ec7dfb29cdd5eef0925f26f  tables/w44_schoolboard_4a_precincts.csv
+MATCH f038b391b2e81f8a375dae030c976085a43d9054  tables/swing_bch_to_surcharge.csv
+MATCH b83641c0d0603756626e90e14b1d6fd7acde90e0  tables/w44_acs_precincts.csv
+MATCH 2b0ac459cdbcfd5bf659283f8fd29e134ee3b620  tables/w44_signals_precincts.csv
+[0m
+Overall verdict: SOUND-WITH-AMENDMENTS — score 4/5 (D2 4, ARCH 4, CHARGE 4). Verdict written to `deliverables/ecosystem-research/panel-neon-review/TE-verdict-ember.md`.

@@ -641,3 +641,18 @@ Build chain total: $0.119464 measured (TSY 0.078622 + TVR 0.010151 + TNJ 0.03069
 | SEAT-MCA-or | tencent/hy4-flash | MAP-FABRIC streets capture | 0.005371177 (close-snapshot; DB-at-fold authoritative) | gate PASS: S1 pr57-gg9e (primary t2k5-nwkv retired→404, substitution recorded); 767 centerlines, 0 out-of-bbox, S2 not needed; license null recorded verbatim; single approved network action |
 | SEAT-MSD-or | tencent/hy4-flash | MAP-FABRIC derive+build+cartography | 0.027014891 (close-snapshot; DB-at-fold authoritative) | gate PASS: parcel-master 5,230 rows built; 29/29 falsifier checks; determinism byte-identical; 199-parcel self-check 0 disagreements; UNKNOWN 1,692 (32.4%) honest; violations join 211/227/101, fines reconcile exactly (324,130.0); 5 plates rendered; defect 2 (condominium count-vs-class precedence) flagged as interpretation point for MVR/MNJ |
 | SEAT-MVR-or | tencent/hy4-flash | MAP-FABRIC verify | 0.011388561 (close-snapshot; DB-at-fold authoritative) | gate PASS: taint receipt clean (~14s gap, blind inputs hashed); B1-B12 all PASS; determinism byte-identical; 5,230 re-derivation 0 disagreements; defect-2 verdict: SOUND-WITH-AMENDMENTS — bucket-first for 1,044 designation rows recommended, collision tag makes it deterministic, no rebuild |
+
+## 2026-11-30 — DISPATCH ORDER: CHARGE-PRODUCTION-MAP-RUN-v1
+Principal approved dispatch in DM (2026-11-30): "Yes use Mimo 2.6 pro via Mimo code using the Mimo token plan for 1B. Okay approved please dispatch." Gate 3 settled: Seat 1B = xiaomi/mimo-v2.6-pro via local mimo CLI (Xiaomi token plan). Panel-folded charge sha256 b7bbdd7ddade202e7ca19350f12d5a9a963cc60d0d6d696f8af75c94383f938d. Phase 0 dispatched first (gated sequence).
+
+### PHASE 0 GATE PASS (2026-11-30)
+Orchestrator re-ran the double build: digests reproduce seat close exactly (data bfaecf43..., tiles 4eef3949...); validator exit 0; 12 ContestSpecs intact. OPEN adjudicated: permits-2010-2026.geojson 2,997,111 B vs soft 2.5 MB target ACCEPTED as exception (12 MB hard deploy floor passes; target proven unreachable without dropping contracted addr property or degrading 6dp coords). Two-seat Phase 0 lineage: PROD (rc=8 turn-death, substance built) + continuation (DONE-PROD-P0). Cost: from cmd session ledgers at fold.
+
+### PHASE 1 DEFECT AUTHORIZATION (2026-11-30)
+Seat 1B QA surfaced: MapLibre fails on site/tiles/*.pmtiles written as MVT/GZIP (Unimplemented type: 4). Authorized remediation: re-emit tiles with uncompressed/raw MVT internal encoding (or correct compression declaration), update provenance-manifest toolchain pins, re-run the Phase 0 determinism double-run, record digests. This is an authorized cross-seat defect fix, not a brief change.
+
+### PHASE 2 QA RESULT + FIX AUTHORIZATION (2026-11-30)
+Independent QA: 5/6 falsifiers PASS; 4.3 FAIL — pct_breaks() picked step 2 for a tight domain, yielding non-multiple-of-5 breaks (Harris [84,86,88,90,92]). Principal approved recommendation 2026-11-30: fix pct_breaks() so P3/P4 share columns choose steps from {1,5,10,25,50,100,...} landing breaks on multiples of 5 (Harris -> [85,90]), rebuild, re-run determinism double-run, re-verify 4.3 and spot re-run 4.4, update affected digests.
+
+### CHARGE CLOSED (2026-11-30)
+CHARGE-PRODUCTION-MAP-RUN-v1 closed: 6/6 falsifiers PASS post P2-R1; dist rebuilt post-fix (5.41 MB) + .nojekyll; plates unaffected; total seat cost /usr/bin/bash.3288 (11 sessions, DB-truth); terminal marker DONE-PRODUCTION-MAP-RUN-v1 in deliverables/production-run/CLOSE-PRODUCTION-MAP-RUN-v1.md. Deploy to master /docs NOT executed (out of charge scope).

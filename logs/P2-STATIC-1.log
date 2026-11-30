@@ -1,0 +1,52 @@
+=== §4.1 PIN INTEGRITY (22) ===
+pins_checked=22 mismatches=0
+§4.1 PASS
+
+=== §4.2 TOKEN GATE ===
+exit= 0
+PASS inv1 zero-chromatic-overlap
+PASS inv2 ratio=6.286
+PASS inv3 ward-dominance
+PASS inv4 surfaces.inkPrimary/surfaces.canvas=(17.08)
+PASS inv4 surfaces.inkPrimary/surfaces.panel=(15.79)
+PASS inv4 surfaces.inkPrimary/surfaces.mapPaper=(18.12)
+PASS inv4 chrome.activeText/chrome.activeFill=(17.08)
+PASS inv4 status.unofficialInk/status.unofficialFill=(4.86)
+PASS inv5 topology-tagging
+PASS inv6 zero-raw-red
+RESULT PASS (all six invariants)
+chromatic_overlap=[] ratio=6.286 raw_red_leak=[]
+§4.2 PASS
+
+=== §4.3 TOPOLOGY-RAMP INTEGRITY ===
+ramps: ['P1_diverging', 'P2_plurality', 'P3_sequential', 'P4_swing_pos']
+  runoff_2023            topo=diverging_split  ramp=P1_diverging     ramp_topo=diverging_split
+  bch_2024               topo=diverging_split  ramp=P1_diverging     ramp_topo=diverging_split
+  schoolboard_4a         topo=plurality_margin ramp=P2_plurality     ramp_topo=plurality_margin
+  sbp_biggs_2026         topo=sequential_share ramp=P3_sequential    ramp_topo=sequential_share
+  sbp_dominguez_2026     topo=sequential_share ramp=P3_sequential    ramp_topo=sequential_share
+  turnout_2026           topo=sequential_share ramp=P3_sequential    ramp_topo=sequential_share
+  ge_harris_2024         topo=sequential_share ramp=P3_sequential    ramp_topo=sequential_share
+  m203_yes_2024          topo=sequential_share ramp=P3_sequential    ramp_topo=sequential_share
+  swing_bch_to_surcharge topo=directional_swing ramp=P4_swing_pos     ramp_topo=directional_swing
+  acs_renter_share       topo=sequential_share ramp=P3_sequential    ramp_topo=sequential_share
+  acs_median_income      topo=sequential_share ramp=P3_sequential    ramp_topo=sequential_share
+  legacy_2019_mayor      topo=plurality_margin ramp=P2_plurality     ramp_topo=plurality_margin
+issues: ['ge_harris_2024 break 84.0 not multiple of 5 (n=21)', 'ge_harris_2024 break 86.0 not multiple of 5 (n=21)', 'ge_harris_2024 break 88.0 not multiple of 5 (n=21)', 'ge_harris_2024 break 92.0 not multiple of 5 (n=21)']
+§4.3 FAIL
+
+=== §4.5 PLATES (27 @ 3600x2400) ===
+count=27 expected=27 extra=[] missing=[]
+  badge ward-2024-2026-bch-surcharge-swing.png amber=116327 ink=13837 OK
+  badge ward-2026-sbp-biggs.png amber=116327 ink=13837 OK
+  badge ward-2026-schoolboard-4a.png amber=116327 ink=13837 OK
+  badge ward-2026-turnout.png amber=116327 ink=13837 OK
+plate issues: none
+§4.5 PASS
+
+=== §4.6 PAYLOAD SIZE + FILENAME ===
+dist_bytes=5411635 (5.16 MiB) limit=12 MiB files=13
+filename_matches_in_captures: none
+§4.6 size/filename PASS
+
+=== FAIL SET: ['4.3'] ===

@@ -1,0 +1,717 @@
+[0m
+> build · xiaomi/mimo-v2.6-pro
+[0m
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review/SEAT-TJ-PROMPT.md
+[0m
+[0m$ [0mls -la deliverables/ecosystem-research/ deliverables/ecosystem-research/panel-neon-review/ charges/ 2>/dev/null
+charges/:
+total 112
+drwxrwxr-x  4 greenknight greenknight  4096 Nov 29 22:19 .
+drwxrwxr-x 19 greenknight greenknight  4096 Nov 29 21:54 ..
+-rw-r--r--  1 greenknight greenknight 15475 Nov 29 22:19 CHARGE-PRODUCTION-MAP-RUN-v1.md
+-rw-rw-r--  1 greenknight greenknight  8999 Nov 25 17:23 CHARGE-W44-SITE-v1.md
+-rw-rw-r--  1 greenknight greenknight 17040 Nov 25 20:25 CHARGE-W44-SITE-v2.md
+drwxrwxr-x  2 greenknight greenknight 24576 Nov 29 18:00 _dispatch
+drwxrwxr-x  3 greenknight greenknight  4096 Nov 25 17:31 _reviews
+
+deliverables/ecosystem-research/:
+total 180
+drwxrwxr-x 5 greenknight greenknight  4096 Nov 30 07:21 .
+drwxrwxr-x 4 greenknight greenknight 12288 Nov 29 20:13 ..
+-rw-r--r-- 1 greenknight greenknight 17703 Nov 29 22:18 ADDENDUM-D2-SUBLATED-SPEC.md
+-rw-rw-r-- 1 greenknight greenknight  5598 Nov 29 21:10 ADDENDUM-D-RATIFIED.md
+-rw-r--r-- 1 greenknight greenknight 15382 Nov 29 22:18 ARCHITECTURE-PUBLIC-LEDGER-v1.md
+-rw-rw-r-- 1 greenknight greenknight   714 Nov 29 20:30 CLOSE-1A-W1.md
+-rw-rw-r-- 1 greenknight greenknight  1548 Nov 29 20:22 CLOSE-1B-W2.md
+-rw-rw-r-- 1 greenknight greenknight  1378 Nov 29 20:33 CLOSE-2-W3.md
+drwxrwxr-x 2 greenknight greenknight  4096 Nov 29 20:31 dispatch
+-rw-rw-r-- 1 greenknight greenknight  7307 Nov 29 20:33 house-style-proposal.md
+drwxrwxr-x 2 greenknight greenknight  4096 Nov 29 19:58 panel
+drwxrwxr-x 3 greenknight greenknight  4096 Nov 30 07:22 panel-neon-review
+-rw-rw-r-- 1 greenknight greenknight  7224 Nov 29 20:22 purpose-inventory.md
+-rw-rw-r-- 1 greenknight greenknight  8004 Nov 29 20:30 scouted-tool-register.md
+
+deliverables/ecosystem-research/panel-neon-review/:
+total 48
+drwxrwxr-x 3 greenknight greenknight 4096 Nov 30 07:22 .
+drwxrwxr-x 5 greenknight greenknight 4096 Nov 30 07:21 ..
+drwxrwxr-x 2 greenknight greenknight 4096 Nov 30 07:22 logs
+-rw-rw-r-- 1 greenknight greenknight 2417 Nov 30 07:22 SEAT-TA-PROMPT.md
+-rw-rw-r-- 1 greenknight greenknight 2105 Nov 30 07:22 SEAT-TE-PROMPT.md
+-rw-rw-r-- 1 greenknight greenknight 2324 Nov 30 07:22 SEAT-TJ-PROMPT.md
+[0m
+[0m$ [0mwc -l deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+125 deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+  311 deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+  166 charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+  602 total
+[0m
+[0m→ [0mRead deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+[0m→ [0mRead deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+[0m→ [0mRead charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+[0m
+[0m$ [0mfor f in tables/w44_precinct_master.csv tables/w44_schoolboard_4a_precincts.csv tables/swing_bch_to_surcharge.csv tables/w44_acs_precincts.csv tables/w44_signals_precincts.csv tables/w44_factions.csv tables/w44_transit_points.csv verified/stage-1/M1-precincts-2023-2024.zip verified/stage-1/M2-precincts-2025.zip verified/stage-1/M4-ward44-boundary.geojson map-fabric/parcel-master.csv map-fabric/streets-v1/streets.geojson map-fabric/pin10-collision-register.csv map-fabric/unit-count-census.csv map-fabric/unknown-by-band-source.csv attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson attribution/captures/e5-permits-ward44.csv raw/stage-8/P6-parks-2016-ward.geojson maps/render_map.py deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md; do printf '%s  %s\n' "$(git hash-object "$f" 2>/dev/null || echo MISSING)" "$f"; done
+9df907cdf9e794be409d6fc759cd83f91cdee8c7  tables/w44_precinct_master.csv
+8d0c5871ad0c80c49ec7dfb29cdd5eef0925f26f  tables/w44_schoolboard_4a_precincts.csv
+f038b391b2e81f8a375dae030c976085a43d9054  tables/swing_bch_to_surcharge.csv
+b83641c0d0603756626e90e14b1d6fd7acde90e0  tables/w44_acs_precincts.csv
+2b0ac459cdbcfd5bf659283f8fd29e134ee3b620  tables/w44_signals_precincts.csv
+84a8264fa7044fb1de1ce83118052e43d39c626e  tables/w44_factions.csv
+493914c94870092307a7f229104d76c457d98b0e  tables/w44_transit_points.csv
+bfdbf21847e0ff1058d393e1795d7466459512b4  verified/stage-1/M1-precincts-2023-2024.zip
+f0816394a5fa2d9109cc43c59a5e286ca63ff51d  verified/stage-1/M2-precincts-2025.zip
+f191e4bbf4a539521d0a0a426e350b6e502cceb9  verified/stage-1/M4-ward44-boundary.geojson
+ef9b02c535b6780b585738565b29ce6f6858df1a  map-fabric/parcel-master.csv
+f5e2cac41cf3f735958f86691b4eac8642e2e3c9  map-fabric/streets-v1/streets.geojson
+96750cff5567b08bca4dd14284cc1e810aa30234  map-fabric/pin10-collision-register.csv
+b9eee6aa5f531f6ba7367f94ebd31e9f50f2a49d  map-fabric/unit-count-census.csv
+c97dd9a811029f1c6715fdbf7556666b0ef1a1e2  map-fabric/unknown-by-band-source.csv
+b1faae9311d2868759dd2b2628e33488aa27cc02  attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson
+86fda83d60a307972245a023e76590c799e99c0b  attribution/captures/e5-permits-ward44.csv
+6a12da2517d9ce1aaf53e0e9c5cbcb30a5dced16  raw/stage-8/P6-parks-2016-ward.geojson
+c1c1680c051fc95214307bbb7a45ad0b2b1a1fb6  maps/render_map.py
+e75a8626dd6e3b93af08d466f36803f682a78fcc  deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+348528763d716fd249cc05d1f157eee5a9e17796  deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+89401ab6c457aadd05a1146003fff6dece3c4987  deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+[0m
+Now I'll machine-check the load-bearing claims. Starting with pin integrity and disk counts.
+[0m$ [0mpython3 - <<'EOF'
+import csv, collections
+p='map-fabric/parcel-master.csv'
+with open(p, newline='') as f:
+    r=list(csv.DictReader(f))
+print('parcel rows', len(r))
+print('cols', list(r[0].keys()))
+ub=collections.Counter(x.get('unit_band','') for x in r)
+print('unit_band', dict(ub))
+cb=collections.Counter(x.get('class_bucket','') for x in r)
+print('class_bucket', dict(cb))
+fv=collections.Counter((x.get('footprint_vintage') or '').strip() for x in r)
+print('footprint_vintage top', fv.most_common(6))
+vc=sum(1 for x in r if (x.get('viol_count_2020p') or '0').strip() not in ('','0'))
+print('viol_count_2020p>0', vc)
+EOF
+parcel rows 5230
+cols ['poly_id', 'pin10', 'pin14', 'pid', 'ward_precinct', 'parceltype', 'parceltype_meaning', 'class_code', 'class_source_field', 'class_bucket', 'class_ambiguous', 'class_field_collision', 'unit_count', 'unit_count_status', 'unit_band', 'band_source', 'band_rule', 'signal_collision', 'footprint_n', 'footprint_area_m2_sum', 'footprint_stories_max', 'footprint_vintage', 'footprint_inferred', 'business', 'school', 'school_evidence', 'condominium', 'institutional', 'special_flag', 'assessed_value', 'assessment_unknown', 'value_per_m2', 'deed_consideration', 'deed_coverage', 'viol_count_2020p', 'fine_total', 'viol_fine_total_2020p', 'open_case', 'viol_open_case', 'join_method', 'nearest_street', 'nearest_street_type', 'nearest_street_distance_m', 'area_m2', 'n_parts', 'geometry_valid', 'pin10_dup']
+unit_band {'UNKNOWN': 2736, 'three-flat': 749, 'single family': 1070, 'duplex': 613, '4-6': 62}
+class_bucket {'commercial_mixed': 719, 'institutional_exempt': 244, 'condominium': 1044, 'flat_2_6': 1488, 'single_family': 1049, 'multifamily_7plus': 400, 'vacant_special': 114, 'special_unclear': 172}
+footprint_vintage top [('', 3785), ('syp8-uezg ~2015; height column ABSENT', 1445)]
+viol_count_2020p>0 123
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv, collections
+p='attribution/captures/e5-permits-ward44.csv'
+with open(p, newline='') as f:
+    r=list(csv.DictReader(f))
+print('e5 rows', len(r))
+print('cols sample', list(r[0].keys())[:40])
+# find category-like and year-like columns
+cols=list(r[0].keys())
+print('all cols', cols)
+EOF
+e5 rows 18336
+cols sample ['id', 'permit_', 'permit_status', 'permit_type', 'application_start_date', 'issue_date', 'street_number', 'street_direction', 'street_name', 'work_type', 'work_description', 'reported_cost', 'pin_list', 'ward', 'latitude', 'longitude', 'contact_1_type', 'contact_1_name', 'contact_2_type', 'contact_2_name', 'contact_3_type', 'contact_3_name', 'contact_4_type', 'contact_4_name', 'contact_5_type', 'contact_5_name', 'contact_6_type', 'contact_6_name', 'contact_7_type', 'contact_7_name', 'contact_8_type', 'contact_8_name', 'contact_9_type', 'contact_9_name', 'contact_10_type', 'contact_10_name', 'contact_11_type', 'contact_11_name', 'contact_12_type', 'contact_12_name']
+all cols ['id', 'permit_', 'permit_status', 'permit_type', 'application_start_date', 'issue_date', 'street_number', 'street_direction', 'street_name', 'work_type', 'work_description', 'reported_cost', 'pin_list', 'ward', 'latitude', 'longitude', 'contact_1_type', 'contact_1_name', 'contact_2_type', 'contact_2_name', 'contact_3_type', 'contact_3_name', 'contact_4_type', 'contact_4_name', 'contact_5_type', 'contact_5_name', 'contact_6_type', 'contact_6_name', 'contact_7_type', 'contact_7_name', 'contact_8_type', 'contact_8_name', 'contact_9_type', 'contact_9_name', 'contact_10_type', 'contact_10_name', 'contact_11_type', 'contact_11_name', 'contact_12_type', 'contact_12_name', 'contact_13_type', 'contact_13_name', 'contact_14_type', 'contact_14_name', 'contact_15_type', 'contact_15_name']
+[0m
+All 22 pins match disk. Now checking e5 counts, transit, electoral value ranges, and flags.
+[0m$ [0mpython3 - <<'EOF'
+import csv, collections
+with open('tables/w44_transit_points.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+print('transit cols', list(r[0].keys()))
+print('rows', len(r))
+print(collections.Counter((x.get('mode') or x.get('type') or '?') for x in r))
+iw=[x for x in r if str(x.get('in_ward','')).strip().lower() in ('true','1','yes')]
+print('in_ward', len(iw))
+print('in_ward by type', collections.Counter((x.get('mode') or x.get('type') or '?') for x in iw))
+EOF
+transit cols ['osm_id', 'type', 'name', 'lines_served', 'lat', 'lon', 'in_ward']
+rows 442
+Counter({'bus': 433, 'rail': 9})
+in_ward 118
+in_ward by type Counter({'bus': 114, 'rail': 4})
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv, collections
+with open('attribution/captures/e5-permits-ward44.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+wt=collections.Counter(x['work_type'] for x in r)
+print('work_type', dict(wt))
+def year(x):
+    d=x.get('issue_date','') or ''
+    return d[:4]
+yrs=collections.Counter(year(x) for x in r)
+print('issue year range', min(y for y in yrs if y), max(y for y in yrs if y))
+print('years 2001? sample sorted', sorted(y for y in yrs if y)[:5])
+def valid_latlon(x):
+    try:
+        la=float(x['latitude']); lo=float(x['longitude'])
+        return -90<la<90 and -180<lo<180 and not (la==0 and lo==0)
+    except: return False
+win=[x for x in r if '2010'<=year(x)<='2026' and valid_latlon(x)]
+print('2010-2026 with valid coords', len(win))
+print('window by cat', collections.Counter(x['work_type'] for x in win))
+# D2 counts: RENOVATION/ALTERATION 3786, NEW CONSTRUCTION 975, WRECKING/DEMOLITION 653, EXPRESS/EASY 9851
+print('total check', 3786+975+653+9851)
+# check exact strings
+for s in ['RENOVATION/ALTERATION','NEW CONSTRUCTION','WRECKING/DEMOLITION','EXPRESS / EASY','EASY']:
+    print(repr(s), wt.get(s,0))
+EOF
+work_type {'': 12880, 'Electrical Work': 3312, 'Monthly Maintenance Permit': 918, 'Exterior Windows/Doors Replacement': 17, 'Fire Alarm System': 223, 'Masonry Work': 208, 'Administrative Change': 394, 'Reroofing': 73, 'Communication Equipment': 9, 'Plumbing Work': 37, 'Porch,Deck,Balcony,or Fire Escape': 36, 'Mechanical Work': 38, 'Small-Scale Solar PV System': 8, 'Nonstructural Interior Work': 63, 'Scaffolding': 58, 'Detached Frame Garage': 14, 'Fence or Trash Enclosure': 11, 'Other Work': 29, 'Small Temporary Structure': 4, 'Storm Water Management Plan': 4}
+issue year range 2006 2026
+years 2001? sample sorted ['2006', '2007', '2008', '2009', '2010']
+2010-2026 with valid coords 15690
+window by cat Counter({'': 11307, 'Electrical Work': 2574, 'Monthly Maintenance Permit': 689, 'Administrative Change': 311, 'Masonry Work': 207, 'Fire Alarm System': 202, 'Reroofing': 73, 'Nonstructural Interior Work': 63, 'Scaffolding': 57, 'Mechanical Work': 38, 'Plumbing Work': 37, 'Porch,Deck,Balcony,or Fire Escape': 36, 'Other Work': 29, 'Exterior Windows/Doors Replacement': 17, 'Detached Frame Garage': 14, 'Fence or Trash Enclosure': 11, 'Communication Equipment': 9, 'Small-Scale Solar PV System': 8, 'Small Temporary Structure': 4, 'Storm Water Management Plan': 4})
+total check 15265
+'RENOVATION/ALTERATION' 0
+'NEW CONSTRUCTION' 0
+'WRECKING/DEMOLITION' 0
+'EXPRESS / EASY' 0
+'EASY' 0
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv
+with open('tables/w44_precinct_master.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+print('rows', len(r))
+print('cols', list(r[0].keys()))
+EOF
+rows 21
+cols ['ward_precinct', 'ward', 'precinct', 'geom_gen_2023_24', 'geom_gen_2026', 'legacy_flag_2019', 'reg_2024_primary', 'ballots_2024_primary', 'reg_2024_general', 'ballots_2024_general', 'reg_2026', 'ballots_2026', 'ald_2023_ballots', 'runoff_2023_ballots', 'ald_2023_lawson_votes', 'ald_2023_lawson_pct', 'runoff_2023_johnson', 'runoff_2023_vallas', 'runoff_2023_johnson_pct', 'runoff_2023_vallas_pct', 'ge_2024_president_harris', 'ge_2024_president_trump', 'ge_2024_president_harris_pct', 'ge_2024_president_trump_pct', 'ge_2024_usrep_quigley', 'ge_2024_usrep_hanson', 'ge_2024_usrep_quigley_pct', 'ge_2024_usrep_hanson_pct', 'ge_2024_state_rep_contest', 'ge_2024_state_rep_winner', 'ge_2024_state_rep_winner_pct', 'bch_2024_yes', 'bch_2024_no', 'bch_2024_yes_pct', 'bch_2024_no_pct', 'm203_yes', 'm203_no', 'm203_yes_pct', 'm203_no_pct', 'm204_yes', 'm204_no', 'm204_yes_pct', 'm204_no_pct', 'm205_yes', 'm205_no', 'm205_yes_pct', 'm205_no_pct', 'm206_yes', 'm206_no', 'm206_yes_pct', 'm206_no_pct', 'm207_yes', 'm207_no', 'm207_yes_pct', 'm207_no_pct', 'm208_yes', 'm208_no', 'm208_yes_pct', 'm208_no_pct', 'sbp_2026_dominguez', 'sbp_2026_dominguez_pct', 'sbp_2026_biggs', 'sbp_2026_biggs_pct', 'sbp_2026_revuluri', 'sbp_2026_revuluri_pct', 'sbp_2026_henderson', 'sbp_2026_henderson_pct', 'sbp_2026_total_candidate_votes', 'legacy_2019_ald_total_est', 'legacy_2019_ald_tunney_pct_est', 'legacy_2019_ald_baidas_pct_est', 'legacy_2019_ald_shydlowski_pct_est', 'legacy_2019_mayor_total_est', 'legacy_2019_mayor_joyce_pct_est', 'legacy_2019_mayor_vallas_pct_est', 'legacy_2019_mayor_wilson_pct_est', 'legacy_2019_mayor_preckwinkle_pct_est', 'legacy_2019_mayor_daley_pct_est', 'legacy_2019_mayor_mccarthy_pct_est', 'legacy_2019_mayor_chico_pct_est', 'legacy_2019_mayor_mendoza_pct_est', 'legacy_2019_mayor_enyia_pct_est', 'legacy_2019_mayor_ford_pct_est', 'legacy_2019_mayor_sales_griffin_pct_est', 'legacy_2019_mayor_lightfoot_pct_est', 'legacy_2019_mayor_fioretti_pct_est', 'legacy_2019_mayor_kozl_pct_est', 'flag_recut_2025', 'flag_44008_reg_ballots_anomaly', 'flag_2026_ballots_gt_registered', 'flag_2024ge_ballots_gt_registered', 'flag_2024primary_ballots_gt_registered']
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv, collections
+with open('attribution/captures/e5-permits-ward44.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+for c in ['permit_','permit_status','permit_type']:
+    print(c, dict(collections.Counter(x[c] for x in r).most_common(20)))
+# date ranges
+def rng(col):
+    vals=[x[col][:4] for x in r if x.get(col)]
+    return (min(vals), max(vals), len(vals))
+print('issue_date range', rng('issue_date'))
+print('application_start_date range', rng('application_start_date'))
+EOF
+permit_ {'100526488': 1, '100519647': 1, '100521914': 1, '100515513': 1, '100518860': 1, '100519541': 1, '100523592': 1, '100517273': 1, 'B100355455': 1, '100520743': 1, '100526704': 1, '100515611': 1, '100528134': 1, '100521740': 1, '100527510': 1, '100513834': 1, '100526765': 1, '100523302': 1, '100526405': 1, '100514999': 1}
+permit_status {'COMPLETE': 9546, '': 7466, 'ACTIVE': 645, 'EXPIRED': 371, 'SUSPENDED': 259, 'PHASED PERMITTING': 35, 'CANCELLED': 10, 'REVOKED': 4}
+permit_type {'PERMIT – EXPRESS PERMIT PROGRAM': 5456, 'PERMIT - EASY PERMIT PROCESS': 4395, 'PERMIT - RENOVATION/ALTERATION': 3786, 'PERMIT - SIGNS': 1945, 'PERMIT - NEW CONSTRUCTION': 975, 'PERMIT - WRECKING/DEMOLITION': 653, 'PERMIT - ELEVATOR EQUIPMENT': 630, 'PERMIT - SCAFFOLDING': 364, 'PERMIT - REINSTATE REVOKED PMT': 132}
+issue_date range ('2006', '2026', 18336)
+application_start_date range ('2001', '2026', 18333)
+[0m
+The e5 category labels didn't match `work_type`. Checking the other permit columns and year ranges.
+[0m$ [0mpython3 - <<'EOF'
+import csv
+def fnum(s):
+    s=(s or '').strip()
+    return float(s) if s not in ('','NA','null') else None
+with open('tables/w44_precinct_master.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+def col(name):
+    return [(x['ward_precinct'], fnum(x[name])) for x in r]
+for c in ['runoff_2023_johnson_pct','bch_2024_yes_pct','ge_2024_president_harris_pct','sbp_2026_biggs_pct','sbp_2026_dominguez_pct']:
+    vals=[v for _,v in col(c) if v is not None]
+    over50=sum(1 for v in vals if v>50.0)
+    print(c, 'min',min(vals),'max',max(vals),'>50:',over50,'/',len(vals))
+for m in ['m203_yes_pct','m204_yes_pct','m205_yes_pct','m206_yes_pct','m207_yes_pct','m208_yes_pct']:
+    vals=[v for _,v in col(m) if v is not None]
+    print(m,'min',min(vals),'max',max(vals),'>50:',sum(1 for v in vals if v>50.0),'/',len(vals))
+# flags
+for x in r:
+    if x['flag_recut_2025'].strip().upper()=='Y': print('recut', x['ward_precinct'])
+for x in r:
+    if x['flag_44008_reg_ballots_anomaly'].strip().upper()=='Y': print('anom44008', x['ward_precinct'], 'reg_2026', x['reg_2026'], 'ballots_2026', x['ballots_2026'])
+for x in r:
+    if x['flag_2024ge_ballots_gt_registered'].strip().upper()=='Y': print('ge_over', x['ward_precinct'])
+for x in r:
+    if x['flag_2026_ballots_gt_registered'].strip().upper()=='Y': print('2026_over', x['ward_precinct'])
+EOF
+runoff_2023_johnson_pct min 33.65 max 64.31 >50: 13 / 21
+bch_2024_yes_pct min 34.83 max 64.69 >50: 13 / 21
+ge_2024_president_harris_pct min 82.71 max 93.98 >50: 21 / 21
+sbp_2026_biggs_pct min 53.18 max 66.44 >50: 21 / 21
+sbp_2026_dominguez_pct min 19.62 max 33.75 >50: 0 / 21
+m203_yes_pct min 65.55 max 83.5 >50: 21 / 21
+m204_yes_pct min 55.02 max 76.24 >50: 21 / 21
+m205_yes_pct min 52.02 max 65.39 >50: 21 / 21
+m206_yes_pct min 81.59 max 92.65 >50: 21 / 21
+m207_yes_pct min 68.53 max 84.19 >50: 21 / 21
+m208_yes_pct min 73.0 max 85.34 >50: 21 / 21
+recut 44004
+recut 44008
+anom44008 44008 reg_2026 736 ballots_2026 1220
+ge_over 44006
+ge_over 44014
+ge_over 44020
+ge_over 44021
+2026_over 44008
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv, collections
+with open('tables/w44_schoolboard_4a_precincts.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+print('4A rows', len(r), 'cols', list(r[0].keys()))
+print(r[:2])
+EOF
+4A rows 22 cols ['# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)']
+[{'# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)': '# Source: tables/schoolboard_2026_precincts.csv (UNOFFICIAL until proclamation)'}, {'# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)': '# ESTIMATE(vote-share arithmetic on precinct 4A ballots); 3 W44 precincts (3', None: [' 9', ' 12)']}]
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv
+with open('tables/swing_bch_to_surcharge.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+print('swing rows', len(r), 'cols', list(r[0].keys()))
+vals=[float(x['swing_pp']) if 'swing_pp' in x else None for x in r]
+print(r[0])
+EOF
+swing rows 21 cols ['ward_precinct', 'bch_yes_pct_2024', 'sur_yes_pct_2026', 'amend_yes_pct_2026', 'swing_sur_minus_bch', 'swing_amend_minus_bch', 'ballots_2024', 'ballots_2026', 'flag']
+{'ward_precinct': '44001', 'bch_yes_pct_2024': '62.82', 'sur_yes_pct_2026': '82.17', 'amend_yes_pct_2026': '80.72', 'swing_sur_minus_bch': '19.36', 'swing_amend_minus_bch': '17.9', 'ballots_2024': '1485', 'ballots_2026': '1178', 'flag': ''}
+[0m
+Category counts verified via `permit_type`. Checking schoolboard/swing/ACS, the v1.1 files, violations counts, and cited map assets.
+[0m$ [0mls -la maps/f5c_swing_surcharge_minus_bch.png maps/plate-combined.png maps/p8b_44002_static.png 2>&1; rg -n 'c62828|d62728|RdBu' maps/render_map.py | head -20; du -sh attribution/captures 2>/dev/null
+ls: cannot access 'maps/plate-combined.png': No such file or directory
+-rw-rw-r-- 1 greenknight greenknight  97812 Nov 23 11:08 maps/f5c_swing_surcharge_minus_bch.png
+-rw-rw-r-- 1 greenknight greenknight 486277 Nov 23 15:23 maps/p8b_44002_static.png
+99:    ax.scatter(rail.lon, rail.lat, s=52, marker='s', c='#d62728',
+114:               markerfacecolor='#d62728', markeredgecolor='white', label='rail'),
+444M	attribution/captures
+[0m
+[0m$ [0mdu -sb attribution/captures; find . -name 'plate-combined.png' -not -path './.git/*' 2>/dev/null; rg -n 'c62828' maps/render_map.py | head; rg -n 'c62828|d62728' deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md | head
+427664219	attribution/captures
+./map-fabric/exports/plates/plate-combined.png
+23:  - **Signal red #c62828 = POLITICAL EMPHASIS + the UNOFFICIAL stamp**
+58:### 5. POLITICAL LAYER — SIGNAL RED #c62828 DOMAIN (ratified)
+65:- UNOFFICIAL discipline: bordered stamp [C] in #c62828 on every
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv
+# swing stats
+with open('tables/swing_bch_to_surcharge.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+sw=[float(x['swing_sur_minus_bch']) for x in r]
+print('swing_sur_minus_bch min',min(sw),'max',max(sw),'all>0:',all(v>0 for v in sw))
+print('flags', [(x['ward_precinct'],x['flag']) for x in r if x['flag'].strip()])
+# schoolboard parse (comment lines start with #)
+rows=[]
+with open('tables/w44_schoolboard_4a_precincts.csv', newline='') as f:
+    lines=[l for l in f if not l.lstrip().startswith('#')]
+import io
+r=list(csv.DictReader(io.StringIO(''.join(lines))))
+print('4A data rows', len(r))
+print('cols', list(r[0].keys()))
+for x in r: print(x)
+EOF
+swing_sur_minus_bch min 7.97 max 39.05 all>0: True
+flags [('44004', 'APPROX (2025 recut)'), ('44008', 'APPROX (2025 recut)')]
+4A data rows 18
+cols ['ward_precinct', 'precinct', 'contest_id', 'contest_label', 'total_4a_votes', 'leader', 'leader_share_pct', 'runner_up', 'runner_up_share_pct', 'gap_pp', 'alvarez_votes', 'sherratt_votes', 'zaccor_votes', 'alvarez_share_pct', 'sherratt_share_pct', 'zaccor_share_pct']
+{'ward_precinct': '44001', 'precinct': '1', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '1027', 'leader': 'Ellen Sherratt', 'leader_share_pct': '45.4722', 'runner_up': 'Karen Zaccor', 'runner_up_share_pct': '36.7089', 'gap_pp': '8.7634', 'alvarez_votes': '183', 'sherratt_votes': '467', 'zaccor_votes': '377', 'alvarez_share_pct': '17.8189', 'sherratt_share_pct': '45.4722', 'zaccor_share_pct': '36.7089'}
+{'ward_precinct': '44002', 'precinct': '2', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '362', 'leader': 'Ellen Sherratt', 'leader_share_pct': '48.6188', 'runner_up': 'Karen Zaccor', 'runner_up_share_pct': '39.2265', 'gap_pp': '9.3923', 'alvarez_votes': '44', 'sherratt_votes': '176', 'zaccor_votes': '142', 'alvarez_share_pct': '12.1547', 'sherratt_share_pct': '48.6188', 'zaccor_share_pct': '39.2265'}
+{'ward_precinct': '44004', 'precinct': '4', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '692', 'leader': 'Karen Zaccor', 'leader_share_pct': '40.7514', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '40.3179', 'gap_pp': '0.4335', 'alvarez_votes': '131', 'sherratt_votes': '279', 'zaccor_votes': '282', 'alvarez_share_pct': '18.9306', 'sherratt_share_pct': '40.3179', 'zaccor_share_pct': '40.7514'}
+{'ward_precinct': '44005', 'precinct': '5', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '946', 'leader': 'Karen Zaccor', 'leader_share_pct': '45.5603', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '41.5433', 'gap_pp': '4.0169', 'alvarez_votes': '122', 'sherratt_votes': '393', 'zaccor_votes': '431', 'alvarez_share_pct': '12.8964', 'sherratt_share_pct': '41.5433', 'zaccor_share_pct': '45.5603'}
+{'ward_precinct': '44006', 'precinct': '6', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '832', 'leader': 'Ellen Sherratt', 'leader_share_pct': '46.9952', 'runner_up': 'Karen Zaccor', 'runner_up_share_pct': '36.7788', 'gap_pp': '10.2163', 'alvarez_votes': '135', 'sherratt_votes': '391', 'zaccor_votes': '306', 'alvarez_share_pct': '16.226', 'sherratt_share_pct': '46.9952', 'zaccor_share_pct': '36.7788'}
+{'ward_precinct': '44007', 'precinct': '7', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '890', 'leader': 'Karen Zaccor', 'leader_share_pct': '44.0449', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '38.6517', 'gap_pp': '5.3933', 'alvarez_votes': '154', 'sherratt_votes': '344', 'zaccor_votes': '392', 'alvarez_share_pct': '17.3034', 'sherratt_share_pct': '38.6517', 'zaccor_share_pct': '44.0449'}
+{'ward_precinct': '44008', 'precinct': '8', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '209', 'leader': 'Karen Zaccor', 'leader_share_pct': '44.9761', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '37.799', 'gap_pp': '7.177', 'alvarez_votes': '36', 'sherratt_votes': '79', 'zaccor_votes': '94', 'alvarez_share_pct': '17.2249', 'sherratt_share_pct': '37.799', 'zaccor_share_pct': '44.9761'}
+{'ward_precinct': '44010', 'precinct': '10', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '707', 'leader': 'Ellen Sherratt', 'leader_share_pct': '45.8274', 'runner_up': 'Karen Zaccor', 'runner_up_share_pct': '39.1796', 'gap_pp': '6.6478', 'alvarez_votes': '106', 'sherratt_votes': '324', 'zaccor_votes': '277', 'alvarez_share_pct': '14.9929', 'sherratt_share_pct': '45.8274', 'zaccor_share_pct': '39.1796'}
+{'ward_precinct': '44011', 'precinct': '11', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '815', 'leader': 'Ellen Sherratt', 'leader_share_pct': '46.8712', 'runner_up': 'Karen Zaccor', 'runner_up_share_pct': '37.9141', 'gap_pp': '8.9571', 'alvarez_votes': '124', 'sherratt_votes': '382', 'zaccor_votes': '309', 'alvarez_share_pct': '15.2147', 'sherratt_share_pct': '46.8712', 'zaccor_share_pct': '37.9141'}
+{'ward_precinct': '44013', 'precinct': '13', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '1064', 'leader': 'Karen Zaccor', 'leader_share_pct': '45.9586', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '37.594', 'gap_pp': '8.3647', 'alvarez_votes': '175', 'sherratt_votes': '400', 'zaccor_votes': '489', 'alvarez_share_pct': '16.4474', 'sherratt_share_pct': '37.594', 'zaccor_share_pct': '45.9586'}
+{'ward_precinct': '44014', 'precinct': '14', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '1035', 'leader': 'Karen Zaccor', 'leader_share_pct': '46.57', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '38.6473', 'gap_pp': '7.9227', 'alvarez_votes': '153', 'sherratt_votes': '400', 'zaccor_votes': '482', 'alvarez_share_pct': '14.7826', 'sherratt_share_pct': '38.6473', 'zaccor_share_pct': '46.57'}
+{'ward_precinct': '44015', 'precinct': '15', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '1089', 'leader': 'Ellen Sherratt', 'leader_share_pct': '47.0156', 'runner_up': 'Karen Zaccor', 'runner_up_share_pct': '38.6593', 'gap_pp': '8.3563', 'alvarez_votes': '156', 'sherratt_votes': '512', 'zaccor_votes': '421', 'alvarez_share_pct': '14.3251', 'sherratt_share_pct': '47.0156', 'zaccor_share_pct': '38.6593'}
+{'ward_precinct': '44016', 'precinct': '16', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '1094', 'leader': 'Ellen Sherratt', 'leader_share_pct': '50.0914', 'runner_up': 'Karen Zaccor', 'runner_up_share_pct': '38.0256', 'gap_pp': '12.0658', 'alvarez_votes': '130', 'sherratt_votes': '548', 'zaccor_votes': '416', 'alvarez_share_pct': '11.883', 'sherratt_share_pct': '50.0914', 'zaccor_share_pct': '38.0256'}
+{'ward_precinct': '44017', 'precinct': '17', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '1238', 'leader': 'Ellen Sherratt', 'leader_share_pct': '47.7383', 'runner_up': 'Karen Zaccor', 'runner_up_share_pct': '37.4798', 'gap_pp': '10.2585', 'alvarez_votes': '183', 'sherratt_votes': '591', 'zaccor_votes': '464', 'alvarez_share_pct': '14.7819', 'sherratt_share_pct': '47.7383', 'zaccor_share_pct': '37.4798'}
+{'ward_precinct': '44018', 'precinct': '18', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '769', 'leader': 'Karen Zaccor', 'leader_share_pct': '44.9935', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '39.0117', 'gap_pp': '5.9818', 'alvarez_votes': '123', 'sherratt_votes': '300', 'zaccor_votes': '346', 'alvarez_share_pct': '15.9948', 'sherratt_share_pct': '39.0117', 'zaccor_share_pct': '44.9935'}
+{'ward_precinct': '44019', 'precinct': '19', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '1089', 'leader': 'Karen Zaccor', 'leader_share_pct': '43.9853', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '41.3223', 'gap_pp': '2.663', 'alvarez_votes': '160', 'sherratt_votes': '450', 'zaccor_votes': '479', 'alvarez_share_pct': '14.6924', 'sherratt_share_pct': '41.3223', 'zaccor_share_pct': '43.9853'}
+{'ward_precinct': '44020', 'precinct': '20', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '699', 'leader': 'Karen Zaccor', 'leader_share_pct': '48.6409', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '37.0529', 'gap_pp': '11.588', 'alvarez_votes': '100', 'sherratt_votes': '259', 'zaccor_votes': '340', 'alvarez_share_pct': '14.3062', 'sherratt_share_pct': '37.0529', 'zaccor_share_pct': '48.6409'}
+{'ward_precinct': '44021', 'precinct': '21', 'contest_id': '128', 'contest_label': 'Member, Board of Education, Subdistrict 4A', 'total_4a_votes': '1115', 'leader': 'Karen Zaccor', 'leader_share_pct': '43.9462', 'runner_up': 'Ellen Sherratt', 'runner_up_share_pct': '39.9103', 'gap_pp': '4.0359', 'alvarez_votes': '180', 'sherratt_votes': '445', 'zaccor_votes': '490', 'alvarez_share_pct': '16.1435', 'sherratt_share_pct': '39.9103', 'zaccor_share_pct': '43.9462'}
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv, io, collections
+with open('tables/w44_schoolboard_4a_precincts.csv') as f:
+    lines=[l for l in f if not l.lstrip().startswith('#')]
+r=list(csv.DictReader(io.StringIO(''.join(lines))))
+print('leaders', collections.Counter(x['leader'] for x in r))
+z=sum(int(x['zaccor_votes']) for x in r); s=sum(int(x['sherratt_votes']) for x in r); a=sum(int(x['alvarez_votes']) for x in r)
+print('vote totals zaccor', z, 'sherratt', s, 'alvarez', a)
+print('44004 gap', [x['gap_pp'] for x in r if x['ward_precinct']=='44004'])
+# outside 4A
+all21={f'440{i:02d}' for i in range(1,22)}
+print('outside', sorted(all21 - {x['ward_precinct'] for x in r}))
+EOF
+leaders Counter({'Karen Zaccor': 10, 'Ellen Sherratt': 8})
+vote totals zaccor 6537 sherratt 6740 alvarez 2395
+44004 gap ['0.4335']
+outside ['44003', '44009', '44012']
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv
+for p in ['map-fabric/pin10-collision-register.csv','map-fabric/unit-count-census.csv','map-fabric/unknown-by-band-source.csv']:
+    with open(p, newline='') as f:
+        rows=list(csv.reader(f))
+    print(p, 'lines', len(rows), 'data rows(less header)', len(rows)-1, 'header', rows[0][:6])
+import os
+for p in ['attribution/captures/violations-join-detail-2020p.csv','attribution/captures/violations-unmatched-2020p.csv','map-fabric/violations-join-detail-2020p.csv','map-fabric/violations-unmatched-2020p.csv']:
+    print(p, 'exists', os.path.exists(p))
+EOF
+map-fabric/pin10-collision-register.csv lines 50 data rows(less header) 49 header ['pin10', 'n_polygons', 'excess_polygons', 'poly_ids', 'precincts', 'unit_counts']
+map-fabric/unit-count-census.csv lines 4 data rows(less header) 3 header ['unit_count_status', 'n_rows']
+map-fabric/unknown-by-band-source.csv lines 8 data rows(less header) 7 header ['unit_band', 'band_source', 'n_rows']
+attribution/captures/violations-join-detail-2020p.csv exists False
+attribution/captures/violations-unmatched-2020p.csv exists False
+map-fabric/violations-join-detail-2020p.csv exists True
+map-fabric/violations-unmatched-2020p.csv exists True
+[0m
+Verifying the schoolboard leader counts (D2 claims "Zaccor 10, Sherratt 8") and the remaining file-count claims.
+[0m$ [0mls tables/ | head -30; echo ---; find . -name 'violations-*2020p*' -not -path './.git/*'; echo ---; find . -name 'e13-*' -o -name 'e14-*' -not -path './.git/*' | head; echo ---; find . -name 'Proc-2026*' -not -path './.git/*'; echo ---; rg -l 'w44_signals_precincts' --glob '!*.git*' | head
+acs_2024_blockgroups.csv
+bch_2024_citywide.csv
+bch_2024_precincts.csv
+bch_2024_w44_post.csv
+class_translation.csv
+crosswalk_legacy_to_2023.csv
+referenda_2026_precincts.csv
+referenda_2026_wide.csv
+schoolboard_2026_precincts.csv
+swing_bch_to_surcharge.csv
+turnout_2026_precincts.csv
+w44_acs_precincts.csv
+w44_factions.csv
+w44_institutions.csv
+w44_parcels_stage8.csv
+w44_precinct_master.csv
+w44_schoolboard_4a_precincts.csv
+w44_signals_precincts.csv
+w44_support_map3.csv
+w44_transit_points.csv
+---
+./map-fabric/violations-unmatched-2020p.csv
+./map-fabric/violations-join-detail-2020p.csv
+---
+./attribution/captures/e13-reschar-ward-universe.csv
+./attribution/captures/e14-commval-ward-universe.csv
+---
+---
+charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+charges/CHARGE-W44-SITE-v2.md
+charges/CHARGE-W44-SITE-v1.md
+charges/_reviews/site-v1/log-judge.txt
+charges/_reviews/site-v1/verdict-judge.md
+briefs/S-map2-brief.md
+charges/_reviews/site-v1/brief-engineer.md
+logs/SEAT-TMU-or.log
+deliverables/S7-fold-census.md
+charges/_reviews/site-v1/verdict-architect.md
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv, collections
+with open('attribution/captures/e5-permits-ward44.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+def yr(x):
+    return (x.get('issue_date') or '')[:4]
+win=[x for x in r if '2010'<=yr(x)<='2026']
+print('issue 2010-2026', len(win))
+print('win permit_type', collections.Counter(x['permit_type'] for x in win).most_common())
+EOF
+issue 2010-2026 15766
+win permit_type [('PERMIT – EXPRESS PERMIT PROGRAM', 4436), ('PERMIT - EASY PERMIT PROCESS', 3784), ('PERMIT - RENOVATION/ALTERATION', 3343), ('PERMIT - SIGNS', 1813), ('PERMIT - NEW CONSTRUCTION', 899), ('PERMIT - ELEVATOR EQUIPMENT', 575), ('PERMIT - WRECKING/DEMOLITION', 484), ('PERMIT - SCAFFOLDING', 311), ('PERMIT - REINSTATE REVOKED PMT', 121)]
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import csv
+for p in ['map-fabric/violations-join-detail-2020p.csv','map-fabric/violations-unmatched-2020p.csv']:
+    with open(p, newline='') as f:
+        rows=list(csv.reader(f))
+    print(p, 'rows incl header', len(rows), 'data', len(rows)-1)
+import csv
+with open('attribution/captures/e13-reschar-ward-universe.csv', newline='') as f:
+    r=csv.DictReader(f); print('e13 cols', r.fieldnames[:25])
+with open('attribution/captures/e14-commval-ward-universe.csv', newline='') as f:
+    r=csv.DictReader(f); print('e14 cols', r.fieldnames[:25])
+with open('tables/w44_acs_precincts.csv', newline='') as f:
+    r=csv.DictReader(f); print('acs cols', r.fieldnames)
+EOF
+map-fabric/violations-join-detail-2020p.csv rows incl header 540 data 539
+map-fabric/violations-unmatched-2020p.csv rows incl header 102 data 101
+e13 cols ['pin', 'year', 'card', 'class', 'township_code', 'tieback_key_pin', 'tieback_proration_rate', 'card_proration_rate', 'cdu', 'pin_is_multicard', 'pin_num_cards', 'pin_is_multiland', 'pin_num_landlines', 'char_yrblt', 'char_bldg_sf', 'char_land_sf', 'char_beds', 'char_rooms', 'char_fbath', 'char_hbath', 'char_frpl', 'char_type_resd', 'char_cnst_qlty', 'char_apts', 'char_attic_fnsh']
+e14 cols ['keypin', 'pins', 'year', 'township', 'sheet', 'class_es', 'studiounits', '_1brunits', '_2brunits', '_3brunits', '_4brunits', 'tot_units', 'address', 'adj_rent_sf', 'aprx_comm_sf', 'apt', 'avgdailyrate', 'bldgsf', 'gross_building_area', 'caprate', 'carwash', 'category', 'ceilingheight', 'cost_day_bed', 'costapproach_sf']
+acs cols ['ward_precinct', 'geom_gen', 'acs_bg_count', 'population_est', 'households_est', 'owner_households_est', 'renter_households_est', 'renter_share_est', 'edu_25plus_est', 'bachelor_plus_est', 'bachelor_plus_share_est', 'median_hh_income_est', 'median_gross_rent_est', 'units_total_est', 'unit_share_1detached_est', 'unit_share_1attached_est', 'unit_share_2units_est', 'unit_share_3to4_est', 'unit_share_5to9_est', 'unit_share_10to19_est', 'unit_share_20to49_est', 'unit_share_50plus_est', 'unit_share_mobile_est', 'unit_share_boat_rv_other_est']
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import json
+p='attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson'
+with open(p) as f:
+    gj=json.load(f)
+print('n4 features', len(gj['features']))
+print('first props', list(gj['features'][0]['properties'].keys()))
+EOF
+n4 features 5230
+first props ['poly_id', 'pin10', 'pinu', 'parceltype', 'pin14', 'pid', 'ward_precinct', 'n_parts', 'area_m2']
+[0m
+[0m$ [0mrg -n 'c62828|1f3a5f|cream|Jenks|unit_band|52.3|parcel-master' deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+15:- Canvas: warm cream #faf9f6 (A); paper white #ffffff for map canvas (C).
+21:  - **Navy #1f3a5f = INTERACTIVE/ACTIVE STATE ONLY** — every element showing
+23:  - **Signal red #c62828 = POLITICAL EMPHASIS + the UNOFFICIAL stamp**
+25:- Data ramps: cream→navy sequential (A) for static-page choropleths;
+44:### 4. INTERACTIVE/ACTIVE STATE — NAVY #1f3a5f DOMAIN (ratified)
+51:  card: white/cream, 1 px hairline rule, source line — per C).
+58:### 5. POLITICAL LAYER — SIGNAL RED #c62828 DOMAIN (ratified)
+62:  by precinct (21 precincts), choropleth in 5 classes (Jenks, A) on
+63:  cream→navy ramp; precinct BOUNDARIES in ink; the winning-margin/emphasis
+65:- UNOFFICIAL discipline: bordered stamp [C] in #c62828 on every
+74:  demolition/new-construction via parcel-master.csv), violations lens
+[0m
+[0m$ [0mpython3 - <<'EOF'
+def lum(h):
+    h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+    f=lambda v: v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4
+    r,g,b=[f(v) for v in c]
+    return 0.2126*r+0.7152*g+0.0722*b
+def cr(a,b):
+    la,lb=lum(a),lum(b)
+    hi,lo=max(la,lb),min(la,lb)
+    return (hi+0.05)/(lo+0.05)
+pairs=[('#161614','#faf8f4','inkPrimary/canvas'),('#161614','#f2efe9','inkPrimary/panel'),('#161614','#ffffff','inkPrimary/mapPaper'),('#faf8f4','#161614','activeText/activeFill'),('#9a5b13','#fef3c7','unofficialInk/unofficialFill')]
+for a,b,n in pairs: print(n, round(cr(a,b),3))
+# token sets from architecture json block
+chrome={'#161614','#faf8f4','#2563eb','#ffffff','#e8e5de'}
+status={'#9a5b13','#fef3c7','#d97706','#e6e3dc','#8a857c','#ebe8e1'}
+ramps={'#8c3f22','#bd6d40','#d9a77e','#ecd1b8','#f4f1ea','#bfd4d6','#7faab0','#417c86','#1d525c','#cde0de','#8ebbb8','#4b8e8b','#1f5c5a','#edd5bf','#d9a477','#bd6f3b','#8c441c','#d5e1cf','#9ebb94','#658e5b','#395e32','#dfd0df','#b795b7','#895f8a','#5c375e','#cfe0db','#8db6ae','#4c867e','#f6efe4','#e7c697','#d2904c','#a85420','#6e2d10'}
+lenses={'#7a2039','#c4841d','#475569','#94a3b8','#8fa89b','#d4b483','#a89bb3','#c48a78','#c99c63','#c5ccd0','#ddd9cf','#b91c1c'}
+print('overlap chrome∪status ∩ ramps∪lenses:', (chrome|status)&(ramps|lenses))
+print('2.2/0.35 =', 2.2/0.35)
+EOF
+inkPrimary/canvas 17.082
+inkPrimary/panel 15.789
+inkPrimary/mapPaper 18.119
+activeText/activeFill 17.082
+unofficialInk/unofficialFill 4.861
+overlap chrome∪status ∩ ramps∪lenses: set()
+2.2/0.35 = 6.2857142857142865
+[0m
+Now checking the ADDENDUM-D citations, contrast math, token overlap, and remaining assets.
+[0m$ [0mrg -ln 'f5c|RdBu' maps/ scripts/ 2>/dev/null | head; python3 -c "
+import csv
+with open('attribution/captures/e14-commval-ward-universe.csv', newline='') as f:
+    fn=csv.DictReader(f).fieldnames
+print([c for c in fn if 'year' in c.lower() or 'yrblt' in c.lower() or 'built' in c.lower()])
+with open('tables/w44_precinct_master.csv', newline='') as f:
+    r=list(csv.DictReader(f))
+print('geom_gen_2023_24', set(x['geom_gen_2023_24'] for x in r))
+print('geom_gen_2026', set(x['geom_gen_2026'] for x in r))
+"; unzip -l verified/stage-1/M1-precincts-2023-2024.zip | head -12; unzip -l verified/stage-1/M2-precincts-2025.zip | head -12
+maps/README.md
+maps/prototype_interactive.html
+['year', 'yearbuilt']
+geom_gen_2023_24 {'M1'}
+geom_gen_2026 {'M2'}
+Archive:  verified/stage-1/M1-precincts-2023-2024.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+   499810  2026-11-23 14:45   geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.dbf
+        5  2026-11-23 14:45   geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.cpg
+  2124736  2026-11-23 14:45   geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.shp
+    10428  2026-11-23 14:45   geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.shx
+      235  2026-11-23 14:45   geo_export_f122c5e9-5b07-4f36-80e8-f9d996d53f72.prj
+---------                     -------
+  2635214                     5 files
+Archive:  verified/stage-1/M2-precincts-2025.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+   414540  2026-11-23 14:46   geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.dbf
+        5  2026-11-23 14:46   geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.cpg
+  2125072  2026-11-23 14:46   geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.shp
+    10428  2026-11-23 14:46   geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.shx
+      235  2026-11-23 14:46   geo_export_b590fee0-6a56-466f-a5e4-88d6faccc31e.prj
+---------                     -------
+  2550280                     5 files
+[0m
+[0m$ [0msed -n 55,78p deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+- Loading/transition: 150–200 ms fades, grey skeleton staging [A]; navy
+  reserved for the active element during the transition.
+
+### 5. POLITICAL LAYER — SIGNAL RED #c62828 DOMAIN (ratified)
+The political layer is the ward's electoral result, rendered to NYT
+election-results grammar:
+- Source: tables/w44_precinct_master.csv — 2024/2026 results and turnout
+  by precinct (21 precincts), choropleth in 5 classes (Jenks, A) on
+  cream→navy ramp; precinct BOUNDARIES in ink; the winning-margin/emphasis
+  treatment in signal red.
+- UNOFFICIAL discipline: bordered stamp [C] in #c62828 on every
+  2026-derived view until proclamation is verified
+  (cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Proc-2026-11-03.pdf).
+- Callout annotations: NYT-style boxed labels with leader lines, placed on
+  the 2-3 precincts that carry the story; annotation text cites its source.
+- Legend: NYT grammar — full-width bottom band (A) with class labels,
+  class breaks, turnout note, UNOFFICIAL stamp, source line + date.
+- CONTEXT LENSES (social-scientist depth, progressive disclosure — NEVER
+  on by default beyond one): parcel/unit-band temporal lens (renovation/
+  demolition/new-construction via parcel-master.csv), violations lens
+  (2020p join + honest unmatched disclosure), docent lens (era-band
+  narratives, S*-census provenance), ownership lens. One context lens may
+  be pre-selected; the default view is NYT-minimal (political + geography
+  only) [ratified resolution #1 — density mechanism].
+[0m
+[0m$ [0mpython3 -c "
+import csv
+with open('tables/swing_bch_to_surcharge.csv') as f: r=list(csv.DictReader(f))
+for x in r:
+    if x['ward_precinct'] in ('44004','44008'): print(x['ward_precinct'], x['swing_sur_minus_bch'])
+"; rg -n 'w44_signals|signals' deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md charges/CHARGE-PRODUCTION-MAP-RUN-v1.md; rg -n 'f5c|RdBu' maps/README.md | head
+44004 39.05
+44008 7.97
+charges/CHARGE-PRODUCTION-MAP-RUN-v1.md:40:2b0ac459cdbcfd5bf659283f8fd29e134ee3b620  tables/w44_signals_precincts.csv
+deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md:76:Political fills stay intact; physical/institutional signals render as **point/outline glyphs with `0.8 px #ffffff` halos**, never competing polygon fills:
+10:- f5c_swing_surcharge_minus_bch.png — swing, surcharge minus BCH, percentage points
+[0m
+[0m$ [0mpython3 - <<'EOF'
+import json, re
+txt=open('deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md').read()
+m=re.search(r'```json\n(.*?)\n```', txt, re.S)
+tok=json.loads(m.group(1))
+import itertools
+def hexes(d, path=''):
+    out=set()
+    for k,v in d.items():
+        if isinstance(v,dict): out|=hexes(v,path+k)
+        elif isinstance(v,list):
+            for i in v:
+                if isinstance(i,str) and re.fullmatch(r'#[0-9a-fA-F]{6}', i): out.add(i.lower())
+        elif isinstance(v,str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v): out.add(v.lower())
+    return out
+chrome=hexes(tok['chrome']); status=hexes(tok['status']); ramps=hexes(tok['politicalRamps']); lenses=hexes(tok['contextLenses']); surf=hexes(tok['surfaces'])
+print('chrome', sorted(chrome)); print('status', sorted(status))
+print('VIOLATION overlap:', (chrome|status)&(ramps|lenses))
+print('raw red present:', {'#c62828','#d62728'} & hexes(tok))
+# duplicate hexes within data plane
+from collections import Counter
+allr=list(tok['politicalRamps']['P1_diverging']['sideA'])+list(tok['politicalRamps']['P1_diverging']['sideB'])+ [tok['politicalRamps']['P1_diverging']['hingeTick']]+list(tok['politicalRamps']['P3_sequential']['stops'])+list(tok['politicalRamps']['P4_swing_pos']['stops'])+[h for v in tok['politicalRamps']['P2_plurality']['candidates'].values() for h in v]
+print('dupes in ramps:', [h for h,c in Counter(h.lower() for h in allr).items() if c>1])
+print('dupes in lenses:', [h for h,c in Counter(v.lower() for v in tok['contextLenses']['parcelClasses'].values()).items() if c>1])
+EOF
+chrome ['#161614', '#2563eb', '#e8e5de', '#faf8f4', '#ffffff']
+status ['#8a857c', '#9a5b13', '#d97706', '#e6e3dc', '#ebe8e1', '#fef3c7']
+VIOLATION overlap: set()
+raw red present: set()
+dupes in ramps: ['#f4f1ea']
+dupes in lenses: ['#ddd9cf']
+[0m
+[0m$ [0mpython3 - <<'EOF'
+# Sample the f5c PNG colors where precincts 44004 and 44008 are, verify RdBu-like extremes
+from PIL import Image
+im=Image.open('maps/f5c_swing_surcharge_minus_bch.png').convert('RGB')
+print('size', im.size)
+cols=im.getcolors(maxcolors=1000000)
+cols.sort(reverse=True)
+print('top colors', cols[:12])
+EOF
+size (1333, 1076)
+top colors [(834145, (255, 255, 255)), (79112, (251, 227, 212)), (50025, (251, 230, 218)), (35381, (250, 200, 175)), (34287, (249, 198, 172)), (33763, (251, 229, 216)), (33050, (5, 48, 97)), (31406, (252, 226, 210)), (29160, (212, 230, 241)), (27645, (206, 79, 69)), (27145, (248, 191, 164)), (23732, (189, 45, 53))]
+[0m
+[0m$ [0mrg -n 'signals' tables/w44_precinct_master.csv | head -2; python3 -c "
+import csv
+with open('tables/w44_signals_precincts.csv') as f: r=list(csv.DictReader(f))
+print('signals cols', list(r[0].keys())[:15]); print('rows', len(r))
+"
+signals cols ['ward_precinct', 'geom_generation', 'population_est', 's311_count_M1', 's311_count_M2', 's311_count_total', 'crime_count_M1', 'crime_count_M2', 'crime_count_total', 'permit_count_M1', 'permit_count_M2', 'permit_count_total', 'bike_route_m', 's311_rate_per_1000', 'crime_rate_per_1000']
+rows 21
+[0m
+[0m← [0mWrite deliverables/ecosystem-research/panel-neon-review/TJ-verdict-mimo.md
+Wrote file successfully.
+[0m
+All machine checks are done. Per blind discipline, I'm writing my own complete verdict to disk **before** looking at any TA/TE verdicts.
+My independent verdict is on disk. Now — and only now — reading the TA/TE verdicts for the META-VERDICT.
+[0m$ [0mls -la deliverables/ecosystem-research/panel-neon-review/
+total 136
+drwxrwxr-x 3 greenknight greenknight  4096 Nov 30 07:43 .
+drwxrwxr-x 5 greenknight greenknight  4096 Nov 30 07:21 ..
+drwxrwxr-x 2 greenknight greenknight  4096 Nov 30 07:25 logs
+-rw-rw-r-- 1 greenknight greenknight  2417 Nov 30 07:22 SEAT-TA-PROMPT.md
+-rw-rw-r-- 1 greenknight greenknight  2105 Nov 30 07:22 SEAT-TE-PROMPT.md
+-rw-rw-r-- 1 greenknight greenknight  2324 Nov 30 07:22 SEAT-TJ-PROMPT.md
+-rw-rw-r-- 1 greenknight greenknight 17085 Nov 30 07:25 TA-verdict-spark.md
+-rw-rw-r-- 1 greenknight greenknight 21231 Nov 30 07:27 TE-verdict-ember.md
+-rw-rw-r-- 1 greenknight greenknight 19551 Nov 30 07:43 TJ-verdict-mimo.md
+[0m
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review/TA-verdict-spark.md
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review/TE-verdict-ember.md
+Both verdicts read. One quick probe on an item all three of us may have under-checked (`componentry`/`magnetic-dock` package provenance), then I'll append META-VERDICT + HONESTY CHECK.
+[0m
+[0m$ [0mrg -rn 'componentry|magnetic-dock' --glob '!panel-neon-review/*' -l | head; ls site 2>/dev/null; rg -n 'componentry' package.json 2>/dev/null; echo done
+charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+HANDOFF-2026-11-29-INTERACTIVE-LANE.md
+JOURNAL-2026-11-29-INTERACTIVE-LANE.md
+RESEARCH-PLAN-2026-11-29-INTERACTIVE-ECOSYSTEM.md
+deliverables/CHARGE-ECOSYSTEM-RESEARCH-v1.md
+PROGRESS-2026-11-29-INTERACTIVE-LANE.md
+logs/SEAT-1A-W1.log
+deliverables/ecosystem-research/house-style-proposal.md
+deliverables/ecosystem-research/scouted-tool-register.md
+deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+done
+[0m
+[0m$ [0mrg -n 'componentry|magnetic-dock' deliverables/ecosystem-research/scouted-tool-register.md | head -10
+3:V1 componentry.dev HYPOTHESIS: CONFIRMED — 53 animated React comps, shadcn-CLI install, MCP docs page; magnetic-dock fits layer menu (https://componentry.dev/).
+9:Componentry | https://componentry.dev/ | 53 animated React comps (magnetic-dock), shadcn-CLI install, MCP | npm shadcn CLI + MCP | MIT (https://github.com/harshjdhv/componentry) | KEEP [prototype_interactive.html · temporal-lens] | magnetic-dock/timeline comps slot into authoring loop for layer menus.
+[0m
+[0m← [0mEdit deliverables/ecosystem-research/panel-neon-review/TJ-verdict-mimo.md
+Index: /home/greenknight/ward44-model/deliverables/ecosystem-research/panel-neon-review/TJ-verdict-mimo.md
+===================================================================
+--- /home/greenknight/ward44-model/deliverables/ecosystem-research/panel-neon-review/TJ-verdict-mimo.md
++++ /home/greenknight/ward44-model/deliverables/ecosystem-research/panel-neon-review/TJ-verdict-mimo.md
+@@ -138,4 +138,54 @@
+ 14. **LOW — Intra-data hex collisions.** `#ddd9cf` shared by `vacant_special` (114) and `special_unclear` (172) defeats 1:1 class↔color decoding; `#f4f1ea` shared by P1 hingeTick and P3 stop 1 (legal under the stated contract). Fix: distinct hex or explicit merged-class legend entry.
+ 15. **LOW — `permit_type` normalization trap.** `'PERMIT – EXPRESS PERMIT PROGRAM'` uses an EN DASH vs ASCII hyphens in siblings; `issue_year` is a derived field (CSV has `issue_date`; "2001–2026" vintage matches `application_start_date` only). Fix: state the normalization and date field explicitly in the ETL contract.
+ 
+ ---
++
++## 3. META-VERDICT (after reading `TA-verdict-spark.md` and `TE-verdict-ember.md`)
++
++Both seats returned SOUND-WITH-AMENDMENTS (4/4/4). My own pass (written before reading either) returned SOUND-WITH-AMENDMENTS (4/3.5/3.5). **Panel consensus: SOUND-WITH-AMENDMENTS — no seat found fabrication, all three independently re-derived the same pin and count truths (22/22 pins; 5,230/2,736/123; 18,336 with 3,786/975/653/9,851; 33.65–64.31 & 34.83–64.69 at 13/21; +7.97–+39.05; Zaccor 10 / Sherratt 8; 118 transit; 49/3/7/539/101; contrast 17.08/15.79/18.12/17.08/4.86; ratio 6.29).** Triangulation on disk truth is exact — the disagreements are only about severity framing and which seams to pin.
++
++### Concur (adopt)
++- **TA W2 + TE W1 (e5 temporal contract)** — CONCUR and merge with my W4+W15 into one must-fix: `issue_year` is a derived field (disk: `issue_date` 2006–2026, `application_start_date` min 2001 = the "2001" origin), D2 §3's "2010–2026" heading carries full-file category totals, and F4's independent pass must name its population. Adopt TE's counts: 15,766 rows in 2010–2026 pre-coordinate, **15,690 with coords** (76 blank), `other` = 3,071 file-total. I under-escalated this (called it MED); TA/TE are right that as written the filter is under-defined. 
++- **TA W3 / TE W5 (Biggs window & dead classes)** — CONCUR on the fix (pin the break list; 70% top edge unreachable on a 66.44-max column). PARTIAL DISSENT on the word "contradiction": window `[50%,70%]` with breaks `50/55/60/65` is coherent (top class 65–70 holds the 65–66.44 tail). Note also that TA's own proposed A3 window `[53%,67%]` is non-round and would trip a naive implementation of the charge's own F3 "non-round" check — corroborating my W5.
++- **TA W4 (white/orthogonality scoping)** — CONCUR, with nuance: D2's hover spec already pairs the `3.0 px #ffffff` outer with a `1.8 px #161614` inner keyline, so the legibility hazard TA describes is largely mitigated in the source text; adopting A4's chromatic-scoping wording is still right because the invariant is worded more absolutely than it tests. I missed this framing.
++- **TA W5 / TE WOBS (turnout derived, no formula field)** — CONCUR (overlaps my turnout-source ambiguity).
++- **TA W6 / TE WOBS (opacity 0.82 vs 0.85; transit derivation; `plate-combined.png` path)** — CONCUR (my W6/W12). EXTEND: zoom-drift `z14.5` vs `14.0→15.0` interpolation and `streetArterialMaxPx` 4.0 vs layer 4.4 px are two further pairs of the same class that only my pass caught.
++- **TA W7 (`†` collision — recut + anomaly co-fire on 44008)** — CONCUR. Genuinely missed by me; adopt `†` = recut / `‡` = anomaly. A clean catch.
++- **TE W2 (PMTiles writer unpinned; `pmtiles` absent from env)** — CONCUR (my W7 reaches the same fix; TE's tool-availability probe strengthens it to a practical Phase-0 blocker).
++- **TE W3 (`ward_precinct` int/str join trap)** — CONCUR. This sharpens my W2 (unspecified join keys) into a concrete silent-failure: `n4` carries int `ward_precinct`, CSV strings, naive join = 0 matches; `poly_id` (unique 5,230 both sides) is the safe key. Best single engineering catch of the panel.
++- **TE W4 (`addr` undefined; `e5 yearly rollup` underived)** — CONCUR/EXTEND (overlaps my architecture improv slots; adopt their `addr` formula and rollup rule).
++- **TE W5 (P2 dead hues/tiers; legacy `leader`/`gap_pp` shape mismatch)** — CONCUR/EXTEND (my W8 covers mapping/group-enum; their tier-emptying evidence — `gap_pp` max 12.07 — is new).
++- **TE W6 (size ceilings asserted, quantize/compression unpinned)** — CONCUR.
++- **TE W7 (`w44_signals_precincts.csv` pin unused; signals `permit_count_total` 1,303 vs e5 18,336)** — CONCUR (my W11; their 1,303-vs-18,336 evidence rules out signals as a rollup source).
++- **TE pairwise: 4A file has 4 `#` comment lines (naive `DictReader` breaks)** — CONCUR (I hit and handled the same trap; worth one ETL-contract line).
++- **TA W1' (column-vs-table citation style for `schoolboard_4a`)** — CONCUR (LOW; cosmetic).
++
++### Dissent / correct
++1. **TA kernel §5 + TE WOBS: "427 MB stale size string vs 444 MB on disk" — DISSENT.** `du -sb attribution/captures` = **427,664,219 bytes = 427.7 MB decimal**, matching the prose "427 MB" exactly; `du -sh`'s 444M is block-based binary usage. The documents' figure is correct, not stale. (Both seats compared `du -sh` output to a decimal figure.)
++2. **TA W3 severity framing** — partial dissent as above ("contradiction" → "under-pinned, dead top class").
++3. **TA file hygiene** — TA's W1 ships as a visible self-argument (MAJOR → recount → "Correction on recheck: no defect" → W1'). The final state is honest and correct, but a verdict file should be edited to final form; as shipped it invites misreading.
++
++### Anything both TA and TE missed (unique to this seat)
++1. **HIGH — `unit_band` known-value palette gap** (my W1): 2,494 rows (`single family` 1,070 / `three-flat` 749 / `duplex` 613 / `4-6` 62) have no encoding anywhere in D2 or tokens.json — both seats recounted the band distribution and neither noticed the palette hole.
++2. **HIGH — F6 PII-grep can fire on a true claim** (my W3): grepping for the strings `nodes.csv`/`register-index.csv`/`contact_*_name` false-fires when a provenance manifest names excluded files; "any file from `attribution/captures/` present" has undefined match semantics. TE touched F4's population ambiguity but not F6.
++3. **F3/F5 falsifier false-fire probes** (my W5/W10): "non-round Jenks cutpoints" vs legal non-round `domainWindow` bounds and undefined "round"; F5's badge/blank/count-glob detection has no method.
++4. **Type-system holes** (my W8): `ContestSpec.group` has no `legacy_2019` bucket; single `EpistemicStatus` cannot express 4A's ESTIMATE + UNOFFICIAL_2026 duality (TE's W5 grazes the legacy shape, not the enum or status).
++5. **Geometry-era binding** (my W2): `geom_gen_2023_24='M1'` / `geom_gen_2026='M2'` in the master, but no per-contest geometry rule — neither seat raised it despite TE reading both zips.
++6. **`violations-unmatched-2020p.csv` is required by ARCH §5.1's provenance-manifest contract yet absent from the 22 pins** (my W12) — TE flagged only the signals pin.
++7. **WCAG margin fragility**: unofficialInk/Fill = 4.861:1 clears 4.5 by 0.36; the validator must pin the contrast formula/rounding or a conformant-but-different implementation fails the shipped tokens.
++8. **Cosmetic truths** (my W13/W14): D2's D2 overstates v1 ("emphasized precinct boundaries" — v1 line 63 puts boundaries in ink); `#ddd9cf` dual-class collision; `#f4f1ea` ramp duplication.
++9. **`permit_type` EN-DASH trap** (my W15): `'PERMIT – EXPRESS PERMIT PROGRAM'` vs ASCII-hyphen siblings — a one-character ETL landmine none of us should let a seat discover at runtime.
++10. **Panel-wide near-miss (including me until probe)**: dependency pinning stops at PMTiles in TE's W2 — React/Vite/MapLibre/pmtiles/**componentry** (scouted `componentry.dev`, MIT, personal GitHub repo per `scouted-tool-register.md`) are equally unpinned. TE's logic applies to the whole npm surface.
++
++### Final adjudication
++The set survives review. The three verdict files are mutually consistent where they overlap and complementary where they don't: TA = wording/contract-honesty catches (white scoping, `†` collision, break lists), TE = runtime/executability traps (join types, toolchain, derivations), TJ = acceptance-falsifier false-fires, spec holes the builder would hit late (unit_band palette, group/status enums, geometry binding), and cross-document pin closure. **No finding from either seat moves any document to UNSOUND; all findings are pre-dispatch amendments.** Score after meta: unchanged.
++
++## 4. HONESTY CHECK
++
++**Read (full):** the three subject documents (D2 125 lines, ARCHITECTURE 311 lines, CHARGE 166 lines); `ADDENDUM-D-RATIFIED.md` (citation targets only, lines 15–78 area); `TA-verdict-spark.md` (74 lines) and `TE-verdict-ember.md` (125 lines) — **strictly after** sections 1–2 of this file were written to disk (my verdict file mtime 07:43; TA 07:25, TE 07:27 were present only when I explicitly re-listed the directory post-write). `scouted-tool-register.md` lines re: componentry (post-meta probe).
++**Computed (not eyeballed):** `git hash-object` over all 22 charge pins (22/22 MATCH, raw output quoted §1); `csv.DictReader` censuses of parcel-master (5,230; bands; classes; vintage; viol>0), e5 (18,336; `permit_type` counts; year ranges; window recount 15,766/15,690), precinct master (21 rows; all six value windows; all five flag columns), 4A (18 rows + `#`-comment skip; leader Counter), swing (min/max/flags), transit (442→118 in_ward by type), pin10/unit-count/unknown-by-band (49/3/7), violations join/unmatched (539/101); `json.load` of n4 (5,230 features); WCAG relative-luminance recomputation of the five asserted pairs (17.082/15.789/18.119/17.082/4.861); token-set intersection math (overlap ∅; 2.2/0.35 = 6.2857); PIL color census of `maps/f5c_swing_surcharge_minus_bch.png` (RdBu dark-blue `(5,48,97)` + dark-red `(189,45,53)` present); `du -sb`/`du -sh` of captures (427,664,219 bytes / 444M); `rg` over `maps/render_map.py` (`#d62728` ×2, `#c62828` ×0); zip listings of M1/M2; presence checks for all cited artifacts.
++**Inferred, not read:** the visual content of `f5c_….png` beyond dominant-color sampling (RdBu claim corroborated, not proven from a generator script — `RdBu` appears in `maps/README.md`/`prototype_interactive.html`, not `render_map.py`); MapLibre/PMTiles runtime behavior; headless Chromium behavior; whether `Proc-2026-11-03.pdf` exists externally (only that it is a URL in D-RATIFIED and not on disk); TA/TE tool probes (PMTiles absence, int/str join types, vertex counts, signals 1,303) — trusted as their reported raw results, not independently re-run.
++**Read vs. inferred discipline:** every count in §1 is quoted from my own command output; where I inferred (e.g. 4,944 = 5,230 − 286 as D2's "cleanly" denominator; "2001" originating from `application_start_date`) it is labeled. No file contents were invented. No edits were made except this verdict file. No network fetches (the componentry URL is quoted from the repo's own scout register, not fetched).
++**Conflict of interest:** I am the lane (`xiaomi/mimo-v2.6-pro`) that CHARGE §6 gate 3 recommends for Seat 1B. I have not softened findings that bear on that seat (W1/W3/W8/W9 hit 1B hardest) and I flag the conflict here in the interest of the panel record.
++
++---
+
+[0m
+Verdict written to `deliverables/ecosystem-research/panel-neon-review/TJ-verdict-mimo.md` (own pass written blind first; TA/TE read only for the meta-verdict). All 22 pins match; headline counts, flags, windows, token invariants, and WCAG pairs machine-verified; no fabrication found. Panel concordance is high — TA's `†`-collision and white-scoping catches and TE's int/str join trap and unpinned PMTiles writer are adopted; I dissent on both seats' "427 MB stale" note (427,664,219 bytes = 427.7 MB decimal, exact). Unique judge findings: missing `unit_band` palette (HIGH), F3/F5/F6 falsifier false-fire probes, ContestSpec group/status holes, geometry-era binding, unpinned `violations-unmatched-2020p.csv` in the manifest contract.
+
+**OVERALL VERDICT: SOUND-WITH-AMENDMENTS — 3.5/5**

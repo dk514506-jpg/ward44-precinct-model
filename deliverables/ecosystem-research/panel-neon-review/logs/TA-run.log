@@ -1,0 +1,579 @@
+[0m
+> build · meta/muse-spark-1.3-contributor
+[0m
+[0m→ [0mRead deliverables/ecosystem-research/panel-neon-review/SEAT-TA-PROMPT.md
+Executing your panel review — reading the seat prompt.
+[0m→ [0mRead deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+[0m→ [0mRead deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+[0m→ [0mRead charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+[0m→ [0mRead deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+[0m→ [0mRead deliverables/ecosystem-research/house-style-proposal.md
+[0m
+[0m# [0mTodos
+[•] Read subjects + context inputs fully
+[ ] Machine-check pins, counts, columns, hex overlaps
+[ ] Cross-document consistency audit
+[ ] Write TA-verdict-spark.md + final reply
+[0m
+Deep into the three artifacts — now machine-checking pins, row counts, and cross-document consistency.
+[0m$ [0mgit hash-object tables/w44_precinct_master.csv tables/w44_schoolboard_4a_precincts.csv tables/swing_bch_to_surcharge.csv tables/w44_acs_precincts.csv tables/w44_signals_precincts.csv tables/w44_factions.csv tables/w44_transit_points.csv "verified/stage-1/M1-precincts-2023-2024.zip" "verified/stage-1/M2-precincts-2025.zip" verified/stage-1/M4-ward44-boundary.geojson map-fabric/parcel-master.csv map-fabric/streets-v1/streets.geojson map-fabric/pin10-collision-register.csv map-fabric/unit-count-census.csv map-fabric/unknown-by-band-source.csv attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson attribution/captures/e5-permits-ward44.csv raw/stage-8/P6-parks-2016-ward.geojson maps/render_map.py deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md 2>&1
+9df907cdf9e794be409d6fc759cd83f91cdee8c7
+8d0c5871ad0c80c49ec7dfb29cdd5eef0925f26f
+f038b391b2e81f8a375dae030c976085a43d9054
+b83641c0d0603756626e90e14b1d6fd7acde90e0
+2b0ac459cdbcfd5bf659283f8fd29e134ee3b620
+84a8264fa7044fb1de1ce83118052e43d39c626e
+493914c94870092307a7f229104d76c457d98b0e
+bfdbf21847e0ff1058d393e1795d7466459512b4
+f0816394a5fa2d9109cc43c59a5e286ca63ff51d
+f191e4bbf4a539521d0a0a426e350b6e502cceb9
+ef9b02c535b6780b585738565b29ce6f6858df1a
+f5e2cac41cf3f735958f86691b4eac8642e2e3c9
+96750cff5567b08bca4dd14284cc1e810aa30234
+b9eee6aa5f531f6ba7367f94ebd31e9f50f2a49d
+c97dd9a811029f1c6715fdbf7556666b0ef1a1e2
+b1faae9311d2868759dd2b2628e33488aa27cc02
+86fda83d60a307972245a023e76590c799e99c0b
+6a12da2517d9ce1aaf53e0e9c5cbcb30a5dced16
+c1c1680c051fc95214307bbb7a45ad0b2b1a1fb6
+e75a8626dd6e3b93af08d466f36803f682a78fcc
+348528763d716fd249cc05d1f157eee5a9e17796
+89401ab6c457aadd05a1146003fff6dece3c4987
+[0m
+[0m$ [0mpython3 -c "
+import csv
+from collections import Counter
+p='map-fabric/parcel-master.csv'
+rows=list(csv.DictReader(open(p)))
+print('parcel rows:',len(rows))
+print('cols sample:',list(rows[0].keys())[:40])
+ub=Counter(r.get('unit_band','<missing>') for r in rows)
+print('unit_band:',dict(ub))
+cb=Counter(r.get('class_bucket','<missing>') for r in rows)
+print('class_bucket:',dict(cb))
+fv=Counter((r.get('footprint_vintage','<missing>') or '<blank>') for r in rows)
+print('footprint_vintage distinct:',len(fv))
+for k,v in fv.most_common(10): print(repr(k),v)
+print('viol>0:',sum(1 for r in rows if (r.get('viol_count_2020p') not in (None,'','0','0.0'))))
+"
+parcel rows: 5230
+cols sample: ['poly_id', 'pin10', 'pin14', 'pid', 'ward_precinct', 'parceltype', 'parceltype_meaning', 'class_code', 'class_source_field', 'class_bucket', 'class_ambiguous', 'class_field_collision', 'unit_count', 'unit_count_status', 'unit_band', 'band_source', 'band_rule', 'signal_collision', 'footprint_n', 'footprint_area_m2_sum', 'footprint_stories_max', 'footprint_vintage', 'footprint_inferred', 'business', 'school', 'school_evidence', 'condominium', 'institutional', 'special_flag', 'assessed_value', 'assessment_unknown', 'value_per_m2', 'deed_consideration', 'deed_coverage', 'viol_count_2020p', 'fine_total', 'viol_fine_total_2020p', 'open_case', 'viol_open_case', 'join_method']
+unit_band: {'UNKNOWN': 2736, 'three-flat': 749, 'single family': 1070, 'duplex': 613, '4-6': 62}
+class_bucket: {'commercial_mixed': 719, 'institutional_exempt': 244, 'condominium': 1044, 'flat_2_6': 1488, 'single_family': 1049, 'multifamily_7plus': 400, 'vacant_special': 114, 'special_unclear': 172}
+footprint_vintage distinct: 2
+'<blank>' 3785
+'syp8-uezg ~2015; height column ABSENT' 1445
+viol>0: 123
+[0m
+[0m$ [0mpython3 -c "
+import csv
+from collections import Counter
+p='attribution/captures/e5-permits-ward44.csv'
+r=open(p,encoding='utf-8-sig').readline()
+print('header:',r.strip()[:600])
+rows=list(csv.DictReader(open(p,encoding='utf-8-sig')))
+print('rows:',len(rows))
+cols=rows[0].keys()
+print('ncols:',len(list(cols)))
+print('cols:',list(rows[0].keys()))
+"
+header: "id","permit_","permit_status","permit_type","application_start_date","issue_date","street_number","street_direction","street_name","work_type","work_description","reported_cost","pin_list","ward","latitude","longitude","contact_1_type","contact_1_name","contact_2_type","contact_2_name","contact_3_type","contact_3_name","contact_4_type","contact_4_name","contact_5_type","contact_5_name","contact_6_type","contact_6_name","contact_7_type","contact_7_name","contact_8_type","contact_8_name","contact_9_type","contact_9_name","contact_10_type","contact_10_name","contact_11_type","contact_11_name","c
+rows: 18336
+ncols: 46
+cols: ['id', 'permit_', 'permit_status', 'permit_type', 'application_start_date', 'issue_date', 'street_number', 'street_direction', 'street_name', 'work_type', 'work_description', 'reported_cost', 'pin_list', 'ward', 'latitude', 'longitude', 'contact_1_type', 'contact_1_name', 'contact_2_type', 'contact_2_name', 'contact_3_type', 'contact_3_name', 'contact_4_type', 'contact_4_name', 'contact_5_type', 'contact_5_name', 'contact_6_type', 'contact_6_name', 'contact_7_type', 'contact_7_name', 'contact_8_type', 'contact_8_name', 'contact_9_type', 'contact_9_name', 'contact_10_type', 'contact_10_name', 'contact_11_type', 'contact_11_name', 'contact_12_type', 'contact_12_name', 'contact_13_type', 'contact_13_name', 'contact_14_type', 'contact_14_name', 'contact_15_type', 'contact_15_name']
+[0m
+[0m$ [0mpython3 -c "
+import csv,re
+from collections import Counter
+rows=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv',encoding='utf-8-sig')))
+print('work_type:',dict(Counter(r['work_type'] for r in rows)))
+print('permit_type:',dict(Counter(r['permit_type'] for r in rows)))
+def yr(r):
+    for f in ('issue_date','application_start_date'):
+        v=(r.get(f) or '')[:4]
+        if v.isdigit(): return int(v)
+    return None
+yrs=[yr(r) for r in rows]; yrs=[y for y in yrs if y]
+print('year min/max:',min(yrs),max(yrs))
+lat_ok=sum(1 for r in rows if (r.get('latitude') or '').strip() not in ('','0'))
+print('has-lat rows:',lat_ok)
+# e5 issue_year filter check 2010..2026
+inrange=sum(1 for r in rows if (r.get('issue_date') or '')[:4].isdigit() and 2010<=int((r['issue_date'])[:4])<=2026)
+print('issue_date in 2010..2026:',inrange)
+"
+work_type: {'': 12880, 'Electrical Work': 3312, 'Monthly Maintenance Permit': 918, 'Exterior Windows/Doors Replacement': 17, 'Fire Alarm System': 223, 'Masonry Work': 208, 'Administrative Change': 394, 'Reroofing': 73, 'Communication Equipment': 9, 'Plumbing Work': 37, 'Porch,Deck,Balcony,or Fire Escape': 36, 'Mechanical Work': 38, 'Small-Scale Solar PV System': 8, 'Nonstructural Interior Work': 63, 'Scaffolding': 58, 'Detached Frame Garage': 14, 'Fence or Trash Enclosure': 11, 'Other Work': 29, 'Small Temporary Structure': 4, 'Storm Water Management Plan': 4}
+permit_type: {'PERMIT - ELEVATOR EQUIPMENT': 630, 'PERMIT - SIGNS': 1945, 'PERMIT - RENOVATION/ALTERATION': 3786, 'PERMIT - EASY PERMIT PROCESS': 4395, 'PERMIT - WRECKING/DEMOLITION': 653, 'PERMIT - NEW CONSTRUCTION': 975, 'PERMIT - SCAFFOLDING': 364, 'PERMIT – EXPRESS PERMIT PROGRAM': 5456, 'PERMIT - REINSTATE REVOKED PMT': 132}
+year min/max: 2006 2026
+has-lat rows: 18252
+issue_date in 2010..2026: 15766
+[0m
+[0m$ [0mpython3 -c "
+import csv
+for f in ['tables/w44_precinct_master.csv','tables/w44_schoolboard_4a_precincts.csv','tables/swing_bch_to_surcharge.csv','tables/w44_acs_precincts.csv','tables/w44_transit_points.csv','map-fabric/unit-count-census.csv','map-fabric/unknown-by-band-source.csv']:
+    rows=list(csv.DictReader(open(f)))
+    print('==',f,'rows:',len(rows),'cols:',list(rows[0].keys())[:25])
+"
+== tables/w44_precinct_master.csv rows: 21 cols: ['ward_precinct', 'ward', 'precinct', 'geom_gen_2023_24', 'geom_gen_2026', 'legacy_flag_2019', 'reg_2024_primary', 'ballots_2024_primary', 'reg_2024_general', 'ballots_2024_general', 'reg_2026', 'ballots_2026', 'ald_2023_ballots', 'runoff_2023_ballots', 'ald_2023_lawson_votes', 'ald_2023_lawson_pct', 'runoff_2023_johnson', 'runoff_2023_vallas', 'runoff_2023_johnson_pct', 'runoff_2023_vallas_pct', 'ge_2024_president_harris', 'ge_2024_president_trump', 'ge_2024_president_harris_pct', 'ge_2024_president_trump_pct', 'ge_2024_usrep_quigley']
+== tables/w44_schoolboard_4a_precincts.csv rows: 22 cols: ['# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)']
+== tables/swing_bch_to_surcharge.csv rows: 21 cols: ['ward_precinct', 'bch_yes_pct_2024', 'sur_yes_pct_2026', 'amend_yes_pct_2026', 'swing_sur_minus_bch', 'swing_amend_minus_bch', 'ballots_2024', 'ballots_2026', 'flag']
+== tables/w44_acs_precincts.csv rows: 21 cols: ['ward_precinct', 'geom_gen', 'acs_bg_count', 'population_est', 'households_est', 'owner_households_est', 'renter_households_est', 'renter_share_est', 'edu_25plus_est', 'bachelor_plus_est', 'bachelor_plus_share_est', 'median_hh_income_est', 'median_gross_rent_est', 'units_total_est', 'unit_share_1detached_est', 'unit_share_1attached_est', 'unit_share_2units_est', 'unit_share_3to4_est', 'unit_share_5to9_est', 'unit_share_10to19_est', 'unit_share_20to49_est', 'unit_share_50plus_est', 'unit_share_mobile_est', 'unit_share_boat_rv_other_est']
+== tables/w44_transit_points.csv rows: 442 cols: ['osm_id', 'type', 'name', 'lines_served', 'lat', 'lon', 'in_ward']
+== map-fabric/unit-count-census.csv rows: 3 cols: ['unit_count_status', 'n_rows']
+== map-fabric/unknown-by-band-source.csv rows: 7 cols: ['unit_band', 'band_source', 'n_rows']
+[0m
+[0m$ [0mpython3 -c "
+import csv
+rows=open('tables/w44_schoolboard_4a_precincts.csv').read().splitlines()
+print('lines:',len(rows))
+for l in rows[:12]: print(l[:300])
+"
+lines: 23
+# Derived: W44 precinct-level results for school-board Subdistrict 4A (contest 128)
+# Source: tables/schoolboard_2026_precincts.csv (UNOFFICIAL until proclamation)
+# ESTIMATE(vote-share arithmetic on precinct 4A ballots); 3 W44 precincts (3, 9, 12)
+#   are outside 4A (Subdistrict 4B only) and are absent, not imputed.
+ward_precinct,precinct,contest_id,contest_label,total_4a_votes,leader,leader_share_pct,runner_up,runner_up_share_pct,gap_pp,alvarez_votes,sherratt_votes,zaccor_votes,alvarez_share_pct,sherratt_share_pct,zaccor_share_pct
+44001,1,128,"Member, Board of Education, Subdistrict 4A",1027,Ellen Sherratt,45.4722,Karen Zaccor,36.7089,8.7634,183,467,377,17.8189,45.4722,36.7089
+44002,2,128,"Member, Board of Education, Subdistrict 4A",362,Ellen Sherratt,48.6188,Karen Zaccor,39.2265,9.3923,44,176,142,12.1547,48.6188,39.2265
+44004,4,128,"Member, Board of Education, Subdistrict 4A",692,Karen Zaccor,40.7514,Ellen Sherratt,40.3179,0.4335,131,279,282,18.9306,40.3179,40.7514
+44005,5,128,"Member, Board of Education, Subdistrict 4A",946,Karen Zaccor,45.5603,Ellen Sherratt,41.5433,4.0169,122,393,431,12.8964,41.5433,45.5603
+44006,6,128,"Member, Board of Education, Subdistrict 4A",832,Ellen Sherratt,46.9952,Karen Zaccor,36.7788,10.2163,135,391,306,16.226,46.9952,36.7788
+44007,7,128,"Member, Board of Education, Subdistrict 4A",890,Karen Zaccor,44.0449,Ellen Sherratt,38.6517,5.3933,154,344,392,17.3034,38.6517,44.0449
+44008,8,128,"Member, Board of Education, Subdistrict 4A",209,Karen Zaccor,44.9761,Ellen Sherratt,37.799,7.177,36,79,94,17.2249,37.799,44.9761
+[0m
+[0m$ [0mpython3 -c "
+import csv,re
+# check D2 specific claims
+rows=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+print('precinct n:',len(rows))
+for c in ['runoff_2023_johnson_pct','bch_2024_yes_pct','ge_2024_president_harris_pct'] :
+    if c in rows[0]:
+        v=sorted(float(r[c]) for r in rows if r[c] not in ('',None))
+        print(c, round(min(v),2), round(max(v),2), 'n>50:', sum(1 for x in v if x>50))
+    else: print('MISSING col',c)
+print('master cols has bch?', [k for k in rows[0].keys() if 'bch' in k.lower()])
+print('master cols has turnout?', [k for k in rows[0].keys() if 'turnout' in k.lower() or '2026' in k])
+sw=list(csv.DictReader(open('tables/swing_bch_to_surcharge.csv')))
+v=sorted(float(r['swing_sur_minus_bch']) for r in sw)
+print('swing min/max:',round(min(v),2),round(max(v),2),'all>0:',all(x>0 for x in v))
+import csv as c2
+t=list(c2.DictReader(open('tables/w44_transit_points.csv')))
+print('transit in_ward True:',sum(1 for r in t if r['in_ward'].strip().lower()=='true'))
+ty={}
+for r in t:
+    if r['in_ward'].strip().lower()=='true': ty[r['type']]=ty.get(r['type'],0)+1
+print(ty)
+"
+precinct n: 21
+runoff_2023_johnson_pct 33.65 64.31 n>50: 13
+bch_2024_yes_pct 34.83 64.69 n>50: 13
+ge_2024_president_harris_pct 82.71 93.98 n>50: 21
+master cols has bch? ['bch_2024_yes', 'bch_2024_no', 'bch_2024_yes_pct', 'bch_2024_no_pct']
+master cols has turnout? ['geom_gen_2026', 'reg_2026', 'ballots_2026', 'sbp_2026_dominguez', 'sbp_2026_dominguez_pct', 'sbp_2026_biggs', 'sbp_2026_biggs_pct', 'sbp_2026_revuluri', 'sbp_2026_revuluri_pct', 'sbp_2026_henderson', 'sbp_2026_henderson_pct', 'sbp_2026_total_candidate_votes', 'flag_2026_ballots_gt_registered']
+swing min/max: 7.97 39.05 all>0: True
+transit in_ward True: 118
+{'bus': 114, 'rail': 4}
+[0m
+[0m$ [0mpython3 -c "
+import csv
+rows=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+r8=[r for r in rows if r['ward_precinct']=='44008'][0]
+print({k:r8[k] for k in rows[0].keys() if 'flag' in k.lower() or 'reg_2026' in k or 'ballots_2026' in k or 'sbp_2026_biggs_pct' in k or 'sbp_2026_dominguez_pct' in k})
+print('flag cols:',[k for k in rows[0].keys() if 'flag' in k.lower()])
+for c in ['flag_recut_2025','flag_44008_reg_ballots_anomaly','flag_2024ge_ballots_gt_registered']:
+    print(c, c in rows[0])
+vals={r['ward_precinct']:r.get('flag_recut_2025') for r in rows}
+print('recut Y:',[k for k,v in vals.items() if v=='Y'])
+print('44008 anomaly:',[r['ward_precinct'] for r in rows if r.get('flag_44008_reg_ballots_anomaly')=='Y'])
+print('2024ge anomaly:',[r['ward_precinct'] for r in rows if r.get('flag_2024ge_ballots_gt_registered')=='Y'])
+b=[float(r['sbp_2026_biggs_pct']) for r in rows if r['sbp_2026_biggs_pct']]; print('biggs',round(min(b),2),round(max(b),2))
+d=[float(r['sbp_2026_dominguez_pct']) for r in rows if r['sbp_2026_dominguez_pct']]; print('dom',round(min(d),2),round(max(d),2))
+"
+{'legacy_flag_2019': 'Y', 'reg_2026': '736', 'ballots_2026': '1220', 'sbp_2026_dominguez_pct': '20.38', 'sbp_2026_biggs_pct': '63.76', 'flag_recut_2025': 'Y', 'flag_44008_reg_ballots_anomaly': 'Y', 'flag_2026_ballots_gt_registered': 'Y', 'flag_2024ge_ballots_gt_registered': 'N', 'flag_2024primary_ballots_gt_registered': 'N'}
+flag cols: ['legacy_flag_2019', 'flag_recut_2025', 'flag_44008_reg_ballots_anomaly', 'flag_2026_ballots_gt_registered', 'flag_2024ge_ballots_gt_registered', 'flag_2024primary_ballots_gt_registered']
+flag_recut_2025 True
+flag_44008_reg_ballots_anomaly True
+flag_2024ge_ballots_gt_registered True
+recut Y: ['44004', '44008']
+44008 anomaly: ['44008']
+2024ge anomaly: ['44006', '44014', '44020', '44021']
+biggs 53.18 66.44
+dom 19.62 33.75
+[0m
+[0m$ [0mpython3 -c "
+import csv
+# 4A file: count leaders, check columns vs D2 narrative
+rows=[r for r in csv.DictReader((l for l in open('tables/w44_schoolboard_4a_precincts.csv') if not l.startswith('#')))]
+from collections import Counter
+print('4A data rows:',len(rows))
+print('leaders:',dict(Counter(r['leader'] for r in rows)))
+print('precincts:',sorted(r['ward_precinct'] for r in rows))
+print('missing 3/9/12:', all(x not in [r['ward_precinct'] for r in rows] for x in ['44003','44009','44012']))
+print('44004 gap:',[r['gap_pp'] for r in rows if r['ward_precinct']=='44004'])
+# unit_band checks
+import csv as c
+pm=list(c.DictReader(open('map-fabric/parcel-master.csv')))
+from collections import Counter as C
+print('unit_band 7-12 etc:', sum(1 for r in pm if r['unit_band'] in ('7-12','13-30','31-50','51+')))
+print('class rows classified:', sum(1 for r in pm if r['class_bucket']))
+# collisions register, census, unknown-by-band
+for f in ['map-fabric/pin10-collision-register.csv','map-fabric/unit-count-census.csv','map-fabric/unknown-by-band-source.csv']:
+    rr=list(c.DictReader(open(f))); print(f,len(rr),list(rr[0].keys()))
+"
+4A data rows: 18
+leaders: {'Ellen Sherratt': 8, 'Karen Zaccor': 10}
+precincts: ['44001', '44002', '44004', '44005', '44006', '44007', '44008', '44010', '44011', '44013', '44014', '44015', '44016', '44017', '44018', '44019', '44020', '44021']
+missing 3/9/12: True
+44004 gap: ['0.4335']
+unit_band 7-12 etc: 0
+class rows classified: 5230
+map-fabric/pin10-collision-register.csv 49 ['pin10', 'n_polygons', 'excess_polygons', 'poly_ids', 'precincts', 'unit_counts', 'bands', 'class_codes', 'areas_m2']
+map-fabric/unit-count-census.csv 3 ['unit_count_status', 'n_rows']
+map-fabric/unknown-by-band-source.csv 7 ['unit_band', 'band_source', 'n_rows']
+[0m
+[0m$ [0mpython3 -c "
+# hex overlap check between D2 channels and ARCH token contract; contrast checks
+import re, colorsys
+def lum(h):
+    h=h.lstrip('#'); r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)]
+    f=lambda c: c/12.92 if c<=0.03928 else ((c+0.055)/1.055)**2.4
+    return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b)
+def ratio(a,b):
+    la,lb=lum(a),lum(b); hi,lo=max(la,lb),min(la,lb); return (hi+0.05)/(lo+0.05)
+for a,b in [('#161614','#faf8f4'),('#161614','#f2efe9'),('#161614','#ffffff'),('#faf8f4','#161614'),('#9a5b13','#fef3c7')]:
+    print(a,'on',b,round(ratio(a,b),2))
+# orthogonality: build sets
+chrome_status={'#161614','#faf8f4','#2563eb','#ffffff','#e8e5de','#9a5b13','#fef3c7','#d97706','#8a857c','#e6e3dc','#ebe8e1','#57534e'}
+political=set('#8c3f22 #bd6d40 #d9a77e #ecd1b8 #f4f1ea #bfd4d6 #7faab0 #417c86 #1d525c #cde0de #8ebbb8 #4b8e8b #1f5c5a #edd5bf #d9a477 #bd6f3b #8c441c #d5e1cf #9ebb94 #658e5b #395e32 #dfd0df #b795b7 #895f8a #5c375e #f4f1ea #cfe0db #8db6ae #4c867e #1f534e #f6efe4 #e7c697 #d2904c #a85420 #6e2d10'.split())
+context={'#7a2039','#c4841d','#475569','#94a3b8','#8fa89b','#d4b483','#a89bb3','#c48a78','#c99c63','#c5ccd0','#ddd9cf','#b91c1c'}
+print('overlap chrome/status vs data:', (chrome_status & (political|context)))
+print('white in both:', '#ffffff' in chrome_status and '#ffffff' in political or 'check')
+print('ratio precinct/parcel:',2.2/0.35)
+# red leak
+print('red in sets:', '#c62828' in political|context|chrome_status, '#d62728' in political|context|chrome_status)
+"
+#161614 on #faf8f4 17.08
+#161614 on #f2efe9 15.79
+#161614 on #ffffff 18.12
+#faf8f4 on #161614 17.08
+#9a5b13 on #fef3c7 4.86
+overlap chrome/status vs data: set()
+white in both: check
+ratio precinct/parcel: 6.2857142857142865
+red in sets: False False
+[0m
+[0m$ [0mpython3 -c "
+# white hover stroke vs white hinge tick / white street fill: is white data-encoding? check D2 zero-overlap claim wording vs hoverOuter #ffffff and hingeTick #f4f1ea vs street fill #ffffff
+# Also check permit white halo 0.8px, hover 3.0px white outer — architectural white appears in both chrome and basemap. Report as nuance.
+# Check m203-m208 columns, schoolboard_4a, turnout_2026, legacy_2019 in master
+import csv
+rows=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+cols=list(rows[0].keys())
+print([c for c in cols if 'm20' in c.lower() or 'turnout' in c.lower() or 'legacy' in c.lower() or 'schoolboard' in c.lower() or 'surcharge' in c.lower() or 'amend' in c.lower()])
+print('ncols master:',len(cols))
+# acs cols
+import csv as c2
+a=list(c2.DictReader(open('tables/w44_acs_precincts.csv')))
+print('acs has renter/median:', 'renter_share_est' in a[0], 'median_hh_income_est' in list(a[0].keys()), [k for k in a[0].keys() if 'median' in k])
+print([k for k in a[0].keys() if 'income' in k.lower()])
+# factions file
+f=list(c2.DictReader(open('tables/w44_factions.csv')))
+print('factions rows/cols:',len(f),list(f[0].keys())[:10])
+s=list(c2.DictReader(open('tables/w44_signals_precincts.csv')))
+print('signals rows/cols:',len(s),list(s[0].keys())[:15])
+"
+['legacy_flag_2019', 'm203_yes', 'm203_no', 'm203_yes_pct', 'm203_no_pct', 'm204_yes', 'm204_no', 'm204_yes_pct', 'm204_no_pct', 'm205_yes', 'm205_no', 'm205_yes_pct', 'm205_no_pct', 'm206_yes', 'm206_no', 'm206_yes_pct', 'm206_no_pct', 'm207_yes', 'm207_no', 'm207_yes_pct', 'm207_no_pct', 'm208_yes', 'm208_no', 'm208_yes_pct', 'm208_no_pct', 'legacy_2019_ald_total_est', 'legacy_2019_ald_tunney_pct_est', 'legacy_2019_ald_baidas_pct_est', 'legacy_2019_ald_shydlowski_pct_est', 'legacy_2019_mayor_total_est', 'legacy_2019_mayor_joyce_pct_est', 'legacy_2019_mayor_vallas_pct_est', 'legacy_2019_mayor_wilson_pct_est', 'legacy_2019_mayor_preckwinkle_pct_est', 'legacy_2019_mayor_daley_pct_est', 'legacy_2019_mayor_mccarthy_pct_est', 'legacy_2019_mayor_chico_pct_est', 'legacy_2019_mayor_mendoza_pct_est', 'legacy_2019_mayor_enyia_pct_est', 'legacy_2019_mayor_ford_pct_est', 'legacy_2019_mayor_sales_griffin_pct_est', 'legacy_2019_mayor_lightfoot_pct_est', 'legacy_2019_mayor_fioretti_pct_est', 'legacy_2019_mayor_kozl_pct_est']
+ncols master: 92
+acs has renter/median: True True ['median_hh_income_est', 'median_gross_rent_est']
+['median_hh_income_est']
+factions rows/cols: 21 ['ward_precinct', 'faction_id', 'faction_label']
+signals rows/cols: 21 ['ward_precinct', 'geom_generation', 'population_est', 's311_count_M1', 's311_count_M2', 's311_count_total', 'crime_count_M1', 'crime_count_M2', 'crime_count_total', 'permit_count_M1', 'permit_count_M2', 'permit_count_total', 'bike_route_m', 's311_rate_per_1000', 'crime_rate_per_1000']
+[0m
+[0m$ [0mpython3 -c "
+# resolve every file path named in the three docs
+import os
+paths=['deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md','deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md','deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md','charges/CHARGE-PRODUCTION-MAP-RUN-v1.md','deliverables/ecosystem-research/house-style-proposal.md','map-fabric/parcel-master.csv','attribution/captures/e5-permits-ward44.csv','map-fabric/streets-v1/streets.geojson','raw/stage-8/P6-parks-2016-ward.geojson','tables/w44_precinct_master.csv','tables/w44_schoolboard_4a_precincts.csv','tables/swing_bch_to_surcharge.csv','tables/w44_acs_precincts.csv','tables/w44_factions.csv','tables/w44_signals_precincts.csv','tables/w44_transit_points.csv','verified/stage-1/M1-precincts-2023-2024.zip','verified/stage-1/M2-precincts-2025.zip','verified/stage-1/M4-ward44-boundary.geojson','map-fabric/pin10-collision-register.csv','map-fabric/unit-count-census.csv','map-fabric/unknown-by-band-source.csv','attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson','maps/render_map.py','maps/f5c_swing_surcharge_minus_bch.png','plate-combined.png','maps/site/','tokens/public-ledger.tokens.json','scripts/validate_tokens.py','scripts/build_ecosystem_data.py','scripts/render_plates_d2.py','site/data/precincts.geojson','site/data/contests.json','site/tiles/w44-parcels.pmtiles']
+for p in paths: print(('OK ' if os.path.exists(p) else 'MISS ')+p)
+"
+OK deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+OK deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+OK deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+OK charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+OK deliverables/ecosystem-research/house-style-proposal.md
+OK map-fabric/parcel-master.csv
+OK attribution/captures/e5-permits-ward44.csv
+OK map-fabric/streets-v1/streets.geojson
+OK raw/stage-8/P6-parks-2016-ward.geojson
+OK tables/w44_precinct_master.csv
+OK tables/w44_schoolboard_4a_precincts.csv
+OK tables/swing_bch_to_surcharge.csv
+OK tables/w44_acs_precincts.csv
+OK tables/w44_factions.csv
+OK tables/w44_signals_precincts.csv
+OK tables/w44_transit_points.csv
+OK verified/stage-1/M1-precincts-2023-2024.zip
+OK verified/stage-1/M2-precincts-2025.zip
+OK verified/stage-1/M4-ward44-boundary.geojson
+OK map-fabric/pin10-collision-register.csv
+OK map-fabric/unit-count-census.csv
+OK map-fabric/unknown-by-band-source.csv
+OK attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson
+OK maps/render_map.py
+OK maps/f5c_swing_surcharge_minus_bch.png
+MISS plate-combined.png
+MISS maps/site/
+MISS tokens/public-ledger.tokens.json
+MISS scripts/validate_tokens.py
+MISS scripts/build_ecosystem_data.py
+MISS scripts/render_plates_d2.py
+MISS site/data/precincts.geojson
+MISS site/data/contests.json
+MISS site/tiles/w44-parcels.pmtiles
+[0m
+[0m$ [0mpython3 -c "
+# D2 §5 claims maps/render_map.py uses #d62728 for CTA rail; check. Also check red #c62828 usage, Jenks, violations join files named
+import re
+src=open('maps/render_map.py').read()
+print('d62728:', src.count('#d62728'), 'c62828:', src.count('#c62828'), 'jenks:', len(re.findall(r'[Jj]enks',src)))
+for m in re.findall(r'.{60}#d62728.{60}',src)[:3]: print(m)
+# check violations join files existence
+import os
+for p in ['violations-join-detail-2020p.csv','violations-unmatched-2020p.csv','maps/p8b_44002_static.png','layer-C-strawman.md','w44_schoolboard_4a_precincts.csv','e13-reschar-ward-universe.csv','e14-commval-ward-universe.csv','Proc-2026-11-03.pdf']:
+    import glob
+    hits=glob.glob('**/'+p,recursive=True)[:3]
+    print(p,'->',hits if hits else 'NOT FOUND')
+"
+d62728: 2 c62828: 0 jenks: 0
+violations-join-detail-2020p.csv -> ['map-fabric/violations-join-detail-2020p.csv']
+violations-unmatched-2020p.csv -> ['map-fabric/violations-unmatched-2020p.csv']
+maps/p8b_44002_static.png -> ['maps/p8b_44002_static.png']
+layer-C-strawman.md -> ['deliverables/layer-C-strawman.md']
+w44_schoolboard_4a_precincts.csv -> ['tables/w44_schoolboard_4a_precincts.csv']
+e13-reschar-ward-universe.csv -> ['attribution/captures/e13-reschar-ward-universe.csv']
+e14-commval-ward-universe.csv -> ['attribution/captures/e14-commval-ward-universe.csv']
+Proc-2026-11-03.pdf -> NOT FOUND
+[0m
+[0m$ [0mpython3 -c "
+import re
+src=open('maps/render_map.py').read()
+for m in re.findall(r'.{120}#d62728.{120}',src): print(m.replace(chr(10),' | ')[:400]); print('---')
+print([l for l in src.splitlines() if 'cta' in l.lower() or 'transit' in l.lower()][:10])
+"
+['from matplotlib.patches import Rectangle, Patch', 'def draw_transit(ax, path, rail_zorder=6, rail_label_zorder=7,', "    leg = ax.legend(handles=handles, title='transit', loc='lower left',", '            lax.add_patch(Rectangle((xi, yi), 1, 1,', "    ap.add_argument('--transit', action='store_true',", "    ap.add_argument('--transit-table',", "                    default=f'{ROOT}/tables/w44_transit_points.csv')", '        if args.transit:', '            draw_transit(ax, args.transit_table)', '    if args.transit:']
+[0m
+[0m$ [0mls maps/ && python3 -c "
+import re; src=open('maps/render_map.py').read()
+idx=[i for i in range(len(src)) if src.startswith('#d62728',i)]
+print(idx)
+for i in idx: print(repr(src[max(0,i-300):i+300]))"
+build_stage8.py
+enrich_area.py
+f5a_bch_yes_pct_2024.png
+f5b_surcharge_yes_pct_2026.png
+f5c_swing_surcharge_minus_bch.png
+f5d_renter_share.png
+f5e_311_rate_per_1000.png
+f5f_transit_points.png
+f6a_crime_income.png
+f6b_crime_renter.png
+f6c_crime_schoolboard.png
+f7_faction_institutions.png
+f8_value_per_m2.png
+fetch_stage8.py
+g10_zaccor_vs_income.png
+g1_biggs_tally.png
+g2_biggs_pct.png
+g3_dominguez_tally.png
+g4_dominguez_pct.png
+g5_zaccor_tally.png
+g6_zaccor_pct.png
+g7_sherratt_tally.png
+g8_sherratt_pct.png
+g9_zaccor_vs_renter.png
+p8_44002_static.png
+p8_44003_static.png
+p8_44017_static.png
+p8_44019_static.png
+p8b_44002_static.png
+p8b_44003_static.png
+p8b_44017_static.png
+p8b_44019_static.png
+prototype_interactive.html
+README.md
+render_bundle3.py
+render_f7.py
+render_f8_value.py
+render_map.py
+render_stage8b_interactive.py
+render_stage8b.py
+render_stage8_interactive.py
+render_stage8.py
+translate_classes.py
+[3894, 4692]
+"[t.in_ward.astype(str).str.lower().isin(['true', '1', 'yes'])]\n    bus, rail = t[t.type == 'bus'], t[t.type == 'rail']\n    ax.scatter(bus.lon, bus.lat, s=9, marker='o', c='#1f6fe0',\n               edgecolors='white', linewidths=0.25, zorder=5)\n    ax.scatter(rail.lon, rail.lat, s=52, marker='s', c='#d62728',\n               edgecolors='white', linewidths=0.6, zorder=rail_zorder)\n    overrides = rail_label_offsets or {}\n    for _, r in rail.iterrows():\n        ax.annotate(r['name'], (r.lon, r.lat),\n                    xytext=overrides.get(r['name'], rail_label_offset),\n                    textco"
+"           alpha=0.75))\n    handles = [\n        Line2D([], [], marker='o', linestyle='', markersize=5,\n               markerfacecolor='#1f6fe0', markeredgecolor='white',\n               label='bus stops'),\n        Line2D([], [], marker='s', linestyle='', markersize=6,\n               markerfacecolor='#d62728', markeredgecolor='white', label='rail'),\n    ]\n    leg = ax.legend(handles=handles, title='transit', loc='lower left',\n                    fontsize=7, title_fontsize=7.5, framealpha=0.85,\n                    borderpad=0.5, handletextpad=0.5)\n    ax.add_artist(leg)\n    return len(bus), len(r"
+[0m
+[0m$ [0mpython3 -c "
+# Cross-doc consistency nits: check specific named items
+import csv
+# D2 says schoolboard Zaccor 10 Sherratt 8; disk says Z10/S8 -> D2 text wrong
+# D2 says sbp_2026_* columns, m203-m208, turnout_2026, schoolboard_4a, swing_bch_to_surcharge - check actual column names
+rows=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+cols=set(rows[0].keys())
+for c in ['sbp_2026_biggs_pct','schoolboard_4a','turnout_2026','swing_bch_to_surcharge','m203_yes_pct','m208_yes_pct']:
+    print(c, c in cols)
+# check 4A Outside list 44003,44009,44012 vs file absence
+# check charge plate list vs arch: charge plate 4 says window [50,70] but D2 P3 says breaks tailored e.g. 50/55/60/65 for Biggs — mismatch worth flagging
+# check charge §5 size: attribution/captures 427MB claim
+# check unit_band values vs D2 Mode2 class list
+import csv as c2
+pm=list(c2.DictReader(open('map-fabric/parcel-master.csv')))
+from collections import Counter
+print('unit_band values:',dict(Counter(r['unit_band'] for r in pm)))
+print('class_bucket cats:',sorted(set(r['class_bucket'] for r in pm)))
+# check D2 Mode2 parcel cats map 1:1 to class_bucket cats
+# check ARCH mermaid: streets.geojson + P6 path names
+import os
+print('streets exists:',os.path.exists('map-fabric/streets-v1/streets.geojson'))
+print('parks path raw/stage-8:',os.path.exists('raw/stage-8/P6-parks-2016-ward.geojson'))
+# charge says raw/stage-8/P6-parks-2016-ward.geojson pin ok verified above
+# check w44_factions in ETL: master+factions join? arch 5.1 precincts.geojson lists factions.csv? yes includes w44_factions
+# check sbp columns: Biggs window
+b=sorted(float(r['sbp_2026_biggs_pct']) for r in rows)
+print('biggs range:',round(min(b),2),round(max(b),2))
+"
+sbp_2026_biggs_pct True
+schoolboard_4a False
+turnout_2026 False
+swing_bch_to_surcharge False
+m203_yes_pct True
+m208_yes_pct True
+unit_band values: {'UNKNOWN': 2736, 'three-flat': 749, 'single family': 1070, 'duplex': 613, '4-6': 62}
+class_bucket cats: ['commercial_mixed', 'condominium', 'flat_2_6', 'institutional_exempt', 'multifamily_7plus', 'single_family', 'special_unclear', 'vacant_special']
+streets exists: True
+parks path raw/stage-8: True
+biggs range: 53.18 66.44
+[0m
+[0m$ [0mpython3 -c "
+import csv
+# check e13/e14 have char_yrblt/yearbuilt
+for f in ['attribution/captures/e13-reschar-ward-universe.csv','attribution/captures/e14-commval-ward-universe.csv']:
+    h=open(f).readline().strip()
+    print(f, h[:400])
+# check violations files counts
+import csv as c
+d=list(c.DictReader(open('map-fabric/violations-join-detail-2020p.csv')))
+u=list(c.DictReader(open('map-fabric/violations-unmatched-2020p.csv')))
+print('viol detail rows:',len(d),'unmatched:',len(u))
+# check plate-combined.png anywhere
+import glob; print(glob.glob('**/*plate-combined*',recursive=True))
+print(glob.glob('**/*combined*',recursive=True)[:10])
+# check charge 22 pins count = 22 lines
+txt=open('charges/CHARGE-PRODUCTION-MAP-RUN-v1.md').read()
+import re; pins=re.findall(r'^[0-9a-f]{40}  .+$',txt,re.M)
+print('pin lines:',len(pins))
+# check D2 section refs cited in D1 table: ADDENDUM-D-RATIFIED §1 l25 §5 l62 — verify
+lines=open('deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md').read().splitlines()
+print('ratified total lines:',len(lines))
+print('l25:',lines[24] if len(lines)>=25 else 'NA')
+print('l62:',lines[61] if len(lines)>=62 else 'NA')
+"
+attribution/captures/e13-reschar-ward-universe.csv "pin","year","card","class","township_code","tieback_key_pin","tieback_proration_rate","card_proration_rate","cdu","pin_is_multicard","pin_num_cards","pin_is_multiland","pin_num_landlines","char_yrblt","char_bldg_sf","char_land_sf","char_beds","char_rooms","char_fbath","char_hbath","char_frpl","char_type_resd","char_cnst_qlty","char_apts","char_attic_fnsh","char_gar1_att","char_gar1_area","char_ga
+attribution/captures/e14-commval-ward-universe.csv "keypin","pins","year","township","sheet","class_es","studiounits","_1brunits","_2brunits","_3brunits","_4brunits","tot_units","address","adj_rent_sf","aprx_comm_sf","apt","avgdailyrate","bldgsf","gross_building_area","caprate","carwash","category","ceilingheight","cost_day_bed","costapproach_sf","covidadjvacancy","ebitda","egi","excesslandarea","excesslandval","exp","f_r","finalmarketvalue","fina
+viol detail rows: 539 unmatched: 101
+['map-fabric/exports/plates/plate-combined.png']
+['map-fabric/exports/plates/plate-combined.png']
+pin lines: 22
+ratified total lines: 96
+l25: - Data ramps: cream→navy sequential (A) for static-page choropleths;
+l62:   by precinct (21 precincts), choropleth in 5 classes (Jenks, A) on
+[0m
+[0m$ [0mpython3 -c "
+import csv
+rows=list(csv.DictReader(open('tables/w44_precinct_master.csv')))
+for c in ['m203_yes_pct','m204_yes_pct','m205_yes_pct','m206_yes_pct','m207_yes_pct','m208_yes_pct']:
+    v=[float(r[c]) for r in rows if r[c] not in ('',None)]
+    print(c,round(min(v),2),round(max(v),2),'all>50:',all(x>50 for x in v))
+from collections import Counter
+print('legacy_flag_2019:',dict(Counter(r['legacy_flag_2019'] for r in rows)))
+print('flag_2026_ballots_gt_registered Y:',[r['ward_precinct'] for r in rows if r.get('flag_2026_ballots_gt_registered')=='Y'])
+"
+m203_yes_pct 65.55 83.5 all>50: True
+m204_yes_pct 55.02 76.24 all>50: True
+m205_yes_pct 52.02 65.39 all>50: True
+m206_yes_pct 81.59 92.65 all>50: True
+m207_yes_pct 68.53 84.19 all>50: True
+m208_yes_pct 73.0 85.34 all>50: True
+legacy_flag_2019: {'Y': 21}
+flag_2026_ballots_gt_registered Y: ['44008']
+[0m
+[0m$ [0mdu -sh attribution/captures/ 2>/dev/null; ls ledger.md charges/ 2>&1; ls deliverables/production-run/ 2>&1
+444M	attribution/captures/
+ledger.md
+
+charges/:
+CHARGE-PRODUCTION-MAP-RUN-v1.md
+CHARGE-W44-SITE-v1.md
+CHARGE-W44-SITE-v2.md
+_dispatch
+_reviews
+ls: cannot access 'deliverables/production-run/': No such file or directory
+[0m
+Pins all match and the quantitative claims are checking out — running the last few verification passes.
+[0m$ [0mpython3 -c "
+import csv
+from collections import Counter
+rows=list(csv.DictReader(open('attribution/captures/e5-permits-ward44.csv',encoding='utf-8-sig')))
+iy=Counter((r.get('issue_date') or '')[:4] for r in rows)
+keys=sorted(k for k in iy if k.isdigit())
+print('issue year range:',keys[0],keys[-1],'distinct years:',len(keys))
+print('pre-2010 issue years:',{k:iy[k] for k in keys if int(k)<2010})
+print('blank issue_date:',iy.get('',0))
+ay=Counter((r.get('application_start_date') or '')[:4] for r in rows)
+ak=sorted(k for k in ay if k.isdigit())
+print('app-start range:',ak[0],ak[-1])
+print('2001 rows?', iy.get('2001',0), ay.get('2001',0))
+"
+issue year range: 2006 2026 distinct years: 21
+pre-2010 issue years: {'2006': 307, '2007': 348, '2008': 917, '2009': 998}
+blank issue_date: 0
+app-start range: 2001 2026
+2001 rows? 0 11
+[0m
+[0m$ [0mpython3 -c "
+from PIL import Image
+import os
+p='map-fabric/exports/plates/plate-combined.png'
+im=Image.open(p).convert('RGB')
+print('size:',im.size)
+px=list(im.getdata())
+print('npixels:',len(px))
+def near(px_,t,n=12): return sum(1 for q in px_ if abs(q[0]-t[0])<=n and abs(q[1]-t[1])<=n and abs(q[2]-t[2])<=n)
+print('near #c62828 (198,40,40):',near(px,(198,40,40)))
+print('near #d62728 (214,39,40):',near(px,(214,39,40)))
+"
+size: (3600, 2400)
+<string>:7: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+npixels: 8640000
+near #c62828 (198,40,40): 270
+near #d62728 (214,39,40): 24826
+[0m
+[0m# [0mTodos
+[✓] Read subjects + context inputs fully
+[✓] Machine-check pins, counts, columns, hex overlaps
+[✓] Cross-document consistency audit
+[•] Write TA-verdict-spark.md + final reply
+[0m
+Verification is nearly complete — now drafting the verdict document.
+[0m← [0mWrite deliverables/ecosystem-research/panel-neon-review/TA-verdict-spark.md
+Wrote file successfully.
+[0m
+[0m# [0mTodos
+[✓] Read subjects + context inputs fully
+[✓] Machine-check pins, counts, columns, hex overlaps
+[✓] Cross-document consistency audit
+[✓] Write TA-verdict-spark.md + final reply
+[0m
+Verdict written to `deliverables/ecosystem-research/panel-neon-review/TA-verdict-spark.md`.
+
+**Overall verdict: SOUND-WITH-AMENDMENTS — Score 4/5 per document (D2: 4, ARCH: 4, CHARGE: 4).** All 22 frozen-input pins re-hashed clean; parcel (5,230 / 2,736 UNKNOWN / 123 viol>0), permit (18,336; 653/975/3,786/9,851), electoral-range, flag, token-disjointness, and WCAG claims machine-verified. Six patches required before dispatch, all prose-level: correct the e5 year-span/field wording (no `issue_year` column; `issue_date` is 2006–2026), pin the Biggs plate breaks to the 53.18–66.44 disk range, scope the zero-overlap invariant for by-design white, add turnout/transit derivation rules, align the 0.82/0.85 opacity drift, and fix the `plate-combined.png` path. No BLOCKER; no redesign needed.

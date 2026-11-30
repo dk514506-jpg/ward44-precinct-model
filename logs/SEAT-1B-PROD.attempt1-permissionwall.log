@@ -1,0 +1,996 @@
+[0m
+> build · mimo-v2.6-pro
+[0m
+Starting Gate A verification now.
+[0m$ [0msha256sum charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+b7bbdd7ddade202e7ca19350f12d5a9a963cc60d0d6d696f8af75c94383f938d  charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+[0m
+[0m$ [0mls -la
+total 564
+drwxrwxr-x  23 greenknight greenknight   4096 Nov 30 08:37 .
+drwx------ 105 greenknight greenknight  20480 Nov 30 06:53 ..
+drwxrwxr-x   2 greenknight greenknight   4096 Nov 25 12:44 $COMMANDCODE_SCRATCHPAD
+drwxrwxr-x   9 greenknight greenknight  16384 Nov 28 21:02 attribution
+drwxrwxr-x   2 greenknight greenknight   4096 Nov 23 15:14 briefs
+drwxrwxr-x   4 greenknight greenknight   4096 Nov 30 08:03 charges
+-rw-rw-r--   1 greenknight greenknight   3034 Nov 23 08:36 CHARTER.md
+drwxrwxr-x   3 greenknight greenknight   4096 Nov 23 09:48 .commandcode
+-rw-rw-r--   1 greenknight greenknight   3215 Nov 25 20:25 DATA-MAP.md
+drwxrwxr-x   5 greenknight greenknight  12288 Nov 30 08:14 deliverables
+drwxrwxr-x   5 greenknight greenknight   4096 Nov 24 15:30 dossier-2e
+drwxrwxr-x   8 greenknight greenknight   4096 Nov 30 08:38 .git
+-rw-rw-r--   1 greenknight greenknight   5885 Nov 23 16:04 HANDOFF-2026-11-23-WARD44-MODEL.md
+-rw-rw-r--   1 greenknight greenknight   6423 Nov 24 13:41 HANDOFF-2026-11-24-DOSSIER-2E.md
+-rw-rw-r--   1 greenknight greenknight   4992 Nov 29 18:28 HANDOFF-2026-11-29-HOUSE-STYLE.md
+-rw-rw-r--   1 greenknight greenknight   4263 Nov 29 21:54 HANDOFF-2026-11-29-INTERACTIVE-LANE.md
+-rw-rw-r--   1 greenknight greenknight   3951 Nov 27 11:35 .hermes-cache-scratch-OPEN-CHARGES-view.md
+-rw-rw-r--   1 greenknight greenknight   5272 Nov 24 19:06 JOURNAL-2026-11-25-ATTRIBUTION-WAVE.md
+-rw-rw-r--   1 greenknight greenknight   3885 Nov 29 21:54 JOURNAL-2026-11-29-INTERACTIVE-LANE.md
+-rw-rw-r--   1 greenknight greenknight  10018 Nov 28 11:15 KNOWLEDGE-MAP-2026-11-28.md
+-rw-rw-r--   1 greenknight greenknight 147687 Nov 30 08:37 ledger.md
+drwxrwxr-x   2 greenknight greenknight  32768 Nov 30 08:38 logs
+drwxrwxr-x   2 greenknight greenknight   4096 Nov 23 14:47 manifests
+drwxrwxr-x   7 greenknight greenknight   4096 Nov 29 18:12 map-fabric
+drwxrwxr-x   2 greenknight greenknight  12288 Nov 23 15:25 maps
+drwxrwxr-x   2 greenknight greenknight   4096 Nov 30 08:38 .mimocode
+-rw-rw-r--   1 greenknight greenknight  14006 Nov 25 16:08 PROGRESS-2026-11-25-ATTRIBUTION-WAVE.md
+-rw-rw-r--   1 greenknight greenknight   5807 Nov 27 21:38 PROGRESS-2026-11-27-ATTRIBUTION-R1-V1.md
+-rw-rw-r--   1 greenknight greenknight   5465 Nov 29 21:53 PROGRESS-2026-11-29-INTERACTIVE-LANE.md
+-rw-rw-r--   1 greenknight greenknight   5226 Nov 29 18:28 PROGRESS-2026-11-29-MAP-LANE.md
+drwxrwxr-x  11 greenknight greenknight   4096 Nov 23 15:14 raw
+-rw-rw-r--   1 greenknight greenknight   7051 Nov 29 18:56 RESEARCH-PLAN-2026-11-29-INTERACTIVE-ECOSYSTEM.md
+drwxrwxr-x  10 greenknight greenknight   4096 Nov 23 10:22 scratch-quarantine-S1S2
+drwxrwxr-x   2 greenknight greenknight   4096 Nov 30 08:35 scripts
+drwxrwxr-x   4 greenknight greenknight   4096 Nov 30 08:27 site
+drwxrwxr-x   2 greenknight greenknight   4096 Nov 23 15:18 tables
+drwxrwxr-x   5 greenknight greenknight   4096 Nov 28 17:06 target-sheet
+drwxrwxr-x   2 greenknight greenknight   4096 Nov 30 08:25 tokens
+drwxrwxr-x   6 greenknight greenknight   4096 Nov 23 10:22 verified
+[0m
+[0m$ [0mls -la site/ site/data/ site/tiles/ tokens/ 2>/dev/null; echo "---"; ls site/src 2>/dev/null || echo "no site/src"
+site/:
+total 16
+drwxrwxr-x  4 greenknight greenknight 4096 Nov 30 08:27 .
+drwxrwxr-x 23 greenknight greenknight 4096 Nov 30 08:37 ..
+drwxrwxr-x  2 greenknight greenknight 4096 Nov 30 08:27 data
+drwxrwxr-x  2 greenknight greenknight 4096 Nov 30 08:27 tiles
+
+site/data/:
+total 3148
+drwxrwxr-x 2 greenknight greenknight    4096 Nov 30 08:27 .
+drwxrwxr-x 4 greenknight greenknight    4096 Nov 30 08:27 ..
+-rw-rw-r-- 1 greenknight greenknight   17127 Nov 30 08:37 contests.json
+-rw-rw-r-- 1 greenknight greenknight 2997111 Nov 30 08:37 permits-2010-2026.geojson
+-rw-rw-r-- 1 greenknight greenknight  125818 Nov 30 08:37 precincts.geojson
+-rw-rw-r-- 1 greenknight greenknight    3861 Nov 30 08:37 provenance-manifest.json
+-rw-rw-r-- 1 greenknight greenknight   21320 Nov 30 08:37 transit.geojson
+
+site/tiles/:
+total 436
+drwxrwxr-x 2 greenknight greenknight   4096 Nov 30 08:27 .
+drwxrwxr-x 4 greenknight greenknight   4096 Nov 30 08:27 ..
+-rw-rw-r-- 1 greenknight greenknight 348959 Nov 30 08:37 w44-parcels.pmtiles
+-rw-rw-r-- 1 greenknight greenknight  68768 Nov 30 08:37 w44-streets.pmtiles
+
+tokens/:
+total 20
+drwxrwxr-x  2 greenknight greenknight 4096 Nov 30 08:25 .
+drwxrwxr-x 23 greenknight greenknight 4096 Nov 30 08:37 ..
+-rw-rw-r--  1 greenknight greenknight 3430 Nov 30 08:25 public-ledger.tokens.json
+---
+no site/src
+[0m
+[0m$ [0mls charges/ deliverables/ 2>/dev/null
+charges/:
+CHARGE-PRODUCTION-MAP-RUN-v1.md
+CHARGE-W44-SITE-v1.md
+CHARGE-W44-SITE-v2.md
+_dispatch
+_reviews
+
+deliverables/:
+CHARGE-2E-WORKSPACE-CURATORSHIP-v1.md
+CHARGE-2E-WORKSPACE-CURATORSHIP-v2.md
+CHARGE-2E-WORKSPACE-CURATORSHIP-v3.md
+CHARGE-ECOSYSTEM-RESEARCH-v1.md
+close-report-curatorship.md
+close-report-seat-d.md
+curatorial-report-2e.md
+DISPATCH-curator-v1.md
+DISPATCH-docent-v1.md
+docent-legibility-review.md
+ecosystem-research
+layer-C-strawman.md
+ownership-reduction-appendix.md
+production-run
+reviews
+S1b-census.md
+S1-census.md
+S1-scout.md
+S2b-census.md
+S2c-census.md
+S2-census.md
+S2d-census.md
+S2-scout.md
+S4-census.md
+S4-scout.md
+S5-census.md
+S5-scout.md
+S6-scout.md
+S7b-census.md
+S7b-plank-intake.md
+S7c-census.md
+S7-fold-census.md
+S8b-census.md
+S8-census.md
+S8-scout.md
+seat-curator-g6.log
+seat-curator.log
+seat-docent.log
+S-f7-census.md
+S-map2-census.md
+S-map3-census.md
+S-swing-census.md
+ward44-maps-bundle-2026-11-23.zip
+ward44-maps-bundle-2-2026-11-23.zip
+ward44-maps-bundle-3-2026-11-23.zip
+[0m
+Gate A passed. Reading inputs now.
+[0m$ [0mcat tokens/public-ledger.tokens.json
+{
+  "$schema": "https://ward44.local/schemas/public-ledger-tokens-v1.json",
+  "version": "1.0.0",
+  "surfaces": {
+    "canvas": "#faf8f4",
+    "mapPaper": "#ffffff",
+    "panel": "#f2efe9",
+    "hairline": "#dedad2",
+    "inkPrimary": "#161614",
+    "inkSecondary": "#57534e",
+    "water": "#dce7ee",
+    "outOfWardMask": "#edeae3",
+    "outOfWardMaskOpacity": 0.82,
+    "park": "#dfe6da",
+    "streetArterialCasing": "#cfc9be",
+    "streetLocal": "#dad5cc",
+    "transitRailPill": "#27272a"
+  },
+  "chrome": {
+    "activeFill": "#161614",
+    "activeText": "#faf8f4",
+    "focusAccent": "#2563eb",
+    "hoverOuter": "#ffffff",
+    "hoverInner": "#161614",
+    "lockedDimOpacity": 0.45,
+    "skeleton": "#e8e5de",
+    "transitionMs": 200
+  },
+  "status": {
+    "unofficialInk": "#9a5b13",
+    "unofficialFill": "#fef3c7",
+    "unofficialBorder": "#d97706",
+    "unknownFill": "#e6e3dc",
+    "unknownHatchStroke": "#8a857c",
+    "outside4AFill": "#ebe8e1"
+  },
+  "politicalRamps": {
+    "P1_diverging": {
+      "topology": "diverging_split",
+      "hinge": 50.0,
+      "hingeTick": "#f4f1ea",
+      "sideA": ["#8c3f22", "#bd6d40", "#d9a77e", "#ecd1b8"],
+      "sideB": ["#bfd4d6", "#7faab0", "#417c86", "#1d525c"]
+    },
+    "P2_plurality": {
+      "topology": "plurality_margin",
+      "marginTiersPp": [5, 10, 20],
+      "candidates": {
+        "cand1_slateTeal": ["#cde0de", "#8ebbb8", "#4b8e8b", "#1f5c5a"],
+        "cand2_terracottaOchre": ["#edd5bf", "#d9a477", "#bd6f3b", "#8c441c"],
+        "cand3_oliveSage": ["#d5e1cf", "#9ebb94", "#658e5b", "#395e32"],
+        "cand4_dustyPlum": ["#dfd0df", "#b795b7", "#895f8a", "#5c375e"]
+      }
+    },
+    "P3_sequential": {
+      "topology": "sequential_share",
+      "stops": ["#f4f1ea", "#cfe0db", "#8db6ae", "#4c867e", "#1f534e"]
+    },
+    "P4_swing_pos": {
+      "topology": "directional_swing",
+      "stops": ["#f6efe4", "#e7c697", "#d2904c", "#a85420", "#6e2d10"]
+    }
+  },
+  "contextLenses": {
+    "_notes": {
+      "parcelClasses": "vacant_special merged by design with special_unclear (one legend entry)",
+      "unitBands": "band_7_12 / band_13_30 / band_31_50 / band_51plus reserved: 0 rows in v1 after defect-2 reclassification; schema retained"
+    },
+    "permits": {
+      "demolition": "#7a2039",
+      "new_construction": "#c4841d",
+      "renovation": "#475569",
+      "express_easy": "#94a3b8"
+    },
+    "parcelClasses": {
+      "single_family": "#8fa89b",
+      "flat_2_6": "#d4b483",
+      "condominium": "#a89bb3",
+      "multifamily_7plus": "#c48a78",
+      "commercial_mixed": "#c99c63",
+      "institutional_exempt": "#c5ccd0",
+      "vacant_special": "#ddd9cf",
+      "special_unclear": "#ddd9cf"
+    },
+    "unitBands": {
+      "single_family": "#8b9fb4",
+      "three_flat": "#b7a44a",
+      "duplex": "#c295a0",
+      "band_4_6": "#6e5a4a",
+      "band_7_12": "#4f7942",
+      "band_13_30": "#3e5e8c",
+      "band_31_50": "#7a5c2e",
+      "band_51plus": "#3f3a35"
+    },
+    "violations": {
+      "ring2020p": "#b91c1c"
+    }
+  },
+  "lineWeights": {
+    "parcelEdgePx": 0.35,
+    "streetLocalPx": 0.8,
+    "streetArterialMinPx": 1.8,
+    "streetArterialMaxPx": 4.0,
+    "precinctBoundaryPx": 2.2,
+    "precinctRecutDashPx": 1.2,
+    "wardOuterBoundaryPx": 3.0
+  },
+  "typography": {
+    "serif": ["Newsreader", "Georgia", "serif"],
+    "sans": ["Inter", "system-ui", "sans-serif"],
+    "mono": ["JetBrains Mono", "ui-monospace", "monospace"]
+  }
+}
+[0m
+[0m$ [0mcat site/data/contests.json
+{"contests":[{"breaks":[35.0,40.0,45.0,50.0,55.0,60.0,65.0],"caveatPrecincts":[{"flag":"recut_2025","note":"2025 precinct recut — APPROX","wardPrecinct":44004},{"flag":"recut_2025","note":"2025 precinct recut — APPROX","wardPrecinct":44008}],"column":"runoff_2023_johnson_pct","domainWindow":[33.0,65.0],"editorialCallouts":[],"group":"2023_municipal","hinge":50.0,"id":"runoff_2023","label":"2023 Aldermanic Runoff — Johnson vs Vallas","rampId":"P1_diverging","rug":[{"value":33.65,"wardPrecinct":44003},{"value":34.1,"wardPrecinct":44004},{"value":37.74,"wardPrecinct":44002},{"value":44.79,"wardPrecinct":44009},{"value":47.06,"wardPrecinct":44011},{"value":47.42,"wardPrecinct":44010},{"value":49.06,"wardPrecinct":44012},{"value":49.41,"wardPrecinct":44016},{"value":53.54,"wardPrecinct":44017},{"value":53.99,"wardPrecinct":44019},{"value":54.48,"wardPrecinct":44015},{"value":55.28,"wardPrecinct":44018},{"value":56.07,"wardPrecinct":44001},{"value":56.26,"wardPrecinct":44021},{"value":56.47,"wardPrecinct":44014},{"value":57.55,"wardPrecinct":44006},{"value":58.04,"wardPrecinct":44008},{"value":58.35,"wardPrecinct":44013},{"value":58.6,"wardPrecinct":44020},{"value":61.05,"wardPrecinct":44007},{"value":64.31,"wardPrecinct":44005}],"shortLabel":"Runoff 2023","sourceTable":"tables/w44_precinct_master.csv","status":["OFFICIAL"],"summary":{"max":64.31,"mean":51.772381,"median":54.48,"min":33.65,"n":21},"topology":"diverging_split","unitSuffix":"%"},{"breaks":[35.0,40.0,45.0,50.0,55.0,60.0,65.0],"caveatPrecincts":[{"flag":"recut_2025","note":"2025 precinct recut — APPROX","wardPrecinct":44004},{"flag":"recut_2025","note":"2025 precinct recut — APPROX","wardPrecinct":44008}],"column":"bch_2024_yes_pct","domainWindow":[33.0,65.0],"editorialCallouts":[],"group":"2024_general","hinge":50.0,"id":"bch_2024","label":"2024 Bring Chicago Home Referendum — Yes Share","rampId":"P1_diverging","rug":[{"value":34.83,"wardPrecinct":44002},{"value":38.26,"wardPrecinct":44004},{"value":40.96,"wardPrecinct":44011},{"value":42.65,"wardPrecinct":44009},{"value":44.94,"wardPrecinct":44003},{"value":46.43,"wardPrecinct":44016},{"value":46.78,"wardPrecinct":44010},{"value":49.25,"wardPrecinct":44019},{"value":50.85,"wardPrecinct":44006},{"value":51.09,"wardPrecinct":44020},{"value":51.32,"wardPrecinct":44012},{"value":53.29,"wardPrecinct":44017},{"value":53.35,"wardPrecinct":44018},{"value":53.62,"wardPrecinct":44014},{"value":56.61,"wardPrecinct":44015},{"value":57.37,"wardPrecinct":44013},{"value":59.13,"wardPrecinct":44021},{"value":62.03,"wardPrecinct":44005},{"value":62.82,"wardPrecinct":44001},{"value":64.32,"wardPrecinct":44008},{"value":64.69,"wardPrecinct":44007}],"shortLabel":"BCH 2024","sourceTable":"tables/w44_precinct_master.csv","status":["OFFICIAL"],"summary":{"max":64.69,"mean":51.647143,"median":51.32,"min":34.83,"n":21},"topology":"diverging_split","unitSuffix":"%"},{"breaks":[5.0,10.0,20.0],"caveatPrecincts":[{"flag":"small_lead_margin","note":"0.43 pp lead — statistical near-tie","wardPrecinct":44004}],"column":"gap_pp","domainWindow":[0.0,13.0],"editorialCallouts":[{"anchorLonLat":[-87.639795,41.935658],"detail":"44004 splits Zaccor/Sherratt by 0.43 pp on 692 votes.","headline":"Near-tie in 4A","id":"co_4a_44004","offsetPx":[18,-22],"sourceCitation":"w44_schoolboard_4a_precincts.csv :: gap_pp","wardPrecinct":44004}],"excludedPrecincts":[{"reason":"OUTSIDE_4A","wardPrecinct":44003},{"reason":"OUTSIDE_4A","wardPrecinct":44009},{"reason":"OUTSIDE_4A","wardPrecinct":44012}],"group":"2026_primary","id":"schoolboard_4a","label":"2026 School Board Subdistrict 4A — Lead Margin","leaderColumn":"schoolboard_4a_leader","leaderHueMap":{"Ellen Sherratt":"cand1_slateTeal","Karen Zaccor":"cand2_terracottaOchre"},"marginColumn":"gap_pp","rampId":"P2_plurality","rug":[{"value":0.4335,"wardPrecinct":44004},{"value":2.663,"wardPrecinct":44019},{"value":4.0169,"wardPrecinct":44005},{"value":4.0359,"wardPrecinct":44021},{"value":5.3933,"wardPrecinct":44007},{"value":5.9818,"wardPrecinct":44018},{"value":6.6478,"wardPrecinct":44010},{"value":7.177,"wardPrecinct":44008},{"value":7.9227,"wardPrecinct":44014},{"value":8.3563,"wardPrecinct":44015},{"value":8.3647,"wardPrecinct":44013},{"value":8.7634,"wardPrecinct":44001},{"value":8.9571,"wardPrecinct":44011},{"value":9.3923,"wardPrecinct":44002},{"value":10.2163,"wardPrecinct":44006},{"value":10.2585,"wardPrecinct":44017},{"value":11.588,"wardPrecinct":44020},{"value":12.0658,"wardPrecinct":44016}],"shortLabel":"4A Margin","sourceTable":"tables/w44_schoolboard_4a_precincts.csv","status":["ESTIMATE_DERIVED","UNOFFICIAL_2026"],"summary":{"max":12.0658,"mean":7.34635,"median":8.1395,"min":0.4335,"n":18},"topology":"plurality_margin","unitSuffix":"pp"},{"breaks":[55.0,60.0,65.0],"column":"sbp_2026_biggs_pct","domainWindow":[53.0,67.0],"editorialCallouts":[],"group":"2026_primary","id":"sbp_biggs_2026","label":"2026 School Board President — Biggs Share","rampId":"P3_sequential","rug":[{"value":53.18,"wardPrecinct":44018},{"value":53.94,"wardPrecinct":44019},{"value":54.58,"wardPrecinct":44013},{"value":54.9,"wardPrecinct":44020},{"value":55.2,"wardPrecinct":44005},{"value":56.11,"wardPrecinct":44014},{"value":57.69,"wardPrecinct":44021},{"value":58.51,"wardPrecinct":44001},{"value":58.75,"wardPrecinct":44009},{"value":59.14,"wardPrecinct":44015},{"value":59.23,"wardPrecinct":44012},{"value":59.67,"wardPrecinct":44007},{"value":59.97,"wardPrecinct":44017},{"value":60.33,"wardPrecinct":44010},{"value":60.91,"wardPrecinct":44011},{"value":61.66,"wardPrecinct":44004},{"value":62.35,"wardPrecinct":44002},{"value":62.47,"wardPrecinct":44006},{"value":63.76,"wardPrecinct":44008},{"value":64.04,"wardPrecinct":44016},{"value":66.44,"wardPrecinct":44003}],"shortLabel":"SBP Biggs","sourceTable":"tables/w44_precinct_master.csv","status":["UNOFFICIAL_2026"],"summary":{"max":66.44,"mean":59.182381,"median":59.23,"min":53.18,"n":21},"topology":"sequential_share","unitSuffix":"%"},{"breaks":[20.0,25.0,30.0],"column":"sbp_2026_dominguez_pct","domainWindow":[19.62,33.75],"editorialCallouts":[],"group":"2026_primary","id":"sbp_dominguez_2026","label":"2026 School Board President — Dominguez Share","rampId":"P3_sequential","rug":[{"value":19.62,"wardPrecinct":44003},{"value":20.38,"wardPrecinct":44008},{"value":23.9,"wardPrecinct":44011},{"value":24.23,"wardPrecinct":44009},{"value":24.29,"wardPrecinct":44016},{"value":24.82,"wardPrecinct":44010},{"value":24.95,"wardPrecinct":44004},{"value":25.19,"wardPrecinct":44006},{"value":25.42,"wardPrecinct":44012},{"value":25.78,"wardPrecinct":44002},{"value":26.95,"wardPrecinct":44015},{"value":26.96,"wardPrecinct":44007},{"value":27.75,"wardPrecinct":44017},{"value":27.93,"wardPrecinct":44001},{"value":29.32,"wardPrecinct":44021},{"value":31.0,"wardPrecinct":44005},{"value":31.16,"wardPrecinct":44014},{"value":31.22,"wardPrecinct":44020},{"value":31.25,"wardPrecinct":44019},{"value":31.56,"wardPrecinct":44018},{"value":33.75,"wardPrecinct":44013}],"shortLabel":"SBP Dominguez","sourceTable":"tables/w44_precinct_master.csv","status":["UNOFFICIAL_2026"],"summary":{"max":33.75,"mean":27.020476,"median":26.95,"min":19.62,"n":21},"topology":"sequential_share","unitSuffix":"%"},{"breaks":[60.0,70.0,80.0,90.0,100.0,150.0],"caveatPrecincts":[{"flag":"reg_ballots_anomaly","note":"reg_2026=736 < ballots_2026=1220 — registration anomaly","wardPrecinct":44008}],"column":"turnout_2026","domainWindow":[55.0,170.0],"editorialCallouts":[{"anchorLonLat":[-87.635533,41.934502],"detail":"44008 reports 1,220 ballots against 736 registered voters.","headline":"Registration anomaly","id":"co_turnout_44008","offsetPx":[-30,-18],"sourceCitation":"w44_precinct_master.csv :: reg_2026/ballots_2026","wardPrecinct":44008}],"group":"2026_primary","id":"turnout_2026","label":"2026 Primary Turnout Rate","rampId":"P3_sequential","rug":[{"value":58.566276,"wardPrecinct":44010},{"value":66.541956,"wardPrecinct":44019},{"value":69.518138,"wardPrecinct":44009},{"value":69.734705,"wardPrecinct":44016},{"value":70.217918,"wardPrecinct":44003},{"value":70.953757,"wardPrecinct":44011},{"value":72.591362,"wardPrecinct":44002},{"value":73.556231,"wardPrecinct":44014},{"value":73.586207,"wardPrecinct":44007},{"value":74.017642,"wardPrecinct":44018},{"value":74.08805,"wardPrecinct":44001},{"value":74.786845,"wardPrecinct":44013},{"value":75.095493,"wardPrecinct":44006},{"value":77.275175,"wardPrecinct":44017},{"value":78.363298,"wardPrecinct":44004},{"value":78.908189,"wardPrecinct":44012},{"value":79.213483,"wardPrecinct":44015},{"value":79.805353,"wardPrecinct":44021},{"value":79.880478,"wardPrecinct":44020},{"value":85.035074,"wardPrecinct":44005},{"value":165.76087,"wardPrecinct":44008}],"shortLabel":"Turnout 2026","sourceTable":"tables/w44_precinct_master.csv","status":["UNOFFICIAL_2026"],"summary":{"max":165.76087,"mean":78.452214,"median":74.08805,"min":58.566276,"n":21},"topology":"sequential_share","unitSuffix":"%"},{"breaks":[84.0,86.0,88.0,90.0,92.0],"column":"ge_2024_president_harris_pct","domainWindow":[82.71,93.98],"editorialCallouts":[],"group":"2024_general","id":"ge_harris_2024","label":"2024 President — Harris Share","rampId":"P3_sequential","rug":[{"value":82.71,"wardPrecinct":44009},{"value":85.09,"wardPrecinct":44004},{"value":85.32,"wardPrecinct":44003},{"value":85.53,"wardPrecinct":44010},{"value":85.54,"wardPrecinct":44002},{"value":85.71,"wardPrecinct":44011},{"value":86.12,"wardPrecinct":44019},{"value":86.75,"wardPrecinct":44016},{"value":87.12,"wardPrecinct":44014},{"value":87.46,"wardPrecinct":44007},{"value":88.1,"wardPrecinct":44012},{"value":88.11,"wardPrecinct":44015},{"value":88.31,"wardPrecinct":44006},{"value":88.44,"wardPrecinct":44013},{"value":88.83,"wardPrecinct":44001},{"value":89.5,"wardPrecinct":44017},{"value":89.77,"wardPrecinct":44018},{"value":89.85,"wardPrecinct":44021},{"value":90.75,"wardPrecinct":44020},{"value":90.76,"wardPrecinct":44008},{"value":93.98,"wardPrecinct":44005}],"shortLabel":"Harris 2024","sourceTable":"tables/w44_precinct_master.csv","status":["OFFICIAL"],"summary":{"max":93.98,"mean":87.797619,"median":88.1,"min":82.71,"n":21},"topology":"sequential_share","unitSuffix":"%"},{"breaks":[70.0,75.0,80.0],"column":"m203_yes_pct","domainWindow":[65.55,83.5],"editorialCallouts":[],"group":"2024_general","id":"m203_yes_2024","label":"2024 Ballot Measure 203 — Yes Share","rampId":"P3_sequential","rug":[{"value":65.55,"wardPrecinct":44009},{"value":67.34,"wardPrecinct":44002},{"value":68.06,"wardPrecinct":44003},{"value":69.73,"wardPrecinct":44008},{"value":70.87,"wardPrecinct":44016},{"value":71.2,"wardPrecinct":44011},{"value":73.46,"wardPrecinct":44019},{"value":73.49,"wardPrecinct":44010},{"value":75.17,"wardPrecinct":44004},{"value":75.75,"wardPrecinct":44012},{"value":75.99,"wardPrecinct":44015},{"value":78.48,"wardPrecinct":44018},{"value":78.81,"wardPrecinct":44014},{"value":78.83,"wardPrecinct":44020},{"value":79.23,"wardPrecinct":44021},{"value":79.44,"wardPrecinct":44006},{"value":80.29,"wardPrecinct":44017},{"value":80.72,"wardPrecinct":44001},{"value":82.75,"wardPrecinct":44013},{"value":82.97,"wardPrecinct":44005},{"value":83.5,"wardPrecinct":44007}],"shortLabel":"M203 2024","sourceTable":"tables/w44_precinct_master.csv","status":["OFFICIAL"],"summary":{"max":83.5,"mean":75.791905,"median":75.99,"min":65.55,"n":21},"topology":"sequential_share","unitSuffix":"%"},{"breaks":[15.0,20.0,25.0,30.0],"caveatPrecincts":[{"flag":"recut_2025","note":"2025 precinct recut — APPROX","wardPrecinct":44004},{"flag":"recut_2025","note":"2025 precinct recut — APPROX","wardPrecinct":44008}],"column":"swing_sur_minus_bch","domainWindow":[7.0,40.0],"editorialCallouts":[{"anchorLonLat":[-87.639795,41.935658],"detail":"44004 shifts +39.05 pp toward the surcharge.","headline":"Largest swing","id":"co_swing_44004","offsetPx":[20,-20],"sourceCitation":"swing_bch_to_surcharge.csv :: swing_sur_minus_bch","wardPrecinct":44004}],"group":"swing","id":"swing_bch_to_surcharge","label":"2024 BCH → 2026 Surcharge Yes-Shift","rampId":"P4_swing_pos","rug":[{"value":7.97,"wardPrecinct":44008},{"value":18.34,"wardPrecinct":44007},{"value":19.36,"wardPrecinct":44001},{"value":20.68,"wardPrecinct":44021},{"value":21.66,"wardPrecinct":44015},{"value":22.16,"wardPrecinct":44005},{"value":25.41,"wardPrecinct":44012},{"value":25.47,"wardPrecinct":44013},{"value":25.71,"wardPrecinct":44019},{"value":25.74,"wardPrecinct":44003},{"value":25.88,"wardPrecinct":44009},{"value":26.72,"wardPrecinct":44018},{"value":27.08,"wardPrecinct":44017},{"value":27.66,"wardPrecinct":44016},{"value":27.88,"wardPrecinct":44014},{"value":28.14,"wardPrecinct":44010},{"value":29.58,"wardPrecinct":44006},{"value":30.48,"wardPrecinct":44020},{"value":33.47,"wardPrecinct":44011},{"value":34.97,"wardPrecinct":44002},{"value":39.05,"wardPrecinct":44004}],"shortLabel":"BCH Swing","sourceTable":"tables/swing_bch_to_surcharge.csv","status":["UNOFFICIAL_2026"],"summary":{"max":39.05,"mean":25.876667,"median":25.88,"min":7.97,"n":21},"topology":"directional_swing","unitSuffix":"pp"},{"breaks":[40.0,50.0,60.0,70.0,80.0],"column":"acs_renter_share_pct","domainWindow":[37.5527,88.1203],"editorialCallouts":[],"group":"acs_context","id":"acs_renter_share","label":"ACS Renter Share","rampId":"P3_sequential","rug":[{"value":37.5527,"wardPrecinct":44003},{"value":44.1137,"wardPrecinct":44010},{"value":45.0747,"wardPrecinct":44002},{"value":52.6291,"wardPrecinct":44004},{"value":53.5548,"wardPrecinct":44009},{"value":55.6028,"wardPrecinct":44011},{"value":57.273,"wardPrecinct":44016},{"value":67.2466,"wardPrecinct":44019},{"value":69.5486,"wardPrecinct":44020},{"value":69.9835,"wardPrecinct":44014},{"value":71.0569,"wardPrecinct":44013},{"value":71.6831,"wardPrecinct":44001},{"value":71.821,"wardPrecinct":44012},{"value":72.8438,"wardPrecinct":44021},{"value":76.0768,"wardPrecinct":44018},{"value":77.8071,"wardPrecinct":44017},{"value":79.5317,"wardPrecinct":44006},{"value":79.6648,"wardPrecinct":44015},{"value":79.9299,"wardPrecinct":44008},{"value":83.4903,"wardPrecinct":44005},{"value":88.1203,"wardPrecinct":44007}],"shortLabel":"Renter Share","sourceTable":"tables/w44_acs_precincts.csv","status":["ESTIMATE_ACS"],"summary":{"max":88.1203,"mean":66.885962,"median":71.0569,"min":37.5527,"n":21},"topology":"sequential_share","unitSuffix":"%"},{"breaks":[100000.0,150000.0,200000.0,250000.0],"column":"acs_median_hh_income","domainWindow":[74003.0,250001.0],"editorialCallouts":[],"group":"acs_context","id":"acs_median_income","label":"ACS Median Household Income","rampId":"P3_sequential","rug":[{"value":74003.0,"wardPrecinct":44001},{"value":74003.0,"wardPrecinct":44017},{"value":79963.0,"wardPrecinct":44008},{"value":82321.0,"wardPrecinct":44004},{"value":83024.0,"wardPrecinct":44015},{"value":87436.0,"wardPrecinct":44003},{"value":88810.0,"wardPrecinct":44007},{"value":96250.0,"wardPrecinct":44006},{"value":100806.0,"wardPrecinct":44018},{"value":113417.0,"wardPrecinct":44005},{"value":113417.0,"wardPrecinct":44021},{"value":113954.0,"wardPrecinct":44012},{"value":117330.0,"wardPrecinct":44019},{"value":121332.0,"wardPrecinct":44013},{"value":123456.0,"wardPrecinct":44014},{"value":128958.0,"wardPrecinct":44016},{"value":135625.0,"wardPrecinct":44020},{"value":155000.0,"wardPrecinct":44011},{"value":168875.0,"wardPrecinct":44009},{"value":181354.0,"wardPrecinct":44010},{"value":250001.0,"wardPrecinct":44002}],"shortLabel":"Median Income","sourceTable":"tables/w44_acs_precincts.csv","status":["ESTIMATE_ACS"],"summary":{"max":250001.0,"mean":118539.761905,"median":113417.0,"min":74003.0,"n":21},"topology":"sequential_share","unitSuffix":"$"},{"breaks":[5.0,10.0,20.0],"column":"legacy_2019_mayor_gap_pp","domainWindow":[0.0,40.0],"editorialCallouts":[],"group":"legacy_2019","id":"legacy_2019_mayor","label":"2019 Mayor — Lead Margin (Legacy)","leaderColumn":"legacy_2019_mayor_leader","leaderHueMap":{"daley":"cand1_slateTeal","lightfoot":"cand2_terracottaOchre"},"marginColumn":"legacy_2019_mayor_gap_pp","rampId":"P2_plurality","rug":[{"value":2.02,"wardPrecinct":44003},{"value":2.15,"wardPrecinct":44004},{"value":2.65,"wardPrecinct":44002},{"value":2.72,"wardPrecinct":44012},{"value":3.6,"wardPrecinct":44009},{"value":4.88,"wardPrecinct":44015},{"value":6.52,"wardPrecinct":44011},{"value":6.86,"wardPrecinct":44019},{"value":6.89,"wardPrecinct":44016},{"value":7.99,"wardPrecinct":44007},{"value":8.46,"wardPrecinct":44001},{"value":9.23,"wardPrecinct":44018},{"value":10.49,"wardPrecinct":44014},{"value":10.51,"wardPrecinct":44010},{"value":12.68,"wardPrecinct":44020},{"value":12.79,"wardPrecinct":44008},{"value":13.57,"wardPrecinct":44017},{"value":15.02,"wardPrecinct":44006},{"value":15.23,"wardPrecinct":44021},{"value":16.9,"wardPrecinct":44013},{"value":17.91,"wardPrecinct":44005}],"shortLabel":"2019 Mayor","sourceTable":"tables/w44_precinct_master.csv","status":["LEGACY_2019"],"summary":{"max":17.91,"mean":9.003333,"median":8.46,"min":2.02,"n":21},"topology":"plurality_margin","unitSuffix":"pp"}]}
+[0m
+[0m$ [0mcat site/data/provenance-manifest.json
+{"artifact":"public-ledger-ward44-v1","charge":"CHARGE-PRODUCTION-MAP-RUN-v1","completeness_caveats":{"pin10_collision_register_rows":49,"unit_count_census":{"blank":157,"positive":1044,"zero":4029},"unknown_by_band_source":{"4-6|footprint-inferred":62,"UNKNOWN|UNKNOWN":194,"UNKNOWN|class":2542,"duplex|footprint-inferred":613,"single family|class":1049,"single family|footprint-inferred":21,"three-flat|footprint-inferred":749},"violations_unmatched_2020p_rows":101},"counts":{"parcels":5230,"parks":9,"permit_category_counts":{"demolition":484,"express_easy":8158,"new_construction":899,"other":2809,"renovation":3340},"permits_emitted":15690,"permits_excluded_no_coords":76,"permits_excluded_out_of_window":2570,"permits_per_year":{"2010":1007,"2011":906,"2012":1083,"2013":1049,"2014":1095,"2015":1046,"2016":1167,"2017":1110,"2018":1130,"2019":1035,"2020":841,"2021":816,"2022":794,"2023":698,"2024":652,"2025":644,"2026":617},"precincts":21,"streets":767,"transit_in_ward":118,"unit_band_counts":{"4-6":62,"UNKNOWN":2736,"duplex":613,"single family":1070,"three-flat":749},"unit_band_unknown":2736},"exclusions":["Zero owner/donor/contributor names (attribution/ graph excluded).","Zero contact_*_name values from e5-permits-ward44.csv (all contact fields dropped).","attribution/captures/ raw corpus excluded from deploy payload."],"frozen_input_pins_git_blob":{"attribution/captures/e5-permits-ward44.csv":"86fda83d60a307972245a023e76590c799e99c0b","attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson":"b1faae9311d2868759dd2b2628e33488aa27cc02","deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md":"e75a8626dd6e3b93af08d466f36803f682a78fcc","deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md":"4023de7878e4190296b8f6c911bc10945fd4d868","deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md":"6477c3c5f8c1b998c45e734efa8c1a4bf766cfa7","map-fabric/parcel-master.csv":"ef9b02c535b6780b585738565b29ce6f6858df1a","map-fabric/pin10-collision-register.csv":"96750cff5567b08bca4dd14284cc1e810aa30234","map-fabric/streets-v1/streets.geojson":"f5e2cac41cf3f735958f86691b4eac8642e2e3c9","map-fabric/unit-count-census.csv":"b9eee6aa5f531f6ba7367f94ebd31e9f50f2a49d","map-fabric/unknown-by-band-source.csv":"c97dd9a811029f1c6715fdbf7556666b0ef1a1e2","map-fabric/violations-unmatched-2020p.csv":"65724354e0d2505ffe0f26f61d1b928cbc738fd6","maps/render_map.py":"c1c1680c051fc95214307bbb7a45ad0b2b1a1fb6","raw/stage-8/P6-parks-2016-ward.geojson":"6a12da2517d9ce1aaf53e0e9c5cbcb30a5dced16","tables/swing_bch_to_surcharge.csv":"f038b391b2e81f8a375dae030c976085a43d9054","tables/w44_acs_precincts.csv":"b83641c0d0603756626e90e14b1d6fd7acde90e0","tables/w44_factions.csv":"84a8264fa7044fb1de1ce83118052e43d39c626e","tables/w44_precinct_master.csv":"9df907cdf9e794be409d6fc759cd83f91cdee8c7","tables/w44_schoolboard_4a_precincts.csv":"8d0c5871ad0c80c49ec7dfb29cdd5eef0925f26f","tables/w44_transit_points.csv":"493914c94870092307a7f229104d76c457d98b0e","verified/stage-1/M1-precincts-2023-2024.zip":"bfdbf21847e0ff1058d393e1795d7466459512b4","verified/stage-1/M2-precincts-2025.zip":"f0816394a5fa2d9109cc43c59a5e286ca63ff51d","verified/stage-1/M4-ward44-boundary.geojson":"f191e4bbf4a539521d0a0a426e350b6e502cceb9"},"toolchain_pins":{"geopandas":"1.2.0","mvt_encoder":"mapbox-vector-tile==2.2.0","parcels_zoom_range":[13,15],"pmtiles_tile_compression":"gzip (mtime=0)","pmtiles_tile_type":"mvt","pmtiles_writer":"pmtiles==3.8.1 (python pmtiles.Writer, MVT/GZIP)","python":"3.13.13","shapely":"2.2.0","streets_zoom_range":[10,14]},"vintages":{"acs":"American Community Survey block-group aggregation","permits":"e5-permits-ward44.csv — issue_date 2006-2026; lens window 2010-2026","precinct_geometry_M1":"2023-2024 (M1)","precinct_geometry_M2":"2025 (M2)","results":"w44_precinct_master.csv — through 2026 primary (UNOFFICIAL)"}}
+[0m
+[0m$ [0mfind deliverables/ecosystem-research -name 'ARCHITECTURE*' -o -name 'ADDENDUM*' | sort
+deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md
+deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+[0m
+[0m$ [0mls deliverables/production-run/ 2>/dev/null
+CLOSE-P0-ETL.md
+[0m
+[0m$ [0mwc -l deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+328 deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+[0m
+[0m$ [0mcat deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md
+# ARCHITECTURE — THE PUBLIC LEDGER (v1 Infrastructure Contract)
+**STATUS: STAGED INFRASTRUCTURE ARCHITECTURE — COMPANION TO `ADDENDUM-D2-SUBLATED-SPEC.md`.**
+Declarative schemas, token contracts, TypeScript interfaces, MapLibre layer specifications, and deterministic ETL boundaries. No application logic or build output is implemented here.
+
+---
+
+## 1. System Topology (Two-Stage Static Pipeline)
+
+All static print plates and the interactive web application consume **one** validated token artifact (`tokens/public-ledger.tokens.json`) and **one** deterministic ETL bundle (`site/data/*` + `site/tiles/*.pmtiles`).
+
+```mermaid
+flowchart LR
+    subgraph Inputs["Frozen Repo Inputs (Git-Blob Pinned)"]
+        M1["M1/M2 Precincts & M4 Boundary"]
+        T["w44_precinct_master + 4A + Swing + ACS + Factions + Transit"]
+        PF["parcel-master.csv (5,230) + n4-parcels-ward44.geojson"]
+        E5["e5-permits-ward44.csv (18,336 permits; issue_date 2006-2026)"]
+        ST["streets.geojson + P6-parks-2016-ward.geojson"]
+    end
+
+    subgraph Gate0["Phase 0: Deterministic Build & Token Gate"]
+        VAL["validate_tokens.py (Orthogonality + Ratio + WCAG AA)"]
+        ETL["build_ecosystem_data.py (Sorted keys, 6dp coords, zero PII)"]
+    end
+
+    subgraph Truth["Shared Single Source of Truth"]
+        TOK["tokens/public-ledger.tokens.json"]
+        DAT["site/data/*.geojson|json"]
+        PMT["site/tiles/w44-{parcels,streets}.pmtiles"]
+    end
+
+    subgraph Consumers["Parallel Production Consumers (Phase 1A / 1B)"]
+        PRN["render_plates_d2.py -> 27 Print Plates (3600x2400 @ 300 DPI)"]
+        WEB["Static React + MapLibre GL + PMTiles + Componentry/shadcn -> GitHub Pages (<= 12 MB)"]
+    end
+
+    M1 --> ETL
+    T --> ETL
+    PF --> ETL
+    E5 --> ETL
+    ST --> ETL
+    TOK --> VAL
+    VAL --> PRN
+    VAL --> WEB
+    ETL --> DAT
+    ETL --> PMT
+    DAT --> PRN
+    DAT --> WEB
+    PMT --> WEB
+```
+
+---
+
+## 2. Canonical Design-Token Contract (`tokens/public-ledger.tokens.json`)
+
+Both `render_plates_d2.py` (Matplotlib/GeoPandas) and the MapLibre/React frontend read this exact schema:
+
+```json
+{
+  "$schema": "https://ward44.local/schemas/public-ledger-tokens-v1.json",
+  "version": "1.0.0",
+  "surfaces": {
+    "canvas": "#faf8f4",
+    "mapPaper": "#ffffff",
+    "panel": "#f2efe9",
+    "hairline": "#dedad2",
+    "inkPrimary": "#161614",
+    "inkSecondary": "#57534e",
+    "water": "#dce7ee",
+    "outOfWardMask": "#edeae3",
+    "outOfWardMaskOpacity": 0.82,
+    "park": "#dfe6da",
+    "streetArterialCasing": "#cfc9be",
+    "streetLocal": "#dad5cc",
+    "transitRailPill": "#27272a"
+  },
+  "chrome": {
+    "activeFill": "#161614",
+    "activeText": "#faf8f4",
+    "focusAccent": "#2563eb",
+    "hoverOuter": "#ffffff",
+    "hoverInner": "#161614",
+    "lockedDimOpacity": 0.45,
+    "skeleton": "#e8e5de",
+    "transitionMs": 200
+  },
+  "status": {
+    "unofficialInk": "#9a5b13",
+    "unofficialFill": "#fef3c7",
+    "unofficialBorder": "#d97706",
+    "unknownFill": "#e6e3dc",
+    "unknownHatchStroke": "#8a857c",
+    "outside4AFill": "#ebe8e1"
+  },
+  "politicalRamps": {
+    "P1_diverging": {
+      "topology": "diverging_split",
+      "hinge": 50.0,
+      "hingeTick": "#f4f1ea",
+      "sideA": ["#8c3f22", "#bd6d40", "#d9a77e", "#ecd1b8"],
+      "sideB": ["#bfd4d6", "#7faab0", "#417c86", "#1d525c"]
+    },
+    "P2_plurality": {
+      "topology": "plurality_margin",
+      "marginTiersPp": [5, 10, 20],
+      "candidates": {
+        "cand1_slateTeal": ["#cde0de", "#8ebbb8", "#4b8e8b", "#1f5c5a"],
+        "cand2_terracottaOchre": ["#edd5bf", "#d9a477", "#bd6f3b", "#8c441c"],
+        "cand3_oliveSage": ["#d5e1cf", "#9ebb94", "#658e5b", "#395e32"],   // reserved — unreached in v1 4A/legacy derivation
+        "cand4_dustyPlum": ["#dfd0df", "#b795b7", "#895f8a", "#5c375e"],   // reserved — unreached in v1 4A/legacy derivation
+      }
+    },
+    "P3_sequential": {
+      "topology": "sequential_share",
+      "stops": ["#f4f1ea", "#cfe0db", "#8db6ae", "#4c867e", "#1f534e"]
+    },
+    "P4_swing_pos": {
+      "topology": "directional_swing",
+      "stops": ["#f6efe4", "#e7c697", "#d2904c", "#a85420", "#6e2d10"]
+    }
+  },
+  "contextLenses": {
+    "permits": {
+      "demolition": "#7a2039",
+      "new_construction": "#c4841d",
+      "renovation": "#475569",
+      "express_easy": "#94a3b8"
+    },
+    "parcelClasses": {
+      "single_family": "#8fa89b",
+      "flat_2_6": "#d4b483",
+      "condominium": "#a89bb3",
+      "multifamily_7plus": "#c48a78",
+      "commercial_mixed": "#c99c63",
+      "institutional_exempt": "#c5ccd0",
+      "vacant_special": "#ddd9cf",   // merged by design with special_unclear (one legend entry)
+      "special_unclear": "#ddd9cf"
+    },
+    "unitBands": {
+      "single_family": "#8b9fb4",
+      "three_flat": "#b7a44a",
+      "duplex": "#c295a0",
+      "band_4_6": "#6e5a4a",
+      "band_7_12": "#4f7942",      // reserved — 0 rows in v1 (defect-2 reclassification)
+      "band_13_30": "#3e5e8c",     // reserved — 0 rows in v1
+      "band_31_50": "#7a5c2e",     // reserved — 0 rows in v1
+      "band_51plus": "#3f3a35"     // reserved — 0 rows in v1
+    },
+    "violations": {
+      "ring2020p": "#b91c1c"
+    }
+  },
+  "lineWeights": {
+    "parcelEdgePx": 0.35,
+    "streetLocalPx": 0.8,
+    "streetArterialMinPx": 1.8,
+    "streetArterialMaxPx": 4.0,
+    "precinctBoundaryPx": 2.2,
+    "precinctRecutDashPx": 1.2,
+    "wardOuterBoundaryPx": 3.0
+  },
+  "typography": {
+    "serif": ["Newsreader", "Georgia", "serif"],
+    "sans": ["Inter", "system-ui", "sans-serif"],
+    "mono": ["JetBrains Mono", "ui-monospace", "monospace"]
+  }
+}
+```
+
+### 2.1 Token Orthogonality & Ratio Validator Contract (`scripts/validate_tokens.py`)
+`validate_tokens.py` MUST exit non-zero if any of these six invariants fail:
+1. **Zero Chromatic Chrome/Data Overlap**: `(hex(chrome) ∪ hex(status)) ∩ (hex(politicalRamps) ∪ hex(contextLenses)) == ∅` over chromatic entries (achromatic `#ffffff` exempted by design for hover casing / glyph halo / street fill / map paper, each required to pair with a dark inner keyline where overlaid on data fills).
+2. **Boundary Hierarchy Ratio**: `lineWeights.precinctBoundaryPx / lineWeights.parcelEdgePx >= 5.0` (accepts the `~10 m` source-layer offset without implying alignment error).
+3. **Ward Envelope Dominance**: `lineWeights.wardOuterBoundaryPx > lineWeights.precinctBoundaryPx`.
+4. **WCAG AA Text Contrast**: Contrast ratio `>= 4.5:1` for `surfaces.inkPrimary` on `surfaces.canvas`, `surfaces.panel`, and `surfaces.mapPaper`; `>= 4.5:1` for `chrome.activeText` on `chrome.activeFill`; `>= 4.5:1` for `status.unofficialInk` on `status.unofficialFill`. The ratio MUST be computed with the WCAG 2.x relative-luminance formula (sRGB linearization, `L = 0.2126R + 0.7152G + 0.0722B`), rounded to 2 decimals — `unofficialInk`/`unofficialFill` clears 4.5 by only 0.36 (4.86), so no conformant-but-different implementation may be substituted.
+5. **Ramp Topology Tagging**: Every key under `politicalRamps` declares an explicit `topology` in `{"diverging_split", "plurality_margin", "sequential_share", "directional_swing"}`.
+6. **Zero Raw-Red Leak**: `#c62828` and `#d62728` do not appear anywhere in `public-ledger.tokens.json`.
+
+---
+
+## 3. Declarative Contest & Lens Registry Contracts (TypeScript Interfaces)
+
+```typescript
+export type MetricTopology =
+  | 'diverging_split'
+  | 'plurality_margin'
+  | 'sequential_share'
+  | 'directional_swing';
+
+export type EpistemicStatus =
+  | 'OFFICIAL'
+  | 'UNOFFICIAL_2026'
+  | 'LEGACY_2019'
+  | 'ESTIMATE_ACS'
+  | 'ESTIMATE_DERIVED';   // e.g. 4A vote-share arithmetic estimates
+
+export type RampId =
+  | 'P1_diverging'
+  | 'P2_plurality'
+  | 'P3_sequential'
+  | 'P4_swing_pos';
+
+export interface CalloutSpec {
+  id: string;
+  wardPrecinct: number;         // e.g. 44002
+  anchorLonLat: [number, number];
+  offsetPx: [number, number];
+  headline: string;             // concise 3-6 words
+  detail: string;               // 1 sentence with figure
+  sourceCitation: string;       // e.g. "w44_precinct_master.csv :: bch_2024_yes_pct"
+}
+
+export interface ContestSpec {
+  id: string;
+  label: string;
+  shortLabel: string;
+  group: '2026_primary' | '2024_general' | '2023_municipal' | 'legacy_2019' | 'swing' | 'acs_context';
+  sourceTable: string;
+  column: string;
+  leaderColumn?: string;        // required when topology === 'plurality_margin'
+  marginColumn?: string;        // e.g. 'gap_pp'
+  topology: MetricTopology;
+  rampId: RampId;
+  hinge?: number;               // e.g. 50.0 for P1_diverging
+  breaks: number[];             // fixed round thresholds; Jenks banned on n=21
+  domainWindow: [number, number];
+  unitSuffix: '%' | 'pp' | '$';
+  status: EpistemicStatus[];    // array: e.g. 4A = ['ESTIMATE_DERIVED', 'UNOFFICIAL_2026']
+  leaderHueMap?: Record<string, 'cand1_slateTeal' | 'cand2_terracottaOchre' | 'cand3_oliveSage' | 'cand4_dustyPlum'>; // plurality_margin: maps real leader names to candidate hues
+  excludedPrecincts?: Array<{ wardPrecinct: number; reason: 'OUTSIDE_4A' }>;
+  caveatPrecincts?: Array<{ wardPrecinct: number; flag: string; note: string }>;
+  editorialCallouts: CalloutSpec[];
+}
+
+export type CompositingMode =
+  | 'glyph_overlay'
+  | 'semantic_zoom_xray'
+  | 'split_compare';
+
+export interface LensSpec {
+  id: string;
+  label: string;
+  version: 'v1' | 'v1.1';
+  compositingMode: CompositingMode;
+  minZoom?: number;             // e.g. 14.5 for parcel x-ray
+  temporalConfig?: {
+    minYear: number;            // 2010
+    maxYear: number;            // 2026
+    defaultWindow: '1y' | '3y' | 'cumulative';
+    dateField: string;          // 'issue_date' (CSV has no issue_year; the year is ETL-derived as substr(issue_date,1,4))
+  };
+  subModes?: Array<{ id: string; label: string; attribute: string }>;
+  caveatSources: string[];      // e.g. ['unit-count-census.csv', 'pin10-collision-register.csv']
+}
+
+export interface PublicLedgerAppState {
+  activeContestId: string;
+  activeContextLensId: string | null;   // v1 invariant: at most ONE context lens active
+  parcelSubMode: 'class_bucket' | 'unit_band';
+  compareContestId: string | null;
+  scrubberYear: number;                 // 2010..2026
+  scrubberWindow: '1y' | '3y' | 'cumulative';
+  showExpressPermits: boolean;          // default false
+  hoveredPrecinctId: number | null;
+  lockedPrecinctId: number | null;
+  zoomMode: 'ward' | 'parcel_xray';
+}
+```
+
+### 3.1 Topology-to-Ramp Integrity Rule
+- `diverging_split` MUST pair with `P1_diverging` and `hinge: 50.0`.
+- `plurality_margin` MUST pair with `P2_plurality` and define `leaderColumn` + `marginColumn`.
+- `sequential_share` MUST pair with `P3_sequential`.
+- `directional_swing` where `min(values) >= 0` MUST pair with `P4_swing_pos` (never `P1_diverging`).
+
+---
+
+## 4. MapLibre GL Layer-Stack Z-Order Specification
+
+Layers render strictly bottom-to-top to preserve the **Three-Plane Map Sandwich**:
+
+| Z | MapLibre Layer ID | Source | Type | Zoom Range | Paint / Opacity Rule |
+|---|---|---|---|---|---|
+| 1 | `bg-paper` | — | `background` | `0–22` | `#ffffff` |
+| 2 | `water-lake-michigan` | `basemap` | `fill` | `0–22` | `#dce7ee` |
+| 3 | `parks-open-space` | `w44-streets` (`parks`) | `fill` | `11–22` | `#dfe6da` |
+| 4 | `out-of-ward-mask` | `precincts` (inverted M4) | `fill` | `10–22` | `#edeae3`, `fill-opacity: 0.82` |
+| 5 | `precinct-political-fill` | `precincts` | `fill` | `10–22` | `fill-color` by `ContestSpec`; `fill-opacity`: `0.82` at `z<=14.5` → `0.16` at `z>=15.5` (when parcel lens or x-ray active, per D2 §3 Mode 2); non-locked dimmed to `0.45` |
+| 6 | `precinct-outside-4a-fill` | `precincts` | `fill` | `10–22` | `#ebe8e1` when contest is `schoolboard_4a` and precinct ∈ `{44003,44009,44012}` |
+| 7 | `parcel-fabric-fill` | `w44-parcels` (PMTiles) | `fill` | `13.8–22` | Archival `class_bucket` or `unit_band` fill; `fill-opacity`: `0.0` at `z<=14.5` → `0.88` at `z>=15.5` (or explicit toggle) |
+| 8 | `parcel-unknown-hatch` | `w44-parcels` (PMTiles) | `fill` | `13.8–22` | Canvas-generated 45° `#8a857c` pattern over `#e6e3dc` when `parcelSubMode === 'unit_band'` and `unit_band === 'UNKNOWN'` (`2,736` rows) |
+| 9 | `parcel-edge-hairline` | `w44-parcels` (PMTiles) | `line` | `14.0–22` | `#b8b2a6`, `line-width: 0.35 px` |
+| 10 | `streets-local` | `w44-streets` (PMTiles) | `line` | `12.5–22` | `#dad5cc`, `line-width: 0.8 px` |
+| 11 | `streets-arterial-casing` | `w44-streets` (PMTiles) | `line` | `11–22` | `#cfc9be`, `line-width`: interpolate `1.8→4.0 px` (matches `lineWeights.streetArterialMaxPx`) |
+| 12 | `streets-arterial-fill` | `w44-streets` (PMTiles) | `line` | `11–22` | `#ffffff`, `line-width`: interpolate `1.0→3.2 px` |
+| 13 | `precinct-boundary-line` | `precincts` | `line` | `10–22` | `#161614`, `line-width: 2.2 px` (`6.29×` parcel edge); inner `1.2 px` dashed `4 3` `#57534e` on recut precincts (`44004`, `44008`) |
+| 14 | `ward44-outer-boundary` | `ward-boundary` | `line` | `10–22` | `#161614`, `line-width: 3.0 px` |
+| 15 | `precinct-hover-and-lock` | `precincts` | `line` | `10–22` | Hover: `3.0 px #ffffff` casing + `1.8 px #161614`; Click-locked: `2.5 px #2563eb` beacon |
+| 16 | `permits-temporal-glyphs` | `permits` | `symbol` / `circle` | `11.5–22` | Filtered by `scrubberYear` + `scrubberWindow`; SVG sprites for demolition diamond (`#7a2039`), new-construction circle (`#c4841d`), renovation micro-dot (`#475569`) |
+| 17 | `transit-cta-pills` | `transit` | `symbol` | `11.5–22` | Quiet dark-ink (`#27272a`) rounded `L` station pills + white label text (in-ward `4` rail stations; bus stops optional `z>=15`) |
+| 18 | `labels-and-callouts` | `streets` / `precincts` / `callouts` | `symbol` | `11–22` | Haloed (`1.5 px #ffffff`) street names (`z>=14.0`), subtle centered precinct numbers (`01–21`, fading `z14.2→15.0`), and 2–3 direct-on-map NYT annotations |
+
+---
+
+## 5. Deterministic ETL & Static Asset Contract
+
+### 5.1 Input → Output Artifact Map & Size Ceilings
+| Output Artifact | Inputs Joined / Filtered | Expected Cardinality & Schema Guarantees | Hard Size Ceiling |
+|---|---|---|---|
+| `site/data/precincts.geojson` | `M1`/`M2` + `w44_precinct_master.csv` + `w44_schoolboard_4a_precincts.csv` + `swing_bch_to_surcharge.csv` + `w44_acs_precincts.csv` + `w44_factions.csv` | `21` features; `ward_precinct` key (`44001`–`44021`); 6dp coordinates; sorted JSON keys; null (never `0`) on `44003/44009/44012` 4A fields; `turnout_*` fields DERIVED as `ballots_*/reg_*` (never stored upstream; expected `flag_2026_ballots_gt_registered == Y` only on `44008`); per-contest geometry era: contests dated `geom_gen_2023_24` bind M1 polygons, contests dated `geom_gen_2026` bind M2 polygons (both geometry sets carried as properties; no 2019-legacy join in v1); `4A` source table has 4 `#` comment lines that the ETL MUST skip | `<= 250 KB` |
+| `site/data/contests.json` | `w44_precinct_master.csv` + `4A` + `swing` + `acs` | Complete `ContestSpec[]` array + precomputed 21-precinct rug ticks + ward summary stats; zero Jenks breaks | `<= 60 KB` |
+| `site/data/permits-2010-2026.geojson` | `attribution/captures/e5-permits-ward44.csv` (18,336 rows; `issue_date` span 2006–2026) | Filtered to `substr(issue_date,1,4)` in `2010..2026` (15,766 rows) AND non-blank `latitude`/`longitude` (15,690 emitted; 76 blank excluded); `permit_type` mapping (normalize ASCII-hyphen match; `PERMIT – EXPRESS PERMIT PROGRAM` carries an EN DASH): `WRECKING/DEMOLITION→demolition`, `NEW CONSTRUCTION→new_construction`, `RENOVATION/ALTERATION→renovation`, `EASY PERMIT PROCESS`+`EXPRESS PERMIT PROGRAM→express_easy`, `SIGNS`+`ELEVATOR EQUIPMENT`+`SCAFFOLDING`+`REINSTATE REVOKED PMT`+remainder→`other`; `wp` derived by point-in-polygon assignment of (`latitude`,`longitude`) onto M2 ward-44 precinct polygons; `addr` = `{street_number} {street_direction} {street_name}` (trim, drop blanks); compact properties (`id`, `y`, `c`, `cost`, `addr`, `wp`); all `contact_*_name` fields dropped (zero contact PII) | `<= 2.5 MB` |
+| `site/tiles/w44-parcels.pmtiles` | `n4-parcels-ward44.geojson` + `map-fabric/parcel-master.csv`, joined on `poly_id` (unique 5,230 both sides — NEVER on `ward_precinct`, which is `int` in the GeoJSON and `string` in the CSV; cast once at the ETL boundary) | `5,230` parcel polygons; carries `poly_id`, `pin10`, `ward_precinct`, `class_bucket`, `unit_band`, `band_source`, `viol_count_2020p`, `assessment_unknown`; `unit_band == "UNKNOWN"` = `2,736` (`52.3%`); coordinates rounded to 6dp as a float-round ETL step | `<= 3.0 MB` |
+| `site/tiles/w44-streets.pmtiles` | `map-fabric/streets-v1/streets.geojson` + `P6-parks-2016-ward.geojson` | Ward 44 + context buffer street centerlines (class-weighted) + park polygons | `<= 1.0 MB` |
+| `site/data/transit.geojson` | `tables/w44_transit_points.csv` (442 rows) | `118` rows where `lower(in_ward) == 'true'` — string-match, values are `'True'`/`'False'` strings, never a boolean cast (`4` rail: Addison/Belmont/Southport/Wellington; `114` bus) | `<= 30 KB` |
+| `site/data/provenance-manifest.json` | All frozen input shas + `pin10-collision-register.csv` (49) + `unit-count-census.csv` (3) + `unknown-by-band-source.csv` (7) + `violations-unmatched-2020p.csv` (101) | Exact sha256/git-blob pins, vintage strings, and completeness caveat counts; zero `generated-at` timestamp so builds are byte-identical | `<= 40 KB` |
+
+### 5.2 Toolchain & Version Pins (Phase 0 first action)
+- **PMTiles writer**: pin the exact tool at Phase 0 start (`tippecanoe` version X with declared flags, or the `pmtiles` NPM/Python writer version Y) — the determinism digest MUST cover `site/tiles/*.pmtiles` as well as `site/data/*`.
+- **NPM surface**: `react`, `vite`, `maplibre-gl`, `pmtiles`, and `componentry` (and all transitive top-level deps) pinned to exact versions in `package.json`; the version list is recorded in `site/data/provenance-manifest.json` so the bundle is reproducible.
+- **Size ceilings** (`<= 250 KB` / `<= 60 KB` / `<= 2.5 MB` / `<= 3.0 MB` / `<= 1.0 MB` / `<= 30 KB`) are targets verified at first build; a breach is remediated by quantize/property-whitelist tuning, and the 12 MB deploy ceiling is the only hard falsifier floor.
+
+### 5.3 GitHub Pages Deployment & Boundary Contract
+- **Deploy Target**: Static Vite/React build emitted to `/docs` (with `.nojekyll`) or `gh-pages` branch; total site payload **`<= 12 MB`**; **`attribution/captures/` (427 MB) strictly excluded** from deploy payload.
+- **No Fragile External Tile Dependency for Ward 44 Core**: All Ward 44 polygons, parcels, streets, parks, transit, and permits are served directly from `site/data/` and `site/tiles/*.pmtiles` inside the Pages bundle.
+- **Public vs. Internal Separation**:
+  - **The Public Ledger (`site/`)** = **PUBLIC EDUCATIONAL ECOSYSTEM**. Contains ZERO owner names, ZERO donor/contributor names, ZERO `nodes.csv`/`edges.csv`/`register.csv` attribution data, and ZERO contact names from `e5-permits-ward44.csv`.
+  - **`CHARGE-W44-SITE-v2.md` (`maps/site/`)** = **INTERNAL-ONLY `file://` Investigator** (43,767-node linkage graph + dossier). Never hosted or merged into `site/`.
+[0m
+[0m$ [0mcat charges/CHARGE-PRODUCTION-MAP-RUN-v1.md
+# CHARGE-PRODUCTION-MAP-RUN-v1
+**STATUS: AUTHORED + STAGED 2026-11-29; PANEL-REVIEWED (3-body: spark-1.3-contributor / ember / mimo-v2.6-pro via opencode-OpenRouter) + ALL PANEL AMENDMENTS FOLDED 2026-11-30 — NOT DISPATCHED.**
+*Authoring stages only; never launches.* Fires ONLY upon:
+1. Principal ratification of `deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md` (and companion `ARCHITECTURE-PUBLIC-LEDGER-v1.md`),
+2. Optional three-body QA panel review (if convened by the principal), and
+3. Explicit principal dispatch order recorded in `ledger.md`.
+
+**Binding Specs:**
+- `deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md` (sublated visual grammar, channel partition, 4-family palettes, 3-mode compositing)
+- `deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md` (canonical tokens, TS interfaces, MapLibre layer stack, ETL contract, public/internal boundary)
+- Supersedes prior static-style assumptions in `ADDENDUM-D-RATIFIED.md` once Addendum-D2 is ratified; `ADDENDUM-D-RATIFIED.md` remains pinned as provenance.
+
+---
+
+## 1. PURPOSE & DELIVERABLE SCOPE
+
+Execute the **first formal production build** of **The Public Ledger (v1)** for Chicago Ward 44:
+1. **Shared Token & ETL Bundle (Phase 0)**: Emit and validate `tokens/public-ledger.tokens.json`, `site/data/*.geojson|json`, and `site/tiles/*.pmtiles` from frozen Ward 44 inputs with zero PII.
+2. **27 High-Resolution Static Print Plates (Phase 1A)**: Render 6 core ward political plates (covering all 4 statistical topologies) + all 21 individual precinct ledger plates (`44001`–`44021`) at `3600×2400 px` (`12×8 in @ 300 DPI`) reading the shared token contract.
+3. **Public Ledger Interactive Web App v1 (Phase 1B)**: Build the static MapLibre GL + PMTiles + React/componentry web bundle ready for GitHub Pages (`.nojekyll`, payload `<= 12 MB`), featuring the NYT-grammar political layer, Featured Context Lens #1 (Temporal Permits via `e5-permits-ward44.csv`: 18,336 rows, `issue_date` span 2006–2026, lens window 2010–2026), Semantic-Zoom Parcel Fabric (`n4-parcels-ward44.geojson` + `parcel-master.csv`), Click-Lock Precinct Dossier, and Split-Compare mode.
+4. **Mechanical QA & Headless Verification (Phase 2)**: Independently run every two-sided falsifier on tokens, ETL determinism, data reconciliation, PIL plate geometry, and headless Chromium rendering before orchestrator close.
+
+**Non-Goals (Explicitly Out of Scope in v1):**
+- Do NOT modify `maps/site/` or implement `CHARGE-W44-SITE-v2.md` (the internal-only linkage-graph/owner-donor explorer remains strictly separate).
+- Do NOT include `e13`/`e14` building-era ETL, `violations-2020p` drawer, `layer-C-strawman.md` essays, or dark mode (all scoped cleanly to v1.1).
+- Do NOT copy `attribution/captures/` (427 MB) or any owner/donor/contact PII into `site/` or `/docs`.
+- Do NOT run `git commit` or `git push` inside build seats without explicit orchestrator/principal instruction.
+
+---
+
+## 2. FROZEN INPUTS (22 Git-Blob Pins — Verify FIRST ACTION; `w44_signals_precincts.csv` pin REMOVED at fold — consumed by no v1 output — and `violations-unmatched-2020p.csv` ADDED per the provenance-manifest contract)
+
+Pins are git blob hashes verified via `git hash-object <path>`. **FIRST ACTION of every seat:** verify every input pin it reads; **FAIL / STOP immediately and report `NOT-DONE` on any mismatch.**
+
+```text
+9df907cdf9e794be409d6fc759cd83f91cdee8c7  tables/w44_precinct_master.csv
+8d0c5871ad0c80c49ec7dfb29cdd5eef0925f26f  tables/w44_schoolboard_4a_precincts.csv
+f038b391b2e81f8a375dae030c976085a43d9054  tables/swing_bch_to_surcharge.csv
+b83641c0d0603756626e90e14b1d6fd7acde90e0  tables/w44_acs_precincts.csv
+84a8264fa7044fb1de1ce83118052e43d39c626e  tables/w44_factions.csv
+493914c94870092307a7f229104d76c457d98b0e  tables/w44_transit_points.csv
+bfdbf21847e0ff1058d393e1795d7466459512b4  verified/stage-1/M1-precincts-2023-2024.zip
+f0816394a5fa2d9109cc43c59a5e286ca63ff51d  verified/stage-1/M2-precincts-2025.zip
+f191e4bbf4a539521d0a0a426e350b6e502cceb9  verified/stage-1/M4-ward44-boundary.geojson
+ef9b02c535b6780b585738565b29ce6f6858df1a  map-fabric/parcel-master.csv
+f5e2cac41cf3f735958f86691b4eac8642e2e3c9  map-fabric/streets-v1/streets.geojson
+96750cff5567b08bca4dd14284cc1e810aa30234  map-fabric/pin10-collision-register.csv
+b9eee6aa5f531f6ba7367f94ebd31e9f50f2a49d  map-fabric/unit-count-census.csv
+c97dd9a811029f1c6715fdbf7556666b0ef1a1e2  map-fabric/unknown-by-band-source.csv
+65724354e0d2505ffe0f26f61d1b928cbc738fd6  map-fabric/violations-unmatched-2020p.csv
+b1faae9311d2868759dd2b2628e33488aa27cc02  attribution/captures/parcel-geometry-v1/n4-parcels-ward44.geojson
+86fda83d60a307972245a023e76590c799e99c0b  attribution/captures/e5-permits-ward44.csv
+6a12da2517d9ce1aaf53e0e9c5cbcb30a5dced16  raw/stage-8/P6-parks-2016-ward.geojson
+c1c1680c051fc95214307bbb7a45ad0b2b1a1fb6  maps/render_map.py
+e75a8626dd6e3b93af08d466f36803f682a78fcc  deliverables/ecosystem-research/ADDENDUM-D-RATIFIED.md
+4023de7878e4190296b8f6c911bc10945fd4d868  deliverables/ecosystem-research/ADDENDUM-D2-SUBLATED-SPEC.md (panel-amended + folded 2026-11-30)
+6477c3c5f8c1b998c45e734efa8c1a4bf766cfa7  deliverables/ecosystem-research/ARCHITECTURE-PUBLIC-LEDGER-v1.md (panel-amended + folded 2026-11-30)
+```
+
+---
+
+## 3. PHASES, SEAT ASSIGNMENTS & EXECUTION METHOD
+
+### Phase 0 — Canonical Tokens & Deterministic ETL (1 Seat)
+- **Lane/Model**: `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash` (NO `--plan`; `~/miniconda/bin/python` only; 2-same-shape-silent-death pivot rule to `opencode`).
+- **Outputs**:
+  - `tokens/public-ledger.tokens.json` (exact schema per `ARCHITECTURE-PUBLIC-LEDGER-v1.md` §2)
+  - `scripts/validate_tokens.py` (enforces all 6 orthogonality, ratio, contrast, and topology assertions)
+  - `scripts/build_ecosystem_data.py` (deterministic ETL emitting `site/data/precincts.geojson`, `site/data/contests.json`, `site/data/permits-2010-2026.geojson`, `site/data/transit.geojson`, `site/data/provenance-manifest.json`, and `site/tiles/w44-{parcels,streets}.pmtiles`)
+- **Per-Seat Close File**: `deliverables/production-run/CLOSE-P0-ETL.md` ending in literal marker `DONE-PROD-P0`.
+- **Gate**: Orchestrator verifies `validate_tokens.py` exit `0`, two consecutive `build_ecosystem_data.py` runs byte-identical, and `CLOSE-P0-ETL.md` marker present before dispatching Phase 1.
+
+### Phase 1 — Parallel Production Build (2 Seats, Gated on Phase 0 PASS)
+
+#### Seat 1A — Static Print Plates Renderer (27 Plates @ 3600×2400 px, 300 DPI)
+- **Lane/Model**: `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash` (or principal-assigned).
+- **Method**: Implement `scripts/render_plates_d2.py` consuming `tokens/public-ledger.tokens.json` and `site/data/*` to emit:
+  - **6 Core Ward Political Plates** under `deliverables/production-run/plates/ward/`:
+    1. `ward-2023-runoff-johnson-vallas.png` (`P1_diverging`, 50% hinge)
+    2. `ward-2024-bch-referendum.png` (`P1_diverging`, 50% hinge)
+    3. `ward-2026-schoolboard-4a.png` (`P2_plurality`, amber `UNOFFICIAL 2026` badge, `#ebe8e1` `"Outside 4A"` on `44003/44009/44012`)
+    4. `ward-2026-sbp-biggs.png` (`P3_sequential`, declared window `[53%, 67%]` covering disk range 53.18–66.44%, fixed breaks `[55, 60, 65]%`, amber `UNOFFICIAL 2026` badge)
+    5. `ward-2024-2026-bch-surcharge-swing.png` (`P4_swing_pos`, sequential sienna `+7.97` to `+39.05 pp`, `†` recut caveats on `44004/44008`, amber `UNOFFICIAL 2026`)
+    6. `ward-2026-turnout.png` (`P3_sequential`, `44008` `†` reg/ballot anomaly disclosure, amber `UNOFFICIAL 2026`)
+  - **21 Precinct Ledger Plates** (`44001`–`44021`) under `deliverables/production-run/plates/precincts/precinct-440XX.png`: three-plane map sandwich (`parcel-edge 0.35 px` vs `precinct 2.2 px`, architectural `class_bucket` + `unit_band` UNKNOWN 45° grey hatch summary, arterial streets, CTA `L` pills, precinct electoral/ACS scorecard footer).
+- **Per-Seat Close File**: `deliverables/production-run/CLOSE-1A-PLATES.md` ending in literal marker `DONE-PROD-1A`.
+
+#### Seat 1B — Interactive Web App v1 ("The Public Ledger")
+- **Lane/Model (Principal-Owned Decision)**: Recommended `xiaomi/mimo-v2.6-pro` via local `mimo` CLI (`-m xiaomi/mimo-v2.6-pro` per `USER.md` coding-build tiering) OR `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash` (with 2-same-shape-silent-death pivot rule).
+- **Method**: Scaffold static React + TypeScript + Vite + MapLibre GL JS + `pmtiles` + componentry/shadcn primitives under `site/`, reading `tokens/public-ledger.tokens.json`, `site/data/*`, and `site/tiles/*.pmtiles`, implementing:
+  - NYT-minimal default landing view (Ward Political Choropleth + 3-plane reference geography + 2–3 direct annotations + full-width bottom legend with 21-precinct rug distribution strip + amber `UNOFFICIAL 2026` ribbon when triggered).
+  - Topology-matched contest switcher across `2026 Primary`, `2024 General`, `2023 Municipal`, `Swing`, and `ACS Context`.
+  - Max-1-active Context Lens switcher: **Temporal Physical Change (2010–2026)** (`e5-permits-ward44.csv` glyphs + year scrubber `2010–2026` + `1y | 3y | cumulative` window) and **Semantic-Zoom Parcel Fabric** (`z>=14.5` or explicit toggle, `class_bucket` vs `unit_band` with 45° `UNKNOWN` hatch + provenance drawer).
+  - Click-lock precinct dossier panel + Split-Compare mode.
+  - Static build output to GitHub Pages deploy directory (per principal layout pick: `/docs` or `dist/` + `.nojekyll`).
+  - Expose `window.__PUBLIC_LEDGER = { precinctsRendered, activeContestId, activeContextLensId, tokenVersion }` for deterministic headless QA.
+- **Per-Seat Close File**: `deliverables/production-run/CLOSE-1B-WEB.md` ending in literal marker `DONE-PROD-1B`.
+
+### Phase 2 — Mechanical QA & Headless Verification (1 Seat, Gated on 1A + 1B PASS)
+- **Lane/Model**: `cmd -p --yolo --tools-all -m deepseek/deepseek-v4.1-flash` (with pivot rule).
+- **Method**: Independently executes every falsifier in §4 (never trusting prior seat assertions), captures headless desktop (`1440×900`) and mobile (`390×844`) screenshots under `deliverables/production-run/qa-screenshots/`, checks zero `console.error`, verifies payload `<= 12 MB` and zero PII leakage.
+- **Per-Seat Close File**: `deliverables/production-run/CLOSE-P2-QA.md` ending in literal marker `DONE-PROD-P2`.
+
+### Phase 3 — Orchestrator Gate & Close (No Seat)
+- Orchestrator verifies all 4 per-seat close files (`DONE-PROD-P0`, `DONE-PROD-1A`, `DONE-PROD-1B`, `DONE-PROD-P2`), reads exact DB-truth `usage.costUsd` from each seat session ledger, appends gate/cost entries to `ledger.md`, and writes `deliverables/production-run/CLOSE-PRODUCTION-MAP-RUN-v1.md` containing the charge-level terminal marker `DONE-PRODUCTION-MAP-RUN-v1`.
+
+---
+
+## 4. TWO-SIDED ACCEPTANCE FALSIFIERS (Executable Checks)
+
+Every check below is binary (`PASS` / `FAIL`). Any `FAIL` blocks downstream dispatch or close.
+
+1. **Pin Integrity (All 22 Frozen Inputs)**
+   - *Falsifier*: Re-run `git hash-object` across all 22 paths in §2; ANY mismatch vs §2 hash = `FAIL`.
+2. **Token Orthogonality, Weight Ratio & Contrast**
+   - *Falsifier*: Run `~/miniconda/bin/python scripts/validate_tokens.py tokens/public-ledger.tokens.json`. Exit code != `0`, OR `(hex(chrome) ∪ hex(status)) ∩ (hex(politicalRamps) ∪ hex(contextLenses)) != ∅`, OR `precinctBoundaryPx / parcelEdgePx < 5.0`, OR presence of `#c62828` / `#d62728` = `FAIL`.
+3. **Topology-Ramp Integrity & Zero Jenks**
+   - *Falsifier*: Inspect `site/data/contests.json` via Python check: ANY `diverging_split` paired with a non-`P1` ramp, ANY `directional_swing` with `min >= 0` paired with `P1` instead of `P4_swing_pos`, OR ANY P3/P4 `breaks` value that is not an integer multiple of 5 on an `n = 21` layer (`domainWindow` bounds are exempt from the roundness check) = `FAIL`.
+4. **ETL Determinism & Data-Truth Reconciliation**
+   - *Falsifier*:
+     - Run `~/miniconda/bin/python scripts/build_ecosystem_data.py` twice consecutively and compare `(cd site/data && sha256sum * | sort | sha256sum)`: any diff = `FAIL`.
+     - Verify `len(precincts.geojson.features) == 21`.
+     - Verify `44003`, `44009`, `44012` carry `null` (never `0`) on all `schoolboard_4a` metrics and render `"Outside 4A"`.
+     - Verify `44004` and `44008` carry `flag_recut_2025 == "Y"` and `44008` carries `flag_44008_reg_ballots_anomaly == "Y"`.
+     - Verify `parcel-master` join preserves exact counts: `5,230` polygons, `unit_band == "UNKNOWN"` = `2,736` (`52.3%`).
+     - Verify `permits-2010-2026.geojson` per-year & per-category totals match an independent `csv.DictReader` pass on `attribution/captures/e5-permits-ward44.csv` using the SAME derivation as the ETL (`substr(issue_date,1,4)` year ∈ 2010..2026 with non-blank `latitude`/`longitude`; expected per-category emitted counts: `demolition` 484, `new_construction` 899, `renovation` 3,340, `express_easy` 8,158 = EXPRESS 4,383 + EASY 3,775, remainder `other`).
+     - Extend the determinism digest to the tiles: `(cd site/tiles && sha256sum * | sort | sha256sum)` compared across the two consecutive runs; any diff = `FAIL`.
+5. **Static Print Plates (27 PNGs)**
+   - *Falsifier*: Run PIL/Python inspection over `deliverables/production-run/plates/`: count != `27` (`6` ward + `21` precinct), ANY file dimensions != `(3600, 2400)`, ANY blank/single-color image (≥99% of pixels within one RGB value), OR ANY 2026 ward plate lacking its `UNOFFICIAL` badge (mechanical test: ≥200 pixels of `#fef3c7` fill AND ≥50 pixels of `#9a5b13` ink within the plate's top band region) = `FAIL`. Expected file manifest is exact: the 6 named ward plates plus `precinct-44001.png`…`precinct-44021.png`.
+6. **Interactive Web App, Payload & Zero-PII Boundary**
+   - *Falsifier*:
+     - Total built deploy directory size `> 12 MB`, OR any deploy-bundle file whose NAME matches a filename from the `attribution/captures/` directory listing = `FAIL`.
+     - Grep deploy bundle CONTENTS for concrete identifier VALUES (owner/donor name strings extracted at build time from `nodes.csv`/`register-index.csv` into a generated denylist file, plus every non-blank `e5` `contact_*_name` value), matching on file content, not filenames; the `site/data/provenance-manifest.json` caveat prose (which names excluded sources) is whitelisted. Any denylist hit in a non-whitelisted file = `FAIL`.
+     - Headless Chromium load at `1440×900` and `390×844` (via local HTTP server on built bundle): any `console.error`, `pageerror`, `window.__PUBLIC_LEDGER.precinctsRendered != 21`, OR `> 1` simultaneously active context lenses = `FAIL`.
+
+---
+
+## 5. CAPS, COSTS & LANE RULES
+
+- **Turn Caps**: Phase 0 = `30` turns · Seat 1A = `35` turns · Seat 1B = `50` turns · Phase 2 = `25` turns.
+- **Output Token Budgets** (measured precedent basis; ~3× historical 21.4k comparable max, sized for multi-file web/plate builds): Phase 0 = `50k` · Seat 1A = `60k` · Seat 1B = `80k` · Phase 2 = `40k`. Breach records `PARTIAL` and halts.
+- **Dollar Cap**: **`$1.50` DB-truth total** (sum of per-seat `usage.costUsd` from session ledgers), with per-seat split: Phase 0 = `$0.25` · Seat 1A = `$0.30` · Seat 1B = `$0.65` · Phase 2 = `$0.30`. Per-seat breach halts that seat only; total breach halts the run and reports to the principal before continuing.
+- **Cap-Death Resume Rule**: token-output or dollar breach → seat records `PARTIAL`, halts, and leaves state resumable. Resume/dispatch of a continuation amendment is an ORCHESTRATOR action recorded in `ledger.md` (adjudication-first for mid-validation deaths); the principal is informed but need not order routine continuations. The 2-failure pivot rule covers silent-death only, not cap-death.
+- **Lane & Environment Invariants**:
+  - `NO --plan` flag on `cmd -p` invocations.
+  - Python interpreter: `~/miniconda/bin/python` exclusively.
+  - Sessions MUST be persisted (no `--no-session`) so `usage.costUsd` is DB-truth auditable.
+  - **2-Failure Silent-Death Pivot Rule**: If a `cmd` seat exits `0` without writing its per-seat close-file marker twice with the same failure shape, pivot that seat to `opencode` (or principal-designated lane).
+  - **No Full File Dumps**: Seats must never paste `parcel-master.csv`, `n4-parcels-ward44.geojson`, or `e5-permits-ward44.csv` into context; cite pin + row/byte measurements only.
+
+---
+
+## 6. PRINCIPAL DECISION CHECKLIST (PRE-DISPATCH GATES)
+
+Before issuing the dispatch order, the principal owns these five binary/choice gates:
+
+| # | Gate | Default Proposal in This Charge | Principal Action |
+|---|---|---|---|
+| **1** | **Ratify Sublated Style & Architecture** | Ratify `ADDENDUM-D2-SUBLATED-SPEC.md` + `ARCHITECTURE-PUBLIC-LEDGER-v1.md` (superseding Addendum-D v1) | Approve / Amend |
+| **2** | **v1 Featured Context Lens Scope** | `e5-permits-ward44.csv` (2010–2026) + `n4`/`parcel-master.csv` X-ray in v1; `e13`/`e14` Building-Era ETL + Violations + Docent essays in v1.1 | Confirm v1 scope / Pull `e13` into v1 |
+| **3** | **Seat 1B Model Assignment** | `xiaomi/mimo-v2.6-pro` via local `mimo` CLI (coding-build tier) vs `cmd/deepseek-v4.1-flash` | Name Seat 1B model |
+| **4** | **GitHub Pages Deploy Layout** | Emit production bundle to `/docs` on `master` (with `.nojekyll`) vs dedicated `gh-pages` branch | Pick `/docs` or `gh-pages` |
+| **5** | **Pre-Dispatch QA Panel** | Optional 3-body QA panel review on `CHARGE-PRODUCTION-MAP-RUN-v1.md` (repo precedent) vs direct dispatch | Convene panel / Direct dispatch |
+
+---
+
+*Terminal Marker (Orchestrator Close Only — NEVER emitted by individual seats or at staging):*
+`DONE-PRODUCTION-MAP-RUN-v1`
+[0m
+[0m$ [0mpython3 -c "
+import json
+with open('site/data/precincts.geojson') as f:
+    d = json.load(f)
+print('features:', len(d['features']))
+print('type:', d['type'])
+f0 = d['features'][0]
+print('props keys:', sorted(f0['properties'].keys()))
+print('geom type:', f0['geometry']['type'])
+"
+features: 21
+type: FeatureCollection
+props keys: ['acs_median_hh_income', 'acs_renter_share_pct', 'ballots_2024_general', 'ballots_2024_primary', 'ballots_2026', 'bch_2024_yes_pct', 'faction_id', 'faction_label', 'flag_2024ge_ballots_gt_registered', 'flag_2026_ballots_gt_registered', 'flag_44008_reg_ballots_anomaly', 'flag_recut_2025', 'ge_2024_president_harris_pct', 'geom_2023_24', 'geom_2026', 'geom_gen_2023_24', 'geom_gen_2026', 'legacy_2019_mayor_gap_pp', 'legacy_2019_mayor_leader', 'm203_yes_pct', 'precinct', 'reg_2024_general', 'reg_2024_primary', 'reg_2026', 'runoff_2023_johnson_pct', 'runoff_2023_vallas_pct', 'sbp_2026_biggs_pct', 'sbp_2026_dominguez_pct', 'schoolboard_4a_alvarez_share_pct', 'schoolboard_4a_gap_pp', 'schoolboard_4a_leader', 'schoolboard_4a_leader_share_pct', 'schoolboard_4a_runner_up', 'schoolboard_4a_runner_up_share_pct', 'schoolboard_4a_sherratt_share_pct', 'schoolboard_4a_total_votes', 'schoolboard_4a_zaccor_share_pct', 'swing_sur_minus_bch', 'turnout_2024_general', 'turnout_2024_primary', 'turnout_2026', 'ward', 'ward_precinct']
+geom type: Polygon
+[0m
+[0m$ [0mpython3 -c "
+import json
+with open('site/data/transit.geojson') as f:
+    d = json.load(f)
+print('transit features:', len(d['features']))
+print('props:', sorted(d['features'][0]['properties'].keys()))
+"
+transit features: 118
+props: ['lines_served', 'name', 'osm_id', 'type']
+[0m
+Inputs verified. Now inspecting data shapes to drive the build.
+[0m$ [0mpython3 -c "
+import json
+with open('site/data/permits-2010-2026.geojson') as f:
+    d = json.load(f)
+print('permit features:', len(d['features']))
+print('props:', sorted(d['features'][0]['properties'].keys()))
+print('sample:', d['features'][0]['properties'])
+"
+permit features: 15690
+props: ['addr', 'c', 'cost', 'id', 'wp', 'y']
+sample: {'addr': '3517 N LAKEWOOD AVE', 'c': 'express_easy', 'cost': 2071, 'id': 'N2593033', 'wp': 44011, 'y': 2024}
+[0m
+[0m$ [0mpython3 -c "
+import json
+with open('site/data/precincts.geojson') as f:
+    d = json.load(f)
+# Get overall bounds
+minx=miny=999; maxx=maxy=-999
+for feat in d['features']:
+    geom = feat['geometry']
+    coords = geom['coordinates'][0] if geom['type']=='Polygon' else geom['coordinates'][0][0]
+    for c in coords:
+        minx=min(minx,c[0]); maxx=max(maxx,c[0])
+        miny=min(miny,c[1]); maxy=max(maxy,c[1])
+print(f'bounds: [{minx}, {miny}, {maxx}, {maxy}]')
+# Check geom props
+f0 = d['features'][0]
+print('geom_2023_24 type:', type(f0['properties'].get('geom_2023_24')))
+print('geom_2026 type:', type(f0['properties'].get('geom_2026')))
+print('geom_gen_2023_24:', f0['properties'].get('geom_gen_2023_24'))
+print('geom_gen_2026:', f0['properties'].get('geom_gen_2026'))
+print('ward_precinct:', f0['properties'].get('ward_precinct'))
+print('precinct:', f0['properties'].get('precinct'))
+"
+bounds: [-87.66653, 41.932556, -87.630534, 41.954452]
+geom_2023_24 type: <class 'dict'>
+geom_2026 type: <class 'dict'>
+geom_gen_2023_24: M1
+geom_gen_2026: M2
+ward_precinct: 44001
+precinct: 1
+[0m
+[0m$ [0mpython3 -c "
+import json
+with open('site/data/transit.geojson') as f:
+    d = json.load(f)
+types = set()
+for feat in d['features']:
+    types.add(feat['properties'].get('type'))
+print('transit types:', types)
+# sample
+for feat in d['features'][:3]:
+    print(feat['properties'], feat['geometry']['type'])
+"
+transit types: {'bus', 'rail'}
+{'lines_served': '', 'name': 'Sheridan & Belmont', 'osm_id': '12475143976', 'type': 'bus'} Point
+{'lines_served': '', 'name': 'Addison', 'osm_id': '252683058', 'type': 'rail'} Point
+{'lines_served': '', 'name': 'Belmont', 'osm_id': '252683064', 'type': 'rail'} Point
+[0m
+[0m$ [0mnode --version && npm --version
+v24.18.0
+11.16.0
+[0m
+[0m$ [0mpython3 -c "
+import json
+# Check a sample parcel from the pmtiles by looking at what we know
+# Also check precincts for schoolboard_4a null fields
+with open('site/data/precincts.geojson') as f:
+    d = json.load(f)
+for feat in d['features']:
+    p = feat['properties']
+    wp = p['ward_precinct']
+    if wp in (44003, 44009, 44012):
+        print(wp, 'schoolboard_4a_leader:', p.get('schoolboard_4a_leader'), 'gap:', p.get('schoolboard_4a_gap_pp'))
+    if wp == 44008:
+        print(wp, 'flag_44008:', p.get('flag_44008_reg_ballots_anomaly'), 'reg_2026:', p.get('reg_2026'), 'ballots_2026:', p.get('ballots_2026'))
+    if wp in (44004, 44008):
+        print(wp, 'flag_recut_2025:', p.get('flag_recut_2025'))
+"
+44003 schoolboard_4a_leader: None gap: None
+44004 flag_recut_2025: Y
+44008 flag_44008: Y reg_2026: 736 ballots_2026: 1220
+44008 flag_recut_2025: Y
+44009 schoolboard_4a_leader: None gap: None
+44012 schoolboard_4a_leader: None gap: None
+[0m
+[0m$ [0mpython3 << 'PYEOF'
+import json
+from shapely.geometry import shape, mapping, box
+from shapely.ops import unary_union
+
+with open('site/data/precincts.geojson') as f:
+    d = json.load(f)
+
+geoms = [shape(f['geometry']) for f in d['features']]
+ward = unary_union(geoms)
+ward_boundary = ward.exterior if ward.geom_type == 'Polygon' else None
+if ward_boundary is None:
+    # MultiPolygon - take the largest
+    ward = max(ward.geoms, key=lambda g: g.area)
+    ward_boundary = ward.exterior
+
+ward_poly = mapping(ward)
+
+# Out-of-ward mask: big rectangle with ward as hole
+big = box(-88.5, 41.0, -86.5, 42.5)
+mask = big.difference(ward)
+mask_poly = mapping(mask)
+
+# Save ward boundary and mask as a geojson for embedding
+out = {
+    "wardBoundary": {"type": "Feature", "geometry": ward_poly, "properties": {}},
+    "outOfWardMask": {"type": "Feature", "geometry": mask_poly, "properties": {}}
+}
+
+# Also make a simple Lake Michigan polygon (east of ward)
+lake = box(-87.61, 41.0, -86.5, 43.0)
+out["water"] = {"type": "Feature", "geometry": mapping(lake), "properties": {}}
+
+with open('site/src/generated-geo.json', 'w') as f:
+    json.dump(out, f)
+print('ward type:', ward.geom_type)
+print('ward bounds:', ward.bounds)
+print('mask type:', mask.geom_type)
+print('written site/src/generated-geo.json')
+PYEOF
+Traceback (most recent call last):
+  File "<stdin>", line 33, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'site/src/generated-geo.json'
+[0m
+[0m$ [0mpython3 -c "
+import struct, json
+# Read pmtiles header to understand structure
+with open('site/tiles/w44-parcels.pmtiles', 'rb') as f:
+    data = f.read(127)
+    # PMTiles v3 header
+    magic = data[:7]
+    print('magic:', magic)
+    version = data[7]
+    print('version:', version)
+" 2>/dev/null || echo "pmtiles header check done"
+
+# Check what tilejson/metadata is available via python pmtiles
+python3 -c "
+try:
+    from pmtiles.reader import Reader
+    import io
+    with open('site/tiles/w44-parcels.pmtiles', 'rb') as f:
+        r = Reader(f.read)
+        print('metadata:', r.metadata())
+except Exception as e:
+    print('pmtiles python reader error:', e)
+"
+magic: b'PMTiles'
+version: 3
+pmtiles python reader error: read expected at most 1 argument, got 2
+[0m
+Generating ward boundary geometry and scaffolding the project.
+[0m$ [0mmkdir -p site/src && python3 << 'PYEOF'
+import json
+from shapely.geometry import shape, mapping, box
+from shapely.ops import unary_union
+
+with open('site/data/precincts.geojson') as f:
+    d = json.load(f)
+
+geoms = [shape(f['geometry']) for f in d['features']]
+ward = unary_union(geoms)
+if ward.geom_type == 'MultiPolygon':
+    ward = max(ward.geoms, key=lambda g: g.area)
+
+ward_poly = mapping(ward)
+
+big = box(-88.5, 41.0, -86.5, 42.5)
+mask = big.difference(ward)
+
+lake = box(-87.61, 41.0, -86.5, 43.0)
+
+out = {
+    "wardBoundary": {"type": "Feature", "geometry": ward_poly, "properties": {}},
+    "outOfWardMask": {"type": "Feature", "geometry": mapping(mask), "properties": {}},
+    "water": {"type": "Feature", "geometry": mapping(lake), "properties": {}}
+}
+
+with open('site/src/generated-geo.json', 'w') as f:
+    json.dump(out, f)
+print('ward type:', ward.geom_type)
+print('ward bounds:', ward.bounds)
+print('mask area:', mask.area)
+print('OK')
+PYEOF
+ward type: Polygon
+ward bounds: (-87.66653, 41.932556, -87.630534, 41.954452)
+mask area: 2.999522746156
+OK
+[0m
+[93m[1m! [0mpermission requested: external_directory (/home/greenknight/MyRepos/TargetSite/site/*); auto-rejecting
+[0m✗ [0mwrite failed
+[91m[1mError: [0mThe user rejected permission to use this specific tool call.
+Now scaffolding the Vite project structure.
