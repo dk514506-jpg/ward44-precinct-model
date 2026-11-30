@@ -126,7 +126,9 @@ The production run is the FIRST FORMAL CHARGE and fires only on his order.
 ## COSTS + CAPS
 
 - Seat 1A cap: 35 turns. Seat 1B cap: 25 turns. Phase-2 seat cap: 20 turns.
-  **Token budgets: Seat 1A 40k; Seat 1B 30k; Phase-2 seat 25k; orchestrator
+  **Token budgets (OUTPUT/generated tokens per seat): Seat 1A 60k; Seat 1B
+  50k; Phase-2 seat 40k — set ~3x the largest measured comparable seat
+  (max 21.4k output, opencode ledger); orchestrator
   halts on overrun and records PARTIAL. On turn-cap breach the seat stops
   immediately and records status PARTIAL in its deliverable header; further
   turns are FAIL; the DONE marker appears only in the final charge-level
