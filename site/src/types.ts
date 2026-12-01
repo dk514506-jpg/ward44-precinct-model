@@ -34,6 +34,7 @@ export interface ContestSpec {
   group: string;
   sourceTable: string;
   column: string;
+  sourceColumn?: string;
   leaderColumn?: string;
   marginColumn?: string;
   topology: MetricTopology;
@@ -51,6 +52,11 @@ export interface ContestSpec {
   summary: { max: number; mean: number; median: number; min: number; n: number };
 }
 
+export interface ExploreTuple {
+  activeContestId: string;
+  zoomMode: 'ward' | 'parcel_xray';
+}
+
 export interface PublicLedgerAppState {
   activeContestId: string;
   activeContextLensId: string | null;
@@ -62,6 +68,12 @@ export interface PublicLedgerAppState {
   hoveredPrecinctId: number | null;
   lockedPrecinctId: number | null;
   zoomMode: 'ward' | 'parcel_xray';
+  railMode: 'story' | 'explore';
+  railCollapsed: boolean;
+  activeChapterId: 1 | 2 | 3 | 4;
+  savedExploreTuple: ExploreTuple | null;
+  splitPosition: number;
+  splitMode: 'curtain' | 'toggle';
 }
 
 export interface TokenSurface {
@@ -95,6 +107,7 @@ export interface TokenStatus {
   unofficialInk: string;
   unofficialFill: string;
   unofficialBorder: string;
+  winningMarginEmphasis?: string;
   unknownFill: string;
   unknownHatchStroke: string;
   outside4AFill: string;

@@ -1,0 +1,251 @@
+SIL OPEN FONT LICENSE 1.1 — verbatim for Inter (rsms/inter v4.1, upstream LICENSE.txt)
+================================================================================
+
+PROVENANCE & BUILD RECORD (OFL glyph provisioning record)
+
+UPSTREAM SOURCES (verbatim OFL-1.1)
+- Inter (rsms/inter), release tag v4.1, release asset Inter-4.1.zip:
+  https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+  sha256(Inter-4.1.zip)                 = 9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e
+  sha256(extras/ttf/Inter-Regular.ttf)  = 40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82  (411640 B)
+  sha256(extras/ttf/Inter-SemiBold.ttf) = 78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3  (419744 B)
+  License: verbatim upstream LICENSE.txt stored at upstream/inter/OFL-LICENSE.txt (4380 B,
+  sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a).
+
+- JetBrains Mono (JetBrains/JetBrainsMono), release tag v2.304:
+  https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
+  sha256(JetBrainsMono-2.304.zip)             = 6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf
+  sha256(fonts/ttf/JetBrainsMono-Regular.ttf) = a0bf60ef0f83c5ed4d7a75d45838548b1f6873372dfac88f71804491898d138f  (273900 B)
+  License: verbatim upstream OFL.txt stored at upstream/jetbrains/OFL.txt (4399 B,
+  sha256 30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad).
+
+PBF GENERATION (Path 1b — ZigZag sint32 & baseline-origin bearing fixes)
+- Tool: tools/build_sdf_pbfs.py (sha256 3f9e747e9d3e629889fce5407406dce2fa037218b8f110ac9685b7983859c3d2),
+  a Python port of the canonical fontnik / sdf-glyph-foundry algorithm
+  (RenderSDF size=24, buffer=3, cutoff=0.25, radius=8; sdf = clamp(191 - 32*s)).
+- SDF encoding fixes applied: (D1) fields left(5)/top(6) encoded as protobuf sint32 ZIGZAG
+  (maplibre-gl pbf readSVarint contract); (D2) metrics are unpadded baseline-origin bearings:
+  left = round((l-origin)/SS), top = round((origin-t)/SS), NO buffer offset (bitmap keeps
+  the 3px border; metrics do not).
+- Command line: PYTHONDONTWRITEBYTECODE=1 python3 tools/build_sdf_pbfs.py glyphs
+  (cwd provisioned/glyphs-v1; Python 3.13.13; fontTools, Pillow, numpy, scipy).
+- Rasterization: PIL 4x supersampling (96px) + scipy distance_transform_edt; SDF sampled
+  at 24px cell centers. Space (U+0020) encoded canonically as blank glyph
+  (width=0, height=0, advance>0), fontnik semantics.
+
+PROVISIONED PBF FILES (sha256 + bytes; regenerated 2026-12-01)
+16f5c84a6d2aba20f25e5c5e2485f1c9beba4c0f2dd6626de06d1e131bbcf248   81252  glyphs/Inter Regular/0-255.pbf
+1b53413132fb36080fc6dde86a013856ebd2757eb14b968d271cadde7c507d8a   49661  glyphs/Inter Regular/8192-8447.pbf
+d4c84c66966191a305454ad0934fbf54c1a020ab7258a5c565855df347eac814   85111  glyphs/Inter SemiBold/0-255.pbf
+47e4d1201213dbc2a526ac60919ccc53a2f0e9e07d61e5b4682555014a337998   51987  glyphs/Inter SemiBold/8192-8447.pbf
+8c890cec2faf670158b16f6e72c07a40ffb9d4968ca6dd68a186f9e33b32b98d   78436  glyphs/JetBrains Mono Regular/0-255.pbf
+b43ea9527a35d26eb5346e93031625080b12570b94eba6d05e055ed0b4ff8c75   16271  glyphs/JetBrains Mono Regular/8192-8447.pbf
+TOTAL 6 PBFs = 362718 B (A4 sanity flag < 1,500,000 B: PASS)
+
+VERIFIER: tools/verify_glyph_pbfs.py (sha256 876c515036f7450264f91e438d71cac917940855ac2c865b284f22b35ec5a8e1),
+verified against MapLibre v4.7.1 readSVarint contract (ZigZag decode of fields 5/6, full inked-range coverage,
+metric bounds, typographic anchors A/g/daggers/dashes, two-sided falsifier modes) — 6/6 PASS
+including dagger coverage on range 8192-8447: U+2020 (8224) and U+2021 (8225) both present, plus
+en-dash 8211 and em-dash 8212. Exit code 0. Two-sided falsifier: mutating 'A' top to a
+two's-complement negative or left by +40 makes the verifier exit 1 (FAIL).
+CROSS-CHECK: real maplibre-gl@4.7.1 node pbf (readSVarint) decode over all 6 PBFs — ALL GREEN,
+exit 0 (metrics sanity bounds + SDF invariant on every visible glyph).
+
+Both fonts are licensed under the SIL Open Font License, Version 1.1. The complete verbatim
+license texts follow below (Inter first, then JetBrains Mono).
+
+================================================================================
+verbatim upstream/inter/OFL-LICENSE.txt (Inter, rsms/inter v4.1 LICENSE.txt)
+================================================================================
+
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+================================================================================
+verbatim upstream/jetbrains/OFL.txt (JetBrains Mono v2.304 OFL.txt)
+================================================================================
+
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

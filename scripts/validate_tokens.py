@@ -120,14 +120,48 @@ def main(path):
     if not any(e.startswith("inv5") for e in errors):
         passes.append("inv5 topology-tagging")
 
-    # Invariant 6 — zero raw-red leak.
-    with open(path, "r", encoding="utf-8") as f:
-        text = f.read().lower()
-    leaked = [c for c in ("#c62828", "#d62728") if c in text]
-    if leaked:
-        errors.append(f"inv6 raw-red leak: {leaked}")
-    else:
-        passes.append("inv6 zero-raw-red")
+    # Invariant 6 — scoped accent-domain check (A1: domain-scoped, not raw-text).
+    data_hex = set()
+    walk_hex(tok.get("politicalRamps", {}), data_hex)
+    walk_hex(tok.get("contextLenses", {}), data_hex)
+    walk_hex(tok.get("surfaces", {}), data_hex)
+    status_hex = set()
+    walk_hex(tok.get("status", {}), status_hex)
+    chrome_hex = set()
+    walk_hex(tok.get("chrome", {}), chrome_hex)
+
+    navy = "#1f3a5f"
+    signal = "#c62828"
+    raw_red = "#d62728"
+
+    inv6_ok = True
+    leaked_data = [c for c in (navy, signal, raw_red) if c in data_hex]
+    if leaked_data:
+        errors.append(f"inv6 accent leak in data ramps/lenses/surfaces: {leaked_data}")
+        inv6_ok = False
+    for c in (raw_red,):
+        if c in status_hex or c in chrome_hex:
+            errors.append(f"inv6 raw-red {c} present in status/chrome")
+            inv6_ok = False
+    if signal in chrome_hex:
+        errors.append("inv6 #c62828 present in chrome")
+        inv6_ok = False
+    if navy in status_hex:
+        errors.append("inv6 #1f3a5f present in status")
+        inv6_ok = False
+
+    std = tok.get("status", {})
+    if (str(std.get("unofficialInk", "")).lower() != signal
+            or str(std.get("unofficialBorder", "")).lower() != signal):
+        errors.append("inv6 #c62828 missing from status.unofficialInk/unofficialBorder")
+        inv6_ok = False
+    ch = tok.get("chrome", {})
+    if (str(ch.get("activeFill", "")).lower() != navy
+            or str(ch.get("focusAccent", "")).lower() != navy):
+        errors.append("inv6 #1f3a5f missing from chrome.activeFill/focusAccent")
+        inv6_ok = False
+    if inv6_ok:
+        passes.append("inv6 scoped-accent-domains")
 
     for p in passes:
         print(f"PASS {p}")

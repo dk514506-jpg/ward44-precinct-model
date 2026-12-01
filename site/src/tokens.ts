@@ -1,4 +1,4 @@
-import type { PublicLedgerTokens, ContestSpec, CalloutSpec } from './types';
+import type { PublicLedgerTokens, ContestSpec } from './types';
 
 let _tokens: PublicLedgerTokens | null = null;
 
@@ -38,14 +38,6 @@ export function interpolateColor(stops: string[], t: number): string {
   const g = Math.round(g1 + (g2 - g1) * frac);
   const b = Math.round(b1 + (b2 - b1) * frac);
   return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
-}
-
-// ── Contest value lookup from rug ──────────────────────────────────────
-
-export function buildRugLookup(contest: ContestSpec): Map<number, number> {
-  const m = new Map<number, number>();
-  for (const r of contest.rug) m.set(r.wardPrecinct, r.value);
-  return m;
 }
 
 // ── Contest color computation ──────────────────────────────────────────
@@ -147,8 +139,76 @@ export function contestGeometryEra(contest: ContestSpec): 'M1' | 'M2' {
   return 'M1';
 }
 
-// ── Callout helper ─────────────────────────────────────────────────────
+// ── Numeric formatting (F-INT-3) ───────────────────────────────────────
 
-export function activeCallouts(contest: ContestSpec): CalloutSpec[] {
-  return contest.editorialCallouts ?? [];
+export function formatMetric(value: number | null | undefined, unitSuffix: string): string {
+  if (value === null || value === undefined) return '—';
+  if (unitSuffix === '$') {
+    return `$${Math.round(value).toLocaleString('en-US')}`;
+  }
+  if (unitSuffix === 'pp') {
+    const sign = value > 0 ? '+' : '';
+    return `${sign}${value.toFixed(2)} pp`;
+  }
+  if (unitSuffix === '%') {
+    return `${value.toFixed(1)}%`;
+  }
+  return `${value}`;
+}
+
+export function isTopCodedIncome(contest: ContestSpec, value: number | null | undefined): boolean {
+  return contest.unitSuffix === '$' && value !== null && value !== undefined && value >= 250001;
+}
+
+// ── Pure-TS Sutherland-Hodgman polygon clipping on a longitude curtain ──
+
+type Ring = Array<[number, number]>;
+type PolygonCoords = Ring[];
+
+function clipRingHalfPlane(ring: Ring, inside: (p: [number, number]) => boolean, intersect: (a: [number, number], b: [number, number]) => [number, number]): Ring {
+  if (ring.length === 0) return ring;
+  const out: Ring = [];
+  for (let i = 0; i < ring.length; i++) {
+    const cur = ring[i];
+    const prev = ring[(i - 1 + ring.length) % ring.length];
+    const curIn = inside(cur);
+    const prevIn = inside(prev);
+    if (curIn) {
+      if (!prevIn) out.push(intersect(prev, cur));
+      out.push(cur);
+    } else if (prevIn) {
+      out.push(intersect(prev, cur));
+    }
+  }
+  return out;
+}
+
+export function clipPolygonAtLongitude(coords: PolygonCoords, curtainLon: number, keepWest: boolean): PolygonCoords {
+  const inside = (p: [number, number]) => keepWest ? p[0] <= curtainLon : p[0] >= curtainLon;
+  const intersect = (a: [number, number], b: [number, number]): [number, number] => {
+    const t = (curtainLon - a[0]) / (b[0] - a[0]);
+    return [curtainLon, a[1] + t * (b[1] - a[1])];
+  };
+  return coords
+    .map((ring) => clipRingHalfPlane(ring, inside, intersect))
+    .filter((ring) => ring.length >= 3);
+}
+
+export function clipGeometryAtLongitude(geometry: any, curtainLon: number, keepWest: boolean): any | null {
+  if (!geometry) return null;
+  if (geometry.type === 'Polygon') {
+    const clipped = clipPolygonAtLongitude(geometry.coordinates, curtainLon, keepWest);
+    if (clipped.length === 0) return null;
+    return { type: 'Polygon', coordinates: clipped };
+  }
+  if (geometry.type === 'MultiPolygon') {
+    const parts: PolygonCoords[] = [];
+    for (const poly of geometry.coordinates) {
+      const clipped = clipPolygonAtLongitude(poly, curtainLon, keepWest);
+      if (clipped.length > 0) parts.push(clipped);
+    }
+    if (parts.length === 0) return null;
+    return { type: 'MultiPolygon', coordinates: parts };
+  }
+  return null;
 }

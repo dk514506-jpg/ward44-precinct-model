@@ -27,13 +27,14 @@ import hashlib
 import io
 import json
 import math
+import shutil
 import zipfile
 import tempfile
 
 import geopandas as gpd
 from shapely.geometry import Point, shape, box, mapping
 from shapely.strtree import STRtree
-from shapely.ops import transform
+from shapely.ops import transform, linemerge, unary_union
 
 import mapbox_vector_tile
 from pmtiles.writer import Writer
@@ -291,6 +292,51 @@ precincts = {"type": "FeatureCollection", "features": features}
 write_json(os.path.join(DATA_DIR, "precincts.geojson"), precincts)
 
 # ---------------------------------------------------------------------------
+# 1b. Precinct-anchored Lake Michigan western shoreline (G0.3 / A3)
+# ---------------------------------------------------------------------------
+# Derive the eastern shoreline chain as the exterior-ring arc of the
+# (44012-M2 ∪ 44003-M2 ∪ 44008-M2 ∪ 44004-M1) union between the pinned north
+# and south vertices, then extrapolate and close east into a CCW water polygon.
+
+print("deriving precinct-anchored shoreline ...")
+_shore_union = unary_union([m2_by["44012"], m2_by["44003"], m2_by["44008"], m1_by["44004"]])
+_shore_poly = _shore_union if _shore_union.geom_type == "Polygon" else max(_shore_union.geoms, key=lambda p: p.area)
+_ring = list(_shore_poly.exterior.coords)
+_NORTH = (-87.638224, 41.948211)
+_SOUTH = (-87.632102, 41.932727)
+
+
+def _nearest_vertex(pt):
+    return min(range(len(_ring)), key=lambda i: (_ring[i][0] - pt[0]) ** 2 + (_ring[i][1] - pt[1]) ** 2)
+
+
+def _arc(i, j):
+    return _ring[i:j + 1] if i <= j else _ring[i:] + _ring[:j + 1]
+
+
+_iN, _iS = _nearest_vertex(_NORTH), _nearest_vertex(_SOUTH)
+_a1, _a2 = _arc(_iN, _iS), _arc(_iS, _iN)
+_east = _a1 if (sum(p[0] for p in _a1) / len(_a1)) > (sum(p[0] for p in _a2) / len(_a2)) else _a2
+if _east[0][1] < _east[-1][1]:
+    _east = _east[::-1]
+_chain = [_east[0]]
+for _p in _east[1:]:
+    if _p != _chain[-1]:
+        _chain.append(_p)
+_chain = [[r6(p[0]), r6(p[1])] for p in _chain]
+_water_ring = ([[-87.6435, 42.0200]] + _chain +
+               [[-87.6210, 41.8800], [-87.4500, 41.8800], [-87.4500, 42.0200], [-87.6435, 42.0200]])
+_geo_path = "site/src/generated-geo.json"
+_geo = json.load(open(_geo_path, encoding="utf-8"))
+_geo["water"] = {
+    "type": "Feature",
+    "geometry": {"type": "Polygon", "coordinates": [_water_ring]},
+    "properties": {},
+}
+write_json(_geo_path, _geo)
+print("  shoreline chain vertices", len(_chain))
+
+# ---------------------------------------------------------------------------
 # 2. contests.json
 # ---------------------------------------------------------------------------
 
@@ -357,10 +403,39 @@ def centroid(pid):
 centroid_map = {int(p): centroid(p) for p in pids}
 
 
+RECUT_CAVEAT = [
+    {"wardPrecinct": 44004, "flag": "recut_2025", "note": "2025 precinct recut — APPROX"},
+    {"wardPrecinct": 44008, "flag": "recut_2025", "note": "2025 precinct recut — APPROX"},
+]
+REG_ANOMALY_CAVEAT = {"wardPrecinct": 44008, "flag": "reg_ballots_anomaly",
+                      "note": "reg_2026=736 < ballots_2026=1220 — registration anomaly"}
+GE_GT_REG_CAVEAT = [
+    {"wardPrecinct": wp, "flag": "ballots_gt_registered_2024ge",
+     "note": "2024 general ballots > registered (101.01–102.95%)"}
+    for wp in (44006, 44014, 44020, 44021)
+]
+SMALL_LEAD_CAVEAT = {"wardPrecinct": 44004, "flag": "small_lead_margin",
+                     "note": "0.43 pp lead — statistical near-tie"}
+
+
+def caveats_for(cid):
+    out = [dict(c) for c in RECUT_CAVEAT]
+    if cid == "turnout_2026":
+        out.append(dict(REG_ANOMALY_CAVEAT))
+    if cid in ("ge_harris_2024", "m203_yes_2024"):
+        out.extend(dict(c) for c in GE_GT_REG_CAVEAT)
+    if cid == "schoolboard_4a":
+        out.append(dict(SMALL_LEAD_CAVEAT))
+    out.sort(key=lambda c: (c["wardPrecinct"], c["flag"]))
+    return out
+
+
 def build_contest(cid, label, short, group, source, column, topology, ramp,
                   unit, status, vals, *, hinge=None, breaks=None, domain=None,
-                  leader_column=None, margin_column=None, hue_map=None,
-                  excluded=None, caveats=None, callouts=None):
+                  leader_column=None, margin_column=None, source_column=None,
+                  hue_map=None, excluded=None, caveats=None, callouts=None):
+    if caveats is None:
+        caveats = caveats_for(cid)
     if breaks is None:
         breaks = pct_breaks(list(vals.values()))
     if domain is None:
@@ -386,6 +461,8 @@ def build_contest(cid, label, short, group, source, column, topology, ramp,
         spec["leaderColumn"] = leader_column
     if margin_column:
         spec["marginColumn"] = margin_column
+    if source_column:
+        spec["sourceColumn"] = source_column
     if hue_map:
         spec["leaderHueMap"] = hue_map
     if excluded:
@@ -407,8 +484,6 @@ contest_specs.append(build_contest(
     "2023_municipal", "tables/w44_precinct_master.csv", "runoff_2023_johnson_pct",
     "diverging_split", "P1_diverging", "%", ["OFFICIAL"],
     vals_of("runoff_2023_johnson_pct"), hinge=50.0, breaks=P1_BREAKS, domain=P1_DOMAIN,
-    caveats=[{"wardPrecinct": 44004, "flag": "recut_2025", "note": "2025 precinct recut — APPROX"},
-             {"wardPrecinct": 44008, "flag": "recut_2025", "note": "2025 precinct recut — APPROX"}],
 ))
 
 contest_specs.append(build_contest(
@@ -416,23 +491,21 @@ contest_specs.append(build_contest(
     "2024_general", "tables/w44_precinct_master.csv", "bch_2024_yes_pct",
     "diverging_split", "P1_diverging", "%", ["OFFICIAL"],
     vals_of("bch_2024_yes_pct"), hinge=50.0, breaks=P1_BREAKS, domain=P1_DOMAIN,
-    caveats=[{"wardPrecinct": 44004, "flag": "recut_2025", "note": "2025 precinct recut — APPROX"},
-             {"wardPrecinct": 44008, "flag": "recut_2025", "note": "2025 precinct recut — APPROX"}],
 ))
 
 # 4A plurality
 a4_vals = vals_of("schoolboard_4a_gap_pp")
 contest_specs.append(build_contest(
     "schoolboard_4a", "2026 School Board Subdistrict 4A — Lead Margin", "4A Margin",
-    "2026_primary", "tables/w44_schoolboard_4a_precincts.csv", "gap_pp",
+    "2026_primary", "tables/w44_schoolboard_4a_precincts.csv", "schoolboard_4a_gap_pp",
     "plurality_margin", "P2_plurality", "pp", ["ESTIMATE_DERIVED", "UNOFFICIAL_2026"],
     a4_vals, breaks=[5.0, 10.0, 20.0], domain=[0.0, 13.0],
-    leader_column="schoolboard_4a_leader", margin_column="gap_pp",
+    leader_column="schoolboard_4a_leader", margin_column="schoolboard_4a_gap_pp",
+    source_column="gap_pp",
     hue_map={"Ellen Sherratt": "cand1_slateTeal", "Karen Zaccor": "cand2_terracottaOchre"},
     excluded=[{"wardPrecinct": 44003, "reason": "OUTSIDE_4A"},
               {"wardPrecinct": 44009, "reason": "OUTSIDE_4A"},
               {"wardPrecinct": 44012, "reason": "OUTSIDE_4A"}],
-    caveats=[{"wardPrecinct": 44004, "flag": "small_lead_margin", "note": "0.43 pp lead — statistical near-tie"}],
     callouts=[{
         "id": "co_4a_44004", "wardPrecinct": 44004, "anchorLonLat": centroid_map[44004],
         "offsetPx": [18, -22], "headline": "Near-tie in 4A",
@@ -460,8 +533,6 @@ contest_specs.append(build_contest(
     "sequential_share", "P3_sequential", "%", ["UNOFFICIAL_2026"],
     vals_of("turnout_2026"), breaks=[60.0, 70.0, 80.0, 90.0, 100.0, 150.0],
     domain=[55.0, 170.0],
-    caveats=[{"wardPrecinct": 44008, "flag": "reg_ballots_anomaly",
-              "note": "reg_2026=736 < ballots_2026=1220 — registration anomaly"}],
     callouts=[{
         "id": "co_turnout_44008", "wardPrecinct": 44008, "anchorLonLat": centroid_map[44008],
         "offsetPx": [-30, -18], "headline": "Registration anomaly",
@@ -488,8 +559,6 @@ contest_specs.append(build_contest(
     "swing", "tables/swing_bch_to_surcharge.csv", "swing_sur_minus_bch",
     "directional_swing", "P4_swing_pos", "pp", ["UNOFFICIAL_2026"],
     vals_of("swing_sur_minus_bch"), breaks=[15.0, 20.0, 25.0, 30.0], domain=[7.0, 40.0],
-    caveats=[{"wardPrecinct": 44004, "flag": "recut_2025", "note": "2025 precinct recut — APPROX"},
-             {"wardPrecinct": 44008, "flag": "recut_2025", "note": "2025 precinct recut — APPROX"}],
     callouts=[{
         "id": "co_swing_44004", "wardPrecinct": 44004, "anchorLonLat": centroid_map[44004],
         "offsetPx": [20, -20], "headline": "Largest swing",
@@ -696,7 +765,9 @@ def build_pmtiles(path, layers, zmin, zmax, name):
             for x in range(x0, x1 + 1):
                 for y in range(y0, y1 + 1):
                     tb = tile_bounds(z, x, y)
-                    env = box(tb[0], tb[1], tb[2], tb[3])
+                    dx = (tb[2] - tb[0]) * 64.0 / 4096.0
+                    dy = (tb[3] - tb[1]) * 64.0 / 4096.0
+                    env = box(tb[0] - dx, tb[1] - dy, tb[2] + dx, tb[3] + dy)
                     out_layers = []
                     any_feat = False
                     for lname, feats in layers:
@@ -725,7 +796,7 @@ def build_pmtiles(path, layers, zmin, zmax, name):
                     raw = mapbox_vector_tile.encode(
                         out_layers,
                         default_options={
-                            "y_coord_down": True,
+                            "y_coord_down": False,
                             "extents": 4096,
                             "quantize_bounds": tb,
                         },
@@ -790,17 +861,50 @@ build_pmtiles(os.path.join(TILE_DIR, "w44-parcels.pmtiles"),
 streets_gj = json.load(open("map-fabric/streets-v1/streets.geojson", encoding="utf-8"))
 parks_gj = json.load(open("raw/stage-8/P6-parks-2016-ward.geojson", encoding="utf-8"))
 
-street_feats = []
+def _title(s):
+    return str(s).strip().title() if s else ""
+
+
+street_groups = {}
 for feat in streets_gj["features"]:
     pr = feat.get("properties") or {}
+    streetname = str(pr.get("streetname", ""))
+    cls = str(pr.get("class", ""))
+    key = (streetname, cls)
+    street = " ".join(
+        s for s in [pr.get("pre_dir"), pr.get("street_nam"), pr.get("street_typ"), pr.get("suf_dir")] if s
+    )
+    if pr.get("street_nam"):
+        label = _title(str(pr.get("street_nam")) + " " + str(pr.get("street_typ") or ""))
+    else:
+        label = _title(streetname)
+    grp = street_groups.get(key)
+    if grp is None:
+        grp = {"geoms": [], "street": street, "label": label, "class": cls, "streetname": streetname}
+        street_groups[key] = grp
+    grp["geoms"].append(shape(round_coords(feat["geometry"])))
+
+street_feats = []
+for key in sorted(street_groups):
+    grp = street_groups[key]
+    _merged = unary_union(grp["geoms"])
+    if _merged.geom_type == "LineString":
+        dissolved = _merged
+    else:
+        try:
+            dissolved = linemerge(_merged)
+        except ValueError:
+            dissolved = _merged
+    if dissolved.is_empty:
+        continue
     props = {
-        "objectid": str(pr.get("objectid", "")),
-        "street": " ".join(
-            s for s in [pr.get("pre_dir"), pr.get("street_nam"), pr.get("street_typ"), pr.get("suf_dir")] if s
-        ),
-        "class": str(pr.get("class", "")),
+        "street": grp["street"],
+        "streetname": grp["streetname"],
+        "class": grp["class"],
+        "street_label": grp["label"],
+        "__k": grp["streetname"] + "|" + grp["class"],
     }
-    street_feats.append((props["objectid"], shape(round_coords(feat["geometry"])), props))
+    street_feats.append((props["__k"], dissolved, props))
 street_feats.sort(key=lambda t: t[0])
 
 park_feats = []
@@ -836,10 +940,38 @@ for _, _, props in parcel_feats:
     ub = props["unit_band"]
     unit_band_counts[ub] = unit_band_counts.get(ub, 0) + 1
 
+field_epistemic_map = {}
+for _c in contest_specs:
+    _legacy = "LEGACY_2019" in _c["status"]
+    field_epistemic_map[_c["column"]] = {
+        "epistemic_status": list(_c["status"]),
+        "source_table": _c["sourceTable"],
+        "vintage": "2019 (legacy — pre-recut estimates)" if _legacy else "2023–2026",
+    }
+_precinct_meta = {
+    "ward_precinct": (["OFFICIAL"], "tables/w44_precinct_master.csv"),
+    "turnout_2024_primary": (["OFFICIAL"], "tables/w44_precinct_master.csv"),
+    "turnout_2024_general": (["OFFICIAL"], "tables/w44_precinct_master.csv"),
+    "turnout_2026": (["UNOFFICIAL_2026"], "tables/w44_precinct_master.csv"),
+    "reg_2026": (["OFFICIAL"], "tables/w44_precinct_master.csv"),
+    "ballots_2026": (["UNOFFICIAL_2026"], "tables/w44_precinct_master.csv"),
+    "acs_renter_share_pct": (["ESTIMATE_ACS"], "tables/w44_acs_precincts.csv"),
+    "acs_median_hh_income": (["ESTIMATE_ACS"], "tables/w44_acs_precincts.csv"),
+    "legacy_2019_mayor_leader": (["LEGACY_2019"], "tables/w44_precinct_master.csv"),
+    "legacy_2019_mayor_gap_pp": (["LEGACY_2019"], "tables/w44_precinct_master.csv"),
+}
+for _f, (_st, _src) in _precinct_meta.items():
+    field_epistemic_map[_f] = {
+        "epistemic_status": _st,
+        "source_table": _src,
+        "vintage": "2019 (legacy — pre-recut estimates)" if "LEGACY_2019" in _st else "2023–2026",
+    }
+
 manifest = {
     "artifact": "public-ledger-ward44-v1",
     "charge": "CHARGE-PRODUCTION-MAP-RUN-v1",
     "frozen_input_pins_git_blob": dict(sorted(FROZEN_PINS.items())),
+    "field_epistemic_map": field_epistemic_map,
     "vintages": {
         "precinct_geometry_M1": "2023-2024 (M1)",
         "precinct_geometry_M2": "2025 (M2)",
@@ -885,5 +1017,15 @@ manifest = {
     ],
 }
 write_json(os.path.join(DATA_DIR, "provenance-manifest.json"), manifest)
+
+# ---------------------------------------------------------------------------
+# 7. Canonical twin sync (A2 / W1P Q6): site/data → docs/data
+# ---------------------------------------------------------------------------
+
+print("syncing canonical twins site/data → docs/data ...")
+os.makedirs("docs/data", exist_ok=True)
+for _twin in ("contests.json", "precincts.geojson", "provenance-manifest.json"):
+    shutil.copyfile(os.path.join(DATA_DIR, _twin), os.path.join("docs/data", _twin))
+print("  twins synced")
 
 print("ETL complete.")

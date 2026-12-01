@@ -1,19 +1,43 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import maplibregl from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
-import { buildLayerStack, createHatchPattern } from './layers';
-import { getTokens, contestColor, buildRugLookup, contestGeometryEra } from './tokens';
+import { buildLayerStack, createHatchPattern, parcelFillColorExpression } from './layers';
+import { getTokens, contestColor, contestGeometryEra, clipGeometryAtLongitude } from './tokens';
 import type { ContestSpec, PublicLedgerAppState } from './types';
 
 interface MapViewProps {
   precinctsRaw: any;
+  outOfWardMask: any;
+  water: any;
   wardBoundary: any;
   permits: any;
   transit: any;
   contests: ContestSpec[];
   state: PublicLedgerAppState;
-  onStateChange: (s: Partial<PublicLedgerAppState>) => void;
+  onStateChange: (
+    s:
+      | Partial<PublicLedgerAppState>
+      | ((prev: PublicLedgerAppState) => Partial<PublicLedgerAppState>)
+  ) => void;
   onMapReady: (map: maplibregl.Map) => void;
+}
+
+function geometryForEra(f: any, era: 'M1' | 'M2'): any {
+  const geom = era === 'M2'
+    ? (f.properties.geom_2026 ?? f.geometry)
+    : (f.properties.geom_2023_24 ?? f.geometry);
+  return geom.type === 'Polygon' ? geom : f.geometry;
+}
+
+function precinctLabel(f: any, contest: ContestSpec): string {
+  const num = String(f.properties.precinct);
+  const caveats = contest.caveatPrecincts ?? [];
+  const wp = f.properties.ward_precinct;
+  const flags = new Set(caveats.filter((c) => c.wardPrecinct === wp).map((c) => c.flag));
+  const marks: string[] = [];
+  if (flags.has('recut_2025')) marks.push('†');
+  if (flags.has('reg_ballots_anomaly') || flags.has('ballots_gt_registered_2024ge')) marks.push('‡');
+  return marks.length ? `${num}${marks.join('')}` : num;
 }
 
 function buildPrecinctGeoJSON(
@@ -21,7 +45,6 @@ function buildPrecinctGeoJSON(
   contest: ContestSpec,
   era: 'M1' | 'M2'
 ): any {
-  const lookup = buildRugLookup(contest);
   const excluded = new Set(
     (contest.excludedPrecincts ?? []).map((e) => e.wardPrecinct)
   );
@@ -29,20 +52,20 @@ function buildPrecinctGeoJSON(
     type: 'FeatureCollection',
     features: raw.features.map((f: any) => {
       const wp = f.properties.ward_precinct;
-      const geom = era === 'M2'
-        ? (f.properties.geom_2026 ?? f.geometry)
-        : (f.properties.geom_2023_24 ?? f.geometry);
-      const value = lookup.get(wp) ?? null;
+      const geom = geometryForEra(f, era);
+      const raw_value = f.properties[contest.column];
+      const value = raw_value === undefined || raw_value === null ? null : Number(raw_value);
       const leader = contest.leaderColumn
         ? f.properties[contest.leaderColumn]
         : null;
       const fillColor = excluded.has(wp)
         ? getTokens().status.outside4AFill
         : contestColor(contest, value, leader);
+      const isOutside4A = contest.id === 'schoolboard_4a' && excluded.has(wp);
       return {
         type: 'Feature',
         id: wp,
-        geometry: geom.type === 'Polygon' ? geom : f.geometry,
+        geometry: geom,
         properties: {
           ...f.properties,
           fill_color: fillColor,
@@ -50,61 +73,49 @@ function buildPrecinctGeoJSON(
           leader: leader,
           contest_id: contest.id,
           is_excluded: excluded.has(wp) ? 1 : 0,
+          precinct_label: precinctLabel(f, contest),
+          outside_4a_label: isOutside4A ? 'Outside 4A' : '',
         },
       };
     }),
   };
 }
 
-function buildOutOfWard(wardBoundary: any): any {
-  const ring = wardBoundary.geometry.coordinates[0];
-  // Large outer rectangle
-  const minLon = -87.75, maxLon = -87.55, minLat = 41.88, maxLat = 42.0;
+function buildCompareGeoJSON(
+  raw: any,
+  contest: ContestSpec,
+  era: 'M1' | 'M2',
+  curtainLon: number
+): any {
+  const excluded = new Set(
+    (contest.excludedPrecincts ?? []).map((e) => e.wardPrecinct)
+  );
   return {
     type: 'FeatureCollection',
-    features: [
-      {
-        type: 'Feature',
-        geometry: {
-          type: 'Polygon',
-          coordinates: [
-            [
-              [minLon, minLat],
-              [maxLon, minLat],
-              [maxLon, maxLat],
-              [minLon, maxLat],
-              [minLon, minLat],
-            ],
-            ring,
-          ],
-        },
-        properties: {},
-      },
-    ],
-  };
-}
-
-function buildWater(): any {
-  return {
-    type: 'FeatureCollection',
-    features: [
-      {
-        type: 'Feature',
-        geometry: {
-          type: 'Polygon',
-          coordinates: [
-            [
-              [-87.56, 41.88],
-              [-87.50, 41.88],
-              [-87.50, 42.00],
-              [-87.56, 42.00],
-              [-87.56, 41.88],
-            ],
-          ],
-        },
-        properties: { name: 'Lake Michigan' },
-      },
-    ],
+    features: raw.features
+      .map((f: any) => {
+        const wp = f.properties.ward_precinct;
+        const geom = clipGeometryAtLongitude(geometryForEra(f, era), curtainLon, false);
+        if (!geom) return null;
+        const raw_value = f.properties[contest.column];
+        const value = raw_value === undefined || raw_value === null ? null : Number(raw_value);
+        const leader = contest.leaderColumn ? f.properties[contest.leaderColumn] : null;
+        const fillColor = excluded.has(wp)
+          ? getTokens().status.outside4AFill
+          : contestColor(contest, value, leader);
+        return {
+          type: 'Feature',
+          id: wp,
+          geometry: geom,
+          properties: {
+            ...f.properties,
+            fill_color: fillColor,
+            contest_id: contest.id,
+            is_excluded: excluded.has(wp) ? 1 : 0,
+          },
+        };
+      })
+      .filter(Boolean),
   };
 }
 
@@ -136,6 +147,8 @@ function filterPermits(
 
 export default function MapView({
   precinctsRaw,
+  outOfWardMask,
+  water,
   wardBoundary,
   permits,
   transit,
@@ -148,14 +161,41 @@ export default function MapView({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const activeContest = contests.find((c) => c.id === state.activeContestId)!;
+  const compareContest = contests.find((c) => c.id === state.compareContestId) ?? null;
+
+  const waterFC = useCallback(() => ({
+    type: 'FeatureCollection',
+    features: water && water.geometry ? [water] : [],
+  }), [water]);
+
+  const lakeLabelFC = () => ({
+    type: 'FeatureCollection',
+    features: [{
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [-87.626, 41.940] },
+      properties: { label: 'Lake Michigan' },
+    }],
+  });
 
   const updateSources = useCallback(
     (map: maplibregl.Map) => {
       const era = contestGeometryEra(activeContest);
       const pg = buildPrecinctGeoJSON(precinctsRaw, activeContest, era);
       (map.getSource('precincts') as maplibregl.GeoJSONSource)?.setData(pg);
+      (map.getSource('basemap') as maplibregl.GeoJSONSource)?.setData(waterFC() as any);
 
-      // Update permit filter
+      // Split-Compare second source clipped at curtain longitude
+      if (state.compareContestId && compareContest) {
+        const cmpEra = contestGeometryEra(compareContest);
+        const lon = curtainLongitude(pg, state.splitPosition);
+        const cg = buildCompareGeoJSON(precinctsRaw, compareContest, cmpEra, lon);
+        (map.getSource('precincts-compare') as maplibregl.GeoJSONSource)?.setData(cg);
+      } else {
+        (map.getSource('precincts-compare') as maplibregl.GeoJSONSource)?.setData({
+          type: 'FeatureCollection', features: [],
+        });
+      }
+
       const pf = filterPermits(
         permits,
         state.scrubberYear,
@@ -164,19 +204,16 @@ export default function MapView({
       );
       (map.getSource('permits') as maplibregl.GeoJSONSource)?.setData(pf);
 
-      // Update hover/lock filters
       const hoverId = state.hoveredPrecinctId ?? -1;
       const lockId = state.lockedPrecinctId ?? -1;
       map.setFilter('precinct-hover-casing', ['==', ['get', 'ward_precinct'], hoverId]);
       map.setFilter('precinct-hover-inner', ['==', ['get', 'ward_precinct'], hoverId]);
       map.setFilter('precinct-lock-beacon', ['==', ['get', 'ward_precinct'], lockId]);
 
-      // Dim non-locked when locked
+      // Selective lock dim: locked stays 0.82, others dim to 0.45
       if (state.lockedPrecinctId !== null) {
         map.setPaintProperty('precinct-political-fill', 'fill-opacity',
-          state.zoomMode === 'parcel_xray'
-            ? ['interpolate', ['linear'], ['zoom'], 14.5, 0.45, 15.5, 0.16]
-            : 0.45
+          ['case', ['==', ['get', 'ward_precinct'], lockId], 0.82, 0.45]
         );
       } else {
         map.setPaintProperty('precinct-political-fill', 'fill-opacity',
@@ -186,10 +223,11 @@ export default function MapView({
         );
       }
 
-      // Update parcel hatch visibility
+      // parcelSubMode toggle: re-apply fill-color + hatch filter + visibility
+      map.setPaintProperty('parcel-fabric-fill', 'fill-color',
+        parcelFillColorExpression(state.parcelSubMode));
       map.setFilter('parcel-unknown-hatch', ['==', ['get', 'unit_band'], 'UNKNOWN']);
 
-      // Update lens visibility
       const showPermits = state.activeContextLensId === 'permits';
       const showParcels =
         state.activeContextLensId === 'parcel_fabric' ||
@@ -204,17 +242,15 @@ export default function MapView({
         showParcels && state.parcelSubMode === 'unit_band' ? 'visible' : 'none'
       );
     },
-    [activeContest, state, permits, precinctsRaw]
+    [activeContest, compareContest, state, permits, precinctsRaw, waterFC]
   );
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    // Register PMTiles protocol
     const protocol = new Protocol();
     maplibregl.addProtocol('pmtiles', protocol.tile);
 
-    const t = getTokens();
     const era = contestGeometryEra(activeContest);
     const pg = buildPrecinctGeoJSON(precinctsRaw, activeContest, era);
 
@@ -222,11 +258,13 @@ export default function MapView({
       container: containerRef.current,
       style: {
         version: 8,
-        glyphs: 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
+        glyphs: './glyphs/{fontstack}/{range}.pbf',
         sources: {
-          'basemap': { type: 'geojson', data: buildWater() },
-          'out-of-ward': { type: 'geojson', data: buildOutOfWard(wardBoundary) },
+          'basemap': { type: 'geojson', data: waterFC() as any },
+          'lake-michigan-label': { type: 'geojson', data: lakeLabelFC() as any },
+          'out-of-ward': { type: 'geojson', data: outOfWardMask },
           'precincts': { type: 'geojson', data: pg, promoteId: 'ward_precinct' },
+          'precincts-compare': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
           'ward-boundary': { type: 'geojson', data: wardBoundary },
           'permits': { type: 'geojson', data: filterPermits(permits, state.scrubberYear, state.scrubberWindow, state.showExpressPermits) },
           'transit': { type: 'geojson', data: transit },
@@ -254,12 +292,18 @@ export default function MapView({
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
-    map.on('load', () => {
-      // Add hatch pattern
-      const hatchCanvas = createHatchPattern();
-      map.addImage('hatch-45', hatchCanvas as any, { pixelRatio: 2 });
+    (window as any).__PUBLIC_LEDGER_MAP = map;
 
-      // Mouse interactions
+    map.on('load', () => {
+      const hatchCanvas = createHatchPattern();
+      const hatchCtx = hatchCanvas.getContext('2d');
+      if (!hatchCtx) throw new Error('2D context unavailable for hatch-45');
+      const hatchImageData = hatchCtx.getImageData(0, 0, hatchCanvas.width, hatchCanvas.height);
+      map.addImage('hatch-45', hatchImageData, { pixelRatio: 2 });
+
+      // Cold-load source sync ensures correct None-lens visibility regardless of init state
+      updateSources(map);
+
       map.on('mousemove', 'precinct-political-fill', (e) => {
         if (e.features?.length) {
           const wp = e.features[0].properties.ward_precinct;
@@ -274,9 +318,9 @@ export default function MapView({
       map.on('click', 'precinct-political-fill', (e) => {
         if (e.features?.length) {
           const wp = e.features[0].properties.ward_precinct;
-          onStateChange({
-            lockedPrecinctId: state.lockedPrecinctId === wp ? null : wp,
-          });
+          onStateChange((prev) => ({
+            lockedPrecinctId: prev.lockedPrecinctId === wp ? null : wp,
+          }));
         }
       });
 
@@ -299,4 +343,21 @@ export default function MapView({
   }, [updateSources]);
 
   return <div ref={containerRef} className="map-container" />;
+}
+
+// Curtain longitude from a FeatureCollection fraction (0..1 across ward bbox)
+function curtainLongitude(fc: any, fraction: number): number {
+  let minx = Infinity, maxx = -Infinity;
+  for (const f of fc.features) {
+    const g = f.geometry;
+    const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+    for (const poly of polys) {
+      for (const [x] of poly[0]) {
+        if (x < minx) minx = x;
+        if (x > maxx) maxx = x;
+      }
+    }
+  }
+  if (!isFinite(minx)) return -87.6484;
+  return minx + (maxx - minx) * fraction;
 }

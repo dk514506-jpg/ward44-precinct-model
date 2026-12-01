@@ -1,8 +1,8 @@
 import type { ContestSpec } from './types';
-import { getTokens, contestColor, buildRugLookup, contestGeometryEra, parcelColor } from './tokens';
+import { getTokens } from './tokens';
 
-// ── Build the 18-layer MapLibre style layer array ─────────────────────
-// Z-order strictly bottom-to-top per ARCHITECTURE §4
+// ── Build the MapLibre style layer array ──────────────────────────────
+// Z-order strictly bottom-to-top per ARCHITECTURE §4.
 
 export function buildLayerStack(opts: {
   activeContest: ContestSpec;
@@ -22,15 +22,6 @@ export function buildLayerStack(opts: {
     paint: { 'background-color': S.mapPaper },
   });
 
-  // Z2 water-lake-michigan
-  layers.push({
-    id: 'water-lake-michigan',
-    type: 'fill',
-    source: 'basemap',
-    'source-layer': 'water',
-    paint: { 'fill-color': S.water },
-  });
-
   // Z3 parks-open-space
   layers.push({
     id: 'parks-open-space',
@@ -41,7 +32,7 @@ export function buildLayerStack(opts: {
     paint: { 'fill-color': S.park },
   });
 
-  // Z4 out-of-ward-mask
+  // Z4 out-of-ward-mask (canonical generated-geo.json:outOfWardMask)
   layers.push({
     id: 'out-of-ward-mask',
     type: 'fill',
@@ -49,6 +40,23 @@ export function buildLayerStack(opts: {
     paint: {
       'fill-color': S.outOfWardMask,
       'fill-opacity': S.outOfWardMaskOpacity,
+    },
+  });
+
+  // Z4.5 water-lake-michigan (above Z4 mask, below Z5 fill; no source-layer)
+  layers.push({
+    id: 'water-lake-michigan',
+    type: 'fill',
+    source: 'basemap',
+    paint: { 'fill-color': S.water },
+  });
+  layers.push({
+    id: 'water-shoreline-stroke',
+    type: 'line',
+    source: 'basemap',
+    paint: {
+      'line-color': '#9fb7c7',
+      'line-width': 0.75,
     },
   });
 
@@ -62,6 +70,17 @@ export function buildLayerStack(opts: {
       'fill-opacity': opts.hasParcelLens
         ? ['interpolate', ['linear'], ['zoom'], 14.5, 0.82, 15.5, 0.16]
         : 0.82,
+    },
+  });
+
+  // Z5.2 precinct-compare-fill (single-instance Split-Compare curtain)
+  layers.push({
+    id: 'precinct-compare-fill',
+    type: 'fill',
+    source: 'precincts-compare',
+    paint: {
+      'fill-color': ['get', 'fill_color'],
+      'fill-opacity': 0.82,
     },
   });
 
@@ -82,42 +101,21 @@ export function buildLayerStack(opts: {
     },
   });
 
-  // Z7 parcel-fabric-fill
+  // Z7 parcel-fabric-fill (hidden until parcel lens / xray)
   layers.push({
     id: 'parcel-fabric-fill',
     type: 'fill',
     source: 'w44-parcels',
     'source-layer': 'parcels',
     minzoom: 13.8,
+    layout: { visibility: opts.hasParcelLens ? 'visible' : 'none' },
     paint: {
-      'fill-color': opts.parcelSubMode === 'class_bucket'
-        ? [
-            'match', ['get', 'class_bucket'],
-            'single_family', t.contextLenses.parcelClasses.single_family,
-            'flat_2_6', t.contextLenses.parcelClasses.flat_2_6,
-            'condominium', t.contextLenses.parcelClasses.condominium,
-            'multifamily_7plus', t.contextLenses.parcelClasses.multifamily_7plus,
-            'commercial_mixed', t.contextLenses.parcelClasses.commercial_mixed,
-            'institutional_exempt', t.contextLenses.parcelClasses.institutional_exempt,
-            'vacant_special', t.contextLenses.parcelClasses.vacant_special,
-            'special_unclear', t.contextLenses.parcelClasses.special_unclear,
-            t.contextLenses.parcelClasses.special_unclear,
-          ]
-        : [
-            'match', ['get', 'unit_band'],
-            'single family', t.contextLenses.unitBands.single_family,
-            'three-flat', t.contextLenses.unitBands.three_flat,
-            'duplex', t.contextLenses.unitBands.duplex,
-            '4-6', t.contextLenses.unitBands.band_4_6,
-            t.status.unknownFill,
-          ],
-      'fill-opacity': opts.hasParcelLens
-        ? ['interpolate', ['linear'], ['zoom'], 14.5, 0.0, 15.5, 0.88]
-        : ['interpolate', ['linear'], ['zoom'], 14.5, 0.0, 15.5, 0.88],
+      'fill-color': parcelFillColorExpression(opts.parcelSubMode),
+      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 0.0, 15.5, 0.88],
     },
   });
 
-  // Z8 parcel-unknown-hatch
+  // Z8 parcel-unknown-hatch (hidden until unit_band lens)
   layers.push({
     id: 'parcel-unknown-hatch',
     type: 'fill',
@@ -133,19 +131,18 @@ export function buildLayerStack(opts: {
     },
     paint: {
       'fill-pattern': 'hatch-45',
-      'fill-opacity': opts.hasParcelLens
-        ? ['interpolate', ['linear'], ['zoom'], 14.5, 0.0, 15.5, 0.88]
-        : ['interpolate', ['linear'], ['zoom'], 14.5, 0.0, 15.5, 0.88],
+      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 0.0, 15.5, 0.88],
     },
   });
 
-  // Z9 parcel-edge-hairline
+  // Z9 parcel-edge-hairline (hidden until parcel lens / xray)
   layers.push({
     id: 'parcel-edge-hairline',
     type: 'line',
     source: 'w44-parcels',
     'source-layer': 'parcels',
     minzoom: 14.0,
+    layout: { visibility: opts.hasParcelLens ? 'visible' : 'none' },
     paint: {
       'line-color': '#b8b2a6',
       'line-width': L.parcelEdgePx,
@@ -211,7 +208,7 @@ export function buildLayerStack(opts: {
     },
   });
 
-  // Z13b precinct-recut-dash
+  // Z13b precinct-recut-dash (cross-recut dashed edges)
   layers.push({
     id: 'precinct-recut-dash',
     type: 'line',
@@ -235,7 +232,7 @@ export function buildLayerStack(opts: {
     },
   });
 
-  // Z15 precinct-hover-and-lock (lock beacon)
+  // Z15 precinct-lock-beacon (navy #1f3a5f per ADDENDUM-D)
   layers.push({
     id: 'precinct-lock-beacon',
     type: 'line',
@@ -269,12 +266,13 @@ export function buildLayerStack(opts: {
     },
   });
 
-  // Z16 permits-temporal-glyphs
+  // Z16 permits-temporal-glyphs (hidden until permits lens)
   layers.push({
     id: 'permits-demolition',
     type: 'circle',
     source: 'permits',
     minzoom: 11.5,
+    layout: { visibility: 'none' },
     filter: ['all',
       ['==', ['get', 'c'], 'demolition'],
       ['==', ['get', 'visible'], true],
@@ -291,6 +289,7 @@ export function buildLayerStack(opts: {
     type: 'circle',
     source: 'permits',
     minzoom: 11.5,
+    layout: { visibility: 'none' },
     filter: ['all',
       ['==', ['get', 'c'], 'new_construction'],
       ['==', ['get', 'visible'], true],
@@ -307,6 +306,7 @@ export function buildLayerStack(opts: {
     type: 'circle',
     source: 'permits',
     minzoom: 11.5,
+    layout: { visibility: 'none' },
     filter: ['all',
       ['==', ['get', 'c'], 'renovation'],
       ['==', ['get', 'visible'], true],
@@ -322,6 +322,7 @@ export function buildLayerStack(opts: {
     type: 'circle',
     source: 'permits',
     minzoom: 11.5,
+    layout: { visibility: 'none' },
     filter: ['all',
       ['==', ['get', 'c'], 'express_easy'],
       ['==', ['get', 'visible'], true],
@@ -348,7 +349,27 @@ export function buildLayerStack(opts: {
     },
   });
 
-  // Z18 labels-and-callouts
+  // Z18a LAKE MICHIGAN label
+  layers.push({
+    id: 'water-lake-michigan-label',
+    type: 'symbol',
+    source: 'lake-michigan-label',
+    layout: {
+      'text-field': ['get', 'label'],
+      'text-font': ['Inter SemiBold'],
+      'text-size': 13,
+      'text-letter-spacing': 0.18,
+      'text-transform': 'uppercase',
+      'text-allow-overlap': true,
+    },
+    paint: {
+      'text-color': '#6f8797',
+      'text-halo-color': '#ffffff',
+      'text-halo-width': 1.2,
+    },
+  });
+
+  // Z18b precinct-labels (†/‡ via self-hosted OFL 8192-8447)
   layers.push({
     id: 'precinct-labels',
     type: 'symbol',
@@ -356,8 +377,8 @@ export function buildLayerStack(opts: {
     minzoom: 11,
     maxzoom: 15.0,
     layout: {
-      'text-field': ['to-string', ['get', 'precinct']],
-      'text-font': ['Open Sans Regular'],
+      'text-field': ['get', 'precinct_label'],
+      'text-font': ['Inter Regular'],
       'text-size': ['interpolate', ['linear'], ['zoom'],
         11, 9,
         14.2, 11,
@@ -376,26 +397,107 @@ export function buildLayerStack(opts: {
     },
   });
 
+  // Z18c outside-4A italic label (schoolboard_4a only, subdistrict-only filter)
   layers.push({
-    id: 'street-labels',
+    id: 'precinct-outside-4a-label',
     type: 'symbol',
-    source: 'w44-streets',
-    'source-layer': 'streets',
-    minzoom: 14.0,
+    source: 'precincts',
+    minzoom: 11,
+    filter: ['all',
+      ['==', ['get', 'contest_id'], 'schoolboard_4a'],
+      ['in', ['get', 'ward_precinct'], ['literal', [44003, 44009, 44012]]],
+    ],
     layout: {
-      'text-field': ['get', 'street'],
-      'text-font': ['Open Sans Regular'],
+      'text-field': ['get', 'outside_4a_label'],
+      'text-font': ['Inter SemiBold'],
       'text-size': 10,
-      'symbol-placement': 'line',
+      'text-transform': 'uppercase',
+      'text-letter-spacing': 0.06,
+      'text-allow-overlap': false,
     },
     paint: {
       'text-color': S.inkSecondary,
+      'text-halo-color': '#ffffff',
+      'text-halo-width': 1.4,
+    },
+  });
+
+  // Z18d street-labels (arterials 13.5, local 14.5)
+  layers.push({
+    id: 'street-labels-arterial',
+    type: 'symbol',
+    source: 'w44-streets',
+    'source-layer': 'streets',
+    minzoom: 13.5,
+    filter: ['in', ['get', 'class'], ['literal', ['2', '3', 'E']]],
+    layout: {
+      'text-field': ['get', 'street_label'],
+      'text-font': ['Inter SemiBold'],
+      'text-size': 10,
+      'symbol-placement': 'line',
+      'symbol-spacing': 350,
+      'text-max-angle': 30,
+      'text-allow-overlap': false,
+    },
+    paint: {
+      'text-color': S.inkPrimary,
       'text-halo-color': '#ffffff',
       'text-halo-width': 1.5,
     },
   });
 
+  layers.push({
+    id: 'street-labels-local',
+    type: 'symbol',
+    source: 'w44-streets',
+    'source-layer': 'streets',
+    minzoom: 14.5,
+    filter: ['==', ['get', 'class'], '4'],
+    layout: {
+      'text-field': ['get', 'street_label'],
+      'text-font': ['Inter Regular'],
+      'text-size': 9,
+      'symbol-placement': 'line',
+      'symbol-spacing': 350,
+      'text-max-angle': 30,
+      'text-allow-overlap': false,
+    },
+    paint: {
+      'text-color': S.inkSecondary,
+      'text-halo-color': '#ffffff',
+      'text-halo-width': 1.4,
+    },
+  });
+
   return layers;
+}
+
+// ── Parcel fill-color expression (shared by build + runtime toggle) ─────
+
+export function parcelFillColorExpression(subMode: 'class_bucket' | 'unit_band'): any {
+  const t = getTokens();
+  if (subMode === 'class_bucket') {
+    return [
+      'match', ['get', 'class_bucket'],
+      'single_family', t.contextLenses.parcelClasses.single_family,
+      'flat_2_6', t.contextLenses.parcelClasses.flat_2_6,
+      'condominium', t.contextLenses.parcelClasses.condominium,
+      'multifamily_7plus', t.contextLenses.parcelClasses.multifamily_7plus,
+      'commercial_mixed', t.contextLenses.parcelClasses.commercial_mixed,
+      'institutional_exempt', t.contextLenses.parcelClasses.institutional_exempt,
+      'vacant_special', t.contextLenses.parcelClasses.vacant_special,
+      'special_unclear', t.contextLenses.parcelClasses.special_unclear,
+      t.contextLenses.parcelClasses.special_unclear,
+    ];
+  }
+  return [
+    'match', ['get', 'unit_band'],
+    'single family', t.contextLenses.unitBands.single_family,
+    'three-flat', t.contextLenses.unitBands.three_flat,
+    'duplex', t.contextLenses.unitBands.duplex,
+    '4-6', t.contextLenses.unitBands.band_4_6,
+    t.status.unknownFill,
+  ];
 }
 
 // ── Hatch pattern generator ────────────────────────────────────────────
