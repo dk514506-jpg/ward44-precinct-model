@@ -76,6 +76,53 @@ export interface PublicLedgerAppState {
   splitMode: 'curtain' | 'toggle';
 }
 
+export type AppScale = 'ward' | 'precinct' | 'lot';
+export type AppView = 'map' | 'dossier';
+
+export const POI_CATEGORIES = [
+  'cta_station',
+  'park',
+  'community_center',
+  'grocery_store',
+  'movie_theater',
+  'game_hall',
+  'live_music_venue',
+] as const;
+export type PoiCategory = (typeof POI_CATEGORIES)[number];
+
+export const POI_LABELS: Record<PoiCategory, string> = {
+  cta_station: 'CTA Stations',
+  park: 'Parks',
+  community_center: 'Community Centers & Libraries',
+  grocery_store: 'Grocery Stores',
+  movie_theater: 'Movie Theaters',
+  game_hall: 'Game Halls',
+  live_music_venue: 'Live Music Venues',
+};
+
+// V3 three-scale FSM state (WP4-2)
+export interface V3AppState {
+  scale: AppScale;
+  view: AppView;
+  activeContestId: string;
+  lockedPrecinctId: string | null;
+  selectedPin10: string | null;
+  hoveredPrecinctId: number | null;
+  poiVisibility: Record<PoiCategory, boolean>;
+  parcelSubMode: 'class_bucket' | 'unit_band';
+}
+
+// Subset consumed by MapView
+export interface MapViewState {
+  scale: AppScale;
+  activeContestId: string;
+  lockedPrecinctId: string | null;
+  selectedPin10: string | null;
+  hoveredPrecinctId: number | null;
+  poiVisibility: Record<PoiCategory, boolean>;
+  parcelSubMode: 'class_bucket' | 'unit_band';
+}
+
 export interface TokenSurface {
   canvas: string;
   mapPaper: string;

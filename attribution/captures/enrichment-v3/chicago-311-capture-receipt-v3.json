@@ -1,0 +1,46 @@
+{
+ "endpoint": "https://data.cityofchicago.org/resource/v6vf-nfxy.json",
+ "projection": "sr_number,sr_type,sr_short_code,created_department,status,created_date,closed_date,street_address,latitude,longitude,ward",
+ "where_base": "ward='44' AND created_date >= '2019-01-01T00:00:00'",
+ "order": "sr_number",
+ "limit_per_page": 50000,
+ "pagination": "per-page max(sr_number) cursor -> socrata-311-resume.json",
+ "capture": {
+  "started": "2026-12-02T21:40:10+00:00",
+  "finished": "2026-12-02T21:42:35+00:00",
+  "pages_log": [
+   {
+    "page": 1,
+    "http_status": 200,
+    "rows": 50000,
+    "max_sr_number": "SR23-01325723",
+    "attempts_used": 1,
+    "elapsed_s": 71.74,
+    "error": null
+   },
+   {
+    "page": 2,
+    "http_status": 200,
+    "rows": 43562,
+    "max_sr_number": "SR26-02396139",
+    "attempts_used": 1,
+    "elapsed_s": 73.06,
+    "error": null
+   }
+  ],
+  "rows_total": 93562,
+  "created_date_min": "2019-01-01T10:15:38.000",
+  "created_date_max": "2026-12-02T13:55:03.000",
+  "wards": [
+   "44"
+  ],
+  "failed": false,
+  "error": null
+ },
+ "output_csv": "attribution/captures/enrichment-v3/chicago-311-ward44-2019-2026.csv",
+ "output_csv_sha256": "700e3244e40e38e1da76d462379b7df1a880eb94eeb0db2fa44586f252486a5e",
+ "fallback_used": false,
+ "fallback_note": "live capture completed from endpoint; local-cache fallback not needed",
+ "generated_at": "2026-12-02T21:42:35+00:00",
+ "generator": "scripts/capture_311_and_street_life_v3.py"
+}

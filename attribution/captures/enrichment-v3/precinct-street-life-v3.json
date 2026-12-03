@@ -1,0 +1,681 @@
+{
+ "generated_from": [
+  "attribution/captures/enrichment-v3/chicago-311-ward44-2019-2026.csv",
+  "attribution/captures/crime-panel-v1/c1-incidents-ward44.csv",
+  "site/data/precincts.geojson"
+ ],
+ "ward": 44,
+ "precincts_expected": [
+  "44001",
+  "44002",
+  "44003",
+  "44004",
+  "44005",
+  "44006",
+  "44007",
+  "44008",
+  "44009",
+  "44010",
+  "44011",
+  "44012",
+  "44013",
+  "44014",
+  "44015",
+  "44016",
+  "44017",
+  "44018",
+  "44019",
+  "44020",
+  "44021"
+ ],
+ "precincts_found": [
+  "44001",
+  "44002",
+  "44003",
+  "44004",
+  "44005",
+  "44006",
+  "44007",
+  "44008",
+  "44009",
+  "44010",
+  "44011",
+  "44012",
+  "44013",
+  "44014",
+  "44015",
+  "44016",
+  "44017",
+  "44018",
+  "44019",
+  "44020",
+  "44021"
+ ],
+ "generated_at": "2026-12-02T21:42:37+00:00",
+ "generator": "scripts/capture_311_and_street_life_v3.py",
+ "capture_receipt": "chicago-311-capture-receipt-v3.json",
+ "requests_311_2019_2026": {
+  "rows": 93562,
+  "created_date_min": "2019-01-01T10:15:38.000",
+  "created_date_max": "2026-12-02T13:55:03.000",
+  "matched_to_precinct": 89971,
+  "unmatched_out_of_ward_polygon_count": 3591,
+  "unmatched_breakdown": {
+   "missing_coordinates": 7,
+   "outside_polygon": 3584
+  }
+ },
+ "crime_windows": {
+  "full_panel_2001_2026": {
+   "rows": 111495,
+   "matched": 110375,
+   "missing_coordinates": 0,
+   "outside_polygon": 1120,
+   "unmatched_out_of_ward_polygon_count": 1120
+  },
+  "aligned_2019_2026": {
+   "rows": 28451,
+   "matched": 28154,
+   "missing_coordinates": 0,
+   "outside_polygon": 297,
+   "unmatched_out_of_ward_polygon_count": 297
+  }
+ },
+ "unmatched_out_of_ward_polygon_count": {
+  "311_2019_2026": 3591,
+  "crime_full_panel_2001_2026": 1120,
+  "crime_aligned_2019_2026": 297
+ },
+ "sr_type_bucket_counts": {
+  "street_paving_potholes": 1012,
+  "street_lights_signals": 6451,
+  "trees_landscaping_forestry": 17226,
+  "sanitation_rodents_alleys": 14540,
+  "sidewalks_curbs_viaducts": 2609,
+  "water_sewer_drainage": 7137,
+  "building_housing_complaints": 3567,
+  "other_city_services": 41020
+ },
+ "sr_type_classification_rules": {
+  "method": "deterministic first-match ordered keyword map on lowercased sr_type; fallback other_city_services",
+  "keyword_map": [
+   {
+    "keyword": "graffiti",
+    "bucket": "other_city_services"
+   },
+   {
+    "keyword": "sewer",
+    "bucket": "water_sewer_drainage"
+   },
+   {
+    "keyword": "catch basin",
+    "bucket": "water_sewer_drainage"
+   },
+   {
+    "keyword": "flood",
+    "bucket": "water_sewer_drainage"
+   },
+   {
+    "keyword": "hydrant",
+    "bucket": "water_sewer_drainage"
+   },
+   {
+    "keyword": "water",
+    "bucket": "water_sewer_drainage"
+   },
+   {
+    "keyword": "drain",
+    "bucket": "water_sewer_drainage"
+   },
+   {
+    "keyword": "leak",
+    "bucket": "water_sewer_drainage"
+   },
+   {
+    "keyword": "traffic signal",
+    "bucket": "street_lights_signals"
+   },
+   {
+    "keyword": "traffic light",
+    "bucket": "street_lights_signals"
+   },
+   {
+    "keyword": "street light",
+    "bucket": "street_lights_signals"
+   },
+   {
+    "keyword": "alley light",
+    "bucket": "street_lights_signals"
+   },
+   {
+    "keyword": "streetlight",
+    "bucket": "street_lights_signals"
+   },
+   {
+    "keyword": "light pole",
+    "bucket": "street_lights_signals"
+   },
+   {
+    "keyword": "lamp",
+    "bucket": "street_lights_signals"
+   },
+   {
+    "keyword": "signal",
+    "bucket": "street_lights_signals"
+   },
+   {
+    "keyword": "tree",
+    "bucket": "trees_landscaping_forestry"
+   },
+   {
+    "keyword": "landscape",
+    "bucket": "trees_landscaping_forestry"
+   },
+   {
+    "keyword": "forestry",
+    "bucket": "trees_landscaping_forestry"
+   },
+   {
+    "keyword": "bush",
+    "bucket": "trees_landscaping_forestry"
+   },
+   {
+    "keyword": "hedge",
+    "bucket": "trees_landscaping_forestry"
+   },
+   {
+    "keyword": "sidewalk",
+    "bucket": "sidewalks_curbs_viaducts"
+   },
+   {
+    "keyword": "curb",
+    "bucket": "sidewalks_curbs_viaducts"
+   },
+   {
+    "keyword": "viaduct",
+    "bucket": "sidewalks_curbs_viaducts"
+   },
+   {
+    "keyword": "pothole",
+    "bucket": "street_paving_potholes"
+   },
+   {
+    "keyword": "paving",
+    "bucket": "street_paving_potholes"
+   },
+   {
+    "keyword": "resurfac",
+    "bucket": "street_paving_potholes"
+   },
+   {
+    "keyword": "street condition",
+    "bucket": "street_paving_potholes"
+   },
+   {
+    "keyword": "street defect",
+    "bucket": "street_paving_potholes"
+   },
+   {
+    "keyword": "street maintenance",
+    "bucket": "street_paving_potholes"
+   },
+   {
+    "keyword": "asphalt",
+    "bucket": "street_paving_potholes"
+   },
+   {
+    "keyword": "sanitation",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "garbage",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "refuse",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "trash",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "rodent",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "rat ",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "mice",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "alley",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "dump",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "litter",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "dirty",
+    "bucket": "sanitation_rodents_alleys"
+   },
+   {
+    "keyword": "building",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "housing",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "vacant",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "construction",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "zoning",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "apartment",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "landlord",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "heat",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "property",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "code violation",
+    "bucket": "building_housing_complaints"
+   },
+   {
+    "keyword": "sign",
+    "bucket": "other_city_services"
+   },
+   {
+    "keyword": "street",
+    "bucket": "street_paving_potholes"
+   }
+  ],
+  "bucket_order": [
+   "street_paving_potholes",
+   "street_lights_signals",
+   "trees_landscaping_forestry",
+   "sanitation_rodents_alleys",
+   "sidewalks_curbs_viaducts",
+   "water_sewer_drainage",
+   "building_housing_complaints",
+   "other_city_services"
+  ],
+  "note": "'graffiti' intentionally classified to other_city_services (ambiguity recorded in OPEN items); 'sign' -> other_city_services; generic 'street' -> street_paving_potholes only after all specific rules"
+ },
+ "sr_type_frequency_top30": {
+  "Graffiti Removal Request": 14599,
+  "Rodent Baiting/Rat Complaint": 8650,
+  "Tree Trim Request (NO LONGER BEING ACCEPTED)": 6212,
+  "Pothole in Street Complaint": 4086,
+  "Sign Repair Request - All Other Signs": 2989,
+  "311 INFORMATION ONLY CALL": 2807,
+  "Yard Waste Pick-Up Request": 2748,
+  "Street Light Out Complaint": 2606,
+  "Garbage Cart Maintenance": 2591,
+  "Traffic Signal Out Complaint": 2573,
+  "Water Lead Test Kit Request": 2327,
+  "Building Violation": 2062,
+  "Tree Emergency": 1870,
+  "Abandoned Vehicle Complaint": 1746,
+  "Tree Removal Inspection": 1713,
+  "Snow \u2013 Uncleared Sidewalk Complaint": 1653,
+  "Tree Debris Clean-Up Request": 1642,
+  "Dead Animal Pick-Up Request": 1639,
+  "Sanitation Code Violation": 1623,
+  "Water On Street Complaint": 1524,
+  "Blue Recycling Cart": 1481,
+  "E-Scooter Parking Complaint": 1284,
+  "Tree Planting Request": 1237,
+  "Finance Parking Code Enforcement Review": 1110,
+  "Alley Pothole Complaint": 1012,
+  "Sewer Cleaning Inspection Request": 985,
+  "Fly Dumping Complaint": 965,
+  "Cab Feedback": 912,
+  "Inspect Public Way Request": 907,
+  "Business Complaints": 853
+ },
+ "sr_type_distinct_count": 109,
+ "precinct_rolls": {
+  "44001": {
+   "requests_311_2019_2026": 1754,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 20,
+    "street_lights_signals": 170,
+    "trees_landscaping_forestry": 312,
+    "sanitation_rodents_alleys": 126,
+    "sidewalks_curbs_viaducts": 25,
+    "water_sewer_drainage": 153,
+    "building_housing_complaints": 124,
+    "other_city_services": 824
+   },
+   "crime_full_panel_2001_2026": 1909,
+   "crime_aligned_2019_2026": 524
+  },
+  "44002": {
+   "requests_311_2019_2026": 4328,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 59,
+    "street_lights_signals": 126,
+    "trees_landscaping_forestry": 1037,
+    "sanitation_rodents_alleys": 804,
+    "sidewalks_curbs_viaducts": 243,
+    "water_sewer_drainage": 460,
+    "building_housing_complaints": 122,
+    "other_city_services": 1477
+   },
+   "crime_full_panel_2001_2026": 2336,
+   "crime_aligned_2019_2026": 502
+  },
+  "44003": {
+   "requests_311_2019_2026": 1696,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 1,
+    "street_lights_signals": 256,
+    "trees_landscaping_forestry": 450,
+    "sanitation_rodents_alleys": 42,
+    "sidewalks_curbs_viaducts": 77,
+    "water_sewer_drainage": 93,
+    "building_housing_complaints": 52,
+    "other_city_services": 725
+   },
+   "crime_full_panel_2001_2026": 1542,
+   "crime_aligned_2019_2026": 439
+  },
+  "44004": {
+   "requests_311_2019_2026": 1535,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 1,
+    "street_lights_signals": 210,
+    "trees_landscaping_forestry": 266,
+    "sanitation_rodents_alleys": 166,
+    "sidewalks_curbs_viaducts": 55,
+    "water_sewer_drainage": 194,
+    "building_housing_complaints": 100,
+    "other_city_services": 543
+   },
+   "crime_full_panel_2001_2026": 1763,
+   "crime_aligned_2019_2026": 518
+  },
+  "44005": {
+   "requests_311_2019_2026": 3422,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 36,
+    "street_lights_signals": 124,
+    "trees_landscaping_forestry": 627,
+    "sanitation_rodents_alleys": 581,
+    "sidewalks_curbs_viaducts": 91,
+    "water_sewer_drainage": 427,
+    "building_housing_complaints": 187,
+    "other_city_services": 1349
+   },
+   "crime_full_panel_2001_2026": 5163,
+   "crime_aligned_2019_2026": 1379
+  },
+  "44006": {
+   "requests_311_2019_2026": 4078,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 41,
+    "street_lights_signals": 450,
+    "trees_landscaping_forestry": 569,
+    "sanitation_rodents_alleys": 656,
+    "sidewalks_curbs_viaducts": 93,
+    "water_sewer_drainage": 266,
+    "building_housing_complaints": 92,
+    "other_city_services": 1911
+   },
+   "crime_full_panel_2001_2026": 4210,
+   "crime_aligned_2019_2026": 1305
+  },
+  "44007": {
+   "requests_311_2019_2026": 2569,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 16,
+    "street_lights_signals": 164,
+    "trees_landscaping_forestry": 412,
+    "sanitation_rodents_alleys": 248,
+    "sidewalks_curbs_viaducts": 80,
+    "water_sewer_drainage": 204,
+    "building_housing_complaints": 148,
+    "other_city_services": 1297
+   },
+   "crime_full_panel_2001_2026": 2189,
+   "crime_aligned_2019_2026": 513
+  },
+  "44008": {
+   "requests_311_2019_2026": 2041,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 18,
+    "street_lights_signals": 180,
+    "trees_landscaping_forestry": 396,
+    "sanitation_rodents_alleys": 100,
+    "sidewalks_curbs_viaducts": 30,
+    "water_sewer_drainage": 174,
+    "building_housing_complaints": 91,
+    "other_city_services": 1052
+   },
+   "crime_full_panel_2001_2026": 2806,
+   "crime_aligned_2019_2026": 738
+  },
+  "44009": {
+   "requests_311_2019_2026": 6550,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 62,
+    "street_lights_signals": 294,
+    "trees_landscaping_forestry": 1761,
+    "sanitation_rodents_alleys": 1285,
+    "sidewalks_curbs_viaducts": 248,
+    "water_sewer_drainage": 579,
+    "building_housing_complaints": 194,
+    "other_city_services": 2127
+   },
+   "crime_full_panel_2001_2026": 4077,
+   "crime_aligned_2019_2026": 907
+  },
+  "44010": {
+   "requests_311_2019_2026": 6111,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 58,
+    "street_lights_signals": 347,
+    "trees_landscaping_forestry": 1149,
+    "sanitation_rodents_alleys": 1205,
+    "sidewalks_curbs_viaducts": 176,
+    "water_sewer_drainage": 468,
+    "building_housing_complaints": 178,
+    "other_city_services": 2530
+   },
+   "crime_full_panel_2001_2026": 6509,
+   "crime_aligned_2019_2026": 1081
+  },
+  "44011": {
+   "requests_311_2019_2026": 4988,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 90,
+    "street_lights_signals": 143,
+    "trees_landscaping_forestry": 806,
+    "sanitation_rodents_alleys": 918,
+    "sidewalks_curbs_viaducts": 171,
+    "water_sewer_drainage": 372,
+    "building_housing_complaints": 184,
+    "other_city_services": 2304
+   },
+   "crime_full_panel_2001_2026": 6939,
+   "crime_aligned_2019_2026": 1721
+  },
+  "44012": {
+   "requests_311_2019_2026": 2974,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 0,
+    "street_lights_signals": 339,
+    "trees_landscaping_forestry": 675,
+    "sanitation_rodents_alleys": 89,
+    "sidewalks_curbs_viaducts": 109,
+    "water_sewer_drainage": 244,
+    "building_housing_complaints": 86,
+    "other_city_services": 1432
+   },
+   "crime_full_panel_2001_2026": 2628,
+   "crime_aligned_2019_2026": 722
+  },
+  "44013": {
+   "requests_311_2019_2026": 5838,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 34,
+    "street_lights_signals": 276,
+    "trees_landscaping_forestry": 731,
+    "sanitation_rodents_alleys": 1173,
+    "sidewalks_curbs_viaducts": 154,
+    "water_sewer_drainage": 383,
+    "building_housing_complaints": 200,
+    "other_city_services": 2887
+   },
+   "crime_full_panel_2001_2026": 14619,
+   "crime_aligned_2019_2026": 4123
+  },
+  "44014": {
+   "requests_311_2019_2026": 5893,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 77,
+    "street_lights_signals": 519,
+    "trees_landscaping_forestry": 1344,
+    "sanitation_rodents_alleys": 611,
+    "sidewalks_curbs_viaducts": 155,
+    "water_sewer_drainage": 378,
+    "building_housing_complaints": 158,
+    "other_city_services": 2651
+   },
+   "crime_full_panel_2001_2026": 8084,
+   "crime_aligned_2019_2026": 2156
+  },
+  "44015": {
+   "requests_311_2019_2026": 2005,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 2,
+    "street_lights_signals": 130,
+    "trees_landscaping_forestry": 338,
+    "sanitation_rodents_alleys": 158,
+    "sidewalks_curbs_viaducts": 61,
+    "water_sewer_drainage": 203,
+    "building_housing_complaints": 187,
+    "other_city_services": 926
+   },
+   "crime_full_panel_2001_2026": 2019,
+   "crime_aligned_2019_2026": 529
+  },
+  "44016": {
+   "requests_311_2019_2026": 6133,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 99,
+    "street_lights_signals": 356,
+    "trees_landscaping_forestry": 1443,
+    "sanitation_rodents_alleys": 996,
+    "sidewalks_curbs_viaducts": 194,
+    "water_sewer_drainage": 527,
+    "building_housing_complaints": 125,
+    "other_city_services": 2393
+   },
+   "crime_full_panel_2001_2026": 4737,
+   "crime_aligned_2019_2026": 1314
+  },
+  "44017": {
+   "requests_311_2019_2026": 3914,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 62,
+    "street_lights_signals": 251,
+    "trees_landscaping_forestry": 555,
+    "sanitation_rodents_alleys": 589,
+    "sidewalks_curbs_viaducts": 44,
+    "water_sewer_drainage": 333,
+    "building_housing_complaints": 306,
+    "other_city_services": 1774
+   },
+   "crime_full_panel_2001_2026": 3099,
+   "crime_aligned_2019_2026": 853
+  },
+  "44018": {
+   "requests_311_2019_2026": 5215,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 70,
+    "street_lights_signals": 408,
+    "trees_landscaping_forestry": 612,
+    "sanitation_rodents_alleys": 704,
+    "sidewalks_curbs_viaducts": 94,
+    "water_sewer_drainage": 282,
+    "building_housing_complaints": 227,
+    "other_city_services": 2818
+   },
+   "crime_full_panel_2001_2026": 7538,
+   "crime_aligned_2019_2026": 1815
+  },
+  "44019": {
+   "requests_311_2019_2026": 7037,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 79,
+    "street_lights_signals": 510,
+    "trees_landscaping_forestry": 1229,
+    "sanitation_rodents_alleys": 1365,
+    "sidewalks_curbs_viaducts": 191,
+    "water_sewer_drainage": 442,
+    "building_housing_complaints": 248,
+    "other_city_services": 2973
+   },
+   "crime_full_panel_2001_2026": 5311,
+   "crime_aligned_2019_2026": 1196
+  },
+  "44020": {
+   "requests_311_2019_2026": 4102,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 69,
+    "street_lights_signals": 289,
+    "trees_landscaping_forestry": 489,
+    "sanitation_rodents_alleys": 1064,
+    "sidewalks_curbs_viaducts": 82,
+    "water_sewer_drainage": 272,
+    "building_housing_complaints": 118,
+    "other_city_services": 1719
+   },
+   "crime_full_panel_2001_2026": 5810,
+   "crime_aligned_2019_2026": 1382
+  },
+  "44021": {
+   "requests_311_2019_2026": 7788,
+   "requests_311_by_bucket": {
+    "street_paving_potholes": 66,
+    "street_lights_signals": 638,
+    "trees_landscaping_forestry": 1178,
+    "sanitation_rodents_alleys": 889,
+    "sidewalks_curbs_viaducts": 119,
+    "water_sewer_drainage": 448,
+    "building_housing_complaints": 337,
+    "other_city_services": 4113
+   },
+   "crime_full_panel_2001_2026": 17087,
+   "crime_aligned_2019_2026": 4437
+  }
+ }
+}

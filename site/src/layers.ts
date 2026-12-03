@@ -414,6 +414,9 @@ export function buildLayerStack(opts: {
       'text-transform': 'uppercase',
       'text-letter-spacing': 0.06,
       'text-allow-overlap': false,
+      'text-padding': 6,
+      'text-offset': [0, 1.4],
+      'symbol-sort-key': 50,
     },
     paint: {
       'text-color': S.inkSecondary,
